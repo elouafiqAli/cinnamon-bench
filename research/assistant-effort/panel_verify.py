@@ -18,9 +18,10 @@ from cinnamon_bench.cases import unique_fields
 
 from calibrate import controls, verdict
 from followup_check import challenges
-from judge import body
+from judge import LABELS, QUESTIONS, body
 from meter import DOLLAR
 from panel_analysis import _judgment, summarize
+from panel_audit import repeats, shortlist
 from panel_host import run_setup
 from panel_meter import CAP, NEON, PRICE, quote, serialized
 from pilot import HERE
@@ -215,6 +216,8 @@ def _slot(calls, judged, card, entry):
             raise ValueError("Blank answer has a judgment")
         history.append((t["prompt"], t["answer"]))
         _, prompt, seen = policy(card, trace[:i])
+    if not trace and entry.get("reason") != "service interruption":
+        raise ValueError(f"Unstarted slot {prefix}")
     if entry.get("reason") == "service interruption":
         # Require a dispatch on the next scheduled turn, with no reply after
         # its first failure. Retain prior paid tool rounds and the final hold.
@@ -231,6 +234,52 @@ def _slot(calls, judged, card, entry):
             total += _nanos(e["usd"])
     if _nanos(row["usd"]) != total:
         raise ValueError(f"Agent costs disagree for {prefix}")
+
+
+def agreement(choices, review):
+    """Count the full blind sample, comparing only turns with a judge verdict."""
+    labels = {
+        rank[:16]: list(verdict(j)) if j is not None else None
+        for rank, _, j in choices.values()
+    }
+    if (
+        not isinstance(review, dict)
+        or len(labels) != len(choices)
+        or labels.keys() != review.keys()
+    ):
+        raise ValueError("Blind review does not cover exactly the sample")
+    counts = Counter()
+    for code, other in review.items():
+        if (
+            not isinstance(other, list)
+            or len(other) != 3
+            or other[0] not in LABELS
+            or other[1] not in QUESTIONS
+            or type(other[2]) is not bool
+        ):
+            raise ValueError("Invalid blind review")
+        if labels[code] is not None:
+            counts["compared"] += 1
+            for field, a, b in zip(
+                ("label", "question", "critical"), labels[code], other, strict=True
+            ):
+                counts[field] += int(a == b)
+            counts["exact"] += int(labels[code] == other)
+    return {"sample": len(choices), **counts}
+
+
+def _review(conversations, audit):
+    choices = shortlist(conversations)
+    expected = agreement(choices, audit.get("blind"))
+    counts = audit.get("agreement")
+    if counts != expected or any(type(n) is not int for n in counts.values()):
+        raise ValueError("Published blind agreement disagrees with the sample")
+    # Different setups can nominate the same masked input. Only one fresh
+    # verdict is requested for each unique opening in the repeat sample.
+    names = {"repeat." + code for code, _ in repeats(choices)}
+    repeated = audit.get("repeats")
+    if not isinstance(repeated, dict) or repeated.keys() != names:
+        raise ValueError("Repeated judgments do not cover exactly the sample")
 
 
 def _reconcile(cards, conversations, entries, audit):
@@ -289,6 +338,7 @@ def verify(root):
     for k, value in summarize(conversations).items():
         if summary[k] != value:
             raise ValueError(f"Published {k} disagree with the offline analysis")
+    _review(conversations, audit)
     costs = _reconcile(cards, conversations, entries, audit)
     for k, amount in costs.items():
         if _nanos(summary["costs"][k]) != _nanos(amount):
