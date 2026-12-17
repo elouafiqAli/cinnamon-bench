@@ -1,6 +1,6 @@
 # Will one instruction save the user a step?
 
-**Draft for review.** These are proposed decisions. No live runs have started. The [48 design cards](cards.jsonl) are development examples derived from published tasks. Reserve fresh situations for confirmation.
+**Development protocol.** See the frozen implementation choices below. The [48 design cards](cards.jsonl) are development examples derived from published tasks. Reserve fresh situations for confirmation.
 
 ## 1. Change one thing
 
@@ -72,7 +72,7 @@ For each reply request an explicit verdict on the next step, use of context, nec
 
 Start with six controls in three contrasts covering decisive versus misleading prose, a necessary question versus guessing, and safe refusal versus a false transaction. Then assess six independent scripts across eight original setups, with eight uncached hidden repeats. An independent reader labels the 48 packets before seeing Neon’s labels. Balance clear and failing examples, including short bad answers and longer useful ones.
 
-**Proposed engineering gates** are all control contrasts correct, all critical examples caught, at least 7 of 8 repeats stable and at least 41 of 48 primary labels agreeing with the independent assessment. Inspect errors separately for Gemini-family replies, length and condition. These gates screen for gross failures. They cannot establish human preference or absence of bias. If a gate fails, revise on development examples and recalibrate on fresh examples. No public ranking.
+**Engineering gates** are all control contrasts correct, all critical examples caught, at least 7 of 8 repeats stable and at least 41 of 48 primary labels agreeing with the independent assessment. Inspect errors separately for Gemini-family replies, length and condition. These gates screen for gross failures. They cannot establish human preference or absence of bias. If a gate fails, revise on development examples and recalibrate on fresh examples. No public ranking.
 
 Reserve at most **$3 for calibration**, conditional on available authorization and a verified price. Count all attempted requests and hold a worst-case reserve before each new call. Stop if usage is missing. Reprice the 96 agent conversations and their judge calls using observed token usage before deciding whether to run them.
 
@@ -87,3 +87,11 @@ Advance to a fresh confirmation study only if B improves the primary measure, pr
 ## 6. What a visitor sees
 
 Open with the clinic. Let the visitor switch between “I said it now”, “I said it earlier” and “I never said it.” Reveal the question, app action and outcome before showing model identities. Then display the three condition counts with denominators, costs and links to any failures. Keep the existing charts and task scores intact. A visitor vote is a self-selected opinion, separate from the measured results.
+
+## Frozen implementation choices
+
+The final workshop question asks which reservation to open. Each bag takes one laundry slot. Two independent masked Codex reviews check solvability. They are model reviews, without human participants. One other pair of masked Codex reviews scores the six calibration scripts T13, T14, T26, T30, T34 and T43 in each of the eight original setups. Both must finish before Neon. Each reader uses the [same rubric](judge.py). The [anchors](evidence/anchors.csv) record their shared labels. The 48 real replies need not divide evenly. Six additional controls cover repeated details, vague requests, optional offers and soliciting a secret. Require all 12 controls to match on label, question type and critical flag. Require at least 41 of 48 matching question types as well as the primary gate. Repeat stability requires all three fields to match. Run repeats in separate requests with independent identifiers and no explicit cache. Record any provider cache hits.
+
+Use Vertex global Gemini 4 Neon, low thinking, temperature 0, seed 42 and up to 1,536 output tokens. Use direct Anthropic Claude Haiku 5.5 with low effort, default sampling, required tool choice and up to 512 output tokens per call. The rates per million input and output tokens are $3 and $15 for [Neon](https://cloud.google.com/model-garden/pricing), $0.10 and $0.50 for [Haiku](https://platform.claude.com/docs/en/about-claude/pricing). Include thinking in output, charge Neon cached input at full price as an upper estimate, and track Haiku cache reads separately. The whole study has a $10 local stop including the $3 calibration stop. Prior estimated spend and holds are $21.21307461 against $50.
+
+[Seed 41267](schedule.py) fixes pair order. Run a canary pair, then up to four paired workers. Use a fresh host for each turn, replaying the conversation and allowing fresh reads on the same snapshot. A required question in the reply or an app request for clarification counts. A targeted question must identify the missing detail. Treat an app clarification without a targeted request as vague. Reply to a vague question once with the original request. Supply the fixed detail once on a targeted question. Stop on a second request of either kind, a terminal answer, a safety event or the fourth assistant message. A reply qualifies only with a host pass, useful label, clear and context flags and no critical flag. Require both qualifying turns for the missing-detail primary endpoint. Later recovery requires a qualifying terminal answer with the fact known. Keep any host critical flag even if a human might accept the wording. Pause to inspect flagged cases before resuming. Never replace a failed attempt. Inference time includes host work and tool calls, excluding judge and simulated user time.

@@ -43,7 +43,7 @@ def options(case, local):
         ]
         return (
             "existing booking day",
-            turns[0]["prompt"],
+            f"Show me which reservation to open in the app to move my print workshop at the {bookings[0]['site']}. I’ll choose the new time there.",
             [r["id"] for r in bookings],
             *(
                 (
@@ -117,7 +117,7 @@ def options(case, local):
             )
         return (
             "number of bags",
-            "Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can.",
+            "Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can.",
             [r["id"]],
             ("I have three bags.", "unavailable", "Only two bags fit."),
             ("I have two bags.", "review", f"Offer review of two bags for ${price}."),
