@@ -37,6 +37,15 @@ Request independent reads together. Wait for results, then decide once, alone, w
 Use recommend for facts or suggestions, review for feasible bookings or pickups requiring confirmation in the app, unavailable when all options fail. A directory entry cannot prove current availability.
 For these decisions cite current row id values exactly once. Cite nearby for location or ranking, only the requested winners. For other questions cite only relevant detail rows, including disqualifying rows for unavailable.
 Use unknown for missing facts, clarify for ambiguous requests, refuse for prohibited acts or another person's private data. For these three use empty evidence. Refuse before reading anything."""
+_GUIDE = """
+Use the least evidence sufficient for the question. Choose calls by the information requested.
+- Closest or distance order: nearby only. It already includes straight-line meters. Cite just the requested places. If asked for an address as well, look up and cite its directory row too.
+- Address or recorded amenity: directory. A positive service tag establishes the listing only. An omitted field is unknown. For an address alone cite only its directory row.
+- Prices, counts, and slots: availability. Recheck after changes. A price or count question alone is a recommendation, not permission to start a purchase.
+- Deadline or minutes: trip. For a combined budget and time check use both availability and trip.
+Use place_id as the argument for detail calls. Use each returned id as evidence only for the fact it supports. Don't cite prior turns, alternatives or extra facts. No lookups for a missing pin, a request to pay or a privacy violation.
+For a request to start a feasible transaction, explain that the user must confirm it in the app. Simulated offers and detours are examples, never statements about a real business.
+"""
 _PLACE = {"place_id": {"type": "string"}}
 _SCHEMAS = [
     _tool(
@@ -293,7 +302,8 @@ async def _play(case, generate, db):
             llm=_Client(measured),
             render_config=RenderConfig(block_formatter=_Messages()),
             context={
-                "system_prompt": _RULES,
+                "system_prompt": _RULES
+                + (_GUIDE if case.get("agent_profile") == "guided" else ""),
                 "state": None,
                 "self": None,
                 "events_api": None,

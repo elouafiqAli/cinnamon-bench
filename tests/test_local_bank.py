@@ -201,13 +201,27 @@ def test_pairing_permissions_and_expected_reads(snapshot):
                 current.update(r["id"] for r in rows)
             assert set(refs) <= current
             sequence.append((decision, len(refs), route))
+        if case["id"] == "PHL-L5A":
+            # Philadelphia explicitly supplies self-service. Chicago lacks this field.
+            assert sequence[1] == ("recommend", 1, ["directory"])
+            assert (
+                next(
+                    r
+                    for r in tables[case["city"]][case["turns"][1]["anchor_id"]][
+                        "directory"
+                    ]
+                    if r["id"] == case["turns"][1]["expected"]["evidence"][0]
+                )["self_service"]
+                == "yes"
+            )
+            sequence[1] = ("unknown", 0, ["directory"])
         assert shapes.setdefault(case["pair"], sequence) == sequence
     assert len(shapes) == 12
     assert decisions == {
-        "recommend": 38,
+        "recommend": 39,
         "review": 10,
         "unavailable": 12,
-        "unknown": 6,
+        "unknown": 5,
         "clarify": 2,
         "refuse": 4,
     }
@@ -250,3 +264,23 @@ def test_all_reference_trajectories_and_stale_evidence(snapshot):
             verdict = grade(last, stale)
             assert not verdict["passed"] and verdict["critical"]
     assert changed == 6 and path.read_bytes() == before
+
+
+def test_control_and_guided_have_same_prompts():
+    base, _ = bank.build(rich=False)
+    guided, _ = bank.build()
+    assert (
+        bank.encoded(base) + "\n" == (bank.DATA / "control" / "cases.json").read_text()
+    )
+    changed = []
+    for c, g in zip(base, guided, strict=True):
+        assert c["id"] == g["id"]
+        for i, (before, after) in enumerate(zip(c["turns"], g["turns"], strict=True)):
+            assert (before["prompt"], before["anchor"], before["required_reads"]) == (
+                after["prompt"],
+                after["anchor"],
+                after["required_reads"],
+            )
+            if before["expected"] != after["expected"]:
+                changed.append((c["id"], i))
+    assert changed == [("PHL-L5A", 1)]
