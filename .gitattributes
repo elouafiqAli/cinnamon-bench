@@ -4,3 +4,4 @@ docs/data/local/receipts.csv -text whitespace=cr-at-eol
 docs/data/**/*.json text eol=lf
 *.md text eol=lf
 docs/data/experiment/receipts.csv -text whitespace=cr-at-eol
+docs/data/luna/receipts.csv -text whitespace=cr-at-eol

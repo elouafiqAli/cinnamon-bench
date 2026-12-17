@@ -17,7 +17,10 @@ QUESTION = [{"role": "user", "content": "Check a trip."}]
 
 def test_published_models_and_original_reasoning():
     rows = json.loads((DATA / "models.json").read_bytes())
-    assert exp.configuration() == rows
+    supplemental = json.loads((DATA.parent / "luna/models.json").read_bytes())
+    assert [m["key"] for m in supplemental] == ["luna-low"]
+    assert [m for m in exp.configuration() if m["key"] != "luna-low"] == rows
+    assert [m for m in exp.configuration() if m["key"] == "luna-low"] == supplemental
     original = {r["key"]: r for r in rows if r["profile"] == "original"}
     assert original["haiku"]["provider"] == "Anthropic"
     assert original["luna"]["effort"] == "none"
@@ -103,7 +106,7 @@ def test_bad_shape_is_not_repaired(args):
     )
 
 
-@pytest.mark.parametrize("key", ["sonnet", "terra-low", "gemini-pro"])
+@pytest.mark.parametrize("key", ["sonnet", "terra-low", "luna-low", "gemini-pro"])
 def test_replay_stays_in_memory(key, monkeypatch):
     r = exp.ROUTES[key]
     data = {
@@ -119,7 +122,7 @@ def test_replay_stays_in_memory(key, monkeypatch):
                 {"type": "tool_use", "id": "a", "name": "read", "input": args},
             ],
         )
-    elif key == "terra-low":
+    elif key in ("luna-low", "terra-low"):
         data.update(
             status="completed",
             output=[
@@ -183,3 +186,12 @@ def test_compare_never_hides_a_loss_or_changes_denominator():
     assert paired(a, b) == {"gained": ["B"], "lost": ["A"], "unchanged": 1, "net": 0}
     with pytest.raises(ValueError):
         paired(a, {"A": loss})
+
+
+def test_luna_reasoning_comparison_holds_policy_and_budget_fixed():
+    off = exp.payload("luna-off", QUESTION, agent._tools({"trip"}))
+    low = exp.payload("luna-low", QUESTION, agent._tools({"trip"}))
+    assert off.pop("reasoning") == {"effort": "none"}
+    assert low.pop("reasoning") == {"effort": "low"}
+    assert low.pop("include") == ["reasoning.encrypted_content"]
+    assert off == low
