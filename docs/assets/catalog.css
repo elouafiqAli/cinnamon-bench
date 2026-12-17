@@ -25,7 +25,7 @@
   display: flex; align-items: center; gap: 12px;
 }
 .cat-hero, .cat-bar, .cat-pager { justify-content: space-between }
-.cat-hero { margin-bottom: clamp(18px, 2vw, 26px) }
+.cat-hero { flex-wrap: wrap; margin-bottom: clamp(18px, 2vw, 26px) }
 .cat-hero h1 { font-size: clamp(2.55rem, 5vw, 4.25rem); line-height: 1.05 }
 .cat-library p { color: var(--muted) }
 .cat-bundle, .cat-bundle a, .cat-catalog .cat-archive { display: flex; align-items: center; gap: 9px }
@@ -138,6 +138,14 @@
 .cat-pager select { height: 37px; color: var(--ink) }
 .cat-pager button { border: 1px solid var(--line) }
 .cat-packages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start }
+.cat-effort { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:3%; background:#f8eddf; padding:var(--pad); margin-bottom:16px; border-radius:16px }
+.cat-effort p { margin:12px 0 14px; max-width:48ch }
+.cat-effort p:last-child { margin-bottom:0; font-size:.92rem }
+.cat-effort .cat-filelist { font-size:.92rem; padding-top:0 }
+.cat-effort .cat-filelist a { border-color:#e4d2ba; padding-block:9px }
+.cat-effort .cat-filelist a:first-child { border-top:1px solid #e4d2ba }
+.cat-effort .cat-filelist span { display:flex; flex-wrap:wrap; gap:2px 16px; align-items:center }
+.cat-effort .cat-muted { margin:0; font-weight:480 }
 .cat-package { padding: clamp(16px,1.8vw,24px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px }
 .cat-package h2 { font-size: clamp(1.5rem,2vw,1.8rem) }
 .cat-package p { margin: 10px 0 16px; min-height: 3em; font-size: .95rem; color: var(--muted) }
@@ -184,6 +192,7 @@
   .cat-hero { align-items: flex-start; flex-direction: column; gap: 15px }
   .cat-bundle a:first-child { padding: 10px 14px }
   .cat-packages { grid-template-columns: minmax(0,1fr) }
+  .cat-effort { grid-template-columns: minmax(0,1fr); gap:18px }
   .cat-package p { min-height: 0 }
   .cat-table, .cat-table tbody { display: block }
   .cat-table thead { position: absolute; clip-path: inset(50%); pointer-events: none; width: 1px; height: 1px; overflow: hidden }

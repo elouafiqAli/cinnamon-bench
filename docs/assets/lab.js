@@ -304,7 +304,7 @@
     const compact = models.filter(m => !isLargeSetup(m.key));
     root.innerHTML = `<article class="lab frame article">
       <header class="lab-intro">
-        <div class="route-label"><span></span>Compare assistants</div>
+        <div class="route-label"><span></span>Compare assistants · 184 tasks</div>
         <h1>Who gets the <em>errand right?</em></h1>
         <p>“When is my next confirmed pickup? It is 10:00 today.” Haiku starts with 9:30, then corrects itself. Ember goes straight to 11:00. <a href="#trial/T14/haiku/meta-ember">Read both replies →</a></p>
       </header>
@@ -319,6 +319,7 @@
           <label>Setup B<select></select></label>
         </div>
         <p>Every turn must pass. Choose an outcome, then a question to see both replies and the records behind them.</p>
+        <p class="lab-ask">What if you leave out your budget? <a>Compare this pair in the separate When to ask study →</a></p>
         <div class="lab-studies">
           <section class="lab-city"></section>
           <section class="lab-guided"></section>
@@ -427,6 +428,7 @@
       }
       compare(find('.lab-city'), 'city', study.cases, from, to);
       compare(find('.lab-guided'), 'guided', local.cases, from, to);
+      find('.lab-ask a').href = window.effortLink('CHI-L1B-missing',from.key,to.key);
       draw();
     }
 
