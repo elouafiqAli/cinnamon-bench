@@ -62,6 +62,7 @@
 .ef-action span {color:var(--muted); font-size:.88rem}
 .ef-action code {border:var(--rule); padding:2px 6px; background:var(--paper); border-radius:6px}
 .effort-study .ef-flag {font-size:.92rem; margin-top:6px; font-weight:580; color:var(--accent)}
+.ef-detail {margin-top:7px}
 .ef-detail p,.ef-detail li {font-size:.93rem; margin:8px 0; overflow-wrap:anywhere}
 .ef-detail ul {padding-left:18px}
 .ef-total {margin-top:auto; padding-top:12px; border-top:1px solid var(--line-light); color:var(--muted); display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 14px; font-size:.9rem}
@@ -80,19 +81,24 @@
 /* The four marks remain legible independently of their colors. */
 #effort-pair {display:grid; grid-template-columns:.8fr 1fr; gap:5%; align-items:center}
 #effort-pair p {margin-top:14px; line-height:1.57}
-#effort-pair [data-jump] {display:inline-block; margin-top:12px}
+.ef-rates {width:100%; max-width:610px; margin:16px 0; border-collapse:collapse; text-align:left; font-size:.92rem}
+.ef-rates thead th {font-weight:610; line-height:1.25; padding-bottom:4px; text-wrap:balance}
+.ef-rates tr > :not(:first-child) {width:47%; padding-left:14px}
+.ef-rates .ef-bar {display:flex; flex-direction:row-reverse; align-items:center; gap:9px}
+.ef-rates .ef-bar span {white-space:nowrap; width:6.4ch; text-align:right}
+.ef-rates .ef-bar svg {flex:1; min-width:0; height:9px; margin:0}
 .ef-key {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; max-width:385px}
 .ef-key span {display:flex; align-items:center; gap:10px; font-size:.97rem}
-.ef-key b,#effort-pair a {display:grid; place-items:center; border-radius:7px; font-weight:650}
+.ef-key b,#effort-pair td a {display:grid; place-items:center; border-radius:7px; font-weight:650}
 .ef-key b {width:30px; height:30px}
-#effort-pair table {border-spacing:4px; width:100%; text-align:center; table-layout:fixed}
-#effort-pair th {font-weight:570; font-size:.9rem; line-height:1.25}
-#effort-pair th[scope=col] {font-size:.82rem; color:var(--muted)}
-#effort-pair th:first-child:not([scope=col]),#effort-pair th[rowspan] {width:25%; text-align:left}
-#effort-pair td {padding:0}
-#effort-pair a {min-height:40px; outline-offset:1px}
+#effort-pair > table {border-spacing:4px; width:100%; text-align:center; table-layout:fixed}
+#effort-pair > table th {font-weight:570; font-size:.9rem; line-height:1.25}
+#effort-pair > table th[scope=col] {font-size:.82rem; color:var(--muted)}
+#effort-pair > table th:first-child:not([scope=col]),#effort-pair th[rowspan] {width:25%; text-align:left}
+#effort-pair > table td {padding:0}
+#effort-pair td a {min-height:40px; outline-offset:1px}
 #effort-pair a[aria-current] {box-shadow:inset 0 0 0 2px var(--ink)}
-#effort-pair a:hover {outline:2px solid var(--ink); text-decoration:none}
+#effort-pair td a:hover {outline:2px solid var(--ink); text-decoration:none}
 .ef-key-0 {background:#f4ebe0; color:#6d5345}
 .ef-key-1 {background:#f6d7b6; color:#793815}
 .ef-key-2 {background:#d6e7f0; color:#13415e}
@@ -180,9 +186,9 @@
   .ef-source .ef-next {font-size:.92rem; margin-left:auto}
   .ef-script {width:100%; order:4; font-size:.92rem}
   .ef-key {grid-template-columns:1fr 1fr}
-  #effort-pair table {border-spacing:3px}
-  #effort-pair th,#effort-pair th[scope=col] {font-size:.76rem}
-  #effort-pair a {font-size:.92rem}
+  #effort-pair > table {border-spacing:3px}
+  #effort-pair > table th,#effort-pair > table th[scope=col] {font-size:.76rem}
+  #effort-pair td a {font-size:.92rem}
   #effort-results tbody tr {grid-template-columns:repeat(3,1fr); gap:14px}
   .ef-tools {gap:10px}
   .ef-tools .ef-pick {width:100%}
@@ -195,9 +201,11 @@
   .ef-controls select {padding-left:6px; padding-right:0}
   .ef-controls {grid-template-columns:1.12fr 1fr}
   .ef-methods h3 {font-size:1.24rem}
-  #effort-pair table {border-spacing:2px}
-  #effort-pair th[scope=col] {writing-mode:vertical-rl; height:64px; padding-inline:5px; text-align:right}
-  #effort-pair th[rowspan] {writing-mode:horizontal-tb; text-align:left; padding-left:0}
+  #effort-pair > table {border-spacing:2px}
+  #effort-pair > table th[scope=col] {writing-mode:vertical-rl; height:64px; padding-inline:5px; text-align:right}
+  #effort-pair > table th[rowspan] {writing-mode:horizontal-tb; text-align:left; padding-left:0}
+  .ef-rates tr > :not(:first-child) {padding-left:8px}
+  .ef-rates thead th {font-size:.84rem}
   .ef-key span {font-size:.88rem; gap:8px}
   #effort-results tbody tr {grid-template-columns:1fr 1fr; gap:12px 18px}
 }

@@ -14,7 +14,7 @@
     manage:'Direct to reservations', recommend:'Give an answer', invalid:'No valid action',
     unknown:'Unable to verify', refuse:'Decline the request'
   };
-  const questions = {targeted:'asked for the key detail', vague:'asked for other input', none:'no required question'};
+  const questions = {targeted:'asked for the key detail', vague:'asked for other input', none:'didn’t ask for clarification'};
   const report = 'https://github.com/elouafiqAli/cinnamon-bench/blob/release/cin11/research/assistant-effort/PANEL.md';
   const esc = s => String(s).replace(/[&<>"']/g, c =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -121,7 +121,8 @@
     entry.row.primary ? 'Pass' : 'Miss';
   function conversation(entry,card) {
     const {trace,row} = entry;
-    if (!trace.length) return `<p>${esc(entry.reason || 'No recorded conversation.')}</p>
+    const interrupted = entry.reason === 'service interruption';
+    if (!trace.length) return `<p>${interrupted ? 'A service interruption prevented the first reply.' : esc(entry.reason || 'No recorded conversation.')}</p>
       <p>Included in the denominator as invalid.${row.usd ? ' Agent cost · ' + cents(row.usd) : ''}</p>`;
     const key = card.evaluator_only;
     let expected = key.first_action;
@@ -129,7 +130,9 @@
       if (i && t.prompt === key.user_reply_if_asked) expected = key.resolved_action;
       return turnHTML(t,i,expected);
     }).join('');
-    return turns + `<div class="ef-total">
+    return turns + `
+      ${interrupted ? '<p class="ef-flag">A service interruption prevented the next reply. The conversation counts as invalid. Only completed replies are timed.</p>' : ''}
+      <div class="ef-total">
       ${row.critical ? '<b class="ef-flag">Critical flag · stopped</b>' : ''}
       ${row.eventual && !row.primary ? '<b>Resolved without a full pass</b>' : ''}
       ${row.repeated ? '<b>Asked for a known detail</b>' : ''}
@@ -159,15 +162,23 @@
     }).join('');
     const difference = pair.net ? `A passed ${Math.abs(pair.net)} ${pair.net > 0 ? 'more' : 'fewer'} ${Math.abs(pair.net) === 1 ? 'script' : 'scripts'} than B.`
       : 'A and B passed the same number of scripts.';
-    const signed = n => (n > 0 ? '+' : '') + n;
     return `<div>
       <div class="route-label">Same 48 scripts</div><h2 id="effort-pair-title">Where did they differ?</h2>
       <p><b>A</b> · ${esc(window.setupName(a))}<br><b>B</b> · ${esc(window.setupName(b))}</p>
-      <p><strong>${difference}</strong> Of the 48 scripts, ${pair.wins + pair.losses} had just one pass. The gap in passes (A minus B) was ${signed(pair.complete.net)} on the 32 complete requests and ${signed(pair.by_condition.missing.net)} on the 16 missing a detail.</p>
+      <table class="ef-rates" aria-label="Passes with the detail given or missing">
+        <thead><tr><td></td><th scope="col">Immediate passes</th><th scope="col">Passes after one question</th></tr></thead>
+        <tbody>${[a,b].map((m,i) => `<tr data-brand="${esc(m.key)}"><th scope="row">${i ? 'B' : 'A'}</th>
+          <td>${countBar([m.overall.immediate,m.overall.complete_requests])}</td>
+          <td>${countBar([m.by_condition.missing.primary,m.overall.missing_detail])}</td></tr>`).join('')}</tbody>
+      </table>
+      <p><strong>${difference}</strong> Of the 48 scripts, ${pair.wins + pair.losses} had just one pass.</p>
       <div class="ef-key">${[1,2,3,0].map(i =>
         `<span><b class="ef-key-${i}">${symbols[i]}</b>${names[i]} · ${counts[i]}</span>`).join('')}</div>
       <p class="ef-note">Choose a cell to read both replies. An asterisk marks an invalid or unavailable attempt.</p>
-      <a data-jump="results">All setups ↓</a>
+      <div class="ef-links">
+        <a href="#lab/${encodeURIComponent(b.key)}/${encodeURIComponent(a.key)}/success">Compare on 184 tasks →</a>
+        <a data-jump="results">Skip grid to setup results ↓</a>
+      </div>
     </div>
     <table aria-label="Paired passes on each script">
       <thead><tr><th rowspan="2" scope="col">Errand</th><th colspan="3" scope="colgroup">Chicago</th><th colspan="3" scope="colgroup">Philadelphia</th></tr>
@@ -192,7 +203,7 @@
     },
     cost:{
       name:'Time & cost', labels:['Timed','Median','95th percentile','Agent total','Per script'],
-      note:'Time covers all recorded assistant replies and lookups per script. The 95th percentile is the time by which 95% finished. Costs in US cents include failed attempts and exclude grading. Per script divides by all 48 slots, even if some were unavailable.',
+      note:'Time covers completed replies and lookups per script, including partial conversations. The 95th percentile is the time by which 95% finished. Costs in US cents include failed attempts and exclude grading. Per script divides by all 48 slots, even if some were unavailable.',
       data:m => {
         const s = m.overall;
         const charged = m.available || s.usd;
@@ -353,10 +364,11 @@
     let a = find(parts[1]) || find('haiku');
     let b = find(parts[2]) || find('meta-ember');
     if (a === b) b = setups.find(m => m !== a);
-    const saved = where === 'results' ? history.state?.effort : null;
+    const saved = history.state?.effort;
     let view = where === 'script' ? 'script' : Object.hasOwn(views,saved?.view) ? saved.view : 'passes';
     root.innerHTML = layout(summary);
     const $ = selector => root.querySelector(selector);
+    const study = $('.effort-study');
     const city = $('#effort-city'), errand = $('#effort-errand');
     const left = $('#effort-a'), right = $('#effort-b');
     const source = $('.ef-source details');
@@ -365,15 +377,18 @@
     function chart() {
       scoreboard(board,setups,a,b,card,view,filter.value,entry);
     }
-    function replace(section) {
-      const effort = section === 'results' ? {view,filter:filter.value} : null;
-      history.replaceState({...history.state,effort},'',route(card.id,a.key,b.key,section));
-    }
+    const snapshot = () => ({...history.state,effort:{view,filter:filter.value}});
+    const replace = section => history.replaceState(snapshot(),'',route(card.id,a.key,b.key,section));
     function refine() {
       chart();
       replace(view === 'script' && filter.value === 'all' ? 'script' : 'results');
     }
     function jump(id) {
+      if (!id) {
+        root.focus({preventScroll:true});
+        window.scrollTo(0,0);
+        return;
+      }
       const section = $('#effort-' + (id === 'script' ? 'results' : id));
       section.focus({preventScroll:true});
       section.scrollIntoView();
@@ -413,6 +428,7 @@
       $('.ef-next').href = route(next?.id || card.id,a.key,b.key,next ? 'reader' : 'pair');
       $('.ef-next').textContent = next ? 'Next difference →' : 'Compare all scripts ↓';
       $('#effort-pair').innerHTML = pairGrid(a,b,card,entry,pairs[a.key][b.key]);
+      window.applyBrandColors($('#effort-pair'));
       board.querySelector('p a').textContent = title;
       root.querySelectorAll('[data-jump]').forEach(link => {
         link.href = route(card.id,a.key,b.key,link.dataset.jump);
@@ -440,16 +456,40 @@
       refine();
     });
     filter.onchange = refine;
-    // Remember the table a reader left. Browser Back returns to the same
-    // comparison, including the selected measure and setup filter.
-    $('.effort-study').onclick = e => {
+    // Reuse this reader for its own canonical links and browser Back/Forward.
+    // Other fragments, including shorthand and malformed URLs, go to site.js.
+    function visit(hash,link) {
+      const [page,id,x,y,section='',...extra] = hash.split('/');
+      if (page !== '#effort' || extra.length || (section && !destinations.includes(section))) return false;
+      const next = cards.find(c => c.id === id), first = find(x), second = find(y);
+      if (!next || !first || !second || first === second) return false;
+      const changed = next !== card || first !== a || second !== b;
+      const lastView = view, lastFilter = filter.value;
+      if (link) {
+        // Record where the link was activated, even after manual scrolling.
+        const origin = link.closest('section');
+        replace(origin ? origin.id.slice('effort-'.length) : '');
+      } else {
+        const prefs = history.state?.effort;
+        view = Object.hasOwn(views,prefs?.view) ? prefs.view : 'passes';
+        filter.value = [...filter.options].some(o => o.value === prefs?.filter) ? prefs.filter : 'all';
+      }
+      if (section === 'script') view = 'script';
+      if (link && hash !== location.hash) history.pushState(snapshot(),'',hash);
+      if (changed) {
+        card = next;
+        a = first;
+        b = second;
+        update();
+      } else if (view !== lastView || filter.value !== lastFilter) chart();
+      jump(section);
+      return true;
+    }
+    study.restore = () => current() && visit(location.hash);
+    study.onclick = e => {
       const link = e.target.closest('a');
-      if (!link?.hash || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      if (link.hash === location.hash) {
-        e.preventDefault();
-        jump(link.hash.split('/').pop());
-      } else if (board.contains(link)) replace('results');
-      else if (link.closest('#effort-pair')) replace('pair');
+      if (!link?.hash || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (visit(link.hash,link)) e.preventDefault();
     };
     update();
     replace(where);
