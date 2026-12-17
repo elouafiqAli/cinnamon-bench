@@ -188,7 +188,7 @@ def _replay(cases, selected, full_history):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="commuter-bench", description=__doc__)
+    parser = argparse.ArgumentParser(prog="cinnamon-bench", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser(
         "models", help="list installed provider keys and model IDs offline"
@@ -211,7 +211,7 @@ def main(argv=None):
     mode.add_argument("--adapter", help="trusted installed Python module:callable")
     mode.add_argument(
         "--model",
-        help="provider key from commuter-bench models, requires the providers extra",
+        help="provider key from cinnamon-bench models, requires the providers extra",
     )
     for command in (run, replay):
         command.add_argument(

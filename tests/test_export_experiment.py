@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from commuter_bench import agent, local_agent
+from cinnamon_bench import agent, local_agent
 from scripts import export_experiment as exporter
 from scripts import run_experiment as runner
 

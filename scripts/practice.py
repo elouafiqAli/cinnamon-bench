@@ -5,7 +5,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from commuter_bench.cases import DECISIONS, score, score_turn, unique_fields
+from cinnamon_bench.cases import DECISIONS, score, score_turn, unique_fields
 
 VIEWS = {"search", "trip", "availability", "my_reservations"}
 
@@ -112,7 +112,7 @@ def load_cases(path):
 
 def evaluate(cases, responses=None):
     if responses is None:
-        from commuter_bench.agent import replay
+        from cinnamon_bench.agent import replay
     elif cases.keys() != responses.keys():
         raise ValueError("supply exactly one response for each case_id")
 

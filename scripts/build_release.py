@@ -16,8 +16,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs" / "data"
 sys.path.insert(0, str(ROOT))
-from commuter_bench.cases import PANEL_SHA256, score
-from commuter_bench.metrics import DEADLINE_MS, analyze
+from cinnamon_bench.cases import PANEL_SHA256, score
+from cinnamon_bench.metrics import DEADLINE_MS, analyze
 
 # Only these reviewed files and model/host combinations can enter a release.
 # A new source, changed response or changed model requires a new public review.

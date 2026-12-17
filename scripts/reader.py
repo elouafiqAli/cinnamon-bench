@@ -11,8 +11,8 @@ from statistics import median
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from commuter_bench.cases import panel, score
-from commuter_bench.local_agent import grade
+from cinnamon_bench.cases import panel, score
+from cinnamon_bench.local_agent import grade
 from scripts.analyze_experiment import passed
 from scripts.run_experiment import stages
 
@@ -134,7 +134,7 @@ def main():
         for stage in ("probe", "pilot", "full"):
             rows = [plans[key][stage] for key in selected]
             print(
-                f"{stage}  {sum(r['tasks'] for r in rows)} conversations  {sum(r['calls'] for r in rows)} calls  USD {sum(r['usd'] for r in rows):.6f}"
+                f"{stage}  {sum(r['tasks'] for r in rows)} conversations  {sum(r['calls'] for r in rows)} calls  {sum(r['usd'] for r in rows) * 100:,.4f}¢"
             )
     else:
         print("Verified 18 configurations, 3312 complete conversations and 9090 turns.")

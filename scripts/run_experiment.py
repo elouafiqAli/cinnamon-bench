@@ -23,7 +23,7 @@ from threading import Event
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from commuter_bench.cases import DECISIONS, PANEL_SHA256, panel, schedule, unique_fields
+from cinnamon_bench.cases import DECISIONS, PANEL_SHA256, panel, schedule, unique_fields
 from scripts import measure_local as meter
 from scripts import package_local as package
 from scripts.build_local import database
@@ -542,7 +542,7 @@ def main():
         print(json.dumps(recover(args.root, args.model)))
         return
 
-    from commuter_bench import agent, experiment, local_agent
+    from cinnamon_bench import agent, experiment, local_agent
 
     if args.stage == "hold-timeouts":
         if args.model not in experiment.ROUTES:

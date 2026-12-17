@@ -5,8 +5,8 @@ from copy import deepcopy
 
 import pytest
 
-from commuter_bench.agent import play, replay
-from commuter_bench.cases import panel, score
+from cinnamon_bench.agent import play, replay
+from cinnamon_bench.cases import panel, score
 
 
 def _case(depth=0):

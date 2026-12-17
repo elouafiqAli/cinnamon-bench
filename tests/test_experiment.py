@@ -6,9 +6,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from commuter_bench import agent
-from commuter_bench import experiment as exp
-from commuter_bench import providers as api
+from cinnamon_bench import agent
+from cinnamon_bench import experiment as exp
+from cinnamon_bench import providers as api
 from scripts.analyze_experiment import paired
 
 DATA = Path(__file__).resolve().parents[1] / "docs/data/experiment"

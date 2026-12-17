@@ -7,7 +7,7 @@ import pytest
 
 httpx = pytest.importorskip("httpx")
 pytest.importorskip("google.auth.transport.requests")
-api = import_module("commuter_bench.providers")
+api = import_module("cinnamon_bench.providers")
 
 MESSAGES = [
     {"role": "system", "content": "Check sources."},

@@ -10,7 +10,7 @@ from copy import deepcopy
 
 import pytest
 
-from commuter_bench.local_agent import CATEGORIES, TOOLS, grade, replay
+from cinnamon_bench.local_agent import CATEGORIES, TOOLS, grade, replay
 from scripts import build_local as bank
 
 

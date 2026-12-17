@@ -1,6 +1,6 @@
 ---
-name: commuter-judge
-description: Review a blinded Commuter Bench conversation for completion, evidence, continuity, usefulness and clarity. Use for local qualitative review and adjudication.
+name: cinnamon-judge
+description: Review a blinded Cinnamon Bench conversation for completion, evidence, continuity, usefulness and clarity. Use for local qualitative review and adjudication.
 ---
 
 # Blind conversation review

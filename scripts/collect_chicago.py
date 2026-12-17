@@ -62,7 +62,7 @@ def get(url):
     request = Request(
         url,
         headers={
-            "User-Agent": "CommuterBench/1.0 (+https://github.com/elouafiqAli/commuter-bench)"
+            "User-Agent": "CinnamonBench/1.0 (+https://github.com/elouafiqAli/cinnamon-bench)"
         },
     )
     with urlopen(request, timeout=25) as response:

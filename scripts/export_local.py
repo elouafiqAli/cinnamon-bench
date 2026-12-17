@@ -17,9 +17,9 @@ from tempfile import TemporaryDirectory
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from commuter_bench.cases import unique_fields
-from commuter_bench.local_agent import TOOLS, _decision, _Session, grade
-from commuter_bench.providers import MODELS
+from cinnamon_bench.cases import unique_fields
+from cinnamon_bench.local_agent import TOOLS, _decision, _Session, grade
+from cinnamon_bench.providers import MODELS
 from scripts.build_local import database
 from scripts.measure_local import CAP, OUTPUT, costs, totals
 
