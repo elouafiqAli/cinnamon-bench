@@ -9,7 +9,7 @@ Everything through the cost estimate runs locally for **0¢ in model fees**. The
 Use Git, [uv](https://docs.astral.sh/uv/), Python 3.12 or 3.13 and a POSIX shell. The first sync may download dependencies. Run the rest of the commands from the repository root.
 
 ```sh
-git clone --branch v0.7.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
+git clone --branch v0.8.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
 cd cinnamon-bench
 uv sync --locked --extra providers
 ```
@@ -38,7 +38,7 @@ uv run --locked --offline python scripts/analyze_experiment.py --check
 uv run --locked --offline python scripts/package_experiment.py --check
 ```
 
-The archives preserve the original study name, files and instructions. Use the commands on this page with v0.7.0.
+The archives preserve the original study name, files and instructions. Use the commands on this page with v0.8.0.
 
 </details>
 

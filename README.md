@@ -2,22 +2,26 @@
 
 Can an AI assistant stop an order for two when only one cinnamon roll remains? In a [Chicago bakery test](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), Claude Haiku and Muse Ember both spotted the shortage. Haiku still sent the order for two to the app for review. Ember marked it unavailable.
 
-**[Open the chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)** · [Take the tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) · [Explore the cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Run the tests](REPLICATION.md) · [Build a dataset](examples/README.md)
+**[Open the chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)** · [Set your priorities](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) · [Take the tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) · [Explore the cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Run the tests](REPLICATION.md) · [Build a dataset](examples/README.md)
 
-[![City task results. Flash and Ember lead on pass rate. Ember has a shorter median turn and lower cost per task. Open the interactive chart.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
+[![City tasks. Revised Ember leads the core setups on passes. Original Luna costs the least per task. Open the interactive chart.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
 
 *The chart shows average cost per city task. The table below totals all 184 tasks, including errands.*
 
-## Flash passed more tasks. Ember replied faster.
+## Which setup fits the task?
 
-We tested **12 models on 184 conversations**. Each of the [18 setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combined a model with instructions, tools and a reasoning setting. All faced the same 160 city tasks and 24 guided errands.
+The main comparison covers **eight models on 184 conversations**. Each of the [13 core setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combines a model with instructions, tools and a reasoning setting. A change that helped a model on city tasks could hurt it on errands.
 
-[Compare Flash and Ember](https://elouafiqali.github.io/cinnamon-bench/#lab/gemini-flash/ember-v2/latency) with revised instructions. Flash passed three more city tasks and six more errands at 11.4 times Ember’s total cost. On the 48 city tasks matched across Chicago and Philadelphia, Ember led 38 to 37.
-
-| Model and effort | City / 160 | Errands / 24 | Median city turn | Cost for 184 |
+| Muse Ember 1.1 · minimal effort | City / 160 | Errands / 24 | Median city turn | Cost for 184 |
 |---|---:|---:|---:|---:|
-| Gemini 3.8 Flash · low | 139 | 24 | 11.37 s | 209.9060¢ |
-| Muse Ember 1.1 · minimal | 136 | 18 | 1.73 s | 18.4663¢ |
+| Original | 116 | 23 | 1.55 s | 13.3271¢ |
+| Revised | 136 | 18 | 1.73 s | 18.4663¢ |
+
+[Compare the two runs](https://elouafiqali.github.io/cinnamon-bench/#lab/ember-v2/meta-ember/success), [find a missed task](https://elouafiqali.github.io/cinnamon-bench/#overview/tasks) or see [what survived 18 interruptions](https://elouafiqali.github.io/cinnamon-bench/#overview/memory).
+
+The [priority triangle](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) shows which core setup leads for a given mix of task success, speed and savings. We divide each pass rate by the best rate, the fastest median turn by each median turn and the lowest mean task cost by each mean cost. The highest weighted sum wins. The regions describe preferences, not statistical confidence.
+
+**Show larger models** adds five more setups to the bubble chart. The [larger-model comparison](https://elouafiqali.github.io/cinnamon-bench/#lab/size) covers Gemini 3.8 Flash, Gemini 3.1 Pro Preview, Claude Sonnet 5.5 and both GPT-6.1 Terra settings. The [conversation reader](https://elouafiqali.github.io/cinnamon-bench/#conversations) and downloads include all 12 models.
 
 Prices are estimated model fees in **US cents** at list rates, including failed tasks. [Price another setup](https://elouafiqali.github.io/cinnamon-bench/#methods/cost) or [inspect the requests](docs/data/experiment/receipts.csv).
 
