@@ -23,8 +23,6 @@
     conversation: ['Conversation', 'A conversation includes every scored turn. We exclude human pauses and scripted interruptions.']
   };
   const outcomes = ['Met both limits', 'Too slow', 'Over budget', 'Over both', 'Failed task'];
-  const colors = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
-    lightning:'gold', 'tinker-small':'berry', 'tinker-mini':'moss'};
   const sum = (list, field) => list.reduce((s, r) => s + r[field], 0);
   const number = n => n.toLocaleString('en-US');
   const fraction = (n, d) => d ? (100 * n / d).toFixed(1) + '%' : '—';
@@ -32,7 +30,7 @@
   const time = ms => (ms / 1000).toFixed(3) + ' s';
   const name = m => m.key === 'lightning' ? 'Nemotron 3.5 Lightning' :
     m.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-  const label = m => (window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin ${colors[m.key]}"></span>`) + name(m);
+  const label = m => (window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin"></span>`) + name(m);
   const pass = r => r.passed && !r.review?.critical && !r.turns.some(t => t.critical);
   const armFor = mix => ['errands', 'control'].includes(mix) ? mix : 'city';
   const selected = (c, mix) => armFor(mix) !== 'city' || mix === 'all' || c.suite === mix || c.suite === 'context' && mix === 'context' + c.depth;
@@ -187,11 +185,12 @@
     </section>
     <section class="pf-methods" id="pf-accounting"></section>`;
 
-  function table(caption, columns, rows) {
-    return `<table class="pf-table" aria-label="${caption}"><thead><tr><th scope="col">Model</th>${columns.map(h =>
+  function table(host, caption, columns, rows) {
+    host.innerHTML = `<table class="pf-table" aria-label="${caption}"><thead><tr><th scope="col">Model</th>${columns.map(h =>
       `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([m, ...cells]) =>
-      `<tr data-model="${m.key}"><th scope="row">${label(m)}</th>${cells.map((value,i) =>
+      `<tr data-model="${m.key}" data-brand="${m.key}"><th scope="row">${label(m)}</th>${cells.map((value,i) =>
         `<td data-label="${columns[i]}">${value}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    window.applyBrandColors(host);
   }
 
   function targets(find, group, seconds, price, basis) {
@@ -205,7 +204,7 @@
       return {...model, counts, qualified:counts[0]};
     }).sort((a,b) => b.qualified - a.qualified || b.passed - a.passed || a.m.key.localeCompare(b.m.key));
     const n = group.cases.length;
-    find('#pf-joint').innerHTML = table('Conversations meeting both limits',
+    table(find('#pf-joint'), 'Conversations meeting both limits',
       ['Qualified', 'Share of all conversations', 'All passes'], rows.map(r => {
         const text = r.counts.map((v,i) => `${outcomes[i]} ${v}`).join(', ');
         let start = 0;
@@ -220,10 +219,10 @@
     find('#pf-summary').textContent = rows[0].qualified ?
       `${leaders} ${best.length === 1 ? 'qualified most often' : 'tied for first'}, with ${rows[0].qualified} of ${n} tasks passed within both limits.` :
       'No successful conversation met both limits. Try a longer deadline or a larger budget.';
-    find('#pf-counts').innerHTML = table('Outcome counts', outcomes, rows.map(r => [r.m, ...r.counts]));
+    table(find('#pf-counts'), 'Outcome counts', outcomes, rows.map(r => [r.m, ...r.counts]));
     find('#pf-cost-copy').textContent =
       `Estimates cover ${n} conversations per model in US cents ${basis === 'list' ? 'at list prices' : 'with reported cache discounts'}. Actual charges may differ.`;
-    find('#pf-cost').innerHTML = table('Estimated cost in US cents',
+    table(find('#pf-cost'), 'Estimated cost in US cents',
       ['Total', 'Per request', 'Per turn', 'Per conversation', 'Per pass', 'Per qualifying pass'],
       rows.map(r => [r.m, costPer(r[basis]), costPer(r[basis],r.calls.length), costPer(r[basis],r.turns.length),
         costPer(r[basis],n), costPer(r[basis],r.passed), costPer(r[basis],r.qualified)]));
@@ -255,7 +254,7 @@
         <small><span>0 s</span><span>${end/2000} s</span><span>${end/1000} s</span></small>`;
     }
     find('#pf-unit').textContent = units[unit][1] + ' The deadline always applies to the whole conversation.';
-    find('#pf-times').innerHTML = table(units[unit][0] + ' latency',
+    table(find('#pf-times'), units[unit][0] + ' latency',
       ['Samples', 'Median', '95th percentile', 'Time distribution'],
       rows.map(r => [r.m, number(r.values.length), time(r.median), time(r.p95), histogram(r)]));
   }
@@ -268,7 +267,7 @@
     find('#pf-coverage').textContent = `${cases.length} conversations per model` +
       (set === 'classic' ? '' : ' · ' + mix) + (guide[set] ? '. ' + guide[set] : '');
     const rate = n => window.cents(n, 1);
-    find('#pf-tokens').innerHTML = table('US cents per million tokens and measured usage',
+    table(find('#pf-tokens'), 'US cents per million tokens and measured usage',
       ['Input rate', 'Cached rate', 'Output rate', 'Input tokens', 'Cache share', 'Output tokens'],
       models.map(r => [r.m, rate(r.m.input_rate), rate(r.m.cached_rate), rate(r.m.output_rate),
         number(r.input), fraction(r.cached,r.input), number(r.output)]));

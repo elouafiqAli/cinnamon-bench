@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  // The overlay is local to the bubble chart. Keep every row in the public data.
+  const large = new Set(['gemini-flash','gemini-pro','sonnet','terra-low','terra-off']);
+  window.isLargeSetup = key => large.has(key);
   const names = {
     'haiku-v2':'Claude Haiku 5.5', 'haiku-v3':'Claude Haiku 5.5', 'haiku-high':'Claude Haiku 5.5',
     sonnet:'Claude Sonnet 5.5', 'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna',
@@ -17,7 +20,7 @@
   const price = n => window.cents(n, n < .01 ? 4 : 3);
   const estimate = n => window.cents(n);
   const mark = m => window.modelMark(m.key)?.outerHTML ||
-    '<span aria-hidden="true" class="ov-letter">' + modelName(m)[0] + '</span>';
+    '<span aria-hidden="true" class="ov-letter" data-brand="' + m.key + '">' + modelName(m)[0] + '</span>';
   const groups = {
     city:['City tasks', '160 conversations about city services, travel and bookings. A task passes only if every turn passes.'],
     errands:['Errands', '24 three-turn errands at neighborhood businesses. The assistants choose which records to check. Each city has 12 errands.'],
@@ -30,7 +33,8 @@
     speed:['Lowest median time', r => r.ms],
     price:['Lowest cost per task', r => r.usd / r.tasks]
   };
-  function scoreTable(host, models, parts) {
+  function scoreTable(host, allModels, parts) {
+    const models = allModels.filter(m => !window.isLargeSetup(m.key));
     let group = Object.hasOwn(groups,parts[1]) ? parts[1] : 'city';
     let order = Object.hasOwn(orders,parts[2]) ? parts[2] : 'passed';
     let expanded = parts[3]==='all';
@@ -44,9 +48,9 @@
       </div>
       <p class="ov-summary" aria-live="polite"></p>
       <div class="cost-plot"></div>
-      <p class="ov-help">Faster setups sit farther left. Higher ones pass more tasks. Circle area shows the average cost per task in US cents. Hover, tap or select a setup to see its results.</p>
+      <p class="ov-help">Faster setups sit farther left. Higher ones pass more tasks. Circle area shows the average cost per task in US cents. Select a circle to see the numbers. The larger-model switch changes only this chart. <a href="#lab/size">See the larger models →</a></p>
       <div class="ov-top ov-rank">
-        <h3>Results by model</h3>
+        <h3>Results for the eight core models</h3>
         <label>Sort by <select>${Object.entries(orders).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
       </div>
       <table class="ov-table">
@@ -54,31 +58,35 @@
         <tbody></tbody>
       </table>
       <button type="button" class="ov-expand"></button>
-      <p class="ov-key">A setup combines a model, instructions, tools and a reasoning setting. Time includes tool calls. Cost includes failed tasks at list rates. <a href="#methods/cost">Estimate a run →</a></p>`;
+      <p class="ov-key">A setup combines a model, instructions, tools and a reasoning setting. Time includes tool calls. Cost includes failed tasks at list rates. <a href="#methods/cost">Estimate a run →</a></p>
+      <div class="ov-priorities" tabindex="-1"></div>`;
     const sort = host.querySelector('.ov-rank select');
-    const plot = window.mountPlot(host.querySelector('.cost-plot'), models, {modelName, detail, mark});
+    const format = {modelName, detail, mark};
+    const plot = window.mountPlot(host.querySelector('.cost-plot'), allModels, format);
+    const priority = window.mountPriority(host.querySelector('.ov-priorities'), models, format);
     const expand = host.querySelector('.ov-expand');
     sort.value=order;
     function draw(save=true) {
       host.querySelectorAll('[data-suite]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.suite===group)));
       host.querySelector('.ov-summary').textContent=groups[group][1];
       plot(group);
+      priority(group);
       const metric=orders[order][1];
       const rows=[...models].sort((a,b)=>metric(a[group])-metric(b[group]) || a[group].ms-b[group].ms);
-      const best=metric(rows[0][group]);
       host.querySelector('tbody').innerHTML=rows.slice(0,expanded ? rows.length : 6).map(m=>{
         const row=m[group], fraction=row.passed/row.tasks;
-        const peer=m.key==='ember-v2'?'gemini-flash':'ember-v2';
+        const peer=m.key==='ember-v2'?'haiku-high':'ember-v2';
         const hash='#lab/'+m.key+'/'+peer+'/'+({passed:'success',speed:'latency',price:'cost'}[order]);
         return `<tr>
           <th scope="row"><a href="${hash}">${mark(m)}<span>${modelName(m)}<small>${detail(m)}</small></span></a></th>
           <td class="ov-track">
-            <span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect rx="2" width="100" height="10" fill="#efe9df"/><rect rx="2" width="${100*fraction}" height="10" fill="${best===metric(row)?'#a54828':'#3b715d'}"/></svg>
+            <span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect rx="2" width="100" height="10" fill="#efe9df"/><rect rx="2" width="${100*fraction}" height="10" fill="${window.brandColor(m.key)}"/></svg>
             <span><b>${row.passed}</b> / ${row.tasks}</span></span>
           </td>
           <td><small>Median turn</small>${(row.ms/1000).toFixed(2)} s</td>
           <td><small>Cost per task</small>${price(row.usd/row.tasks)}</td></tr>`;
       }).join('');
+      window.applyBrandColors(host);
       expand.textContent = expanded ? 'Show the first six ↑' : 'Show all ' + models.length + ' setups ↓';
       expand.setAttribute('aria-expanded',String(expanded));
       if (save) history.replaceState(history.state,'','#overview/scores/'+group+'/'+order+(expanded?'/all':''));
@@ -93,29 +101,92 @@
     draw(false);
   }
 
+  function breakdowns(models) {
+    const families = {wayfinding:'Directions',recreation:'Recreation',evidence:'Evidence',
+      distance:'Distance',transfers:'Transfers',pickup:'Pickup',appointments:'Bookings',safety:'Safety'};
+    const heading = m => {
+      const label=m.prompt==='follow-up' ? 'Prompt 2 · '+m.effort : variant(m);
+      return `<th scope="row"><span>${mark(m)}<span>${modelName(m)}<small>${label}${m.key.startsWith('luna-')?' · '+(m.effort==='none'?'off':m.effort):''}</small></span></span></th>`;
+    };
+    const sample = (m, r, total, label, content) => {
+      const peer=m.key==='ember-v2'?'haiku-high':'ember-v2';
+      const alt=`${window.setupName(m)}, ${label}, ${r.passed} of ${total} passed. Read ${r.example}`;
+      return `<td><a href="#trial/${r.example}/${m.key}/${peer}" aria-label="${alt}" title="${alt}">${content}</a></td>`;
+    };
+    const taskRows = [...models].sort((a,b)=>b.matched.passed-a.matched.passed).map(m=>`
+      <tr>${heading(m)}${Object.entries(families).map(([key,label])=>{
+        const r=m.families[key];
+        return sample(m,r,6,label,`<b class="heat-${r.passed}">${r.passed}</b>`);
+      }).join('')}</tr>`).join('');
+    const depths=[0,6,18];
+    const memoryRows = [...models].sort((a,b)=>b.interruptions[18].passed-a.interruptions[18].passed).map(m=>`
+      <tr>${heading(m)}${depths.map(n=>{
+        const r=m.interruptions[n];
+        return sample(m,r,16,n+' interruptions',`<svg viewBox="0 0 160 9" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="160" height="9" fill="#efe9df" rx="3"/><rect width="${r.passed*10}" height="9" fill="${window.brandColor(m.key)}" rx="3"/>
+          </svg><b>${r.passed}</b>`);
+      }).join('')}</tr>`).join('');
+    return `
+      <section class="ov-tasks ov-break" tabindex="-1">
+        <div class="route-label">48 matched tasks · Chicago and Philadelphia</div>
+        <h2>Where did the assistants <em>struggle?</em></h2>
+        <p>Revised Ember passed all six evidence checks. On distance, revised Luna with reasoning off passed five and Ember passed three. <a href="#trial/CHI-M41/luna-off/ember-v2">See the Chinatown question →</a></p>
+        <p class="ov-caption">Each number counts passes out of six, three tasks per city. Darker means more passes. Select a cell to read a miss, or a pass if the setup got all six.</p>
+        <label class="ov-mobile-family">Jump to a task type
+          <select>${Object.values(families).map(name=>`<option>${name}</option>`).join('')}</select>
+        </label>
+        <div class="ov-scroll" role="region" aria-label="Matched results by task" tabindex="0">
+          <table aria-label="Conversations passed out of six per task family">
+            <thead><tr><th scope="col">Model and setup</th>${Object.values(families).map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+            <tbody>${taskRows}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="ov-memory ov-break" tabindex="-1">
+        <div class="route-label">Conversation memory · 16 tasks repeated three times</div>
+        <h2>What survives an <em>interruption?</em></h2>
+        <p>We paused each task before its last question and inserted up to 18 unrelated exchanges. Original Ember passed 13 of 16 tasks at every delay. The conversations it missed changed.</p>
+        <p class="ov-caption">The assistant sees the six most recent exchanges and a reminder of earlier requests. Each bar counts full passes out of 16. <a href="#trial/CHI-C1-18/meta-ember/luna">Follow 18 interruptions →</a></p>
+        <div class="ov-scroll">
+          <table aria-label="Full conversations passed out of sixteen by interruption count">
+            <thead><tr><th scope="col">Model and setup</th>${depths.map(n=>`<th scope="col">${n} <span>extra</span></th>`).join('')}</tr></thead>
+            <tbody>${memoryRows}</tbody>
+          </table>
+        </div>
+      </section>`;
+  }
+
   window.renderOverview=(root,summary,parts)=>{
     root.innerHTML=`<article class="ov frame">
       <header class="ov-hero">
         <div>
           <div class="route-label">Chicago<span></span>Philadelphia</div>
           <h1>Can AI handle an <em>everyday errand?</em></h1>
-          <p>You need two cinnamon rolls before your train. The bakery has one left. Will the assistant stop the order? We gave ${summary.modelCount} AI models this task and 183 others.</p>
+          <p>You need two cinnamon rolls before your train. The bakery has one left. Will the assistant stop the order? We gave eight AI models this task and 183 others.</p>
           <div class="ov-actions"><a class="ov-button" href="#overview/scores">Compare models ↓</a><a href="#overview/tour">Take the tour →</a></div>
         </div>
         <div class="ov-scene"></div>
       </header>
       <div class="ov-finding">
         <span class="ov-tag">Key finding</span>
-        <p><strong>Three more passes at the cost of a longer wait.</strong> With revised instructions, Gemini 3.8 Flash passed 139 of 160 city tasks and Muse Ember passed 136. Median turn time was 11.37 seconds for Flash and 1.73 for Ember.</p>
-        <a href="#lab/gemini-flash/ember-v2/latency">Compare the two →</a>
+        <p><strong>The same model won with different instructions.</strong> Muse Ember went from 116 to 136 passes on 160 city tasks after we revised its instructions and tools. On 24 errands, it fell from 23 passes to 18.</p>
+        <a href="#lab/ember-v2/meta-ember/success">Compare both runs →</a>
       </div>
+      <nav class="ov-jumps" aria-label="On this page">
+        <a href="#overview/scores">Results</a><a href="#overview/priorities">Priority triangle</a>
+        <a href="#overview/tasks">Task breakdown</a><a href="#overview/memory">Interruptions</a>
+        <a href="#overview/tour">Inside the benchmark</a>
+      </nav>
       <section class="ov-scores" id="ov-scores" tabindex="-1"></section>
+      ${breakdowns(summary.models.filter(m=>!window.isLargeSetup(m.key)))}
       <section class="ov-tour" tabindex="-1" aria-labelledby="ov-tour-title">
         <div class="route-label">Inside Cinnamon Bench</div>
         <h2 id="ov-tour-title">From a bakery <em>to a benchmark</em></h2>
-        <p>Each score starts with a request. Follow one through the city, the conversation and the records the assistant used.</p>
+        <p>Choose two assistants, set a budget or follow one request from a street corner to the records behind the answer.</p>
         <div class="ov-gallery">
         ${[
+          ['compare','lab/haiku-v2/haiku/success','Compare two setups','Where did a different prompt help? Choose two setups and read the conversations that one passed and the other missed.', 'A comparison of original and revised Haiku answers, with gains and losses by task'],
+          ['performance','performance','Time and cost','Set a deadline and a budget. See how often each of the eight original assistants passed within both limits.', 'Time and price controls above the share of tasks that met both limits'],
           ['cities','shops','Explore both cities','Find 63 shops on maps of Chicago and Philadelphia. Move the starting point to see which bakery is closest.', 'Map with nearby shops in Chicago'],
           ['chat','conversations','Read the bakery conversation','Haiku and Ember both spotted the shortage. Only Ember told the app to stop the order. See what each assistant sent.', 'Actual bakery replies with the two app actions and turn grades'],
           ['method','methods','Follow the grader','Switch assistants and trace one stock check from a tool call to the final decision. Then try scoring a pair of your own tasks.', 'Four illustrated steps from a stock check to the recorded grade'],
@@ -131,28 +202,38 @@
       <section class="ov-next">
         <h2>What would you choose?</h2>
         <div class="ov-links">
-          <div><a href="#lab/size">Try a larger model →</a><p>Sonnet passed 31 more city tasks than revised Haiku. Each task cost about 20 times as much.</p></div>
-          <div><a href="#performance">Set a budget and deadline →</a><p>See which of the original eight assistants can meet both limits and still pass.</p></div>
+          <div><a href="#lab/size">Would a larger model help? →</a><p>See what changed when we tested four larger models on the same 184 tasks.</p></div>
+          <div><a href="#data/receipts/CHI-L1B">Check the costs →</a><p>Trace a conversation down to individual requests, billed tokens and estimated fees.</p></div>
           <div><a href="#methods/reproduce">Run the benchmark →</a><p>Verify 3,312 scores offline, <a href="#methods/datasets">write two tasks</a> or <a href="#methods/cost">estimate the cost</a> of fresh answers.</p></div>
         </div>
       </section>
       <p class="ov-note">The tests combine public records with simulated offers, travel times and bookings. No real transactions took place. We revised the instructions after reading the first results, then reused the same tasks. These scores describe those tasks and settings.</p>
     </article>`;
+    window.applyBrandColors(root);
     const host=root.querySelector('.ov-scores');
     scoreTable(host,summary.models,parts);
     window.renderCityScene(root.querySelector('.ov-scene'));
+    const grid=root.querySelector('.ov-tasks .ov-scroll');
+    const picker=root.querySelector('.ov-mobile-family select');
+    picker.onchange=()=>{
+      const cells=grid.querySelectorAll('thead th');
+      const step=cells[1].offsetWidth;
+      grid.scrollLeft=picker.selectedIndex*step;
+    };
+    const sections = {scores:host, priorities:root.querySelector('.ov-priorities'),
+      tasks:root.querySelector('.ov-tasks'), memory:root.querySelector('.ov-memory'), tour:root.querySelector('.ov-tour')};
     function jump(section){
-      const target=section==='tour'?root.querySelector('.ov-tour'):host;
+      const target=sections[section];
       target.focus({preventScroll:true});
       target.scrollIntoView();
     }
-    root.querySelectorAll('.ov-actions a').forEach(a=>a.onclick=e=>{
+    root.querySelectorAll('.ov-actions a, .ov-jumps a').forEach(a=>a.onclick=e=>{
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (location.hash!==a.hash) history.pushState(history.state,'',a.hash);
       jump(a.hash.split('/')[1]);
     });
-    if (['scores','tour'].includes(parts[0])) jump(parts[0]);
+    if (Object.hasOwn(sections,parts[0])) jump(parts[0]);
   };
 
   window.costGuide=(el,summary)=>{

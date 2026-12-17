@@ -49,6 +49,28 @@ def measure(rows):
     }
 
 
+def breakdown(cases, rows):
+    """Save counts and a real example for each drill-down, without the replies."""
+    families, depths = defaultdict(list), defaultdict(list)
+    for case in cases:
+        if case["suite"] == "matched":
+            families[case["family"]].append(rows[case["id"]])
+        if case["suite"] == "context":
+            depths[str(case["depth"])].append(rows[case["id"]])
+
+    def examples(groups):
+        values = {}
+        for name, group in groups.items():
+            failures = [r for r in group if not passed(r)]
+            values[name] = {
+                "passed": len(group) - len(failures),
+                "example": (failures or group)[0]["case_id"],
+            }
+        return values
+
+    return {"families": examples(families), "interruptions": examples(depths)}
+
+
 def build():
     city = read("study.json")
     guided = read("local/cases.json")
@@ -97,6 +119,7 @@ def build():
             {
                 **{k: m[k] for k in ("key", "name", "effort", "prompt", "provider")},
                 **metrics,
+                **breakdown(city["cases"], rows),
             }
         )
     return {

@@ -70,7 +70,7 @@
 .ov-table a {display:flex;align-items:center;gap:13px;color:var(--ink);line-height:1.25}
 .ov-table a:hover {color:var(--blue)}
 .ov-letter,.ov-table img.model-mark {display:inline-grid;place-items:center;flex:none;width:25px;height:25px;margin:0;line-height:1}
-.ov-letter {background:var(--soft);color:var(--accent);font-family:var(--serif);border-radius:50%;font-weight:600}
+.ov-letter {background:color-mix(in srgb,var(--color,var(--accent)) 10%,var(--surface));color:var(--color,var(--accent));font-family:var(--serif);border-radius:50%;font-weight:600}
 .ov-table small {display:block;margin-top:4px;font-size:.82rem;font-weight:455;color:var(--muted)}
 .ov-table td small {display:none}
 .ov-track>span {display:flex;align-items:center;gap:12px}
@@ -163,4 +163,67 @@
   .ov-finding a {font-size:.87rem}
   .est-price {padding:15px 8px}
   .est-choice .est-check,.est-choice select {font-size:.86rem}
+}
+
+.ov-jumps {display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.94rem;padding:18px 0 0}
+.ov-jumps a {display:inline-flex;align-items:center;min-height:32px}
+.ov-priorities,.ov-break {outline:none}
+.ov-break {border-top:var(--rule);padding:38px 0 44px}
+.ov-break h2 {margin:14px 0 10px}
+.ov-break p {max-width:76ch;font-size:1.07rem;line-height:1.55}
+.ov-break .ov-caption {margin:14px 0;color:var(--muted);font-size:.94rem;max-width:90ch}
+.ov-scroll {overflow-x:auto;scrollbar-width:thin}
+.ov-scroll table {border-collapse:separate;border-spacing:0;width:100%;font-size:.91rem;line-height:1.3;text-align:center}
+.ov-scroll th {font-weight:610}
+.ov-scroll th:first-child {text-align:left;width:235px;position:sticky;left:0;background:var(--paper);z-index:1}
+.ov-scroll thead th {font-size:.85rem;color:var(--muted);padding:10px 6px;border-bottom:var(--rule)}
+.ov-scroll tbody th {padding:6px}
+.ov-scroll th>span {display:flex;align-items:center;gap:11px}
+.ov-scroll th small {display:block;color:var(--muted);font-weight:470}
+.ov-scroll img.model-mark,.ov-scroll .ov-letter {width:21px;height:21px;margin:0;flex:none}
+.ov-scroll td {padding:2px}
+.ov-scroll tbody tr:hover th,.ov-memory tbody tr:hover td {background:#f7eee2}
+.ov-scroll a {display:flex;align-items:center;justify-content:center;color:var(--ink);border-radius:5px;min-height:42px}
+.ov-scroll a:is(:hover,:focus-visible) {outline:2px solid var(--ink);outline-offset:-2px;text-decoration:none}
+.ov-tasks table {min-width:857px}
+.ov-tasks td {width:9.5%}
+.ov-tasks b {display:grid;place-items:center;width:100%;height:42px;border-radius:5px;font-size:1rem}
+.heat-0 {background:#f3ece1}
+.heat-1 {background:#e9ece0}
+.heat-2 {background:#d6e7d9}
+.heat-3 {background:#a8cfbc}
+.heat-4 {background:#76b197}
+.heat-5 {background:#377759;color:#fff}
+.heat-6 {background:#184b3b;color:#fff}
+.ov-memory td,.ov-memory tbody th {border-bottom:1px solid var(--line-light)}
+.ov-memory thead th:not(:first-child) {text-align:left;padding-left:14px}
+.ov-memory a {gap:10px;padding:0 12px}
+.ov-memory b {min-width:2ch;text-align:right;font-size:1rem}
+.ov-memory svg {width:100%;height:10px;flex:1;min-width:0}
+@media(max-width:760px) {
+ .ov-scroll th:first-child {width:169px}
+ .ov-scroll th>span {gap:6px}
+ .ov-scroll tbody th {font-size:.82rem;padding:6px 3px}
+ .ov-scroll th small {font-size:.76rem}
+ .ov-memory td {width:21%}
+ .ov-memory a {padding:0 3px;gap:4px}
+ .ov-memory thead th:not(:first-child) {padding:6px 0;text-align:center}
+ .ov-memory b {font-size:.88rem}
+ .ov-jumps {gap:3px 15px}
+}
+@media(max-width:560px) {
+ .ov-tasks th:first-child {max-width:140px}
+ .ov-memory a {flex-direction:column-reverse}
+ .ov-memory svg {flex:0 0 6px}
+ .ov-memory b {text-align:center}
+ .ov-memory thead th span {display:block;font-size:.74rem}
+ .ov-memory td {width:16.5%}
+}
+
+.ov-mobile-family {display:none}
+@media(max-width:930px) {
+ .ov-mobile-family {display:flex;align-items:center;gap:10px;margin:15px 0;justify-content:space-between;font-size:.9rem}
+ .ov-mobile-family select {min-width:128px}
+ .ov-tasks table {table-layout:fixed;min-width:0;width:900px}
+ .ov-tasks thead th:first-child {width:164px}
 }

@@ -1,38 +1,41 @@
 // Positions and areas always reflect the data. Only the labels move to avoid collisions.
 (() => {
   'use strict';
-  const family = {
-    gemini:['#306797','Gemini'], haiku:['#bd532d','Claude'], sonnet:['#bd532d','Claude'],
-    ember:['#16735e','Muse'], meta:['#16735e','Muse'], tinker:['#a46105','Inkling'],
-    luna:['#735697','OpenAI'], terra:['#735697','OpenAI'], lightning:['#64742c','NVIDIA']
-  };
   const labels = {
-    'ember-v2':'Ember', 'meta-ember':'Ember · original', 'gemini-flash':'Gemini Flash',
-    'gemini-pro':'Gemini Pro', 'haiku-high':'Haiku · high', sonnet:'Sonnet', 'terra-low':'Terra · low',
-    'terra-off':'Terra · off','luna-off':'Luna', 'tinker-mini':'Inkling Mini',lightning:'Lightning',
-    'tinker-small':'Inkling Small', 'haiku':'Haiku · original', 'haiku-v3':'Haiku · low'
+    'gemini-flash':'Gemini Flash', sonnet:'Sonnet', 'ember-v2':'Ember · revised',
+    'gemini-pro':'Gemini Pro', 'terra-low':'Terra · low', 'terra-off':'Terra · off',
+    'luna-low':'Luna · low', 'luna-off':'Luna · revised, off', 'haiku-high':'Haiku · high',
+    'meta-ember':'Ember · original', 'tinker-small':'Inkling Small', lightning:'Lightning',
+    'gemini-35':'3.5 Flash-Lite', 'tinker-mini':'Inkling Mini', 'haiku-v3':'Haiku · low',
+    'gemini-31':'3.1 Flash-Lite', haiku:'Haiku · original', luna:'Luna · original',
+    'haiku-v2':'Haiku · revised'
   };
-  const sec = ms => (ms/1000).toFixed(3).replace(/0$/,'')+' s';
+  const sec = ms => (ms/1000).toFixed(4).replace(/0{1,2}$/,'')+' s';
   const rate = r => 100*r.passed/r.tasks;
   const price = r => window.cents(r.usd/r.tasks);
   const pct = r => rate(r).toFixed(1)+'%';
   const info = r => [pct(r),sec(r.ms),price(r)].join(' · ');
-  const ink = m => family[m.key.split('-')[0]][0];
+  const ink = m => window.brandColor(m.key);
   const limit = (n,a,b) => Math.max(a,Math.min(b,n));
 
   window.mountPlot = (host,models,format) => {
     const {modelName,detail,mark} = format;
     function shortName(m) {
       const choice = m.prompt === 'follow-up' ? 'Prompt 2 · '+m.effort
-        : m.key.startsWith('terra-') ? (m.effort==='none'?'Off':'Low')
+        : /^(terra|luna)-/.test(m.key) ? (m.effort==='none'?'Revised · off':'Revised · '+m.effort)
         : m.prompt === 'original' ? 'Original' : 'Revised';
       return modelName(m).replace('Claude ','').replace('Gemini 3.1 Pro Preview','Gemini 3.1 Pro') + ' · ' + choice;
     }
+    const compact = models.filter(m=>!window.isLargeSetup(m.key));
     const sorted = [...models].sort((a,b)=>window.setupName(a).localeCompare(window.setupName(b)));
     host.innerHTML = `
       <aside class="cp-focus" aria-label="Selected setup">
-        <label>Inspect a setup
-          <select>${sorted.map(m=>`<option value="${m.key}">${shortName(m)}</option>`).join('')}</select>
+        <label class="cp-large">
+          <input type="checkbox" role="switch" aria-controls="cp-chart cp-select" autocomplete="off">
+          Show larger models
+        </label>
+        <label class="cp-picker">Inspect a setup
+          <select id="cp-select"></select>
         </label>
         <div class="cp-stats" aria-live="polite" aria-atomic="true"></div>
       </aside>
@@ -42,23 +45,34 @@
           <span class="cp-guide"></span>
         </div>
         <div class="cp-figure">
-          <svg class="cp-plot" role="group" aria-label="Median seconds per turn versus share of tasks passed. Bubble area represents mean cost per task in US cents. Choose any setup using the model selector."></svg>
+          <svg id="cp-chart" class="cp-plot" role="group" aria-label="Median seconds per turn versus share of tasks passed. Bubble area represents mean cost per task in US cents. Choose any setup using the model selector."></svg>
           <div hidden role="tooltip" class="cp-tip"></div>
         </div>
-        <div class="cp-axis"><span>← Faster</span><span>Median seconds per turn · log scale</span></div>
+        <div class="cp-axis"><span>← Faster</span><span class="cp-unit"></span></div>
       </div>`;
     const at = selector => host.querySelector(selector);
     const plot=at('.cp-plot'), tip=at('.cp-tip'), select=at('select');
+    const toggle=at('.cp-large input');
     const saved = history.state?.cinnamonPoint;
     let group, points=[], active='', width=0;
-    let current=models.some(m=>m.key===saved) ? saved : 'ember-v2';
+    let lastCompact=compact.some(m=>m.key===saved) ? saved : 'ember-v2';
+    let current=lastCompact;
+    let visible;
+    function setScope() {
+      visible=toggle.checked ? models : compact;
+      if (!visible.some(m=>m.key===current)) current=lastCompact;
+      select.innerHTML=sorted.filter(m=>visible.includes(m))
+        .map(m=>`<option value="${m.key}">${shortName(m)}</option>`).join('');
+      select.value=current;
+      draw();
+    }
     function inspect(key, popup=false) {
       const p = points.find(p=>p.m.key===key);
       if (!p) return;
       const {m,r,x,y,radius} = p;
       if (active!==key) {
         active=key;
-        const peer=key==='ember-v2'?'gemini-flash':'ember-v2';
+        const peer=key==='ember-v2'?'haiku-high':'ember-v2';
         at('.cp-stats').innerHTML=`
           <div class="cp-name">${mark(m)}<div><strong>${modelName(m)}</strong><small>${detail(m)}</small></div></div>
           <dl>
@@ -66,7 +80,8 @@
             <div><dt>Median turn</dt><dd>${sec(r.ms)}</dd></div>
             <div><dt>Cost per task</dt><dd>${price(r)}</dd></div>
           </dl>
-          <a href="#lab/${key}/${peer}/latency">${['city','errands'].includes(group)?'Compare with '+(peer==='ember-v2'?'Ember':'Flash'):'Compare on all tasks'} →</a>`;
+          <a href="#lab/${key}/${peer}/latency">${['city','errands'].includes(group)?'Compare with '+(peer==='ember-v2'?'Ember':'Haiku'):'Compare on all tasks'} →</a>`;
+        at('.cp-name').style.setProperty('--color',ink(m));
         plot.querySelectorAll('[data-dot]').forEach(g=>{
           g.classList.toggle('cp-lit',g.dataset.dot===key);
           g.setAttribute('aria-pressed',String(g.dataset.dot===current));
@@ -81,7 +96,10 @@
       }
     }
     function choose(key, popup=false) {
-      if (current!==key) history.replaceState({...history.state, cinnamonPoint:key},'');
+      if (lastCompact!==key && !window.isLargeSetup(key)) {
+        lastCompact=key;
+        history.replaceState({...history.state, cinnamonPoint:key},'');
+      }
       current=key;
       select.value=key;
       active='';
@@ -92,16 +110,28 @@
       width=plot.clientWidth;
       if (!width) return;
       const mobile=width<520, h=mobile?326:342, left=mobile?37:47, right=width-(mobile?17:28);
-      const top=mobile?30:42, bottom=h-34;
-      const scale=mobile?10.6:17.5;
-      at('.cp-guide').innerHTML='Cost per task '+[.1,.5,1].map(c=>{
+      const top=mobile?44:52, bottom=h-34;
+      // Use one area scale per view, including the reference circles. Keep a
+      // consistent scale across task sets unless a new observation exceeds it.
+      const maxCost=Math.max(...visible.map(m=>100*m[group].usd/m[group].tasks));
+      const scale=(mobile ? .63 : 1)*Math.min(toggle.checked?17.5:34,40/Math.sqrt(maxCost));
+      const samples=toggle.checked?[.1,.5,1]:[.05,.1,.2];
+      at('.cp-guide').innerHTML='Cost per task '+samples.map(c=>{
         const r=scale*Math.sqrt(c), size=2*r+2;
         return `<svg aria-hidden="true" width="${size}" height="${size}"><circle fill="#ead8c2" stroke="#8e725e" r="${r}" cx="${r+1}" cy="${r+1}"/></svg>${c}¢`;
       }).join('');
-      const low=Math.min(...models.map(m=>rate(m[group]))) >= 20?20:0;
+      const low=Math.min(...visible.map(m=>rate(m[group]))) >= 20?20:0;
       const y=v=>top+(bottom-top)*(100-v)/(100-low);
-      const x=v=>left+(right-left)*Math.log(v/1.15)/Math.log(14/1.15);
-      points=models.map(m=>{
+      // A linear time axis spreads out small differences. For long tails,
+      // switch to a labeled log axis so the fastest models stay legible.
+      const times=visible.map(m=>m[group].ms/1000);
+      const shortest=Math.min(...times), longest=Math.max(...times);
+      const log=longest/shortest>3;
+      const start=log ? shortest*.8 : Math.max(0,Math.floor(shortest*10-1)/10);
+      const end=log ? longest*1.2 : Math.ceil(longest*10+1)/10;
+      const x=v=>left+(right-left)*(log?Math.log(v/start)/Math.log(end/start):(v-start)/(end-start));
+      at('.cp-unit').textContent='Median seconds per turn'+(log?' · log scale':'');
+      points=visible.map(m=>{
         const r=m[group];
         return {m,r,x:x(r.ms/1000),y:y(rate(r)),radius:scale*Math.sqrt(100*r.usd/r.tasks)};
       }).sort((a,b)=>b.radius-a.radius);
@@ -109,7 +139,10 @@
       for(let n=low;n<=100;n+=20) {
         grid.push(`<path d="M${left} ${y(n)}H${right}"/><text x="${left-8}" y="${y(n)+4}" text-anchor="end">${n}%</text>`);
       }
-      for (const n of mobile?[1.5,2,3,5,8,12]:[1.5,2,3,4,6,8,12]) {
+      const step=[.1,.2,.25,.5,1,2,5].find(v=>(end-start)/v<=(right-left)/43) || 10;
+      const ticks=log ? (mobile?[1.5,2,3,5,8,12,20,30]:[1.5,2,3,4,6,8,12,16,20,30])
+        : Array.from({length:Math.ceil(end/step)+1},(_,i)=>Number((i*step).toFixed(2)));
+      for (const n of ticks.filter(v=>v>=start && v<=end)) {
         grid.push(`<path class="cp-vertical" d="M${x(n)} ${top}V${bottom}"/><text x="${x(n)}" y="${bottom+22}" text-anchor="middle">${n}</text>`);
       }
       const dots=points.map(({m,r,x,y,radius})=>`
@@ -121,22 +154,37 @@
         </g>`);
       // Label the most useful landmarks. Every setup remains selectable by name.
       const boxes=points.map(p=>[p.x-p.radius-4,p.y-p.radius-4,p.x+p.radius+4,p.y+p.radius+4]);
-      const annotations=[];
+      const annotations=[], shown=new Set();
       const font=mobile?11:13;
       const canvas=document.createElement('canvas').getContext('2d');
       canvas.font='650 '+font+'px DM, sans-serif';
       for (const [key,label] of Object.entries(labels)) {
         const p=points.find(p=>p.m.key===key);
-        const w=Math.ceil(canvas.measureText(label).width)+3;
-        const d=p.radius+10;
-        for (const [u,v] of [[p.x+d,p.y],[p.x-d-w,p.y],[p.x-w/2,p.y-d-5],[p.x-w/2,p.y+d+5]]) {
-          const a=u-3,b=v-10,c=u+w+3,f=v+10;
-          if (a<left || c>width || b<0 || f>bottom+5 || boxes.some(([l,t,r,s])=>a<r && c>l && b<s && f>t)) continue;
-          boxes.push([a,b,c,f]);
-          annotations.push(`<text class="cp-label" x="${u}" y="${v+4}" font-size="${font}" fill="${ink(p.m)}">${label}</text>`);
-          break;
-        }
-        if (annotations.length>=(mobile?4:8)) break;
+        if (!p) continue;
+        const icon=window.modelMark(key)?.getAttribute('src');
+        const size=/^(terra|luna)/.test(key)?24:(mobile?14:17);
+        const textWidth=Math.ceil(canvas.measureText(label).width)+3;
+        // Keep names when adding the image would cover another point.
+        const place=show=>{
+          const gap=show?size+5:0, w=textWidth+gap, d=p.radius+10;
+          const centre=limit(p.x-w/2,left+3,width-w-3);
+          const positions=[[p.x+d,p.y],[p.x-d-w,p.y],[centre,p.y-d-8],[centre,p.y+d+8]];
+          for (const [u,v] of positions) {
+            const a=u-3,b=v-12,c=u+w+3,f=v+12;
+            if (a<left || c>width || b<0 || f>bottom+5 || boxes.some(([l,t,r,s])=>a<r && c>l && b<s && f>t)) continue;
+            // Avoid a name appearing closer to a neighboring bubble than its own.
+            const gapTo=q=>Math.hypot(q.x-limit(q.x,u,u+w),q.y-v)-q.radius;
+            if (points.some(q=>gapTo(q)+1<gapTo(p))) continue;
+            boxes.push([a,b,c,f]);
+            if (show) shown.add(icon);
+            const image=show?`<image href="${icon}" x="${u}" y="${v-size/2}" width="${size}" height="${size}"/>`:'';
+            annotations.push(image+`<text class="cp-label" x="${u+gap}" y="${v+4}" font-size="${font}" fill="${ink(p.m)}">${label}</text>`);
+            return true;
+          }
+          return false;
+        };
+        if (!icon || shown.has(icon) || !place(true)) place(false);
+        if (annotations.length>=(mobile?5:9)) break;
       }
       plot.setAttribute('viewBox',`0 0 ${width} ${h}`);
       plot.innerHTML=`<g class="cp-grid" aria-hidden="true">${grid.join('')}</g>${dots.join('')}<g aria-hidden="true">${annotations.join('')}</g>`;
@@ -174,6 +222,8 @@
     };
     plot.onpointerleave=()=>inspect(current);
     select.onchange=()=>choose(select.value);
+    toggle.onchange=setScope;
+    setScope();
     const observer=new ResizeObserver(()=>{
       if (!host.isConnected) observer.disconnect();
       else if (width!==plot.clientWidth) draw();

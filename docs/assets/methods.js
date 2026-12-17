@@ -274,8 +274,8 @@
   const reproduce = `
     <div class="mg-prose">
       <h3>Install once</h3>
-      <p>Install Cinnamon Bench v0.7.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
-      ${shell('Setup', `git clone --branch v0.7.0 --depth 1 ${repo}.git cinnamon-bench
+      <p>Install Cinnamon Bench v0.8.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
+      ${shell('Setup', `git clone --branch v0.8.0 --depth 1 ${repo}.git cinnamon-bench
 cd cinnamon-bench
 uv sync --locked --extra providers`)}
       <h3>Check the published scores offline</h3>

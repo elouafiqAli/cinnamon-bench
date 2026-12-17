@@ -1,15 +1,15 @@
 (() => {
   'use strict';
 
-  const marks = {
-    'meta-ember': ['rust', 'Ember'],
-    luna: ['seagreen', 'Luna'],
-    haiku: ['clay', 'Haiku'],
-    'gemini-31': ['lake', 'Gemini 3.1'],
-    'gemini-35': ['iris', 'Gemini 3.5'],
-    'tinker-mini': ['moss', 'Inkling Mini'],
-    'tinker-small': ['berry', 'Inkling Small'],
-    lightning: ['gold', 'Nemotron']
+  const shortNames = {
+    'meta-ember': 'Ember',
+    luna: 'Luna',
+    haiku: 'Haiku',
+    'gemini-31': 'Gemini 3.1',
+    'gemini-35': 'Gemini 3.5',
+    'tinker-mini': 'Inkling Mini',
+    'tinker-small': 'Inkling Small',
+    lightning: 'Nemotron'
   };
   const axes = {
     latency: ['Reply time', 'Median time per reply', 'Median'],
@@ -36,8 +36,8 @@
       const times = rows.flatMap(r => r.turns.map(t => t.latency_ms / 1000)).sort((a,b) => a - b);
       const n = times.length, passed = rows.filter(pass).length;
       const calls = sum(rows, 'calls'), cost = sum(rows, 'cost_usd');
-      const [color, label] = marks[key] || ['lake', name];
-      return [{key, name: key === 'lightning' ? 'Nemotron 3.5 Lightning' : name, color, label,
+      const label = shortNames[key] || name;
+      return [{key, name: key === 'lightning' ? 'Nemotron 3.5 Lightning' : name, label,
         passed, total: cases.length, success: 100 * passed / cases.length, calls,
         latency: (times[Math.floor((n - 1) / 2)] + times[Math.floor(n / 2)]) / 2,
         p95: times[Math.ceil(n * .95) - 1], task: cost / cases.length, request: cost / calls}];
@@ -137,7 +137,8 @@
       // Radius follows the square root so area, not diameter, encodes the price.
       const r = maxRadius * Math.sqrt(m.task / maxCost);
       const group = document.createElementNS(svg.namespaceURI, 'g');
-      group.setAttribute('class', 'xp-point ' + m.color);
+      group.setAttribute('class', 'xp-point');
+      group.style.setProperty('--color', window.brandColor(m.key));
       group.dataset.index = i;
       group.innerHTML = `
         <path class="xp-guide" d="M${left} ${cy}H${cx}V${bottom}"/>
@@ -159,7 +160,7 @@
   function nameWithLogo(m) {
     const name = document.createElement('span');
     name.className = 'xp-name';
-    const logo = window.modelMark?.(m.key);
+    const logo = window.modelMark(m.key);
     if (logo) name.append(logo);
     name.append(m.name);
     return name;
@@ -170,7 +171,8 @@
     models.forEach((m,i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'xp-row ' + m.color;
+      b.className = 'xp-row';
+      b.style.setProperty('--color', window.brandColor(m.key));
       b.dataset.index = i;
       b.setAttribute('aria-label', `${m.name}, passed ${m.passed} of ${m.total} tasks (${percent(m.success)}), median reply ${seconds(m.latency)}, ${money(m.task)} per task, ${money(m.request)} per request`);
       b.innerHTML = `<strong>${percent(m.success)}</strong><span>${axis === 'latency' ? seconds(m.latency) : window.cents(m[axis])}</span>`;
@@ -180,7 +182,8 @@
   }
 
   function details(host, m) {
-    host.className = 'xp-details ' + m.color;
+    host.className = 'xp-details';
+    host.style.setProperty('--color', window.brandColor(m.key));
     host.innerHTML = `<div><small>${m.calls.toLocaleString('en-US')} API requests</small></div>
       <div><small>Tasks passed</small><b>${m.passed} / ${m.total}<span class="xp-rate"> · ${percent(m.success)}</span></b></div>
       <div><small>Median reply</small><b>${seconds(m.latency)}</b></div>
@@ -191,7 +194,8 @@
   }
 
   function tooltip(tip, svg, point, m) {
-    tip.className = 'xp-tip ' + m.color;
+    tip.className = 'xp-tip';
+    tip.style.setProperty('--color', window.brandColor(m.key));
     tip.innerHTML = `<strong></strong>
       <span>Passed <b>${m.passed} / ${m.total} · ${percent(m.success)}</b></span>
       <span>Median reply <b>${seconds(m.latency)}</b></span>

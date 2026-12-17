@@ -40,3 +40,29 @@ def test_rescoring_rejects_altered_grade():
     changed["turns"][0]["passed"] = not changed["turns"][0]["passed"]
     with pytest.raises(ValueError, match="Grade mismatch"):
         reader.verify(case, changed)
+
+
+def test_breakdowns_link_to_real_cases_and_count_only_full_passes():
+    study = reader.read("study.json")
+    cases = {c["id"]: c for c in study["cases"]}
+    results = {
+        (r["model"], r["case_id"]): r
+        for r in study["results"] + reader.read("experiment/results.json")
+    }
+    for model in json.loads(reader.SUMMARY.read_bytes())["models"]:
+        assert (
+            sum(item["passed"] for item in model["families"].values())
+            == model["matched"]["passed"]
+        )
+        for table, attr, total in (
+            ("families", "family", 6),
+            ("interruptions", "depth", 16),
+        ):
+            for key, item in model[table].items():
+                cid = item["example"]
+                assert str(cases[cid][attr]) == key
+                assert reader.passed(results[model["key"], cid]) == (
+                    item["passed"] == total
+                )
+        assert set(model["interruptions"]) == {"0", "6", "18"}
+        assert len(model["families"]) == 8

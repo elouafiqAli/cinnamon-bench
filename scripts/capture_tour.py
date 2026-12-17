@@ -64,6 +64,14 @@ def capture(url):
                 check=True,
             )
 
+        visit("lab")
+        page.locator(".lab-links a").first.wait_for()
+        page.locator(".lab-pair").evaluate("el => el.scrollIntoView()")
+        photo("compare", top(".lab-pair") + 36)
+        visit("performance")
+        page.locator("#pf-joint tbody tr").first.wait_for()
+        page.locator(".pf-target").evaluate("el => el.scrollIntoView()")
+        photo("performance", top(".pf-target"))
         visit("shops")
         page.locator(".shop-geometry path").first.wait_for(state="attached")
         photo("cities", top(".shop-filters") - 14)

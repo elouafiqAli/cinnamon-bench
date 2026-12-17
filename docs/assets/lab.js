@@ -7,7 +7,7 @@
   })[c]);
   const number = n => n == null ? '—' : n.toLocaleString('en-US', {maximumFractionDigits: 3});
   const percent = n => (n * 100).toFixed(1) + '%';
-  const {cents} = window;
+  const {cents, brandColor, isLargeSetup} = window;
   const seconds = n => (n / 1000).toFixed(3) + ' s';
   const sign = n => (n > 0 ? '+' : '') + String(n).replace('-', '−');
   const pass = r => r.passed && !r.review?.critical && r.turns.every(t => t.passed && !t.critical);
@@ -134,7 +134,8 @@
       return `<div class="lab-result">
         <svg viewBox="0 0 100 18" aria-hidden="true" preserveAspectRatio="none">
           <rect y="3" width="100" height="12" rx="1.7" fill="var(--line-light)"/>
-          <rect y="3" width="${100 * amount / max}" height="12" rx="1.7" fill="currentColor"/>
+          <rect y="3" width="${100 * amount / max}" height="12" rx="1.7" fill="${brandColor(m.key)}"/>
+          <path d="M${x} 0v18" stroke="var(--surface)" stroke-width="3.6" vector-effect="non-scaling-stroke"/>
           <path d="M${x} 0v18" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
         </svg><strong>${format(amount)}</strong>${extra ? `<small>${extra}</small>` : ''}
       </div>`;
@@ -222,6 +223,34 @@
     select(groups.findIndex(list => list.length));
   }
 
+  function largeTable(models, reference) {
+    // Prices and turn times come from the same records as the paired comparison.
+    function row(m) {
+      const label = m.key.startsWith('terra-') ? description(m) : display(m);
+      const title = m === reference ? esc(label) :
+        `<a href="#lab/${esc(m.key)}/${reference.key}/success" aria-label="Compare ${esc(label)} with revised Ember">${esc(label)}&nbsp;<span aria-hidden="true">→</span></a>`;
+      return `<tr>
+        <th scope="row"><div>${logo(m)}${title}</div></th>
+        ${Object.entries(suites).map(([key,suite]) => {
+          const r = m[key];
+          return `<td data-label="${suite}"><strong>${r.passed ?? '—'}</strong> / ${r.n}</td>
+            <td data-label="Median turn">${r.latency == null ? '—' : seconds(r.latency)}</td>
+            <td data-label="Cost / task">${r.cost == null ? '—' : cents(r.cost)}</td>`;
+        }).join('')}
+      </tr>`;
+    }
+    return `<div class="lab-large">
+      <table class="lab-large-table" aria-label="Larger models and revised Ember, with the same instructions">
+        <thead><tr><th scope="col" rowspan="2">Model and setup</th>
+          ${Object.values(suites).map(s => `<th scope="colgroup" colspan="3">${s}</th>`).join('')}
+        </tr><tr>${Object.keys(suites).map(() => `<th scope="col">Passed</th><th scope="col">Median turn</th><th scope="col">Cost / task</th>`).join('')}</tr></thead>
+        <tbody>${models.filter(m => isLargeSetup(m.key)).sort((a,b) => b.city.passed - a.city.passed).map(row).join('')}</tbody>
+        <tfoot>${row(reference)}</tfoot>
+      </table>
+      <p>All six setups used the revised instructions. Costs include failed tasks at list prices. Choose a model to compare its answers with Ember’s.</p>
+    </div>`;
+  }
+
   function settings(models) {
     const rate = x => x == null ? '—' : cents(x, 1);
     const field = v => v == null ? 'Not set' : esc(v);
@@ -249,7 +278,7 @@
       ${header(original,revised)}
       <section class="board lab-chart" aria-label="Model comparison">
         <div class="lab-top">
-          <h2>Results by model and setup</h2>
+          <h2>Compact models</h2>
           ${controls('measure','Chart measure',measures)}
         </div>
         <p class="lab-intro">For <a href="#results">city tasks</a>, assistants choose from prepared records. For <a href="#errands">guided errands</a>, they search for shops and check offers. We scored each set separately and only after a model finished all its tasks.</p>
@@ -259,6 +288,7 @@
         </div>
         <div class="lab-chart-note">
           <span>Each vertical line marks Haiku’s original score. Choose a model to compare individual tasks.</span>
+          <a href="#lab/size">Explore larger models →</a>
         </div>
         <div class="lab-chart-body"></div>
         <p class="lab-follow-up"><strong>Haiku’s second prompt</strong> explains when to recheck a source and how to tell a booking inquiry from a request to change it. With that prompt and the same 512-token limit, <a href="#lab/haiku-high/haiku-v3/success">raising reasoning effort from low to high</a> meant nine more city passes and three fewer errand passes.</p>
@@ -273,7 +303,7 @@
           <span aria-hidden="true">→</span>
           <label>To<select></select></label>
         </div>
-        <p>A gain means only the second setup passed. A loss means only the first passed. Choose an outcome, then open a task to read both conversations.</p>
+        <p>A gain means only the second setup passed. A loss means only the first passed. Both menus include larger models. Choose an outcome, then open a task to read both conversations.</p>
         <p class="lab-disclaimer">AI replies can contain errors. Prices, stock, trip times and bookings are simulated. Check current details before making plans.</p>
         <div class="lab-studies">
           <section class="lab-city"></section>
@@ -282,28 +312,21 @@
       </section>
       <section class="lab-size" id="lab-size" aria-labelledby="size-title">
         <h2 id="size-title" tabindex="-1">Why not larger models?</h2>
-        <p>With the same revised instructions, Claude Sonnet passed <strong>31 more city tasks</strong> than Claude Haiku. Sonnet cost about <strong>20 times as much per task</strong>. Across all 160 city tasks, that came to 536.89¢ for Sonnet and 26.62¢ for Haiku at list prices.</p>
+        <p>Gemini 3.8 Flash passed <strong>three more city tasks</strong> than revised Muse Ember. The median turn took <strong>11.37 seconds</strong> with Flash and <strong>1.73</strong> with Ember. Flash cost about <strong>11.5 times as much</strong> per city task. On errands, Flash passed all 24 and Ember passed 18.</p>
+        ${largeTable(models,models.find(m => m.key === 'ember-v2'))}
         <div class="lab-notes">
-          <div class="lab-bigger">
-            <h3>What did the extra cost buy?</h3>
-            <p>At 10 am, Haiku listed a 9:30 pickup as next. <a href="#trial/T14/haiku-v2/sonnet">Sonnet found the 11 am pickup</a>. But when <a href="#trial/T15/haiku-v2/sonnet">a diner asked only for a time</a>, Sonnet sent the table for confirmation. Haiku just showed the time.</p>
-            <table aria-label="City results with the revised instructions">
-              <thead><tr><th scope="col">Model</th><th scope="col">City passes</th><th scope="col">Cost per task</th><th scope="col">Passes per 1¢</th></tr></thead>
-              <tbody>${[revised,pick('sonnet')].filter(m => m?.city.passed != null).map(m => `<tr>
-                <th scope="row">${m === revised ? 'Haiku 5.5' : 'Sonnet 5.5'}</th><td>${m.city.passed}</td>
-                <td>${cents(m.city.cost)}</td><td>${number(m.city.value)}</td></tr>`).join('')}</tbody>
-            </table>
-            <p>Costs include all 160 tasks, even the ones that failed.</p>
-            <a class="lab-compare-large" href="#lab/sonnet/haiku-v2/cost">See Sonnet’s 43 gains and 12 losses →</a>
+          <div>
+            <h3>What does a three-task lead hide?</h3>
+            <p><a href="#lab/gemini-flash/ember-v2/latency">Flash passed 15 city tasks that Ember missed</a>. Ember passed 12 that Flash missed. In all, 27 tasks had different outcomes.</p>
+            <p><a href="#lab/gemini-pro/gemini-flash/cost">Gemini 3.1 Pro</a> replied faster than Flash on city tasks. It passed 14 fewer and cost more than twice as much per task. On errands, Flash was faster and passed two more.</p>
           </div>
           <div>
-            <h3>How long did replies take?</h3>
-            <p>Gemini 3.8 Flash passed 139 city tasks and revised Muse Ember passed 136. The median reply took 11.37 seconds with Flash and 1.73 with Ember. <a href="#lab/gemini-flash/ember-v2/latency">Compare Flash and Ember →</a></p>
-            <p>Flash passed all 24 guided errands, with a median of 7.61 seconds per reply. Sonnet passed 21 at 2.06 seconds. Revised Haiku passed 18 at 1.52 seconds. <a href="#lab/gemini-flash/sonnet/cost">Compare Flash and Sonnet →</a></p>
-            <p>With <a href="#lab/terra-low/terra-off/latency">GPT-6.1 Terra’s reasoning set to low instead of off</a>, median city reply time rose from 4.21 to 4.57 seconds. Terra gained 12 city tasks and lost 10. Both settings passed the same 23 errands.</p>
+            <h3>What did the extra cost buy?</h3>
+            <p><a href="#lab/sonnet/haiku-v2/cost">Sonnet passed 31 more city tasks than revised Haiku</a> at about 20 times the cost per task. At 10 am, Haiku listed a 9:30 pickup first. <a href="#trial/T14/haiku-v2/sonnet">Sonnet found the 11 am pickup</a>. On another task, Sonnet asked for confirmation when <a href="#trial/T15/haiku-v2/sonnet">the diner only asked for a time</a>.</p>
+            <p><a href="#lab/terra-low/terra-off/latency">Switching Terra’s reasoning from off to low</a> gained 12 city tasks and lost 10. Both settings passed the same 23 errands.</p>
           </div>
         </div>
-        <p>We don’t have comparable parameter counts, and providers’ tool settings and output limits varied. These runs can’t isolate the effect of model size. Provider load can also affect reply times.</p>
+        <p>“Larger” describes the comparison group we chose. We lack comparable parameter counts. Tool settings, output limits and service load also varied, so these runs can’t isolate the effect of size.</p>
       </section>
       <section class="lab-scope">
         <h2>What does a pass tell you?</h2>
@@ -347,7 +370,7 @@
     }
 
     function draw() {
-      const rows = [original, ...models.filter(m => m.profile === 'revised')];
+      const rows = [original, ...models.filter(m => m.profile === 'revised' && !isLargeSetup(m.key))];
       if (include.checked) rows.push(...models.filter(showOriginal));
       for (const b of root.querySelectorAll('[data-measure]')) b.setAttribute('aria-pressed', b.dataset.measure === measure);
       find('.lab-caption p').textContent = measures[measure][2];
@@ -396,8 +419,13 @@
       go(chosen === from ? to : from,chosen);
     };
     for (const select of [left,right]) {
-      for (const model of candidates) {
-        select.add(new Option(description(model), model.key));
+      for (const large of [false,true]) {
+        const group = document.createElement('optgroup');
+        group.label = large ? 'Larger models' : 'Compact models';
+        for (const m of candidates.filter(m => isLargeSetup(m.key) === large)) {
+          group.append(new Option(description(m), m.key));
+        }
+        select.append(group);
       }
       select.onchange = () => choose(pick(left.value),pick(right.value));
     }

@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const colors = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
-    lightning:'gold', 'tinker-small':'berry', 'tinker-mini':'moss'};
   const escape = v => String(v).replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
@@ -47,7 +45,7 @@
   function table(title, headers, rows) {
     return `<table class="lr-table" aria-label="${title}">
       <thead><tr><th scope="col">Model</th>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([m, ...cells]) => `<tr class="${colors[m.key] || 'lake'}">
+      <tbody>${rows.map(([m, ...cells]) => `<tr data-brand="${escape(m.key)}">
         <th scope="row">${window.modelMark(m.key)?.outerHTML || '<span class="pin" aria-hidden="true"></span>'}${name(m)}</th>
         ${cells.map((v,i) => `<td data-label="${headers[i]}">${v}</td>`).join('')}
       </tr>`).join('')}</tbody>
@@ -166,6 +164,7 @@
       find('.lr-chart').innerHTML = paired ? compare(guided.complete,baseline.complete,cases.length) :
         !models.length ? '<p>No model has completed this set.</p>' :
         view === 'success' ? success(cases,models) : view === 'checks' ? checks(models) : speed(models,price);
+      window.applyBrandColors(find('.lr-chart'));
       find('.lr-note').textContent = notes[section.dataset.chart] + (view === 'speed' && !paired ?
         (price === 'cache' ? ' Discounts apply to input the provider reported reusing.' : ' List prices exclude cache discounts.') : '');
       const excluded = (group, label) => group.missing.length ?

@@ -33,14 +33,37 @@ def check_overview(page, url, fits):
     assert "Cinnamon Bench" in page.title()
     loc('.ov-actions a[href="#overview/tour"]').click()
     images = loc(".ov-gallery img")
-    assert images.count() == 4
+    assert images.count() == 6
     images.evaluate_all("imgs => Promise.all(imgs.map(i => i.decode()))")
     assert images.evaluate_all(
         "imgs => imgs.every(i => i.naturalWidth === 1080 && i.naturalHeight === 650)"
     )
     fits()
     loc(".ov-button").click()
-    assert loc(".cp-area").count() == 18
+    large = {"sonnet", "terra-off", "terra-low", "gemini-flash", "gemini-pro"}
+    summary = json.loads((DOCS / "assets/overview.json").read_bytes())
+    models = summary["models"]
+    compact = {m["key"] for m in models} - large
+    switch = loc(".cp-large input")
+    assert not switch.is_checked()
+    assert set(loc(".cp-dot").evaluate_all("ds=>ds.map(d=>d.dataset.dot)")) == compact
+    assert loc(".cp-focus option").count() == len(compact)
+    assert loc(".ov-tasks tbody tr").count() == len(compact)
+    assert loc(".ov-memory tbody tr").count() == len(compact)
+    assert loc(".ov-tasks tbody a").count() == 8 * len(compact)
+    assert loc(".ov-memory tbody a").count() == 3 * len(compact)
+    weights = loc(".priority-weights input")
+    for i, winner in enumerate(("ember-v2", "haiku-high", "luna")):
+        weights.nth(i).press("End")
+        assert loc(".priority-pick").get_attribute("data-model") == winner
+    loc(".priority-heading button").click()
+    assert weights.evaluate_all("els=>els.map(e=>+e.value)") == [45, 30, 25]
+    switch.check()
+    assert loc(".cp-area").count() == len(models)
+    loc(".cp-focus select").select_option("sonnet")
+    switch.uncheck()
+    assert loc(".cp-focus select").input_value() in compact
+    switch.check()
     loc('[data-dot="sonnet"]').hover()
     loc(".cp-tip").wait_for()
     assert (
@@ -57,12 +80,19 @@ def check_overview(page, url, fits):
     assert loc(".cp-focus select").input_value() == "haiku-v2"
     loc(".cp-focus select").select_option("ember-v2")
     assert "0.0966¢" in loc(".cp-stats").inner_text()
-    summary = json.loads((DOCS / "assets/overview.json").read_bytes())
-    assert loc(".cp-focus option").count() == 18
+    assert loc(".cp-focus option").count() == len(models)
     assert loc(".ov-table tbody tr").count() == 6
-    assert "139" in loc(".ov-table tbody tr").first.inner_text()
+    assert "136" in loc(".ov-table tbody tr").first.inner_text()
     loc(".ov-expand").click()
-    assert loc(".ov-table tbody tr").count() == 18
+    assert loc(".ov-table tbody tr").count() == len(compact)
+    assert (
+        set(
+            loc(".ov-table th a").evaluate_all(
+                "links=>links.map(a=>a.hash.split('/')[1])"
+            )
+        )
+        == compact
+    )
     for group, size in (
         ("city", 160),
         ("errands", 24),
@@ -72,6 +102,8 @@ def check_overview(page, url, fits):
     ):
         loc(f'[data-suite="{group}"]').click()
         assert f"/ {size}" in loc(".ov-track").first.inner_text()
+        assert loc(".priority-pick").get_attribute("data-group") == group
+        assert loc(".priority-pick").get_attribute("data-model") in compact
         # The area, not the radius, encodes the mean price per task.
         radii = loc(".cp-dot").evaluate_all(
             "dots=>Object.fromEntries(dots.map(el=>[el.dataset.dot,el.querySelector('.cp-area').r.baseVal.value]))"
@@ -260,7 +292,9 @@ def check_lab(page, url, fits):
     loc("[data-profile=original]").click()
     assert loc(".lab-settings tbody tr").count() == 8
     loc(".lab-caption input").check()
-    assert loc(".lab-bars tbody tr").count() == 18
+    assert loc(".lab-bars tbody tr").count() == 13
+    assert loc(".lab-large-table tbody tr").count() == 5
+    assert loc(".lab-select select").first.locator("option").count() == 18
     loc(".lab-select select").first.select_option("terra-off")
     loc(".lab-select select").last.select_option("terra-low")
     assert page.url.endswith("#lab/terra-low/terra-off/cost")
