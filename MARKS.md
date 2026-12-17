@@ -2,6 +2,12 @@
 
 Cinnamon Bench is an independent comparison. No provider sponsors or endorses it. The images identify the models discussed in the results. Each appears beside its model name so the comparison remains readable without images.
 
+## Chart colors
+
+The [chart palette](docs/assets/marks.js) groups models by provider. Blue identifies Muse, charcoal identifies GPT, clay identifies Claude, violet identifies Gemini, raspberry identifies Inkling and green identifies Nemotron. These shades take inspiration from provider artwork and have been adjusted for contrast on the light page. Labels distinguish models and reasoning settings that share a color.
+
+## Image credits
+
 These third-party images belong to their respective owners. The [project licenses](LICENSE.md) exclude them. The files below preserve the originals' colors, shapes and spacing. The benchmark serves them locally to avoid sending visitor requests to provider sites. Check the owners’ terms before reusing them.
 
 | Models | Image and source | Terms and scope |

@@ -106,11 +106,6 @@ body[data-page=conversations] .station { display: none }
 .rank td:nth-child(n+4) { font-size: .94rem }
 .rank td strong { font-size: 1.08rem }
 .rank tbody tr:hover { background: #fdf9f3 }
-.rust { --color: #b6522c }
-.seagreen { --color: #337563 }
-.lake { --color: #417a9d }
-.iris { --color: #776299 }
-.gold { --color: #b78425 }
 .pin { display: inline-block; border-radius: 50%; background: var(--color); width: .65rem; height: .65rem; margin-right: 11px }
 .track { background: #f3ebe2; height: 13px; border-radius: 10px; overflow: hidden }
 .track div { height: 100%; border-radius: inherit; background-color: var(--color) }
@@ -153,9 +148,10 @@ body[data-page=conversations] .station { display: none }
 .matrix .level-6 { background: #204638; color:white }
 .context-grid { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 5% }
 .history tr > * { padding: 7px 5px }
+.history-name { display: flex; align-items: center; line-height: 1.3; text-wrap: balance }
 .history tr > :not(:first-child) { width: 21%; text-align: center }
 .history td div { position: relative; isolation: isolate; border-radius: 5px; background: #f4ece2; padding-block: 6px }
-.history td span { position: absolute; inset: 0 auto 0 0; z-index: -1; background: #f1c4a3; border-radius: 5px }
+.history td span { position: absolute; inset: 0 auto 0 0; z-index: -1; background: color-mix(in srgb, var(--color) 32%, var(--surface)); border-radius: 5px }
 .more { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 54px; gap: 20px }
 .more > div { padding: clamp(22px, 3vw, 40px); background: var(--soft); border-radius: 18px }
 .more > div + div { background: #edf1e7 }
@@ -252,7 +248,7 @@ body[data-page=conversations] .station { display: none }
   .matrix th:first-child { position: sticky; left: 0; background: var(--paper); width: 106px }
   .history { font-size: .86rem }
   .history tr > :not(:first-child) { width: 18% }
-  .history thead th { font-size: .77rem }
+  .history thead th { font-size: .77rem; padding-inline: 2px; text-wrap: balance }
   .method header { padding: 36px 0 30px }
   .method header h1 { font-size: 2.65rem }
   .method header p { font-size: 1.08rem }
@@ -279,8 +275,6 @@ body[data-page=conversations] .station { display: none }
   .rank td:nth-child(n+4)::before { display: block }
   .board { padding: 13px }
 }
-.berry { --color: #973b67 }
-.moss { --color: #496746 }
 .pick-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; margin: 28px 0 20px }
 .pick-pair label { font-size: .86rem; font-weight: 630; min-width: 0 }
 .pick-pair select { display: block; margin-top: 7px; width: 100%; background: var(--surface); border-radius: 12px; border: 1px solid #cbb9a8; padding: 13px; font-size: 1rem }
@@ -311,13 +305,20 @@ body[data-page=conversations] .station { display: none }
   .matrix { min-width: 884px }
 }
 
-.clay { --color:#b55c49 }
 .mark-credit { display:block; font-size:.82rem; line-height:1.7; max-width:95ch; margin-top:18px }
 .model-mark { width:24px; height:24px; flex:none; object-fit:contain; vertical-align:middle }
 th .model-mark, .sample-reply .model-mark, .cat-model-name .model-mark { margin-right:10px }
+[data-brand] .pin {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: radial-gradient(circle, var(--color) 5px, transparent 5.5px);
+}
 .cat-model-name { display:inline-flex; align-items:center; text-align:left }
 .cv-avatar.with-mark[data-key] { background:transparent; border:0; width:26px; height:26px }
 .cv-avatar .model-mark { width:100%; height:100% }
 @media(max-width:760px) {
-  th .model-mark, .cat-model-name .model-mark, .cv-switches .cv-avatar.with-mark[data-key] { width:20px; height:20px; margin-right:6px }
+  th .model-mark, [data-brand] th .pin, .cat-model-name .model-mark, .cv-switches .cv-avatar.with-mark[data-key] { width:20px; height:20px; margin-right:6px }
 }

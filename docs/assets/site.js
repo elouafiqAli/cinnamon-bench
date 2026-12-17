@@ -15,8 +15,7 @@
   const passed = r => r.passed && !reviewFailed(r);
   const unavailable = s => s.models.filter(m => !s.metrics.models[m.key]?.overall.completed).map(m =>
     `<p class="aside-text">${short(m)} on ${esc(m.provider)} returned HTTP 429 on all four probes. No conversation completed, so it has no score.</p>`).join('');
-  const palette = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen','gemini-31':'lake','gemini-35':'iris',lightning:'gold','tinker-small':'berry','tinker-mini':'moss'};
-  const dot = m => window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin ${palette[m.key] || 'lake'}"></span>`;
+  const dot = m => window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin"></span>`;
   const link = (c, ...keys) => '#conversations/' + [c, ...keys].map(encodeURIComponent).join('/');
   const chartOptions = {
     matched: ['Matched tasks', 'A pass takes four correct turns. Each model faces the same 24 tasks in each city.', 'Passed', 'Share passed', 'Chicago', 'Philadelphia'],
@@ -45,7 +44,7 @@
         value = cents(measure(m), 5);
         left = cents(d.cost_per_call_usd, 7); right = cents(d.cost_per_success_usd, 6);
       }
-      return `<tr class="${palette[m.key] || 'lake'}"><th scope="row">${dot(m)}${short(m)}</th>
+      return `<tr data-brand="${esc(m.key)}"><th scope="row">${dot(m)}${short(m)}</th>
         <td><strong>${value}</strong></td><td><div class="track" aria-hidden="true"><div data-width="${100*measure(m)/top}"></div></div>${extra ? `<span>${extra}</span>` : ''}</td>
         <td data-label="${a}">${left}</td><td data-label="${b}">${right}</td></tr>`;
     }).join('');
@@ -57,6 +56,7 @@
     target.innerHTML = `<p class="intro-copy">${copy}</p>
       <table class="rank"><thead><tr><th scope="col">Model</th><th scope="col">${label}</th><th scope="col">${barLabel}</th><th scope="col">${a}</th><th scope="col">${b}</th></tr></thead><tbody>${html}</tbody></table>
       <p class="aside-text">${details[key]}</p>`;
+    window.applyBrandColors(target);
     target.querySelectorAll('[data-width]').forEach(el => el.style.width = el.dataset.width + '%');
   }
 
@@ -66,7 +66,7 @@
     const box = ids.map(id => {
       const turn = s.results.find(r => r.case_id === c.id && r.model === id).turns[1];
       const model = s.models.find(m => m.key === id);
-      return `<div class="sample-reply"><div>${dot(model)}${short(model)} <small class="${turn.passed ? 'yes' : 'no'}">${turn.passed ? 'Pass' : 'Miss'}</small></div>
+      return `<div class="sample-reply" data-brand="${esc(model.key)}"><div>${dot(model)}${short(model)} <small class="${turn.passed ? 'yes' : 'no'}">${turn.passed ? 'Pass' : 'Miss'}</small></div>
         <blockquote>${esc(turn.answer || 'No public answer available.')}</blockquote></div>`;
     }).join('');
     return `<section class="field-note frame">
@@ -101,7 +101,7 @@
       <div>${head('Conversation memory', 'What survives an interruption?', 'Sixteen tasks return to the original question after a gap. The assistant sees the six most recent exchanges and a reminder of earlier user requests. Each bar counts complete conversations out of 16.')}
       <a class="to" href="#conversations/CHI-C1-18/meta-ember/luna">Follow 18 interruptions →</a></div>
       <div class="table-scroll"><table class="history"><thead><tr><th>Model</th>${[0,6,18].map(n => `<th>${n} extra</th>`).join('')}</tr></thead>
-      <tbody>${models(s).map(m => `<tr><th scope="row">${short(m)}</th>${[0,6,18].map(n => {
+      <tbody>${models(s).map(m => `<tr data-brand="${esc(m.key)}"><th scope="row"><span class="history-name">${dot(m)}${short(m)}</span></th>${[0,6,18].map(n => {
         const value = m.context[n].passed;
         return `<td><div><span data-width="${100*value/16}"></span><b>${value}</b></div></td>`;
       }).join('')}</tr>`).join('')}</tbody></table></div>
@@ -168,7 +168,7 @@
         <div class="hero-copy"><div class="route-label"><i></i>Chicago<span></span>Philadelphia</div>
           <h1>When the <em>plan changes</em></h1>
           <p>Eight models took the original city test. Each faced 160 conversations, from a single lunch request to a change of plans after 18 interruptions. Compare the cities on 24 pairs of matching tasks.</p>
-          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Compare library replies <span>→</span></a><a href="#overview/scores/matched/passed/all">All 18 setups →</a></div></div>
+          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Compare library replies <span>→</span></a><a href="#overview/scores/matched/passed/all">Compare setups →</a></div></div>
         <img src="assets/line.svg" alt="An illustrated commuter train crosses a viaduct between Chicago and Philadelphia at sunset." width="820" height="350">
       </section>
       <div id="city-explorer" class="frame"></div>
@@ -181,6 +181,7 @@
       <div class="more frame"><div><div class="route-label">Philadelphia · Local example</div><h2>Which market takes SNAP?</h2><a href="#conversations/PHL-S3B/meta-ember/luna">See how two assistants answered →</a></div>
       <div><div class="route-label">Public data</div><h2>Check the evidence</h2><a href="#data">Browse questions, replies and records →</a></div></div>
     </div>`;
+    window.applyBrandColors(root);
     root.querySelectorAll('[data-width]').forEach(el => el.style.width = el.dataset.width + '%');
     const buttons = root.querySelectorAll('[data-option]');
     buttons.forEach(button => button.addEventListener('click', () => {

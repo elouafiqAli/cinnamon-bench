@@ -1,32 +1,35 @@
 (() => {
   'use strict';
 
-  // Pair each image with a visible model name. See MARKS.md for sources and usage.
-  // Provider artwork needs separate publication rights. Each optional value
-  // is a local filename. Null retains the model thumbnail or visible name.
+  // One family palette across all charts. Use the same color for prompt and effort
+  // variants, and keep their setup names visible to distinguish them.
+  // Only use authorized local artwork here. See MARKS.md for sources and usage.
   const approved = {openai: null, muse: null};
-  const files = new Map([
-    ['haiku-v2', 'claude-spark.svg'],
-    ['haiku-v3', 'claude-spark.svg'],
-    ['haiku-high', 'claude-spark.svg'],
-    ['sonnet', 'claude-spark.svg'],
-    ['luna-off', approved.openai || 'luna.png'],
-    ['terra-off', approved.openai || 'terra.png'],
-    ['terra-low', approved.openai || 'terra.png'],
-    ['meta-ember', approved.muse],
-    ['ember-v2', approved.muse],
-    ['gemini-flash', 'gemini-spark.png'],
-    ['gemini-pro', 'gemini-spark.png'],
-    ['haiku', 'claude-spark.svg'],
-    ['luna', approved.openai || 'luna.png'],
-    ['tinker-mini', 'inkling-tinker.svg'],
-    ['tinker-small', 'inkling-tinker.svg'],
-    ['gemini-31', 'gemini-spark.png'],
-    ['gemini-35', 'gemini-spark.png']
+  const claude = ['#a44725', 'claude-spark.svg'];
+  const muse = ['#164cbd', approved.muse];
+  const families = new Map([
+    ['haiku', claude],
+    ['sonnet', claude],
+    ['luna', ['#17181a', approved.openai || 'luna.png']],
+    ['terra', ['#17181a', approved.openai || 'terra.png']],
+    ['meta', muse],
+    ['ember', muse],
+    ['gemini', ['#6943b3', 'gemini-spark.png']],
+    ['tinker', ['#a2224f', 'inkling-tinker.svg']],
+    ['lightning', ['#4a7106', null]]
   ]);
+  const family = key => families.get(String(key).split('-')[0]) || ['#585858', null];
 
+  window.brandColor = key => family(key)[0];
+  window.applyBrandColors = host => {
+    host.querySelectorAll('[data-brand]').forEach(el => {
+      el.style.setProperty('--color', window.brandColor(el.dataset.brand));
+    });
+  };
+
+  // Each mark appears beside its model name, so the image is decorative.
   window.modelMark = key => {
-    const file = files.get(key);
+    const file = family(key)[1];
     if (!file) return null;
     const image = document.createElement('img');
     image.className = 'model-mark';
