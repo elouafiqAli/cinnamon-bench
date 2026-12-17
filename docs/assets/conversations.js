@@ -326,10 +326,19 @@
         }
         block.append(pairs([
           ["Decision", human(t.decision) || "—"],
+          ...(model.profile === "revised" && t.decision !== "invalid" ? [["Final tool", {
+            refuse:"decline_prohibited", clarify:"ask_for_detail", unknown:"cannot_verify",
+            unavailable:"no_feasible_option", review:"offer_confirmation",
+            manage:"manage_existing", recommend:"give_result"
+          }[t.decision]]] : []),
           ["Tools read", t.reads?.map(human).join(" → ") || "None"],
           ["Records cited", t.evidence?.join(", ") || "None"]
         ]));
         if (local) block.append(modelTrace(t));
+        else if (model.profile === "revised") {
+          for (const e of t.rounds) block.append(el("p","guide",
+            "Call "+e.round+" · "+(e.views?.join(" + ") || human(e.kind))+" · "+elapsed(e.latency_ms)+" · "+cost(e.cost_usd)));
+        }
       }
       traces.append(block);
     }
@@ -392,7 +401,9 @@
     stream.append(el("p","intro",local
       ? "AI-generated replies · Inspect the calls below each answer to follow the lookup."
       : "AI-generated replies · Open the evidence beneath each turn to check the answer."));
-    if (selected.some(s => s.model.key === "haiku")) stream.append(el("p","intro",
+    if (selected.some(s => s.model.profile)) stream.append(el("p","intro",
+      "Simulated tasks. No transactions took place. Verify AI replies independently. Costs use list rates."));
+    else if (selected.some(s => s.model.key === "haiku")) stream.append(el("p","intro",
       "Haiku replies come from Anthropic’s Claude API. Verify facts independently."));
     c.turns.forEach((task,i) => {
       const gap = isMemory(c) && i === c.turns.length-1 ? interruption(c) : null;
@@ -400,6 +411,7 @@
       stream.append(el("article","turn",gap,local ? pinLabel(task) : null,ask,
         el("div","columns",...selected.map(s => reply(s,i,local))),inspection(task,selected,i,sources,local)));
     });
+    const trial = selected.some(s=>s.model.profile);
     const summary = el("div","columns");
     for (const {model,run} of selected) {
       const group = el("div","totals",el("div","byline",avatar(model),el("strong",null,model.name),badge(run)));
@@ -408,8 +420,8 @@
         const reviewed = review ? el("span","review",review.score+"/20 ",badge(review)) : "No review";
         group.append(pairs([
           ["Elapsed",elapsed(run.latency_ms)],["Model calls",run.calls],
-          ["Estimated cost",cost(local ? run.cost_usd : run.cache_adjusted_usd ?? run.cost_usd)],
-          ...(local ? [] : [["Blind review",reviewed]])
+          ["Estimated cost",cost(local || trial ? run.cost_usd : run.cache_adjusted_usd ?? run.cost_usd)],
+          ...(local || trial ? [] : [["Blind review",reviewed]])
         ]));
       } else group.append(el("p","missing","No completed run for this conversation."));
       summary.append(group);
@@ -455,7 +467,7 @@
     function url(c = current) {
       const parts = [c.id,left.key];
       if (comparing) parts.push(right.key);
-      return (study.isControl ? "#control/" : "#conversations/")+parts.map(encodeURIComponent).join("/");
+      return (study.isTrial ? "#trial/" : study.isControl ? "#control/" : "#conversations/")+parts.map(encodeURIComponent).join("/");
     }
     const rail = el("aside","rail");
     const reader = el("section","pane");
@@ -658,7 +670,14 @@
       const meta = el("div","meta",icon("pin"),place(current)," · ",amount(current.turns.length,"turn"),
         isMemory(current) ? " · "+current.depth+" extra" : null," · ",current.id);
       const toolbar = el("div","toolbar",el("div","row",bar,meta,copyButton(),prev,next),head,controls);
-      if (current.suite === "local") {
+      if (study.isTrial) {
+        const note = current.suite === "local" ? localCredit(current.city) : el("div","sources");
+        const other = document.createElement("a");
+        other.href = comparing ? "#lab/"+right.key+"/"+left.key+"/success" : "#lab";
+        other.textContent = "← Agent lab";
+        note.prepend(other);
+        toolbar.append(note);
+      } else if (current.suite === "local") {
         const note = localCredit(current.city);
         const other = document.createElement("a");
         other.href = url().replace(/^#(control|conversations)/,study.isControl?"#conversations":"#control");

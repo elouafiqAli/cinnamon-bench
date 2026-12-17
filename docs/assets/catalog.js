@@ -347,7 +347,7 @@
     errandsLink.className=packageLink.className="cat-archive";
     return node("div","hero",node("div","",
       node("h1","","Data ",node("em","","explorer")),
-      node("p","","Browse the conversations, city records and costs behind Commuter Bench.")),
+      node("p","","Browse the original conversations, city records and costs. For the follow-up, ",link("#lab","open the agent lab")," or ",file("experiment.zip","download its data"),".")),
       node("div","bundle",errandsLink,packageLink, node("p","",link("#methods","Methods")," · ",link(license,"Reuse terms"))));
   }
   function library() {
@@ -355,6 +355,14 @@
       node("p","","Keep city attribution with the records you reuse. ",
         link(license,"Read the license")," and ",link("#methods","how we ran the benchmark"),"."),
       node("div","filelist",...[
+        ["experiment.zip","Agent lab with cases and responses"],
+        ["experiment.zip.sha256","Agent lab archive checksum"],
+        ["experiment/models.json","Model settings and rates"],
+        ["experiment/results.json","Follow-up responses and tool calls"],
+        ["experiment/analysis.json","Task scores and paired comparisons"],
+        ["experiment/review.json","Masked qualitative review"],
+        ["experiment/receipts.csv","Follow-up request costs, including interruptions"],
+        ["experiment/spend.json","Follow-up cost summary"],
         ["neighborhoods.zip","Neighborhood errands and control files"],
         ["neighborhoods.zip.sha256","Errand archive checksum"],
         ["local/manifest.json","Errand file list and checksums"],

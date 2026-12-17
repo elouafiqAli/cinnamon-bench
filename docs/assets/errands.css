@@ -87,3 +87,8 @@ body[data-page=control] .station { display: none }
   .xp-details > div, .mismatch .sample .author .model-mark { animation: reveal-data .16s ease-out }
   @keyframes reveal-data { from { opacity: .4; transform: translateY(3px) } to { opacity: 1; transform: translateY(0) } }
 }
+.to-lab { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; background:#f7ebdc; border-radius:16px; padding:17px 24px; margin-bottom:30px; text-decoration:none }
+.to-lab span:nth-child(2) { color:var(--ink); flex:1 1 385px; line-height:1.45 }
+.to-lab:hover b:last-child { text-decoration:underline }
+@media(min-width:961px) and (max-width:1240px) { .mast nav { gap:1.25vw } }
+@media(min-width:621px) and (max-width:700px) { .mast nav a { font-size:.77rem } }
