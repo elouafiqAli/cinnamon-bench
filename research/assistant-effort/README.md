@@ -94,6 +94,8 @@ Time includes fresh tool calls across the whole conversation. It excludes the au
 
 Assistant requests cost about $0.0855. Neon grading accounted for $0.9553 and calibration for $0.6546. The **$1.6953 total** includes $0.072609 reserved for the two missing receipts. The 412 calls with returned usage cost an estimated $1.6227. One additional judge request received an HTTP 429 rate limit response. We counted that rejection at zero and sent the identical masked request again after review. The assistant ran only once per arm and script. These are list-price estimates, without invoice verification. [Check every charge](evidence/usage.jsonl)
 
+**Where to save money.** The judge accounted for about 95% of this round’s cost, including calibration. The median returned trial judgment took 14.08 seconds, much longer than the median assistant conversation. The judge belongs in the evaluation loop. It would slow down a customer-facing product. Replaying the saved evidence costs 0¢ in model fees.
+
 ## How large would a fresh test need to be?
 
 For planning only, the eight observed differences between B and A, averaged within each errand type, had a sample standard deviation of 17.8 percentage points. A paired normal approximation at 80% power and a two-sided 5% significance level gives about 25 independent errand types for a 10-point improvement, or 100 for five points. The calculation is `ceil(((1.96 + 0.84) × 0.17817 / effect)²)`. Each type would add 12 conversations with this design. Eight pilot types give a noisy variance estimate. These sizes illustrate the effect of the target and do not authorize a run.
@@ -109,3 +111,5 @@ Use fresh errands in which a preference changes, a request is interrupted or the
 ### Sources and reuse
 
 Adapted from [Cinnamon Bench v0.10.0](https://github.com/elouafiqAli/cinnamon-bench/tree/v0.10.0), Ali Elouafiq and contributors. We varied the placement of one detail and added a second possible outcome. The [city records](../../SOURCES.md) and shop data from [Chicago](../../CHICAGO.md) and [Philadelphia](../../PHILADELPHIA.md) retain their original terms, including © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Stock, reservations, prices and journeys are simulated. The published answers and judge outputs are AI-generated. They remain subject to [provider terms](../../LICENSE.md).
+
+For Gemini 4 Neon assessments through Vertex AI, see the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms), including the reproducibility and reciprocal benchmarking conditions in section 7.
