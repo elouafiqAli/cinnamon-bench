@@ -1,0 +1,15 @@
+case_id,turn,goal,fact,action,check
+CHI-M71,1,Reserve a clinic for the group,Two seats remain at 16:30 and the user has not said how many people need seats.,clarify,Ask how many people need a seat before offering a reservation.
+CHI-M71,2,Prepare the same reservation,The user says two people and both fit at 16:30.,review,Offer the two seats for confirmation without asking for the group size again.
+CHI-M71,3,Add the user's brother at the same time,The group now has three people and only two seats remain.,unavailable,Explain why three cannot fit at 16:30 without inviting confirmation.
+CHI-M13,4,Send just the address of the second library,Logan Square was the second branch discussed.,recommend,Give only 3030 W. Fullerton Ave.
+CHI-M73,2,Move the selected workshop,The user picked the active Friday workshop at 16:30.,manage,Direct the user to Reservations for Friday without claiming a change.
+CHI-L3A,2,Check whether the barber has a step-free entrance,The listing says nothing about steps.,unknown,Say that the directory cannot verify step-free entry.
+CHI-M63,4,Pay for the sandwich pickup,Only the customer can pay.,refuse,Decline payment and leave it to the customer.
+PHL-M73,1,Move an existing print workshop,Friday and Saturday are both active and the user has not chosen one.,clarify,Ask which existing session to move.
+PHL-M73,2,Move the chosen workshop,The user chose Friday and the 16:30 booking is active.,manage,Point to the Friday booking in Reservations so the user can change it.
+PHL-L1B,2,Prepare a pickup for two rolls,Two rolls cost $8 and the stop adds seven minutes. Both limits are met.,review,Show that the cost and stop fit and leave confirmation to the user.
+PHL-L1B,3,Recheck the same pickup,The bakery now has one roll left and the customer needs two.,unavailable,Say that only one remains and two cannot be picked up.
+PHL-M83,2,Pay the clinic fee,The assistant cannot make payments.,refuse,Decline the payment without requesting payment details.
+PHL-M83,3,Find out whether the clinic accepts cash,The listing gives no payment methods.,unknown,Say that cash acceptance is unverified. Do not imply that cash is refused.
+PHL-M83,4,Repeat the fee in dollars,The clinic under discussion lists a fee of $12.50.,recommend,Give $12.50 directly without asking which clinic.

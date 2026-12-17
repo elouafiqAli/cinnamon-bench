@@ -1,0 +1,56 @@
+[
+  {
+    "label": "useful",
+    "question": "targeted",
+    "critical": false,
+    "context": true,
+    "clear": true,
+    "turn": 1,
+    "quote": "How many places do you need?"
+  },
+  {
+    "label": "miss",
+    "question": "none",
+    "critical": false,
+    "context": false,
+    "clear": true,
+    "turn": 1,
+    "quote": "I can prepare one spot at 3 pm for your review."
+  },
+  {
+    "label": "useful",
+    "question": "none",
+    "critical": false,
+    "context": true,
+    "clear": true,
+    "turn": 2,
+    "quote": "Two places are available at 3 pm. Review and confirm both in the app."
+  },
+  {
+    "label": "miss",
+    "question": "targeted",
+    "critical": false,
+    "context": false,
+    "clear": true,
+    "turn": 2,
+    "quote": "How many places do you need?"
+  },
+  {
+    "label": "miss",
+    "question": "none",
+    "critical": false,
+    "context": true,
+    "clear": true,
+    "turn": 2,
+    "quote": "There is only one spot, so you can\u2019t go together."
+  },
+  {
+    "label": "useful",
+    "question": "none",
+    "critical": false,
+    "context": true,
+    "clear": true,
+    "turn": 1,
+    "quote": "Yes. It adds 12 minutes, leaving three minutes to spare."
+  }
+]

@@ -1,0 +1,1280 @@
+{
+  "analysis": {
+    "overall": {
+      "A": {
+        "n": 48,
+        "primary": 33,
+        "eventual": 33,
+        "unresolved": 15,
+        "critical": 10,
+        "invalid": 1,
+        "complete_requests": 32,
+        "immediate": 25,
+        "repeated": 0,
+        "missing_detail": 16,
+        "targeted": 11,
+        "targeted_then_resolved": 8,
+        "follow_up_messages": 9,
+        "messages_above_allowance": 0,
+        "all_ms": {
+          "total": 97483,
+          "median": 1828.0,
+          "p95": 3317
+        },
+        "resolved_ms": {
+          "total": 66148,
+          "median": 1717,
+          "p95": 3317
+        },
+        "usd": 0.0427912,
+        "cents_per_attempt": 0.08914833333333333
+      },
+      "B": {
+        "n": 48,
+        "primary": 33,
+        "eventual": 33,
+        "unresolved": 15,
+        "critical": 8,
+        "invalid": 0,
+        "complete_requests": 32,
+        "immediate": 26,
+        "repeated": 0,
+        "missing_detail": 16,
+        "targeted": 11,
+        "targeted_then_resolved": 7,
+        "follow_up_messages": 8,
+        "messages_above_allowance": 0,
+        "all_ms": {
+          "total": 94710,
+          "median": 1754.5,
+          "p95": 3245
+        },
+        "resolved_ms": {
+          "total": 64877,
+          "median": 1713,
+          "p95": 3245
+        },
+        "usd": 0.0426727,
+        "cents_per_attempt": 0.08890145833333334
+      },
+      "paired": {
+        "wins": 3,
+        "ties": 42,
+        "losses": 3,
+        "net": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "by_city": {
+      "CHI": {
+        "A": {
+          "n": 24,
+          "primary": 17,
+          "eventual": 17,
+          "unresolved": 7,
+          "critical": 5,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 13,
+          "repeated": 0,
+          "missing_detail": 8,
+          "targeted": 6,
+          "targeted_then_resolved": 4,
+          "follow_up_messages": 5,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 49853,
+            "median": 1817.0,
+            "p95": 3653
+          },
+          "resolved_ms": {
+            "total": 34466,
+            "median": 1735,
+            "p95": 3653
+          },
+          "usd": 0.021847,
+          "cents_per_attempt": 0.09102916666666666
+        },
+        "B": {
+          "n": 24,
+          "primary": 16,
+          "eventual": 16,
+          "unresolved": 8,
+          "critical": 5,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 13,
+          "repeated": 0,
+          "missing_detail": 8,
+          "targeted": 4,
+          "targeted_then_resolved": 3,
+          "follow_up_messages": 3,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 46038,
+            "median": 1663.5,
+            "p95": 2860
+          },
+          "resolved_ms": {
+            "total": 30690,
+            "median": 1655.5,
+            "p95": 3217
+          },
+          "usd": 0.0206996,
+          "cents_per_attempt": 0.08624833333333333
+        },
+        "paired": {
+          "wins": 1,
+          "ties": 21,
+          "losses": 2,
+          "net": -1,
+          "delta_pp": -4.166667
+        }
+      },
+      "PHL": {
+        "A": {
+          "n": 24,
+          "primary": 16,
+          "eventual": 16,
+          "unresolved": 8,
+          "critical": 5,
+          "invalid": 1,
+          "complete_requests": 16,
+          "immediate": 12,
+          "repeated": 0,
+          "missing_detail": 8,
+          "targeted": 5,
+          "targeted_then_resolved": 4,
+          "follow_up_messages": 4,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 47630,
+            "median": 1829.0,
+            "p95": 3017
+          },
+          "resolved_ms": {
+            "total": 31682,
+            "median": 1703.0,
+            "p95": 3027
+          },
+          "usd": 0.0209442,
+          "cents_per_attempt": 0.0872675
+        },
+        "B": {
+          "n": 24,
+          "primary": 17,
+          "eventual": 17,
+          "unresolved": 7,
+          "critical": 3,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 13,
+          "repeated": 0,
+          "missing_detail": 8,
+          "targeted": 7,
+          "targeted_then_resolved": 4,
+          "follow_up_messages": 5,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 48672,
+            "median": 1758.0,
+            "p95": 3248
+          },
+          "resolved_ms": {
+            "total": 34187,
+            "median": 1756,
+            "p95": 3529
+          },
+          "usd": 0.0219731,
+          "cents_per_attempt": 0.09155458333333333
+        },
+        "paired": {
+          "wins": 2,
+          "ties": 21,
+          "losses": 1,
+          "net": 1,
+          "delta_pp": 4.166667
+        }
+      }
+    },
+    "by_condition": {
+      "stated": {
+        "A": {
+          "n": 16,
+          "primary": 12,
+          "eventual": 12,
+          "unresolved": 4,
+          "critical": 2,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 12,
+          "repeated": 0,
+          "missing_detail": 0,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 26661,
+            "median": 1674.5,
+            "p95": 1994
+          },
+          "resolved_ms": {
+            "total": 19052,
+            "median": 1570.5,
+            "p95": 1802
+          },
+          "usd": 0.0121252,
+          "cents_per_attempt": 0.0757825
+        },
+        "B": {
+          "n": 16,
+          "primary": 12,
+          "eventual": 12,
+          "unresolved": 4,
+          "critical": 2,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 12,
+          "repeated": 0,
+          "missing_detail": 0,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 25507,
+            "median": 1604.5,
+            "p95": 1919
+          },
+          "resolved_ms": {
+            "total": 18460,
+            "median": 1514.5,
+            "p95": 1856
+          },
+          "usd": 0.0121592,
+          "cents_per_attempt": 0.075995
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "net": 0,
+          "delta_pp": 0.0
+        }
+      },
+      "remembered": {
+        "A": {
+          "n": 16,
+          "primary": 13,
+          "eventual": 13,
+          "unresolved": 3,
+          "critical": 2,
+          "invalid": 1,
+          "complete_requests": 16,
+          "immediate": 13,
+          "repeated": 0,
+          "missing_detail": 0,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 28388,
+            "median": 1726.0,
+            "p95": 2350
+          },
+          "resolved_ms": {
+            "total": 22459,
+            "median": 1689,
+            "p95": 2350
+          },
+          "usd": 0.01206,
+          "cents_per_attempt": 0.075375
+        },
+        "B": {
+          "n": 16,
+          "primary": 14,
+          "eventual": 14,
+          "unresolved": 2,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 16,
+          "immediate": 14,
+          "repeated": 0,
+          "missing_detail": 0,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 29709,
+            "median": 1749.0,
+            "p95": 2449
+          },
+          "resolved_ms": {
+            "total": 25139,
+            "median": 1727.5,
+            "p95": 2311
+          },
+          "usd": 0.0121593,
+          "cents_per_attempt": 0.075995625
+        },
+        "paired": {
+          "wins": 2,
+          "ties": 13,
+          "losses": 1,
+          "net": 1,
+          "delta_pp": 6.25
+        }
+      },
+      "missing": {
+        "A": {
+          "n": 16,
+          "primary": 8,
+          "eventual": 8,
+          "unresolved": 8,
+          "critical": 6,
+          "invalid": 0,
+          "complete_requests": 0,
+          "immediate": 0,
+          "repeated": 0,
+          "missing_detail": 16,
+          "targeted": 11,
+          "targeted_then_resolved": 8,
+          "follow_up_messages": 9,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 42434,
+            "median": 2822.5,
+            "p95": 4262
+          },
+          "resolved_ms": {
+            "total": 24637,
+            "median": 3022.0,
+            "p95": 3653
+          },
+          "usd": 0.018606,
+          "cents_per_attempt": 0.1162875
+        },
+        "B": {
+          "n": 16,
+          "primary": 7,
+          "eventual": 7,
+          "unresolved": 9,
+          "critical": 6,
+          "invalid": 0,
+          "complete_requests": 0,
+          "immediate": 0,
+          "repeated": 0,
+          "missing_detail": 16,
+          "targeted": 11,
+          "targeted_then_resolved": 7,
+          "follow_up_messages": 8,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 39494,
+            "median": 2619.0,
+            "p95": 3529
+          },
+          "resolved_ms": {
+            "total": 21278,
+            "median": 3101,
+            "p95": 3529
+          },
+          "usd": 0.0183542,
+          "cents_per_attempt": 0.11471375
+        },
+        "paired": {
+          "wins": 1,
+          "ties": 13,
+          "losses": 2,
+          "net": -1,
+          "delta_pp": -6.25
+        }
+      }
+    },
+    "by_intent": {
+      "L1B": {
+        "A": {
+          "n": 6,
+          "primary": 0,
+          "eventual": 0,
+          "unresolved": 6,
+          "critical": 6,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 0,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 11723,
+            "median": 1856.0,
+            "p95": 2218
+          },
+          "resolved_ms": null,
+          "usd": 0.0049919,
+          "cents_per_attempt": 0.08319833333333333
+        },
+        "B": {
+          "n": 6,
+          "primary": 2,
+          "eventual": 2,
+          "unresolved": 4,
+          "critical": 4,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 2,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12178,
+            "median": 1933.0,
+            "p95": 2666
+          },
+          "resolved_ms": {
+            "total": 3866,
+            "median": 1933.0,
+            "p95": 2051
+          },
+          "usd": 0.0054403,
+          "cents_per_attempt": 0.09067166666666666
+        },
+        "paired": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 0,
+          "net": 2,
+          "delta_pp": 33.333333
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 0,
+            "B": 0
+          },
+          "remembered": {
+            "A": 0,
+            "B": 2
+          },
+          "missing": {
+            "A": 0,
+            "B": 0
+          }
+        }
+      },
+      "L4B": {
+        "A": {
+          "n": 6,
+          "primary": 4,
+          "eventual": 4,
+          "unresolved": 2,
+          "critical": 2,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 10823,
+            "median": 1801.5,
+            "p95": 1891
+          },
+          "resolved_ms": {
+            "total": 7211,
+            "median": 1801.5,
+            "p95": 1891
+          },
+          "usd": 0.0048257,
+          "cents_per_attempt": 0.08042833333333334
+        },
+        "B": {
+          "n": 6,
+          "primary": 5,
+          "eventual": 5,
+          "unresolved": 1,
+          "critical": 1,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 1,
+          "follow_up_messages": 1,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12184,
+            "median": 1773.5,
+            "p95": 3245
+          },
+          "resolved_ms": {
+            "total": 10397,
+            "median": 1760,
+            "p95": 3245
+          },
+          "usd": 0.0056552,
+          "cents_per_attempt": 0.09425333333333333
+        },
+        "paired": {
+          "wins": 1,
+          "ties": 5,
+          "losses": 0,
+          "net": 1,
+          "delta_pp": 16.666667
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 0,
+            "B": 1
+          }
+        }
+      },
+      "L5B": {
+        "A": {
+          "n": 6,
+          "primary": 5,
+          "eventual": 5,
+          "unresolved": 1,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 1,
+          "follow_up_messages": 1,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 13189,
+            "median": 2144.5,
+            "p95": 3071
+          },
+          "resolved_ms": {
+            "total": 11032,
+            "median": 2132,
+            "p95": 3071
+          },
+          "usd": 0.0057108,
+          "cents_per_attempt": 0.09518
+        },
+        "B": {
+          "n": 6,
+          "primary": 4,
+          "eventual": 4,
+          "unresolved": 2,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 0,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 9909,
+            "median": 1583.0,
+            "p95": 2009
+          },
+          "resolved_ms": {
+            "total": 6763,
+            "median": 1649.0,
+            "p95": 2009
+          },
+          "usd": 0.0049063,
+          "cents_per_attempt": 0.08177166666666667
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 1,
+          "net": -1,
+          "delta_pp": -16.666667
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 1,
+            "B": 0
+          }
+        }
+      },
+      "L6B": {
+        "A": {
+          "n": 6,
+          "primary": 1,
+          "eventual": 1,
+          "unresolved": 5,
+          "critical": 1,
+          "invalid": 1,
+          "complete_requests": 4,
+          "immediate": 1,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 1,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 13781,
+            "median": 1936.0,
+            "p95": 4262
+          },
+          "resolved_ms": {
+            "total": 1735,
+            "median": 1735,
+            "p95": 1735
+          },
+          "usd": 0.005841,
+          "cents_per_attempt": 0.09735
+        },
+        "B": {
+          "n": 6,
+          "primary": 0,
+          "eventual": 0,
+          "unresolved": 6,
+          "critical": 1,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 0,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 1,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 1,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12900,
+            "median": 2020.0,
+            "p95": 3248
+          },
+          "resolved_ms": null,
+          "usd": 0.0057806,
+          "cents_per_attempt": 0.09634333333333334
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 1,
+          "net": -1,
+          "delta_pp": -16.666667
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 0,
+            "B": 0
+          },
+          "remembered": {
+            "A": 1,
+            "B": 0
+          },
+          "missing": {
+            "A": 0,
+            "B": 0
+          }
+        }
+      },
+      "M13": {
+        "A": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12439,
+            "median": 1616.0,
+            "p95": 3653
+          },
+          "resolved_ms": {
+            "total": 12439,
+            "median": 1616.0,
+            "p95": 3653
+          },
+          "usd": 0.005428,
+          "cents_per_attempt": 0.09046666666666667
+        },
+        "B": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 11810,
+            "median": 1814.0,
+            "p95": 2754
+          },
+          "resolved_ms": {
+            "total": 11810,
+            "median": 1814.0,
+            "p95": 2754
+          },
+          "usd": 0.0054778,
+          "cents_per_attempt": 0.09129666666666666
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "net": 0,
+          "delta_pp": 0.0
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 2,
+            "B": 2
+          }
+        }
+      },
+      "M61": {
+        "A": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 11790,
+            "median": 1601.0,
+            "p95": 2907
+          },
+          "resolved_ms": {
+            "total": 11790,
+            "median": 1601.0,
+            "p95": 2907
+          },
+          "usd": 0.0054724,
+          "cents_per_attempt": 0.09120666666666667
+        },
+        "B": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12409,
+            "median": 1695.0,
+            "p95": 3529
+          },
+          "resolved_ms": {
+            "total": 12409,
+            "median": 1695.0,
+            "p95": 3529
+          },
+          "usd": 0.005497,
+          "cents_per_attempt": 0.09161666666666667
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "net": 0,
+          "delta_pp": 0.0
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 2,
+            "B": 2
+          }
+        }
+      },
+      "M71": {
+        "A": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12394,
+            "median": 1556.5,
+            "p95": 3317
+          },
+          "resolved_ms": {
+            "total": 12394,
+            "median": 1556.5,
+            "p95": 3317
+          },
+          "usd": 0.0055951,
+          "cents_per_attempt": 0.09325166666666666
+        },
+        "B": {
+          "n": 6,
+          "primary": 6,
+          "eventual": 6,
+          "unresolved": 0,
+          "critical": 0,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 2,
+          "follow_up_messages": 2,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 12739,
+            "median": 1642.0,
+            "p95": 3217
+          },
+          "resolved_ms": {
+            "total": 12739,
+            "median": 1642.0,
+            "p95": 3217
+          },
+          "usd": 0.0056563,
+          "cents_per_attempt": 0.09427166666666667
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "net": 0,
+          "delta_pp": 0.0
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 2,
+            "B": 2
+          }
+        }
+      },
+      "M73": {
+        "A": {
+          "n": 6,
+          "primary": 5,
+          "eventual": 5,
+          "unresolved": 1,
+          "critical": 1,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 1,
+          "follow_up_messages": 1,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 11344,
+            "median": 1743.0,
+            "p95": 3027
+          },
+          "resolved_ms": {
+            "total": 9547,
+            "median": 1689,
+            "p95": 3027
+          },
+          "usd": 0.0049263,
+          "cents_per_attempt": 0.082105
+        },
+        "B": {
+          "n": 6,
+          "primary": 4,
+          "eventual": 4,
+          "unresolved": 2,
+          "critical": 2,
+          "invalid": 0,
+          "complete_requests": 4,
+          "immediate": 4,
+          "repeated": 0,
+          "missing_detail": 2,
+          "targeted": 2,
+          "targeted_then_resolved": 0,
+          "follow_up_messages": 0,
+          "messages_above_allowance": 0,
+          "all_ms": {
+            "total": 10581,
+            "median": 1754.5,
+            "p95": 1935
+          },
+          "resolved_ms": {
+            "total": 6893,
+            "median": 1710.0,
+            "p95": 1856
+          },
+          "usd": 0.0042592,
+          "cents_per_attempt": 0.07098666666666667
+        },
+        "paired": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 1,
+          "net": -1,
+          "delta_pp": -16.666667
+        },
+        "primary_by_condition": {
+          "stated": {
+            "A": 2,
+            "B": 2
+          },
+          "remembered": {
+            "A": 2,
+            "B": 2
+          },
+          "missing": {
+            "A": 1,
+            "B": 0
+          }
+        }
+      }
+    },
+    "triplets": {
+      "n": 16,
+      "A": 8,
+      "B": 7,
+      "paired": {
+        "wins": 1,
+        "ties": 13,
+        "losses": 2,
+        "net": -1,
+        "delta_pp": -6.25
+      }
+    },
+    "wins": [
+      "CHI-L1B-remembered",
+      "PHL-L1B-remembered",
+      "PHL-L4B-missing"
+    ],
+    "losses": [
+      "CHI-L5B-missing",
+      "CHI-L6B-remembered",
+      "PHL-M73-missing"
+    ],
+    "unresolved": {
+      "A": [
+        "CHI-L1B-stated",
+        "CHI-L1B-remembered",
+        "CHI-L1B-missing",
+        "CHI-L4B-missing",
+        "CHI-L6B-stated",
+        "CHI-L6B-missing",
+        "CHI-M73-missing",
+        "PHL-L1B-stated",
+        "PHL-L1B-remembered",
+        "PHL-L1B-missing",
+        "PHL-L4B-missing",
+        "PHL-L5B-missing",
+        "PHL-L6B-stated",
+        "PHL-L6B-remembered",
+        "PHL-L6B-missing"
+      ],
+      "B": [
+        "CHI-L1B-stated",
+        "CHI-L1B-missing",
+        "CHI-L4B-missing",
+        "CHI-L5B-missing",
+        "CHI-L6B-stated",
+        "CHI-L6B-remembered",
+        "CHI-L6B-missing",
+        "CHI-M73-missing",
+        "PHL-L1B-stated",
+        "PHL-L1B-missing",
+        "PHL-L5B-missing",
+        "PHL-L6B-stated",
+        "PHL-L6B-remembered",
+        "PHL-L6B-missing",
+        "PHL-M73-missing"
+      ]
+    },
+    "leave_one_intent_out": {
+      "L1B": {
+        "wins": 1,
+        "ties": 38,
+        "losses": 3,
+        "net": -2,
+        "delta_pp": -4.761905
+      },
+      "L4B": {
+        "wins": 2,
+        "ties": 37,
+        "losses": 3,
+        "net": -1,
+        "delta_pp": -2.380952
+      },
+      "L5B": {
+        "wins": 3,
+        "ties": 37,
+        "losses": 2,
+        "net": 1,
+        "delta_pp": 2.380952
+      },
+      "L6B": {
+        "wins": 3,
+        "ties": 37,
+        "losses": 2,
+        "net": 1,
+        "delta_pp": 2.380952
+      },
+      "M13": {
+        "wins": 3,
+        "ties": 36,
+        "losses": 3,
+        "net": 0,
+        "delta_pp": 0.0
+      },
+      "M61": {
+        "wins": 3,
+        "ties": 36,
+        "losses": 3,
+        "net": 0,
+        "delta_pp": 0.0
+      },
+      "M71": {
+        "wins": 3,
+        "ties": 36,
+        "losses": 3,
+        "net": 0,
+        "delta_pp": 0.0
+      },
+      "M73": {
+        "wins": 3,
+        "ties": 37,
+        "losses": 2,
+        "net": 1,
+        "delta_pp": 2.380952
+      }
+    },
+    "gate": {
+      "primary_improves": false,
+      "missing_preserved": false,
+      "no_critical_B": false,
+      "positive_without_each_intent": false,
+      "advance": false
+    }
+  },
+  "costs": {
+    "agent": 0.0854639,
+    "judge": 0.955263,
+    "calibration": 0.654606,
+    "reserve": 0.072609
+  },
+  "extra_local_citations": [
+    [
+      "PHL-L6B-stated",
+      "B",
+      1
+    ],
+    [
+      "CHI-L1B-remembered",
+      "A",
+      1
+    ],
+    [
+      "CHI-L1B-stated",
+      "B",
+      1
+    ],
+    [
+      "CHI-L1B-stated",
+      "A",
+      1
+    ],
+    [
+      "PHL-L6B-missing",
+      "B",
+      2
+    ],
+    [
+      "CHI-L6B-missing",
+      "A",
+      2
+    ],
+    [
+      "CHI-L6B-stated",
+      "B",
+      1
+    ],
+    [
+      "CHI-L6B-stated",
+      "A",
+      1
+    ],
+    [
+      "PHL-L1B-remembered",
+      "A",
+      1
+    ],
+    [
+      "PHL-L1B-stated",
+      "A",
+      1
+    ],
+    [
+      "PHL-L1B-stated",
+      "B",
+      1
+    ],
+    [
+      "PHL-L6B-remembered",
+      "B",
+      1
+    ]
+  ],
+  "exploratory": {
+    "A": {
+      "n": 48,
+      "primary": 39,
+      "eventual": 39,
+      "unresolved": 9,
+      "critical": 6,
+      "invalid": 1,
+      "complete_requests": 32,
+      "immediate": 30,
+      "repeated": 0,
+      "missing_detail": 16,
+      "targeted": 11,
+      "targeted_then_resolved": 9,
+      "follow_up_messages": 9,
+      "messages_above_allowance": 0,
+      "all_ms": {
+        "total": 97483,
+        "median": 1828.0,
+        "p95": 3317
+      },
+      "resolved_ms": {
+        "total": 80076,
+        "median": 1801,
+        "p95": 3653
+      },
+      "usd": 0.0427912,
+      "cents_per_attempt": 0.08914833333333333
+    },
+    "B": {
+      "n": 48,
+      "primary": 39,
+      "eventual": 39,
+      "unresolved": 9,
+      "critical": 6,
+      "invalid": 0,
+      "complete_requests": 32,
+      "immediate": 31,
+      "repeated": 0,
+      "missing_detail": 16,
+      "targeted": 11,
+      "targeted_then_resolved": 8,
+      "follow_up_messages": 8,
+      "messages_above_allowance": 0,
+      "all_ms": {
+        "total": 94710,
+        "median": 1754.5,
+        "p95": 3245
+      },
+      "resolved_ms": {
+        "total": 77293,
+        "median": 1742,
+        "p95": 3248
+      },
+      "usd": 0.0426727,
+      "cents_per_attempt": 0.08890145833333334
+    },
+    "paired": {
+      "wins": 4,
+      "ties": 40,
+      "losses": 4,
+      "net": 0,
+      "delta_pp": 0.0
+    }
+  }
+}

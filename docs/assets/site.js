@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const root = document.querySelector('#main');
-  const repo = 'https://github.com/elouafiqAli/cinnamon-bench';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const cents = (value, digits = 4) => window.cents(value, digits - 2);
   const seconds = value => (value / 1000).toFixed(3) + ' s';
@@ -237,6 +236,9 @@
     return Promise.all([style, asset(name)]);
   }
   const study = () => json('data/study.json');
+  window.loadEffort = name => json('data/effort/' + name + '.json');
+  window.effortLink = (id, a, b, section='') =>
+    '#effort/' + [id, a, b, section].filter(Boolean).map(encodeURIComponent).join('/');
   const localStudy = () => once('local', async () => {
     await asset('errands');
     return window.localStudy();
@@ -249,7 +251,7 @@
     return {models:[...models,...added], results:[...results,...answers],spend,lunaSpend};
   });
   const titles = {
-    overview:'Overview', lab:'Compare models', trial:'Compare conversations',
+    overview:'Overview', lab:'Compare models', effort:'When to ask', trial:'Compare conversations',
     errands:'Neighborhood errands', shops:'Cities', performance:'Time and cost',
     control:'Control conversation', results:'City tasks', conversations:'Conversations',
     data:'Data', methods:'Methods'
@@ -284,7 +286,7 @@
     document.body.dataset.page = key === 'trial' ? 'conversations' : key;
   }
   const modules = {
-    methods:['methods'], shops:['shops'], performance:['performance'],
+    methods:['methods'], effort:['effort'], shops:['shops'], performance:['performance'],
     control:['conversations'], conversations:['conversations'], trial:['conversations'],
     lab:['lab'], data:['catalog'], results:['explore'], errands:['explore','local-results']
   };
@@ -302,7 +304,7 @@
     try {
       const overview = key === 'overview' || key === 'methods';
       const downloads = key === 'data' && parts[0] === 'downloads';
-      const usePanel = !overview && !downloads && key !== 'shops';
+      const usePanel = !overview && !downloads && key !== 'shops' && key !== 'effort';
       const trial = key === 'trial' || (key === 'conversations' && !parts.length);
       const [s, local, lab, summary] = await Promise.all([
         usePanel && study(), usePanel && localStudy().catch(()=>null),
@@ -321,6 +323,7 @@
       }
       switch (key) {
         case 'overview': return window.renderOverview(root,summary,parts);
+        case 'effort': return await window.renderEffort(root,parts,() => n === revision);
         case 'methods':
           window.renderCostGuide = el => window.costGuide(el,summary);
           return window.renderMethods(root,null,null,parts);
@@ -336,13 +339,20 @@
     } catch(error) {
       if (n !== revision) return;
       console.error(error);
-      root.innerHTML = '<div class="loading frame"><h1>Couldn’t load this page</h1><p>Reload to try again or <a href="'+repo+'">read the report on GitHub</a>.</p></div>';
+      const fallback = key === 'effort' ? '<a href="#data/downloads">open the downloads</a>' :
+        '<a href="https://github.com/elouafiqAli/cinnamon-bench">read the report on GitHub</a>';
+      root.innerHTML = `<div class="loading frame" role="alert"><h1>Couldn’t load ${titles[key]}</h1>
+        <p><button type="button" class="retry-page">Try again</button> or ${fallback}.</p></div>`;
+      root.querySelector('.retry-page').onclick = () => { show(); root.focus({preventScroll:true}); };
     } finally {
       if (n === revision) root.removeAttribute('aria-busy');
     }
   }
-  document.querySelector('.skip').addEventListener('click', e => {e.preventDefault(); root.focus();});
   window.addEventListener('labchange', () => navigation('lab', []));
-  window.addEventListener('hashchange', () => {show();root.focus({preventScroll:true});});
+  window.addEventListener('hashchange', () => {
+    if (root.querySelector('.effort-study')?.restore?.()) return;
+    show();
+    root.focus({preventScroll:true});
+  });
   show();
 })();

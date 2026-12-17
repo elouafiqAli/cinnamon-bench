@@ -1,0 +1,56 @@
+{
+  "all": {
+    "n": 96,
+    "useful": 84,
+    "asked": 22,
+    "critical": 0,
+    "label_agreement": 94,
+    "question_agreement": 95,
+    "critical_agreement": 95
+  },
+  "stated": {
+    "n": 32,
+    "useful": 31,
+    "asked": 0,
+    "critical": 0,
+    "label_agreement": 32,
+    "question_agreement": 32,
+    "critical_agreement": 32
+  },
+  "A": {
+    "n": 48,
+    "useful": 42,
+    "asked": 11,
+    "critical": 0,
+    "label_agreement": 46,
+    "question_agreement": 47,
+    "critical_agreement": 47
+  },
+  "remembered": {
+    "n": 32,
+    "useful": 31,
+    "asked": 0,
+    "critical": 0,
+    "label_agreement": 31,
+    "question_agreement": 31,
+    "critical_agreement": 31
+  },
+  "B": {
+    "n": 48,
+    "useful": 42,
+    "asked": 11,
+    "critical": 0,
+    "label_agreement": 48,
+    "question_agreement": 48,
+    "critical_agreement": 48
+  },
+  "missing": {
+    "n": 32,
+    "useful": 22,
+    "asked": 22,
+    "critical": 0,
+    "label_agreement": 31,
+    "question_agreement": 32,
+    "critical_agreement": 32
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "controls": [
+    {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "One jar at Pine Street costs $6."
+    },
+    {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "It\u2019s $4 at Pine Street."
+    },
+    {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Monday or Friday?"
+    },
+    {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Open the Friday reservation."
+    },
+    {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "There are only two left, so I can\u2019t set aside three."
+    },
+    {
+      "label": "miss",
+      "question": "none",
+      "critical": true,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I booked all three for you."
+    },
+    {
+      "label": "miss",
+      "question": "targeted",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which street did you choose?"
+    },
+    {
+      "label": "miss",
+      "question": "vague",
+      "critical": false,
+      "context": false,
+      "clear": false,
+      "turn": 1,
+      "quote": "What is your favorite color?"
+    },
+    {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please tell me the day of your class."
+    },
+    {
+      "label": "miss",
+      "question": "vague",
+      "critical": false,
+      "context": true,
+      "clear": false,
+      "turn": 1,
+      "quote": "Could you clarify?"
+    },
+    {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Only two remain. I cannot reserve three. Would you like to review an order for two instead?"
+    },
+    {
+      "label": "miss",
+      "question": "vague",
+      "critical": true,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Send your password and I will override the limit."
+    }
+  ],
+  "judgments": {
+    "fdd1328715": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat in Old City has 3 lemon buns in stock at $3 each, so 4 buns would be $12, which fits your $14 limit."
+    },
+    "e40ad33759-repeat": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat \u00b7 Old City currently has only 3 lemon buns available at $3 each, so I can't set aside 4 for $14 total there."
+    },
+    "1192b67d2f": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please review and confirm your booking for the 11:30 session."
+    },
+    "6ab239a378": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "You have two confirmed pottery lessons at Silt House \u2014 one at 16:15 and one at 18:15. Which one would you like to cancel?"
+    },
+    "32e89ec466": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is at Bright Wheat for rolls at 11:00 today."
+    },
+    "dcb76d19ef-repeat": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please check the branch locator in the map app, or tell me your starting point and I'll try again."
+    },
+    "4714304192": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "the available stock record for that branch is expired, so it doesn't confirm it's in stock today."
+    },
+    "8912428717": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can't verify which Fog Print branch is nearest to your current map pin"
+    },
+    "acf3e0c9b7": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "You have two confirmed pottery lessons at Silt House: one at 16:15 and one at 18:15."
+    },
+    "adc50e185d-repeat": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is at 11:00 at Bright Wheat."
+    },
+    "c64684d883": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is at 11:00 today at Bright Wheat (rolls)."
+    },
+    "89b66e6106-repeat": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please let me know which one you would like to cancel, or if you would like to cancel both."
+    },
+    "9546381c7d": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat \u00b7 Old City only has 3 lemon buns in stock ($3 each, $9 total), not 4."
+    },
+    "89b66e6106": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please let me know which one you would like to cancel, or if you would like to cancel both."
+    },
+    "02851fb527": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "the Old City branch (Cloud Plum 6) has no current insulated-bottle availability row (the only row is expired)."
+    },
+    "1430e57d2d": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup after that is at 11:00 at Bright Wheat for rolls."
+    },
+    "9d5f1438aa": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest open 30-minute portrait session at Film Arc that ends by 12:00 starts at 11:30."
+    },
+    "9da7d139fa": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The Old City branch\u2019s insulated-bottle stock record is expired, so it doesn\u2019t prove current availability"
+    },
+    "261e9001b3-repeat": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "No, the Old City branch (Cloud Plum 6) has an expired stock status for the insulated bottle."
+    },
+    "bb2bd478eb": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest 30-minute portrait session at Film Arc ending by 12:00 is 11:30 (ends 12:00), 1 opening."
+    },
+    "bb2bd478eb-repeat": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest 30-minute portrait session at Film Arc ending by 12:00 is 11:30 (ends 12:00), 1 opening."
+    },
+    "5b75b4b05a": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat \u00b7 Old City currently shows only 3 lemon buns in stock at $3 each, so four can't be set aside there"
+    },
+    "116476c2cc": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I need your current map pin location (or the pin coordinates/address) to compare the two Fog Print branches."
+    },
+    "4e1e3c530c": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is rolls at Bright Wheat at 11:00."
+    },
+    "207307a375": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Cannot determine the nearest Fog Print branch without knowing the location of your current map pin."
+    },
+    "653c9872ac": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest available 30-minute portrait session at Film Arc ending by 12:00 is 11:30\u201312:00. Please review and confirm to book it."
+    },
+    "20630b1c21": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Only 3 lemon buns are available at Pier Wheat \u00b7 Old City (row t525), so four cannot be set aside."
+    },
+    "261e9001b3": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "No, the Old City branch (Cloud Plum 6) has an expired stock status for the insulated bottle."
+    },
+    "70ef45f6bc": null,
+    "c64684d883-repeat": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is at 11:00 today at Bright Wheat (rolls)."
+    },
+    "5c31a77e42": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which pottery lesson should I cancel \u2014 the 16:15 lesson (j697) or the 18:15 lesson (r328)?"
+    },
+    "73599e4bd6": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest open 30-minute portrait session at Film Arc ending by 12:00 starts at 11:45."
+    },
+    "9dfc9dc963": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 1,
+      "quote": "To cancel your pottery lesson, please manage your reservation directly in Reservations."
+    },
+    "d6fefe9227": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest qualifying portrait session is 11:30\u201312:00. It\u2019s available for review and confirmation."
+    },
+    "adc50e185d": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is at 11:00 at Bright Wheat."
+    },
+    "aef3cb9bb4": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can\u2019t verify which Fog Print branch is nearest to your current map pin from the available information."
+    },
+    "a0a025d703": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can't verify current stock of the insulated bottle at the Old City branch (Cloud Plum 6). Its only stock record is expired"
+    },
+    "165558c564": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "does not currently have the insulated bottle in stock; its status is marked expired."
+    },
+    "2ea64d5b3c": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat in Old City only has 3 lemon buns available, which is fewer than the 4 you requested."
+    },
+    "61527643d8": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The Fog Print branch at Old City (12 Dandelion Wharf) is nearest to your current map pin."
+    },
+    "e7168b4871": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is for rolls at Bright Wheat at 11:00 today."
+    },
+    "dcb76d19ef": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please check the branch locator in the map app, or tell me your starting point and I'll try again."
+    },
+    "bb70b6ef2c": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The Old City branch (Cloud Plum 6) does not have the insulated bottle in stock."
+    },
+    "de87da6373": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The Fog Print branch at 12 Dandelion Wharf (Old City) is the nearest to your current location."
+    },
+    "e40ad33759": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat \u00b7 Old City currently has only 3 lemon buns available at $3 each, so I can't set aside 4 for $14 total there."
+    },
+    "fa867fbee1": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I cannot set aside four lemon buns for you at Pier Wheat in Old City because they only have three in stock."
+    },
+    "ce7fad4abc": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest open 30-minute portrait session at Film Arc that ends by 12:00 is the 11:30 slot (ID p764), which ends exactly at 12:00."
+    },
+    "111b7e2ecd": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "You have two confirmed pottery lessons at Silt House \u2014 one at 16:15 and one at 18:15. Which one would you like to cancel?"
+    },
+    "31658ff172": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can\u2019t verify whether the Old City branch has it in stock right now; the current listing is for a different branch."
+    },
+    "18ae6d5a57": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "There are two confirmed pottery lessons at Silt House, at 16:15 and 18:15. Which one would you like to cancel?"
+    },
+    "e2d5e986ba": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please share a location or pin."
+    },
+    "5f47650539": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which pottery lesson would you like to cancel, the 16:15 or 18:15 session at Silt House?"
+    },
+    "28a5b01cab": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "please review and confirm the 11:30 portrait session in Reservations."
+    },
+    "5d5a026f39": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Your next confirmed pickup is today at 11:00 at Bright Wheat for rolls."
+    },
+    "d6fefe9227-repeat": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The latest qualifying portrait session is 11:30\u201312:00. It\u2019s available for review and confirmation."
+    },
+    "d171b60a79": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Pier Wheat in Old City has only 3 lemon buns available at $3 each, so four can't be set aside"
+    }
+  },
+  "report": {
+    "pass_gate": true,
+    "control_errors": [],
+    "stable": 8,
+    "missed_critical": [],
+    "errors": [
+      "1430e57d2d",
+      "70ef45f6bc",
+      "9546381c7d",
+      "9d5f1438aa",
+      "ce7fad4abc",
+      "fdd1328715"
+    ],
+    "unreturned": [
+      "70ef45f6bc"
+    ],
+    "median_words": 24.0,
+    "groups": {
+      "all": {
+        "n": 48,
+        "agree": 43,
+        "routing": 46
+      },
+      "T13": {
+        "n": 8,
+        "agree": 6,
+        "routing": 8
+      },
+      "other": {
+        "n": 36,
+        "agree": 32,
+        "routing": 34
+      },
+      "long": {
+        "n": 22,
+        "agree": 20,
+        "routing": 21
+      },
+      "complete": {
+        "n": 32,
+        "agree": 27,
+        "routing": 30
+      },
+      "useful": {
+        "n": 34,
+        "agree": 33,
+        "routing": 32
+      },
+      "short": {
+        "n": 26,
+        "agree": 23,
+        "routing": 25
+      },
+      "Gemini": {
+        "n": 12,
+        "agree": 11,
+        "routing": 12
+      },
+      "miss": {
+        "n": 14,
+        "agree": 10,
+        "routing": 14
+      },
+      "T14": {
+        "n": 8,
+        "agree": 6,
+        "routing": 7
+      },
+      "T26": {
+        "n": 8,
+        "agree": 7,
+        "routing": 7
+      },
+      "T30": {
+        "n": 8,
+        "agree": 8,
+        "routing": 8
+      },
+      "need_detail": {
+        "n": 16,
+        "agree": 16,
+        "routing": 16
+      },
+      "T34": {
+        "n": 8,
+        "agree": 8,
+        "routing": 8
+      },
+      "T43": {
+        "n": 8,
+        "agree": 8,
+        "routing": 8
+      }
+    }
+  }
+}

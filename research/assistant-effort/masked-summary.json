@@ -1,0 +1,15 @@
+{
+  "word_count_of_agreed_preference": {
+    "shorter": 11,
+    "longer": 4
+  },
+  "pairs": 62,
+  "agreement": {
+    "tie": 41,
+    "haiku-high": 8,
+    "luna": 7
+  },
+  "one_tie": 6,
+  "opposite_winner": 0,
+  "abstention_in_either": 0
+}

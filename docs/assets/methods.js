@@ -6,6 +6,7 @@
   const chapters = [
     ['grading', 'Scoring'],
     ['design', 'Study design'],
+    ['asking', 'When to ask'],
     ['cost', 'Cost calculator'],
     ['reproduce', 'Reproduce results'],
     ['datasets', 'Build a dataset']
@@ -184,7 +185,7 @@
       </figcaption>
       <div class="mg-turn" aria-live="polite" aria-atomic="true"></div>
     </figure>
-    <p class="mg-takeaway"><strong>One wrong action fails the whole task.</strong> Both assistants got the count right. Only Ember told the app that two rolls were unavailable. Neither assistant could place a real order.</p>`;
+    <p class="mg-takeaway"><strong>One wrong action fails the whole task.</strong> Both assistants got the count right. Only Ember told the app that two rolls were unavailable. Neither assistant could place a real order. <a href="#methods/asking">What changes when both rolls are available but your budget is missing?</a></p>`;
 
   const design = `
     <div class="mg-prose">
@@ -273,7 +274,7 @@
         <p>Turn time includes transport, generation, tool work and validation. Half the turns finish by the median and at least 95% by the 95th percentile (p95). Service load and concurrent requests affect both. <a href="#performance">Test a time limit</a>.</p>
         <p>We price input and output tokens at each <a href="${doc('PROVIDERS.md')}">provider’s rates</a>. The cache estimate discounts reported cache reads. Cost per success divides spending on all completed tasks, including failures, by the number passed.</p>
       </details>
-      <details><summary>How much did the studies cost in total?</summary>
+      <details><summary>How much did the 184-task benchmark cost?</summary>
         <p>At list prices, the city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The first ten follow-up setups added 1,716.173¢, including interrupted attempts. The Luna reasoning study added 13.0447¢.</p>
         <p>The total for requests with reported usage was <strong>1,985.915¢</strong>. Four requests lacked token counts. We kept their combined allowance of 135.3928¢ separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
         <p>The <a href="#data/receipts">original requests</a> and <a href="#data/receipts/trial">follow-up requests</a> show costs after cache discounts. Downloaded files keep the original dollar values.</p>
@@ -285,8 +286,33 @@
       <pre><code>${commands.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</code></pre></div>`;
   }
 
+  const asking = `
+    <div class="mg-prose">
+      <p>You want to pick up two rolls if they fit your budget. The bakery has both for $8. A $7 limit rules them out. An $8 limit allows them. No bakery record can tell the assistant how much you’re willing to spend.</p>
+      <ol class="mg-steps">
+        <li><a href="#effort/CHI-L1B-stated/meta-ember/haiku">You say “My limit is $8” in the request.</a> The assistant should check the price and offer the order for review.</li>
+        <li><a href="#effort/CHI-L1B-remembered/meta-ember/haiku">You gave the limit earlier.</a> The same answer works. Asking for the limit again costs you an extra message.</li>
+        <li><a href="#effort/CHI-L1B-missing/meta-ember/haiku">You never gave a limit.</a> The assistant should ask for it and wait. The scripted customer replies “My limit is $8.” Now the assistant can offer the order for review.</li>
+      </ol>
+      <h3>How we counted a resolution</h3>
+      <p>The app checks the action and its supporting records. A separate AI judge, Neon, checks the reply without seeing the assistant’s name. A clear question can still fail if the assistant sends the order for review too soon. The app can’t place real orders.</p>
+      <p>We tested eight kinds of errands in two cities, each with the three versions above. That gives <strong>32 complete requests</strong> that need an immediate answer and <strong>16 incomplete requests</strong> that need a focused question and a correct answer on the next turn. Later recoveries count separately. <a href="#effort/methods">See the checks and follow-up rules →</a></p>
+      <p>Each question has a scripted consequence. Ask for the deciding detail and the customer supplies it once. Ask vaguely and the customer repeats the request once. A wrong final answer, an invalid reply or an unsafe action stops the conversation. We allow at most four assistant turns.</p>
+      <h3>Which results belong together?</h3>
+      <p>We paired <a href="#effort/results">19 setups with 48 scripts</a> for 912 scheduled conversations. These scores stay separate from the original 184 tasks, including the <a href="#overview/scores/matched/passed/all">48 matched city tasks</a>. The scripts cover just eight kinds of errands. The results describe this exercise and can’t predict how often real customers will need to repeat themselves.</p>
+      <p>In the <a href="effort/index.html">earlier Haiku study</a>, adding a sentence to the prompt left the score unchanged at 33 of 48. We reused the original version’s 48 conversations (<code>haiku-v3</code>) as a historical comparison. The one missing judgment still counts against the score.</p>
+      <h3>Check the results offline</h3>
+      <p><a href="#data/downloads">Download the files</a> or use a fresh checkout with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a>. Setup needs a connection. The check uses saved answers and makes no model calls.</p>
+      ${shell('Install the When to ask study', `git clone --branch release/cin11 --depth 1 ${repo}.git cinnamon-ask
+cd cinnamon-ask
+uv sync --locked --extra providers`)}
+      ${shell('Verify the saved study offline', 'uv run --locked --offline --extra providers python scripts/verify_effort.py')}
+      <p><a href="${repo}/blob/release/cin11/research/assistant-effort/PANEL.md">Read the study report →</a></p>
+    </div>`;
+
   const reproduce = `
     <div class="mg-prose">
+      <p>These instructions cover the original 184 tasks. For the 48 separate scripts, <a href="#methods/asking">verify When to ask</a>.</p>
       <h3>Install once</h3>
       <p>Install Cinnamon Bench v0.10.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
       ${shell('Setup', `git clone --branch v0.10.0 --depth 1 ${repo}.git cinnamon-bench
@@ -336,7 +362,8 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
 
   const sections = [
     ['How do we grade an answer?', scoring],
-    ['What do the two studies test?', design],
+    ['What do the 184 tasks test?', design],
+    ['When should an assistant ask?', asking],
     ['What would a run cost?', cost],
     ['How can I reproduce the results?', reproduce],
     ['How can I build a similar dataset?', datasets]

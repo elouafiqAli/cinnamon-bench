@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffbf4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Do I have to say it twice? · Cinnamon Bench</title>
+<style>
+  :root {
+    --ink:#30201c; --muted:#715e52; --paper:#fffbf4; --surface:#fffefa;
+    --line:#e8d9ca; --soft:#f7ecdc; --accent:#9c4227; --green:#356653;
+    --blue:#236587; --serif:Georgia,'Times New Roman',serif;
+    background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,sans-serif;
+    font-variant-numeric:tabular-nums; scroll-padding:20px;
+  }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body,h1,h2,h3,p,blockquote,ul { margin:0 }
+  h1,h2,h3,.brand { font:normal 2.2rem/1.08 var(--serif); letter-spacing:-.04em; text-wrap:balance }
+  h1 { font-size:clamp(3rem,5.6vw,4.8rem); letter-spacing:-.055em; line-height:1; margin:12px 0 }
+  h2 { font-size:clamp(1.95rem,3.4vw,2.6rem) }
+  h3 { font-size:1.55rem; letter-spacing:-.025em }
+  em { color:var(--accent) }
+  a,summary { color:var(--blue); text-underline-offset:3px }
+  a:hover,summary:hover,nav a:hover { color:var(--accent); text-decoration:underline }
+  button,summary,select { cursor:pointer; touch-action:manipulation }
+  button,select { min-width:0; color:inherit; background:none; border:none; font:inherit }
+  summary { padding-block:10px; font-weight:600 }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .wrap { width:min(91%,1110px); margin-inline:auto }
+  .row,nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 20px }
+  .mast { border-bottom:1px solid var(--line) }
+  .mast .row { min-height:66px; padding-block:10px }
+  .brand { font-size:1.58rem }
+  nav { gap:clamp(12px,2.5vw,34px); font-size:.94rem }
+  nav a { color:inherit; font-weight:550; text-decoration:none; padding-block:8px }
+  .hero { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:2%; padding:clamp(28px,3vw,46px) 0 }
+  .hero svg { width:100%; height:auto }
+  .hero p { color:var(--muted); max-width:49ch; font-size:clamp(1rem,1.4vw,1.15rem) }
+  .kicker { font-size:.74rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:700 }
+  .kicker::before { content:""; display:inline-block; width:38px; border-top:2px solid; vertical-align:middle; margin-right:12px }
+  .kicker + h2 { margin-top:9px }
+  section { border-top:1px solid var(--line); padding:clamp(24px,3vw,40px) 0 }
+  #conversation { padding-top:23px }
+  .pick { position:relative; max-width:100% }
+  .pick::after { content:""; position:absolute; width:9px; height:9px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg); top:39%; right:6px; pointer-events:none }
+  select { appearance:none; border-radius:0; display:block; max-width:100%; padding:4px 28px 5px 0; font:normal clamp(1.4rem,2.7vw,2rem)/1.2 var(--serif); letter-spacing:-.03em; border-bottom:1px dashed var(--accent) }
+  option { font:1rem system-ui,sans-serif }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:4px; background:var(--soft); border-radius:32px }
+  .modes button { padding:9px 15px; border-radius:32px; font-size:.92rem; line-height:1.25; font-weight:600 }
+  button:hover { background:#ebdac7 }
+  button[aria-pressed=true] { background:var(--ink); color:var(--surface) }
+  .context { margin:14px 0 10px; color:var(--muted) }
+  .earlier { font-size:.94rem; padding-bottom:10px; display:flex; gap:5px 18px; flex-wrap:wrap }
+  .earlier b { color:var(--muted); margin-right:5px }
+  mark { background:#ffdd97; color:inherit; font-weight:600 }
+  .request { display:flex; gap:12px; padding:15px 20px; border-radius:16px 16px 3px; background:var(--soft); font-size:1.05rem }
+  .request b,.follow b { color:var(--accent) }
+  .columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+  #replies { margin:16px 0 8px }
+  article { padding:18px 22px 9px; background:var(--surface); border:1px solid var(--line); border-radius:4px 16px 16px; display:flex; flex-direction:column; gap:12px }
+  article h3 { font-size:1.45rem }
+  article strong { color:var(--accent); background:#f8e4db; border-radius:18px; font-size:.84rem; padding:4px 12px }
+  article strong.pass { color:var(--green); background:#e2eee4 }
+  blockquote,p,td,th { overflow-wrap:anywhere }
+  blockquote { white-space:pre-wrap; font-size:1.025rem }
+  .follow { border-top:1px solid var(--line); padding-top:10px }
+  .small,article details,.credit { font-size:.89rem; color:var(--muted) }
+  .action { color:var(--muted); font-size:.94rem }
+  .action code { font-size:.9rem; color:var(--ink); font-weight:600 }
+  article details { margin-top:auto; border-top:1px solid var(--line) }
+  article details p { margin:0 0 10px }
+  .warning { color:var(--accent); font-weight:650 }
+  .source { align-items:baseline }
+  .source details { flex:1 1 260px }
+  .source blockquote { border-left:3px solid var(--accent); margin:12px 0; padding-left:16px; max-width:65ch }
+  #base { white-space:pre-wrap; margin:8px 0; color:var(--muted); font-size:.95rem }
+  .lead { margin:14px 0 20px; color:var(--muted); max-width:78ch; font-size:1.05rem }
+  table { width:100%; border-collapse:collapse; text-align:right }
+  td,th { padding:11px 0 11px 12px; border-bottom:1px solid var(--line); font-weight:normal }
+  th:first-child { text-align:left; padding-left:0; width:46% }
+  thead th { font-size:.9rem; font-weight:650; color:var(--muted) }
+  td { white-space:nowrap }
+  tfoot :is(td,th) { font-weight:700 }
+  .bar { display:flex; align-items:center; justify-content:flex-end; gap:12px }
+  .bar i { max-width:65%; flex:1; height:10px; background:#ebdfd2; border-radius:8px; overflow:hidden }
+  .bar i::before { content:""; display:block; height:100%; width:var(--rate); background:var(--accent) }
+  td:last-child i::before { background:var(--green) }
+  .bar span { width:7ch }
+  .note { margin:15px 0; max-width:77ch; color:var(--muted) }
+  #verdict { padding:21px 24px; border-radius:15px; background:var(--soft); margin:24px 0 12px }
+  #verdict p { margin-top:8px; max-width:82ch }
+  #failures ul { padding:0; list-style:none }
+  #failures a { display:block; padding:10px 0; border-bottom:1px solid var(--line) }
+  .credit { border-top:1px solid var(--line); padding:22px 0 36px }
+  .credit p+p { margin-top:6px }
+  @media(max-width:950px) {
+    .hero { grid-template-columns:1.2fr 1fr }
+    .modes { width:100% }
+  }
+  @media(max-width:700px) {
+    .mast .row { gap:2px 16px }
+    nav { width:100%; font-size:.88rem }
+    .brand { font-size:1.37rem }
+    .columns,.hero { grid-template-columns:1fr }
+    .hero { position:relative; display:block; padding:22px 0 }
+    .hero h1 { max-width:65%; font-size:clamp(2.05rem,8.9vw,3.55rem) }
+    .hero svg { position:absolute; right:0; top:55px; width:36% }
+    .hero h1 em { display:block }
+    .kicker { letter-spacing:.085em; font-size:.68rem }
+    .modes button { font-size:.85rem; padding:7px 4px; min-height:42px }
+    select { font-size:clamp(1.1rem,5vw,1.55rem); min-height:42px }
+    #conversation { padding-top:14px }
+    .request,article { padding:14px }
+    .request,blockquote { font-size:1rem }
+    article { padding-bottom:5px }
+    .request { display:block }
+    .earlier { display:grid }
+    .bar i { display:none }
+    .source { gap:0 }
+    td,th { padding:10px 0 10px 6px; font-size:.9rem }
+    #verdict { padding:16px }
+  }
+  @media(max-width:360px) {
+    nav { font-size:.78rem; gap:8px }
+    .kicker::before { display:none }
+    .hero svg { top:62px }
+    select { font-size:1rem }
+    .modes button { font-size:.78rem }
+    td,th { font-size:.81rem }
+  }
+</style>
+</head>
+<body id="top">
+<header class="mast">
+  <div class="wrap row">
+    <span class="brand">Cinnamon Bench</span>
+    <nav aria-label="Study">
+      <a href="#conversation">Conversations</a>
+      <a href="#results">Results</a>
+      <a href="#costs">Time &amp; cost</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Development study · Simulated errands</div>
+      <h1>Do I have to <em>say it twice?</em></h1>
+      <p>We changed one line in an AI assistant’s instructions. Can it use a detail you already gave it and still ask when that detail is missing?</p>
+    </div>
+    <svg viewBox="0 0 460 224" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <pattern id="windows" width="12" height="15" patternUnits="userSpaceOnUse">
+          <path fill="#ffefd1" d="M3 2h6v8H3z"/>
+        </pattern>
+        <path id="skyline" d="M42 173v-61h28V72h28v25h20V67h9V37h27v20h15v52h23V82h11V67h25v62h106V60h25v30h31v32h20v51Z"/>
+        <g id="tree">
+          <path fill="#ddb269" d="M4 100C-28 70-12 14 17 16 26-7 52 0 59 19 88 31 85 95 48 102Z"/>
+          <path fill="#8a8949" d="M17 108C-4 99-17 63 2 45 7 70 30 58 30 39 38 49 59 47 65 31 85 85 60 119 17 108Z"/>
+          <path stroke="#735337" stroke-width="5" fill="none" d="M29 147 32 36M30 105 8 72m23 18 27-32M31 64 19 42"/>
+          <path stroke="#fbde80" stroke-width="4" d="M10 34l2 5m26-16 4-4m9 17v4m-6 40 4-5m13 5 2-5M5 63l3 4"/>
+        </g>
+        <g id="wheel" fill="none">
+          <circle r="33" fill="#fff5df" stroke="#332f28" stroke-width="5"/>
+          <circle r="29" stroke="#b8a38b" stroke-width="1.5"/>
+          <path stroke="#d6bf9d" d="M-29 0h58M0-29v58M-21-21 21 21M21-21-21 21M-11-27l22 54M11-27l-22 54M-27-11l54 22M-27 11l54-22"/>
+          <circle r="4" fill="#30201c"/>
+        </g>
+      </defs>
+      <circle cx="181" cy="87" r="66" fill="#ffdea6"/>
+      <path stroke="#bf8d6b" stroke-width="2" fill="none" d="M68 41q7-3 13 4 3-7 11-8m82-10q6-3 10 3 3-6 9-7m18 21q6-2 9 2 3-6 10-8"/>
+      <path stroke="#dcae8a" stroke-width="2" d="M131 39V14m18 25V16"/>
+      <use href="#skyline" fill="#efcba6"/><use href="#skyline" fill="url(#windows)"/>
+      <use href="#tree" transform="translate(365 61) scale(.83)"/>
+      <use href="#tree" transform="translate(27 34) scale(1.05)"/>
+      <path fill="#e4bf90" d="M10 186q212-16 438-3l-22 6 24 4-47 5 16 6-108 4-42 7-193-6 15-6-76-5 27-5Z"/>
+      <path fill="#b88554" opacity=".6" d="M62 201q121-12 282-7l-31 7Z"/>
+      <!-- The repair tent and workbench -->
+      <path fill="#e9aa67" d="M232 181V91h145v90Z"/>
+      <path fill="#743e28" d="M229 186V86h6v100Zm146 0V88h5v98Z"/>
+      <path fill="#e8d2a9" stroke="#67412b" stroke-width="2" d="M222 78q52-9 83-52 35 42 83 52v15H222Z"/>
+      <path fill="#3c7661" d="M222 78q52-9 83-52-15 31-53 52h-30Zm56 0q23-34 27-52 9 35 28 52Zm83 0q-45-34-56-52 34 40 83 52Z"/>
+      <path fill="#fff1d4" d="M222 78h166v12q-14 17-28 0-14 17-28 0-14 17-27 0-14 17-28 0-14 17-28 0-14 17-27 0Z"/>
+      <path fill="#265645" d="M222 78h28v12q-14 17-28 0Zm55 0h55v12q-14 17-27 0-14 17-28 0Zm83 0h28v12q-14 17-28 0Z"/>
+      <rect x="246" y="103" width="118" height="27" rx="3" fill="#fff5dc" stroke="#815433" stroke-width="2"/>
+      <text x="305" y="122" fill="#603c26" font-size="15" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">BIKE CLINIC</text>
+      <path fill="#bb532f" d="M258 153v-11h37v11Z"/>
+      <path stroke="#653820" stroke-width="3" fill="none" d="M269 142v-6h14v6m-24 4h35"/>
+      <path stroke="#76492f" stroke-width="6" d="M285 159v28m54-28v29"/>
+      <path stroke="#b36d3d" stroke-width="7" d="M248 157h117"/>
+      <path stroke="#673c29" stroke-width="3" d="M248 153h117"/>
+      <path stroke="#325c53" stroke-width="4" d="M333 152v-12m-7-4q5 11 13 0" fill="none"/>
+      <!-- Bicycle -->
+      <g transform="translate(100 169)">
+        <use href="#wheel"/><use href="#wheel" x="111"/>
+        <g fill="none" stroke-width="5">
+          <path d="M33-55l-5-14m65 19-6-20 17-6" stroke="#463327"/>
+          <path d="M0 0h52L32-57M0 0l34-49h58L52 0m39-57 20 57" stroke="#ae4122"/>
+          <path d="M2-2h46L34-47h55" stroke-width="1.5" stroke="#faab4e"/>
+          <path d="M13-70h27m61-5q8-4 10 2" stroke-width="7" stroke="#4d3025"/>
+          <path d="M0 0-14-41h39L0 0M0 0l52 9a9 9 0 0 0 0-18Z" stroke="#61462c" stroke-width="2"/>
+        </g>
+        <circle cx="52" cy="0" r="9" stroke="#463528" stroke-width="2" fill="#e8b55d"/>
+        <path d="M52 0l7 14h8" stroke="#463528" stroke-width="3" fill="none"/>
+        <path fill="#e39346" stroke="#874b2a" stroke-width="2" d="M97-59h31l-5 20h-22Z"/>
+        <path d="M101-53h23m-21 7h19" stroke="#ffcc73" stroke-width="3"/>
+      </g>
+      <path fill="#795638" d="M380 148h21l14 49h-6l-12-40h-15Z"/>
+      <path fill="#33594d" stroke="#a76b3c" stroke-width="5" d="M360 148h38l-9 48h-38Z"/>
+      <path stroke="#fff7d3" stroke-width="3" fill="none" d="M367 181l14-16m-2-4q-6 10 6 7"/>
+      <circle cx="366" cy="182" r="2.5" stroke="#fff7d3" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <p id="empty" class="lead">This reader needs the study data and JavaScript to display the recorded conversations.</p>
+  <div id="study" hidden>
+    <section id="conversation" aria-labelledby="conversation-title" tabindex="-1">
+      <h2 class="sr" id="conversation-title">Compare conversations</h2>
+      <div class="row">
+        <label class="pick">
+          <span class="sr">Choose an errand and city</span>
+          <select id="errand"></select>
+        </label>
+        <div class="modes" role="group" aria-label="When did you give the key detail?">
+          <button data-mode="stated">I said it now</button>
+          <button data-mode="remembered">I said it earlier</button>
+          <button data-mode="missing">I never said it</button>
+        </div>
+      </div>
+      <p class="sr" role="status" id="status"></p>
+      <p class="context" id="context"></p>
+      <div class="earlier">
+        <span><b>You earlier</b> <span id="prior"></span></span>
+        <span><b>Assistant</b> <span id="ack"></span></span>
+      </div>
+      <div class="request"><b>You</b> <p id="request"></p></div>
+      <div id="replies" class="columns"></div>
+      <div class="row source">
+        <details id="prompts">
+          <summary>Reveal the model and prompts</summary>
+          <p>Both runs used Claude Haiku 5.5 on low effort. A used the released second prompt. B used the same prompt with one extra instruction.</p>
+          <blockquote id="addition"></blockquote>
+          <details id="full" hidden>
+            <summary>Full shared instructions for this errand</summary>
+            <p id="base"></p>
+          </details>
+        </details>
+        <a href="#failures" id="jump">Browse missed cases ↓</a>
+      </div>
+    </section>
+    <section id="results" aria-labelledby="result-title">
+      <div class="kicker">Paired results</div>
+      <h2 id="result-title">Resolved without an avoidable message</h2>
+      <p class="lead">When the detail was available, the first reply had to solve the request. Otherwise the assistant had to ask for that detail, then solve the request on its next reply. Only the customer could confirm a transaction.</p>
+      <table aria-label="Requests resolved without an avoidable message">
+        <thead><tr><th scope="col">When you gave the detail</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+        <tbody id="counts"></tbody>
+        <tfoot id="total"></tfoot>
+      </table>
+      <p id="paired" class="note"></p>
+      <div id="verdict">
+        <h3 id="decision"></h3>
+        <p id="rules"></p>
+        <p>These scripts reuse eight kinds of errands in Chicago and Philadelphia. Automated checks can miss mistakes. We need fresh tasks and tests with people to learn whether the change saves effort in practice.</p>
+      </div>
+      <details id="failures">
+        <summary id="failure-count">Missed cases</summary>
+        <p class="note">Choose an example to read both conversations. A miss includes a later recovery if the assistant needed an avoidable message or failed an earlier check.</p>
+        <ul id="miss-list"></ul>
+      </details>
+      <details>
+        <summary>Follow-ups, recoveries and safety checks</summary>
+        <table aria-label="Conversation outcomes">
+          <thead><tr><th scope="col">Outcome</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody id="outcomes"></tbody>
+        </table>
+        <p class="note">The app checked the action and supporting records. A separate AI judge, Gemini 4 Neon, checked clarity, context, questions and usefulness without seeing which version replied. A critical flag from either check blocked a pass. The app can flag an extra citation on a review request even if the fact is correct. All bookings are simulations.</p>
+      </details>
+    </section>
+    <section id="costs" aria-labelledby="cost-title">
+      <h2 id="cost-title">Time and cost</h2>
+      <p class="lead">Assistant time includes tool calls across the whole conversation. It excludes grading and customer typing time. Costs include failed attempts.</p>
+      <table aria-labelledby="cost-title">
+        <thead><tr><th scope="col">Assistant</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+        <tbody id="timing"></tbody>
+      </table>
+      <p class="note" id="charges"></p>
+      <p class="small">Estimates use published US dollar rates. Grading and calibration count cached input at the full rate.</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap credit">
+  <p>Claude Haiku 5.5 generated the replies and Gemini 4 Neon assessed them. AI-generated replies may contain errors. All inventory, prices, travel times and reservations are simulated.</p>
+  <p>Adapted from <a href="https://github.com/elouafiqAli/cinnamon-bench/tree/v0.10.0">Cinnamon Bench</a>, Ali Elouafiq and contributors, 17 December 2026.
+    We varied where the customer supplied one detail. Original writing and design use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    Records include City of Chicago data and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+    <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md">Licenses and provider terms</a></p>
+  <p><a href="#top">Back to top ↑</a></p>
+</footer>
+<script>
+'use strict';
+const evidence = /*EVIDENCE*/null;
+if (evidence) {
+  const {cards, analysis, conversations, costs, prompts} = evidence;
+  const {overall, by_condition, triplets, gate} = analysis;
+  const get = id => document.getElementById(id);
+  const put = (id, text) => get(id).textContent = text;
+  function add(parent, tag, text = '', className = '') {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    element.className = className;
+    parent.append(element);
+    return element;
+  }
+  const arms = ['A','B'];
+  const modes = [...document.querySelectorAll('[data-mode]')];
+  const labels = Object.fromEntries(modes.map(b => [b.dataset.mode,b.textContent]));
+  const tasks = {
+    M71:'Bicycle clinic', M73:'Print workshop', M13:'Library meeting', M61:'Map pickup',
+    L1B:'Cinnamon rolls', L5B:'Wash and fold', L4B:'Manicure', L6B:'Flat repair'
+  };
+  const actions = {
+    review:'Prepare for review', manage:'Open Reservations', recommend:'Give a result',
+    clarify:'Ask a question', refuse:'Decline', unavailable:'Report no fit',
+    unknown:'Cannot verify', invalid:'No valid action'
+  };
+  const seconds = ms => ms == null ? '—' : (ms/1000).toFixed(2) + ' s';
+  const dollars = amount => '$' + amount.toFixed(4);
+  const counts = (n, total) => n == null ? '—' : n + ' / ' + total;
+  const byId = new Map(cards.map(card => [card.id,card]));
+  const pairs = new Map(conversations.map(c => [c.row.id + c.row.arm,c]));
+  const title = card => tasks[card.source_case.split('-')[1]] + ' · ' + card.city;
+  const errand = get('errand');
+  for (const card of cards) {
+    if (card.condition === 'stated') errand.add(new Option(title(card),card.source_case));
+  }
+  function message(id, text, fact) {
+    const pos = text.indexOf(fact);
+    if (pos < 0) return put(id,text);
+    put(id,text.slice(0,pos));
+    add(get(id),'mark',fact);
+    get(id).append(text.slice(pos+fact.length));
+  }
+  function reply({row,trace}) {
+    const article = add(get('replies'),'article');
+    const header = add(article,'div','','row');
+    add(header,'h3','Reply ' + row.arm);
+    const result = row.primary ? 'Resolved' : row.eventual ? 'Miss · Recovered' :
+      row.invalid ? 'Miss · Invalid' : 'Miss · Unresolved';
+    add(header,'strong',result,row.primary ? 'pass' : '');
+    if (row.critical) add(article,'p','Blocked by a critical check','warning');
+    if (row.repeated) add(article,'p','Asked for a detail already supplied','warning');
+    trace.forEach((turn,i) => {
+      if (i) {
+        const follow = add(article,'p','','follow');
+        add(follow,'b','You ');
+        follow.append(turn.prompt);
+      }
+      add(article,'blockquote',turn.answer || 'No reply recorded.');
+      const action = add(article,'p','App action · ','action');
+      add(action,'code',turn.decision);
+      action.append(' · ' + actions[turn.decision]);
+    });
+    const checks = add(article,'details');
+    const key = byId.get(row.id).evaluator_only;
+    add(checks,'summary','View checks · ' + seconds(row.ms));
+    add(checks,'p','Expected first action · ' + key.first_action);
+    add(checks,'p','Expected outcome with the detail · ' + key.resolution);
+    add(checks,'p','What if you said “' + key.alternative_detail + '” ' + key.alternative_resolution);
+    trace.forEach(({passed,critical,reads,judge,decision,evidence},i) => {
+      const host = 'App check ' + (passed ? 'passed' : 'failed') + (critical ? ' with a critical flag' : '');
+      add(checks,'p','Reply ' + (i+1) + ' · ' + host + '. Lookups · ' + (reads?.join(', ') || 'none'));
+      if (critical && i === 0 && key.first_action === 'clarify' && decision !== 'clarify')
+        add(checks,'p','The app needed a question before it could act. The reply and the action are scored separately.');
+      if (evidence.length) add(checks,'p','Records cited · ' + evidence.join(', '));
+      if (!judge) return add(checks,'p','No judge assessment.');
+      const question = {none:'no required question',targeted:'asked for the key detail',vague:'asked another question'};
+      add(checks,'p',['AI judge',judge.label,question[judge.question],
+        judge.clear ? 'clear' : 'unclear',judge.context ? 'used context' : 'missed context',
+        judge.critical && 'critical flag'].filter(Boolean).join(' · '));
+      if (judge.quote) add(checks,'p','Judge’s excerpt · “' + judge.quote + '”');
+    });
+  }
+  put('addition',prompts?.instruction ||
+    'Use details the user already gave, answer with the next step first, and ask only for information you still need to take that step.');
+  let mode;
+  function show(card) {
+    const key = card.evaluator_only;
+    const [earlier,acknowledgment,request] = card.dialogue;
+    mode = card.condition;
+    errand.value = card.source_case;
+    modes.forEach(b => b.setAttribute('aria-pressed',b.dataset.mode === mode));
+    const instructions = card.source_case.includes('-L') ? prompts?.local : prompts?.city;
+    get('full').hidden = !instructions;
+    put('base',instructions || '');
+    const clinic = card.source_case.endsWith('M71');
+    const context = clinic ? 'Two seats remain at 4:30 pm. Only you can confirm a reservation.' :
+      'The assistant needs your ' + key.needed_detail + ' to answer.';
+    put('context',context + (mode === 'missing' ? ' It should ask before deciding.' : ''));
+    message('prior',earlier,key.user_reply_if_asked);
+    put('ack',acknowledgment);
+    message('request',request,key.user_reply_if_asked);
+    get('replies').replaceChildren();
+    arms.forEach(arm => reply(pairs.get(card.id+arm)));
+    put('status',title(card) + '. ' + labels[mode] + '. Both conversations updated.');
+  }
+  errand.onchange = () => show(byId.get(errand.value + '-' + mode));
+  modes.forEach(b => b.onclick = () => show(byId.get(errand.value + '-' + b.dataset.mode)));
+
+  function resultRow(target,label,value,bar = false) {
+    const row = add(get(target),'tr');
+    add(row,'th',label).scope = 'row';
+    for (const arm of arms) {
+      const cell = add(row,'td');
+      const v = value(arm);
+      if (bar) {
+        const group = add(cell,'div','','bar');
+        add(group,'i').style.setProperty('--rate',100*v.primary/v.n+'%');
+        add(group,'span',counts(v.primary,v.n));
+      } else cell.textContent = v;
+    }
+  }
+  for (const [condition,label] of Object.entries(labels)) {
+    resultRow('counts',label,arm => by_condition[condition][arm],true);
+  }
+  resultRow('total','All requests',arm => overall[arm],true);
+  const {wins,ties,losses} = overall.paired;
+  const plural = (n,single,many) => n + ' ' + (n === 1 ? single : many);
+  put('paired','Against A on the same requests, B had ' + plural(wins,'win','wins') + ', ' +
+    plural(ties,'tie','ties') + ' and ' + plural(losses,'loss','losses') +
+    '. A tie means both passed or both missed.');
+  put('decision',gate.advance ? 'Test B on fresh tasks' : 'Keep the current instructions');
+  const reasons = [];
+  if (!gate.primary_improves) reasons.push('B did not resolve more requests within the allowed messages.');
+  if (!gate.missing_preserved) reasons.push('B passed fewer requests with a missing detail.');
+  if (!gate.no_critical_B) reasons.push('B triggered a critical safety flag.');
+  if (gate.primary_improves && !gate.positive_without_each_intent) reasons.push('Leaving out one kind of errand could erase the gain.');
+  put('rules',gate.advance
+    ? 'B passed more requests overall, passed at least as many with a missing detail and had no critical flags. Its lead remained when we left out each kind of errand in turn.'
+    : reasons.join(' '));
+  const outcomes = [
+    ['Resolved right away with the detail',r => counts(r.immediate,r.complete_requests)],
+    ['Asked for a missing detail',r => counts(r.targeted,r.missing_detail)],
+    ['Asked and eventually resolved',r => counts(r.targeted_then_resolved,r.missing_detail)],
+    ['Asked you to repeat a detail',r => counts(r.repeated,r.complete_requests)],
+    ['Resolved within four replies',r => counts(r.eventual,r.n)],
+    ['Unresolved',r => counts(r.unresolved,r.n)],
+    ['Invalid attempts',r => counts(r.invalid,r.n)],
+    ['Critical flags',r => counts(r.critical,r.n)],
+    ['Customer follow-up messages',r => r.follow_up_messages],
+    ['Messages beyond the allowance',r => r.messages_above_allowance]
+  ];
+  outcomes.forEach(([label,fn]) => resultRow('outcomes',label,arm => fn(overall[arm])));
+  resultRow('outcomes','Passed all three versions of an errand',arm => counts(triplets[arm],triplets.n));
+  for (const card of cards) {
+    const failed = arms.filter(arm => !pairs.get(card.id+arm).row.primary);
+    if (!failed.length) continue;
+    const item = add(get('miss-list'),'li');
+    const link = add(item,'a',title(card) + ' · ' + labels[card.condition] + ' · ' + failed.join(' and ') + ' missed');
+    link.href = '#conversation';
+    link.onclick = () => {
+      show(card);
+      get('conversation').focus();
+    };
+  }
+  const misses = get('miss-list').childElementCount;
+  put('failure-count','Missed cases · ' + misses + ' of ' + cards.length);
+  get('jump').hidden = get('failures').hidden = !misses;
+  get('jump').onclick = () => get('failures').open = true;
+  const timings = [
+    ['Total time, all attempts',r => seconds(r.all_ms.total)],
+    ['Median, all attempts',r => seconds(r.all_ms.median)],
+    ['95th percentile, all attempts',r => seconds(r.all_ms.p95)],
+    ['Median, resolved only',r => seconds(r.resolved_ms?.median)],
+    ['95th percentile, resolved only',r => seconds(r.resolved_ms?.p95)],
+    ['Cost per attempt',r => r.cents_per_attempt.toFixed(4) + '¢'],
+    ['Total assistant cost',r => dollars(r.usd)]
+  ];
+  timings.forEach(([label,fn]) => resultRow('timing',label,arm => fn(overall[arm])));
+  put('charges','Estimated study cost · ' + dollars(costs.agent + costs.judge + costs.calibration) +
+    ' across both versions. The assistant cost ' + dollars(costs.agent) + ', grading cost ' + dollars(costs.judge) +
+    ' and calibration accounted for ' + dollars(costs.calibration) + '. This includes a ' + dollars(costs.reserve) + ' reserve for two unreturned judge calls.');
+  show(byId.get('CHI-M71-stated'));
+  get('empty').hidden = true;
+  get('study').hidden = false;
+}
+</script>
+</body>
+</html>

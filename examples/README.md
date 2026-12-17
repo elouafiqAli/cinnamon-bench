@@ -37,6 +37,8 @@ uv run --locked --offline python -m scripts.practice --cases runs/my-cases.json 
 
 ## Write a new pair
 
+Start with the [turn examples](../corpus/turns.csv). Write the goal, the fact that decides it, the app action and one check for the reply. In the Elm example, one minute of delay changes the action from `recommend` to `unavailable`. The reply must explain why the stop no longer fits.
+
 For a variation, see [what happens when a deadline moves in Philadelphia](https://elouafiqali.github.io/cinnamon-bench/#conversations/PHL-M52/haiku/meta-ember). Edit `runs/my-cases.json` to keep the published panel and its checksum intact. Each file here is a JSON array. Each case uses the same fields as one line of the [city panel](../docs/data/cases.jsonl).
 
 | Turn | What changes in Asterwick | What the key requires |

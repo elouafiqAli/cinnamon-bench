@@ -682,6 +682,11 @@
       const local=current.suite==="local";
       const revised=selected.some(s=>s.model.profile==="revised");
       const block=el("div","context");
+      if (current.id==="CHI-L1B" || current.id==="PHL-L1B") {
+        const a=left.key;
+        const b=comparing ? right.key : a==="haiku" ? "meta-ember" : "haiku";
+        block.append(link(window.effortLink(current.id+"-missing",a,b),"What if the budget is missing?"));
+      }
       if (study.isTrial) {
         const back=comparing ? "#lab/"+right.key+"/"+left.key+"/success" : "#lab";
         block.append(link(back,"Compare results"));

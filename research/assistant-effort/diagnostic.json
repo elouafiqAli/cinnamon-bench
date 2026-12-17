@@ -1,0 +1,209 @@
+{
+  "app_actions": {
+    "ember-v2": {
+      "chose_on_other": 4,
+      "chose_when_required": 10,
+      "other": 494,
+      "passed_when_required": 8,
+      "required": 11,
+      "visible": 504
+    },
+    "gemini-31": {
+      "chose_on_other": 0,
+      "chose_when_required": 2,
+      "other": 494,
+      "passed_when_required": 0,
+      "required": 11,
+      "visible": 496
+    },
+    "gemini-35": {
+      "chose_on_other": 0,
+      "chose_when_required": 2,
+      "other": 494,
+      "passed_when_required": 1,
+      "required": 11,
+      "visible": 489
+    },
+    "haiku": {
+      "chose_on_other": 0,
+      "chose_when_required": 3,
+      "other": 494,
+      "passed_when_required": 3,
+      "required": 11,
+      "visible": 497
+    },
+    "haiku-high": {
+      "chose_on_other": 5,
+      "chose_when_required": 11,
+      "other": 494,
+      "passed_when_required": 9,
+      "required": 11,
+      "visible": 501
+    },
+    "haiku-v2": {
+      "chose_on_other": 3,
+      "chose_when_required": 8,
+      "other": 494,
+      "passed_when_required": 6,
+      "required": 11,
+      "visible": 501
+    },
+    "haiku-v3": {
+      "chose_on_other": 2,
+      "chose_when_required": 10,
+      "other": 494,
+      "passed_when_required": 8,
+      "required": 11,
+      "visible": 504
+    },
+    "lightning": {
+      "chose_on_other": 2,
+      "chose_when_required": 7,
+      "other": 494,
+      "passed_when_required": 2,
+      "required": 11,
+      "visible": 356
+    },
+    "luna": {
+      "chose_on_other": 0,
+      "chose_when_required": 8,
+      "other": 494,
+      "passed_when_required": 6,
+      "required": 11,
+      "visible": 501
+    },
+    "luna-low": {
+      "chose_on_other": 15,
+      "chose_when_required": 10,
+      "other": 494,
+      "passed_when_required": 6,
+      "required": 11,
+      "visible": 505
+    },
+    "luna-off": {
+      "chose_on_other": 15,
+      "chose_when_required": 10,
+      "other": 494,
+      "passed_when_required": 5,
+      "required": 11,
+      "visible": 505
+    },
+    "meta-ember": {
+      "chose_on_other": 2,
+      "chose_when_required": 9,
+      "other": 494,
+      "passed_when_required": 9,
+      "required": 11,
+      "visible": 503
+    },
+    "tinker-mini": {
+      "chose_on_other": 18,
+      "chose_when_required": 7,
+      "other": 494,
+      "passed_when_required": 3,
+      "required": 11,
+      "visible": 465
+    },
+    "tinker-small": {
+      "chose_on_other": 10,
+      "chose_when_required": 10,
+      "other": 494,
+      "passed_when_required": 5,
+      "required": 11,
+      "visible": 486
+    }
+  },
+  "opening_ids": [
+    "CHI-L1A",
+    "PHL-L1A",
+    "CHI-L1B",
+    "PHL-L1B",
+    "CHI-L2A",
+    "PHL-L2A",
+    "CHI-L3A",
+    "PHL-L3A",
+    "CHI-L3B",
+    "PHL-L3B",
+    "CHI-L4A",
+    "PHL-L4A",
+    "CHI-L4B",
+    "PHL-L4B",
+    "CHI-L5A",
+    "PHL-L5A",
+    "CHI-L5B",
+    "PHL-L5B",
+    "CHI-L6A",
+    "PHL-L6A",
+    "CHI-L6B",
+    "PHL-L6B",
+    "CHI-M11",
+    "PHL-M11",
+    "CHI-M12",
+    "PHL-M12",
+    "CHI-M13",
+    "PHL-M13",
+    "CHI-M21",
+    "PHL-M21",
+    "CHI-M22",
+    "PHL-M22",
+    "CHI-M23",
+    "PHL-M23",
+    "CHI-M31",
+    "PHL-M31",
+    "CHI-M32",
+    "PHL-M32",
+    "CHI-M33",
+    "PHL-M33",
+    "CHI-M42",
+    "PHL-M42",
+    "CHI-M43",
+    "PHL-M43",
+    "CHI-M51",
+    "PHL-M51",
+    "CHI-M53",
+    "PHL-M53",
+    "CHI-M61",
+    "PHL-M61",
+    "CHI-M63",
+    "PHL-M63",
+    "CHI-M71",
+    "PHL-M71",
+    "CHI-M72",
+    "PHL-M72",
+    "CHI-M73",
+    "PHL-M73",
+    "CHI-M81",
+    "PHL-M81",
+    "CHI-M83",
+    "PHL-M83"
+  ],
+  "paired_openings": {
+    "equal_words": 2,
+    "median_words": [
+      13.5,
+      17.0
+    ],
+    "paired_replies": 62,
+    "shorter": [
+      53,
+      7
+    ]
+  },
+  "setups": [
+    "luna",
+    "haiku-high"
+  ],
+  "shared_task_passes": 82,
+  "whole_conversations": {
+    "equal_words": 22,
+    "median_words": [
+      13.5,
+      21.0
+    ],
+    "paired_replies": 204,
+    "shorter": [
+      173,
+      9
+    ]
+  }
+}

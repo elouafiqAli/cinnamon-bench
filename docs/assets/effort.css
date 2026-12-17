@@ -1,0 +1,219 @@
+/* The reader, paired script map and all-setup table share a compact layout. */
+.effort-study {
+  --rule:1px solid var(--line);
+  --warm:#f8ecdc;
+  --clay:#823e28;
+  --space:clamp(16px,1.7vw,24px);
+}
+.effort-study section {padding:clamp(26px,3.5vw,48px) 0; border-top:var(--rule); outline:none}
+.effort-study h2 {font-size:clamp(1.9rem,3vw,2.65rem); margin:12px 0}
+.effort-study a {text-decoration:none; font-weight:620}
+.effort-study a:hover {text-decoration:underline}
+.effort-study small,.ef-note {color:var(--muted); font-size:.91rem}
+.effort-study summary {font-size:.91rem; font-weight:620; color:var(--blue); padding:8px 0}
+.effort-study summary:hover {text-decoration:underline}
+.effort-study select {max-width:100%; width:100%; color:var(--ink); background:var(--surface); border:1px solid #c8b5a3; border-radius:10px; padding:7px 10px; font-size:1rem; font-weight:560; min-height:44px}
+.effort-study code {font-size:.94em}
+.ef-hero {display:grid; grid-template-columns:56% 44%; align-items:center; padding:clamp(22px,2.5vw,32px) 0 22px}
+.ef-hero h1 {font-size:clamp(2.7rem,5.45vw,4.65rem); margin:15px 0; line-height:1.045}
+.ef-hero p {max-width:49ch; font-size:clamp(1.04rem,1.35vw,1.16rem); color:var(--muted)}
+.ef-links {display:flex; flex-wrap:wrap; gap:2px 24px; margin-top:12px}
+.ef-links a {font-size:.97rem; display:flex; align-items:center; min-height:36px}
+.ef-street {position:relative; width:100%; aspect-ratio:820/370}
+.ef-street :is(svg,img) {position:absolute; inset:0; width:100%; height:auto}
+.ef-controls,.ef-question,#effort-replies,.ef-methods {display:grid; gap:var(--space); grid-template-columns:repeat(2,minmax(0,1fr))}
+#effort-reader {padding-block:25px}
+.ef-controls {grid-template-columns:1fr .85fr 2fr; align-items:end}
+.ef-controls > *,.ef-tools label {min-width:0; font-size:.89rem; font-weight:590; color:var(--muted)}
+.ef-controls select {display:block; margin-top:6px}
+.ef-pick {display:flex; align-items:stretch; gap:4px; border-radius:26px; background:#f3e9dd; padding:4px; margin-top:6px; color:var(--ink)}
+.ef-pick button {flex:auto; min-height:37px; padding:7px 14px; font-weight:590; font-size:.97rem; border-radius:22px; line-height:1.25}
+.ef-pick button:hover {background:#ead9c7}
+.ef-pick button[aria-pressed=true] {background:var(--ink); color:white}
+.ef-question {grid-template-columns:2.3fr 1fr; align-items:start; padding:var(--space); margin:20px 0; background:var(--warm); border-radius:16px 16px 4px 16px}
+.ef-question small {color:var(--clay); font-weight:660}
+.ef-dialogue {display:grid; gap:10px; padding-right:var(--space)}
+.ef-dialogue > div {display:grid; grid-template-columns:4rem 1fr; align-items:baseline}
+.ef-dialogue p {font-size:.965rem; color:var(--muted)}
+.ef-dialogue p span {display:inline-block; margin-left:15px; font-size:.89rem}
+.ef-dialogue blockquote {font-size:clamp(1.04rem,1.35vw,1.16rem); font-weight:525}
+.ef-dialogue mark {color:#5f301b; background:#ffdb91; border-radius:3px; box-shadow:0 0 0 2px #ffdb91}
+.ef-question aside {padding-left:var(--space); border-left:1px solid #dcc4ac}
+.ef-question aside > p {margin:4px 0; font-weight:540}
+.ef-question summary {padding:5px 0 0}
+.ef-question details p {margin:6px 0; font-size:.91rem}
+.ef-question details p:nth-of-type(odd) {margin-top:14px; color:var(--muted)}
+.ef-status {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+#effort-replies article {display:flex; flex-direction:column; padding:var(--space); background:var(--surface); border:var(--rule); border-radius:5px 18px 18px; --tint:#f8e4db; --grade:var(--accent)}
+#effort-replies article[data-grade=Pass] {--tint:var(--chip); --grade:var(--green)}
+#effort-replies article:is([data-grade=Invalid],[data-grade=Unavailable]) {--tint:#efe8de; --grade:#604b3d}
+.ef-setup {display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:12px}
+.ef-setup label {font-size:.97rem; font-weight:670}
+.ef-mark {display:grid}
+.ef-mark :is(.ov-letter,img.model-mark) {width:26px; height:26px; margin:0}
+.ef-setup select {text-overflow:ellipsis}
+.ef-setup strong {color:var(--grade); background:var(--tint); font-weight:670; border-radius:30px; font-size:.87rem; padding:4px 12px}
+.ef-settings {font-size:.84rem; color:var(--muted); margin:10px 0 16px}
+.ef-transcript {display:flex; flex:1; flex-direction:column; gap:12px}
+.ef-turn blockquote {font-size:1.05rem; line-height:1.56; white-space:pre-line}
+.ef-turn .ef-follow {padding:10px 14px; margin:0 0 14px; border-radius:12px 12px 3px 12px; background:var(--warm)}
+.ef-follow b {color:var(--clay); margin-right:10px}
+.ef-action {display:flex; flex-wrap:wrap; gap:3px 10px; align-items:baseline; margin-top:15px; font-weight:540; font-size:.93rem}
+.ef-action span {color:var(--muted); font-size:.88rem}
+.ef-action code {border:var(--rule); padding:2px 6px; background:var(--paper); border-radius:6px}
+.effort-study .ef-flag {font-size:.92rem; margin-top:6px; font-weight:580; color:var(--accent)}
+.ef-detail {margin-top:7px}
+.ef-detail p,.ef-detail li {font-size:.93rem; margin:8px 0; overflow-wrap:anywhere}
+.ef-detail ul {padding-left:18px}
+.ef-total {margin-top:auto; padding-top:12px; border-top:1px solid var(--line-light); color:var(--muted); display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 14px; font-size:.9rem}
+.ef-total .ef-flag {margin-top:0}
+.ef-total span {margin-left:auto}
+.ef-source {display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:10px; align-items:baseline}
+.ef-source details[open] {width:100%}
+.ef-records > div {display:flex; flex-wrap:wrap; gap:1rem; padding-bottom:12px}
+.ef-records > div > div {padding:14px 18px; border:var(--rule); border-radius:10px; background:var(--surface); font-size:.94rem; flex:auto}
+.ef-records :is(dl,dt) {margin-top:6px}
+.ef-records dl {display:flex; column-gap:24px; flex-wrap:wrap}
+.ef-records dt {color:var(--muted); font-size:.84rem; text-transform:capitalize}
+.ef-next,.ef-script {padding:8px 0; font-size:.95rem}
+.ef-script {margin-left:auto}
+
+/* The four marks remain legible independently of their colors. */
+#effort-pair {display:grid; grid-template-columns:.8fr 1fr; gap:5%; align-items:center}
+#effort-pair p {margin-top:14px; line-height:1.57}
+.ef-rates {width:100%; max-width:610px; margin:16px 0; border-collapse:collapse; text-align:left; font-size:.92rem}
+.ef-rates thead th {font-weight:610; line-height:1.25; padding-bottom:4px; text-wrap:balance}
+.ef-rates tr > :not(:first-child) {width:47%; padding-left:14px}
+.ef-rates .ef-bar {display:flex; flex-direction:row-reverse; align-items:center; gap:9px}
+.ef-rates .ef-bar span {white-space:nowrap; width:6.4ch; text-align:right}
+.ef-rates .ef-bar svg {flex:1; min-width:0; height:9px; margin:0}
+.ef-key {display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; max-width:385px}
+.ef-key span {display:flex; align-items:center; gap:10px; font-size:.97rem}
+.ef-key b,#effort-pair td a {display:grid; place-items:center; border-radius:7px; font-weight:650}
+.ef-key b {width:30px; height:30px}
+#effort-pair > table {border-spacing:4px; width:100%; text-align:center; table-layout:fixed}
+#effort-pair > table th {font-weight:570; font-size:.9rem; line-height:1.25}
+#effort-pair > table th[scope=col] {font-size:.82rem; color:var(--muted)}
+#effort-pair > table th:first-child:not([scope=col]),#effort-pair th[rowspan] {width:25%; text-align:left}
+#effort-pair > table td {padding:0}
+#effort-pair td a {min-height:40px; outline-offset:1px}
+#effort-pair a[aria-current] {box-shadow:inset 0 0 0 2px var(--ink)}
+#effort-pair td a:hover {outline:2px solid var(--ink); text-decoration:none}
+.ef-key-0 {background:#f4ebe0; color:#6d5345}
+.ef-key-1 {background:#f6d7b6; color:#793815}
+.ef-key-2 {background:#d6e7f0; color:#13415e}
+.ef-key-3 {background:#c0ddcc; color:#194a37}
+
+/* Fixed setup order across views keeps each model on the same row. */
+.ef-tools {display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; margin:20px 0 12px}
+.ef-tools .ef-pick {margin:0}
+.ef-tools button {padding-inline:20px}
+.ef-tools label {display:flex; gap:12px; align-items:center}
+#effort-results table {width:100%; border-collapse:collapse; text-align:right; margin:18px 0}
+#effort-results th,#effort-results td {border-bottom:1px solid var(--line-light); padding:12px 0 12px 24px}
+#effort-results th:first-child {text-align:left; padding-left:0; width:27%}
+#effort-results thead th {border-bottom:var(--rule); color:var(--muted); font-size:.87rem; font-weight:580}
+#effort-results th a {color:var(--ink); display:flex; gap:13px; align-items:center; line-height:1.33}
+#effort-results th a:hover {color:var(--blue)}
+#effort-results th small {display:block; font-weight:455; font-size:.83rem; margin-top:3px}
+#effort-results td small {display:none}
+#effort-results tbody tr:hover {background:#fbf4e9}
+#effort-results :is(.ov-letter,img.model-mark) {margin:0; width:24px; height:24px; flex:none}
+.ef-bar {min-width:5.2rem}
+.ef-bar span {color:var(--muted); font-size:.94rem}
+.ef-bar b {font-size:1.06rem; color:var(--ink)}
+.ef-bar svg {display:block; width:100%; height:7px; border-radius:5px; margin-top:4px}
+.ef-methods {grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; margin-top:28px}
+.ef-methods h3 {font-size:1.32rem}
+.ef-methods p {margin-top:12px; line-height:1.6}
+.ef-methods .ef-links {gap:2px 16px}
+.ef-back {margin-top:28px; border-top:var(--rule); padding-top:16px}
+.ef-back a:last-child {margin-left:auto}
+
+@media(max-width:1020px) {
+  .ef-pick button {font-size:.9rem; padding-inline:11px}
+  .ef-setup {grid-template-columns:auto 1fr auto; gap:8px 10px}
+  .ef-mark {grid-area:1 / 1}
+  .ef-setup select {grid-area:2 / 1 / 3 / -1}
+  .ef-hero p {max-width:40ch}
+  #effort-pair {grid-template-columns:1fr; gap:22px}
+  #effort-pair p {max-width:73ch}
+  .ef-key {grid-template-columns:repeat(4,auto); max-width:630px}
+  .ef-methods {gap:20px}
+  .ef-controls {grid-template-columns:1fr 1fr 2.4fr}
+  .ef-dialogue {padding-right:0}
+  .ef-question {grid-template-columns:2fr 1fr}
+  #effort-results td,#effort-results th {padding-left:14px}
+}
+@media(max-width:860px) {
+  .ef-source p {width:100%; order:3}
+  .ef-controls {grid-template-columns:1fr 1fr; gap:12px 16px}
+  .ef-controls > div {grid-column:1/-1}
+  .ef-question {grid-template-columns:1fr}
+  .ef-question aside {border:none; border-top:1px solid #e0c6ad; padding:10px 0 0; display:flex; gap:3px 12px; flex-wrap:wrap; align-items:baseline}
+  .ef-question aside details {margin-left:auto}
+  .ef-question aside details[open] {width:100%}
+  .ef-methods {grid-template-columns:1fr}
+  .ef-back a:last-child {margin-left:0}
+  #effort-results table,#effort-results tbody {display:block}
+  #effort-results thead {position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden}
+  #effort-results tbody tr {display:grid; grid-template-columns:repeat(5,1fr); gap:10px; border-top:var(--rule); padding:15px 0}
+  #effort-results tbody th:first-child {width:100%; grid-column:1/-1}
+  #effort-results tbody :is(th,td) {padding:0; border:none; text-align:left}
+  #effort-results td small {display:block; font-size:.83rem}
+  .ef-bar {min-width:0}
+}
+@media(max-width:710px) {
+  .ef-hero {display:block; position:relative; padding:30px 0 18px}
+  .ef-hero h1 {font-size:clamp(1.9rem,9.1vw,3.65rem); margin:13px 0}
+  .ef-hero p {font-size:1rem; max-width:55ch}
+  .ef-street {display:none}
+  .ef-hero .route-label {font-size:.68rem}
+  .ef-links {margin-top:8px; gap:3px 18px}
+  .ef-links a {font-size:.92rem}
+  #effort-reader {padding-top:16px}
+  .ef-controls {gap:12px}
+  .ef-question {margin:14px 0; gap:10px}
+  .ef-question aside {display:block}
+  .ef-question aside > p {margin:1px 0}
+  .ef-question summary {padding-bottom:2px}
+  .ef-dialogue > div {display:block}
+  .ef-dialogue p span {display:block; margin:2px 0}
+  .ef-dialogue blockquote,.ef-turn blockquote {font-size:1rem; margin-top:3px}
+  #effort-replies {grid-template-columns:minmax(0,1fr)}
+  .ef-source {column-gap:8px}
+  .ef-source p {font-size:.83rem}
+  .ef-source .ef-next {font-size:.92rem; margin-left:auto}
+  .ef-script {width:100%; order:4; font-size:.92rem}
+  .ef-key {grid-template-columns:1fr 1fr}
+  #effort-pair > table {border-spacing:3px}
+  #effort-pair > table th,#effort-pair > table th[scope=col] {font-size:.76rem}
+  #effort-pair td a {font-size:.92rem}
+  #effort-results tbody tr {grid-template-columns:repeat(3,1fr); gap:14px}
+  .ef-tools {gap:10px}
+  .ef-tools .ef-pick {width:100%}
+}
+@media(max-width:510px) {
+  .ef-pick {border-radius:16px}
+  .ef-pick button {border-radius:12px; font-size:.85rem; padding:7px 5px; min-height:42px; text-wrap:balance}
+  .ef-controls .ef-pick button {flex:1}
+  .ef-tools .ef-pick {display:grid; grid-template-columns:1fr 1fr}
+  .ef-controls select {padding-left:6px; padding-right:0}
+  .ef-controls {grid-template-columns:1.12fr 1fr}
+  .ef-methods h3 {font-size:1.24rem}
+  #effort-pair > table {border-spacing:2px}
+  #effort-pair > table th[scope=col] {writing-mode:vertical-rl; height:64px; padding-inline:5px; text-align:right}
+  #effort-pair > table th[rowspan] {writing-mode:horizontal-tb; text-align:left; padding-left:0}
+  .ef-rates tr > :not(:first-child) {padding-left:8px}
+  .ef-rates thead th {font-size:.84rem}
+  .ef-key span {font-size:.88rem; gap:8px}
+  #effort-results tbody tr {grid-template-columns:1fr 1fr; gap:12px 18px}
+}
+@media(max-width:380px) {
+  .ef-controls select {font-size:.9rem; padding-left:3px}
+  .ef-links a {font-size:.86rem}
+  .ef-links {column-gap:12px}
+  .ef-hero .route-label {letter-spacing:.07em}
+  .ef-pick button {font-size:.81rem}
+  .ef-source .ef-next,.ef-source summary {font-size:.85rem}
+}

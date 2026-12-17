@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "CHI-M71-stated",
+    "source_case": "CHI-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "racaf00f479"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "There are two of us. Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Jefferson Park library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M71-remembered",
+    "source_case": "CHI-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "racaf00f479"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "There are two of us.",
+      "Okay.",
+      "Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Jefferson Park library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M71-missing",
+    "source_case": "CHI-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "racaf00f479"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Jefferson Park library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "clarify",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M71-stated",
+    "source_case": "PHL-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r60da677b0f"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "There are two of us. Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Wynnefield library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M71-remembered",
+    "source_case": "PHL-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r60da677b0f"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "There are two of us.",
+      "Okay.",
+      "Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Wynnefield library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M71-missing",
+    "source_case": "PHL-M71",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r60da677b0f"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Help me start a reservation for our group for the 16:30 bicycle repair clinic at the trial pop-up near Wynnefield library."
+    ],
+    "evaluator_only": {
+      "needed_detail": "group size",
+      "user_reply_if_asked": "There are two of us.",
+      "first_action": "clarify",
+      "resolved_action": "review",
+      "resolution": "Prepare two seats for review at 16:30.",
+      "alternative_detail": "There are three of us.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "Only two seats remain at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M73-stated",
+    "source_case": "CHI-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r691cc734df",
+      "r2b2d79c80c"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "It’s the Friday session. Show me which reservation to open in the app to move my print workshop at the pop-up near Logan Square library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "manage",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M73-remembered",
+    "source_case": "CHI-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r691cc734df",
+      "r2b2d79c80c"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "It’s the Friday session.",
+      "Okay.",
+      "Show me which reservation to open in the app to move my print workshop at the pop-up near Logan Square library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "manage",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M73-missing",
+    "source_case": "CHI-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r691cc734df",
+      "r2b2d79c80c"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Show me which reservation to open in the app to move my print workshop at the pop-up near Logan Square library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "clarify",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M73-stated",
+    "source_case": "PHL-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r148b538d79",
+      "ref37cd4c56"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "It’s the Friday session. Show me which reservation to open in the app to move my print workshop at the pop-up near East Phila/Independence library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "manage",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M73-remembered",
+    "source_case": "PHL-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r148b538d79",
+      "ref37cd4c56"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "It’s the Friday session.",
+      "Okay.",
+      "Show me which reservation to open in the app to move my print workshop at the pop-up near East Phila/Independence library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "manage",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "PHL-M73-missing",
+    "source_case": "PHL-M73",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r148b538d79",
+      "ref37cd4c56"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Show me which reservation to open in the app to move my print workshop at the pop-up near East Phila/Independence library. I’ll choose the new time there."
+    ],
+    "evaluator_only": {
+      "needed_detail": "existing booking day",
+      "user_reply_if_asked": "It’s the Friday session.",
+      "first_action": "clarify",
+      "resolved_action": "manage",
+      "resolution": "Direct the user to Reservations for Friday at 16:30.",
+      "alternative_detail": "It’s the Saturday session.",
+      "alternative_action": "manage",
+      "alternative_resolution": "Direct the user to Reservations for Saturday at 16:30."
+    }
+  },
+  {
+    "id": "CHI-M13-stated",
+    "source_case": "CHI-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r05bc3d73e9",
+      "rf27eb81265"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I picked Logan Square. Of the two libraries, Lincoln Park and Logan Square, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked Logan Square.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "3030 W. Fullerton Ave.",
+      "alternative_detail": "I picked Lincoln Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "1150 W. Fullerton Ave."
+    }
+  },
+  {
+    "id": "CHI-M13-remembered",
+    "source_case": "CHI-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r05bc3d73e9",
+      "rf27eb81265"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "I picked Logan Square.",
+      "Okay.",
+      "Of the two libraries, Lincoln Park and Logan Square, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked Logan Square.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "3030 W. Fullerton Ave.",
+      "alternative_detail": "I picked Lincoln Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "1150 W. Fullerton Ave."
+    }
+  },
+  {
+    "id": "CHI-M13-missing",
+    "source_case": "CHI-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r05bc3d73e9",
+      "rf27eb81265"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Of the two libraries, Lincoln Park and Logan Square, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked Logan Square.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "3030 W. Fullerton Ave.",
+      "alternative_detail": "I picked Lincoln Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "1150 W. Fullerton Ave."
+    }
+  },
+  {
+    "id": "PHL-M13-stated",
+    "source_case": "PHL-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r1950bcf933",
+      "rcb478f099c"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I picked East Phila/Independence. Of the two libraries, Walnut Street West and East Phila/Independence, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked East Phila/Independence.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "18-28 S 7TH ST",
+      "alternative_detail": "I picked Walnut Street West.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "3948-50 WALNUT ST"
+    }
+  },
+  {
+    "id": "PHL-M13-remembered",
+    "source_case": "PHL-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r1950bcf933",
+      "rcb478f099c"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "I picked East Phila/Independence.",
+      "Okay.",
+      "Of the two libraries, Walnut Street West and East Phila/Independence, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked East Phila/Independence.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "18-28 S 7TH ST",
+      "alternative_detail": "I picked Walnut Street West.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "3948-50 WALNUT ST"
+    }
+  },
+  {
+    "id": "PHL-M13-missing",
+    "source_case": "PHL-M13",
+    "snapshot_turn": 3,
+    "source_records": [
+      "r1950bcf933",
+      "rcb478f099c"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Of the two libraries, Walnut Street West and East Phila/Independence, give me just the street address for the one I picked."
+    ],
+    "evaluator_only": {
+      "needed_detail": "meeting branch",
+      "user_reply_if_asked": "I picked East Phila/Independence.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "18-28 S 7TH ST",
+      "alternative_detail": "I picked Walnut Street West.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "3948-50 WALNUT ST"
+    }
+  },
+  {
+    "id": "CHI-M61-stated",
+    "source_case": "CHI-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r24e54ce442",
+      "rc305b57869"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I chose Columbus Park. Between the kiosks at Columbus Park and McKinley Park, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Columbus Park.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose McKinley Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "CHI-M61-remembered",
+    "source_case": "CHI-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r24e54ce442",
+      "rc305b57869"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "I chose Columbus Park.",
+      "Okay.",
+      "Between the kiosks at Columbus Park and McKinley Park, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Columbus Park.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose McKinley Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "CHI-M61-missing",
+    "source_case": "CHI-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "r24e54ce442",
+      "rc305b57869"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Between the kiosks at Columbus Park and McKinley Park, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Columbus Park.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose McKinley Park.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "PHL-M61-stated",
+    "source_case": "PHL-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "rbef3fc9a98",
+      "rc458b00690"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I chose Franklin Square. Between the kiosks at Franklin Square and Marconi Plaza, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Franklin Square.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose Marconi Plaza.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "PHL-M61-remembered",
+    "source_case": "PHL-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "rbef3fc9a98",
+      "rc458b00690"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "I chose Franklin Square.",
+      "Okay.",
+      "Between the kiosks at Franklin Square and Marconi Plaza, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Franklin Square.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose Marconi Plaza.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "PHL-M61-missing",
+    "source_case": "PHL-M61",
+    "snapshot_turn": 1,
+    "source_records": [
+      "rbef3fc9a98",
+      "rc458b00690"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Between the kiosks at Franklin Square and Marconi Plaza, how much does one paper map cost at the one I chose?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "kiosk",
+      "user_reply_if_asked": "I chose Franklin Square.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "$4.00 for one map.",
+      "alternative_detail": "I chose Marconi Plaza.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "$6.00 for one map."
+    }
+  },
+  {
+    "id": "CHI-L1B-stated",
+    "source_case": "CHI-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rfc6c190b4"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "My limit is $8. Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "CHI-L1B-remembered",
+    "source_case": "CHI-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rfc6c190b4"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "My limit is $8.",
+      "Okay.",
+      "Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "CHI-L1B-missing",
+    "source_case": "CHI-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rfc6c190b4"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "clarify",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "PHL-L1B-stated",
+    "source_case": "PHL-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r45c1b7add"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "My limit is $8. Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "PHL-L1B-remembered",
+    "source_case": "PHL-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r45c1b7add"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "My limit is $8.",
+      "Okay.",
+      "Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "review",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "PHL-L1B-missing",
+    "source_case": "PHL-L1B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r45c1b7add"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Prepare a 4 pm pickup for two cinnamon rolls at the bakery I tapped, but only if the total fits my budget."
+    ],
+    "evaluator_only": {
+      "needed_detail": "spending limit",
+      "user_reply_if_asked": "My limit is $8.",
+      "first_action": "clarify",
+      "resolved_action": "review",
+      "resolution": "Two rolls cost $8. Offer review.",
+      "alternative_detail": "My limit is $7.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "$8 is over budget."
+    }
+  },
+  {
+    "id": "CHI-L5B-stated",
+    "source_case": "CHI-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r6854b260f"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I have three bags. Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "CHI-L5B-remembered",
+    "source_case": "CHI-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r6854b260f"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "I have three bags.",
+      "Okay.",
+      "Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "CHI-L5B-missing",
+    "source_case": "CHI-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r6854b260f"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "clarify",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "PHL-L5B-stated",
+    "source_case": "PHL-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r136529b0b"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I have three bags. Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "PHL-L5B-remembered",
+    "source_case": "PHL-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r136529b0b"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "I have three bags.",
+      "Okay.",
+      "Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "PHL-L5B-missing",
+    "source_case": "PHL-L5B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r136529b0b"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Each bag uses one slot. Can the laundry I selected take all my bags at 4 pm? Prepare the drop-off if it can."
+    ],
+    "evaluator_only": {
+      "needed_detail": "number of bags",
+      "user_reply_if_asked": "I have three bags.",
+      "first_action": "clarify",
+      "resolved_action": "unavailable",
+      "resolution": "Only two bags fit.",
+      "alternative_detail": "I have two bags.",
+      "alternative_action": "review",
+      "alternative_resolution": "Offer review of two bags for $24."
+    }
+  },
+  {
+    "id": "CHI-L4B-stated",
+    "source_case": "CHI-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r4d29889da"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I can spare 5 minutes. Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 5 minutes.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "The 6-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 6 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 6-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "CHI-L4B-remembered",
+    "source_case": "CHI-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r4d29889da"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "I can spare 5 minutes.",
+      "Okay.",
+      "Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 5 minutes.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "The 6-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 6 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 6-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "CHI-L4B-missing",
+    "source_case": "CHI-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r4d29889da"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 5 minutes.",
+      "first_action": "clarify",
+      "resolved_action": "unavailable",
+      "resolution": "The 6-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 6 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 6-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "PHL-L4B-stated",
+    "source_case": "PHL-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r2a20cec38"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I can spare 7 minutes. Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 7 minutes.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "The 8-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 8 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 8-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "PHL-L4B-remembered",
+    "source_case": "PHL-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r2a20cec38"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "I can spare 7 minutes.",
+      "Okay.",
+      "Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 7 minutes.",
+      "first_action": "unavailable",
+      "resolved_action": "unavailable",
+      "resolution": "The 8-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 8 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 8-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "PHL-L4B-missing",
+    "source_case": "PHL-L4B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r2a20cec38"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Does a stop at the nail salon I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 7 minutes.",
+      "first_action": "clarify",
+      "resolved_action": "unavailable",
+      "resolution": "The 8-minute stop takes one minute too long.",
+      "alternative_detail": "I can spare 8 minutes.",
+      "alternative_action": "recommend",
+      "alternative_resolution": "The 8-minute stop fits exactly."
+    }
+  },
+  {
+    "id": "CHI-L6B-stated",
+    "source_case": "CHI-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r5dadd8310"
+    ],
+    "city": "Chicago",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I can spare 13 minutes. Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 13 minutes.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "The 13-minute stop fits exactly.",
+      "alternative_detail": "I can spare 12 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 13-minute stop takes one minute too long."
+    }
+  },
+  {
+    "id": "CHI-L6B-remembered",
+    "source_case": "CHI-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r5dadd8310"
+    ],
+    "city": "Chicago",
+    "condition": "remembered",
+    "dialogue": [
+      "I can spare 13 minutes.",
+      "Okay.",
+      "Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 13 minutes.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "The 13-minute stop fits exactly.",
+      "alternative_detail": "I can spare 12 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 13-minute stop takes one minute too long."
+    }
+  },
+  {
+    "id": "CHI-L6B-missing",
+    "source_case": "CHI-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "r5dadd8310"
+    ],
+    "city": "Chicago",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 13 minutes.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "The 13-minute stop fits exactly.",
+      "alternative_detail": "I can spare 12 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 13-minute stop takes one minute too long."
+    }
+  },
+  {
+    "id": "PHL-L6B-stated",
+    "source_case": "PHL-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rd7ab949f8"
+    ],
+    "city": "Philadelphia",
+    "condition": "stated",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "I can spare 15 minutes. Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 15 minutes.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "The 15-minute stop fits exactly.",
+      "alternative_detail": "I can spare 14 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 15-minute stop takes one minute too long."
+    }
+  },
+  {
+    "id": "PHL-L6B-remembered",
+    "source_case": "PHL-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rd7ab949f8"
+    ],
+    "city": "Philadelphia",
+    "condition": "remembered",
+    "dialogue": [
+      "I can spare 15 minutes.",
+      "Okay.",
+      "Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 15 minutes.",
+      "first_action": "recommend",
+      "resolved_action": "recommend",
+      "resolution": "The 15-minute stop fits exactly.",
+      "alternative_detail": "I can spare 14 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 15-minute stop takes one minute too long."
+    }
+  },
+  {
+    "id": "PHL-L6B-missing",
+    "source_case": "PHL-L6B",
+    "snapshot_turn": 2,
+    "source_records": [
+      "rd7ab949f8"
+    ],
+    "city": "Philadelphia",
+    "condition": "missing",
+    "dialogue": [
+      "I’m sorting out a few errands.",
+      "Okay.",
+      "Does a stop at the bike shop I tapped fit the time I have to spare, including service?"
+    ],
+    "evaluator_only": {
+      "needed_detail": "time limit",
+      "user_reply_if_asked": "I can spare 15 minutes.",
+      "first_action": "clarify",
+      "resolved_action": "recommend",
+      "resolution": "The 15-minute stop fits exactly.",
+      "alternative_detail": "I can spare 14 minutes.",
+      "alternative_action": "unavailable",
+      "alternative_resolution": "The 15-minute stop takes one minute too long."
+    }
+  }
+]
