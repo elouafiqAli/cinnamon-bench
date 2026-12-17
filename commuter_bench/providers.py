@@ -352,9 +352,12 @@ def validate_model(key, model):
         raise APIError("Response model mismatch")
 
 
-def _usage(key, data, limit):
+def _usage(key, data, limit, *, expected_model=None):
     model = data.get("modelVersion" if key in _GEMINI else "model")
-    validate_model(key, model)
+    if expected_model is None:
+        validate_model(key, model)
+    elif expected_model != model:
+        raise APIError("Response model mismatch")
     write = 0
     if key in _GEMINI:
         u = data["usageMetadata"]

@@ -246,6 +246,7 @@
         <tr><th scope="row">All city study requests</th><td>${dollars(s.budget.spent_usd,5)}</td><td>${dollars(s.budget.cache_adjusted_usd,5)}</td></tr></tbody></table>
         <p>The second row includes initial probes, repeats and full-history runs. Of ${s.budget.calls.toLocaleString('en-US')} requests, ${s.budget.settled.toLocaleString('en-US')} returned metered responses and ${s.budget.rejected} were rejected before inference. Timing includes tool handling and service delays. Provider load can change the result.</p>${unavailable(s)}
         <p><a href="#data/receipts">Inspect request costs →</a></p></div></section>
+        <section><h2>Does size help?</h2><div><p>We ran the same scripts with seven explicit actions, larger models and two reasoning settings for Terra. We kept the original results separate because we designed the follow-up after reading those replies.</p><p><a href="#lab">Compare runs and model settings →</a> · <a href="${doc('EXPERIMENT.md')}">Read the protocol</a></p></div></section>
         <section><h2>Share and reuse</h2><div>
         <p>Commuter Bench is an independent publication by Ali Elouafiq. All assistant replies are AI-generated. Independently verify any factual claims before acting on them. We are responsible for the presentation and conclusions. No agency or provider endorses this study.</p>
         <p>Our original questions, reference writing, diagrams and dataset arrangement use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit Commuter Bench, link the license and indicate changes. Code uses MIT. City records, fonts and model output have separate terms. This is an evaluation dataset. No license to train on third-party outputs is implied.</p>
@@ -259,7 +260,40 @@
     function missing() {
       root.innerHTML = '<div class="loading frame"><h2>Neighborhood data could not load</h2><p>Reload the page or <a href="#results">explore the city study</a>.</p></div>';
     }
+    let pending, revision = 0;
+    async function labPage(parts, trial=false) {
+      if (!local) return missing();
+      const request = revision;
+      root.innerHTML = '<p class="loading frame" role="status">Loading the agent comparison…</p>';
+      root.setAttribute('aria-busy', 'true');
+      try {
+        pending ||= Promise.all(['models','results','spend'].map(async name => {
+          const response = await fetch('data/experiment/' + name + '.json');
+          if (!response.ok) throw Error('Study unavailable');
+          return response.json();
+        }));
+        const [models, results, spend] = await pending;
+        if (request !== revision) return;
+        if (!trial) return window.renderLab(root, s, local, {models,results,spend}, parts);
+        const keys = new Set(results.map(r => r.model));
+        const comparison = window.readerData({
+          ...s, models:models.filter(m => m.profile==='original' || keys.has(m.key)),
+          results:[...s.results,...results.filter(r => r.phase==='city')]
+        }, {...local, results:[...local.results,...results.filter(r => r.phase==='guided')]});
+        window.renderConversations(root, {...comparison, isTrial:true}, parts);
+      } catch (error) {
+        pending = null;
+        if (request === revision) {
+          console.error(error);
+          root.innerHTML = '<div class="loading frame"><h2>Comparison unavailable</h2><p>Reload to retry or <a href="data/experiment.zip">download the study</a>.</p></div>';
+        }
+      } finally {
+        if (request === revision) root.removeAttribute('aria-busy');
+      }
+    }
     const routes = {
+      lab: ['Agent lab', (_, parts) => labPage(parts)],
+      trial: ['Compare conversations', (_, parts) => labPage(parts, true)],
       errands: ['Neighborhood errands', () => local ? window.renderErrands(root, s, local) : missing()],
       shops: ['Shops', (s, parts) => window.renderShops(root, s, parts)],
       performance: ['Performance', (s, parts) => window.renderPerformance(root, s, parts, local)],
@@ -270,20 +304,20 @@
       methods: ['Methods', s => { methods(s); if (local) window.extendMethods(root, local); }]
     };
     function show() {
+      revision++;
       const [page, ...parts] = location.hash.slice(1).split('/').map(v => {
         try { return decodeURIComponent(v); } catch { return ''; }
       });
       const key = Object.hasOwn(routes, page) ? page : 'errands';
       document.querySelectorAll('.mast nav a').forEach(el => {
-        if (el.hash === '#' + (key==='control'?'conversations':key)) el.setAttribute('aria-current','page');
+        if (el.hash === '#' + (key==='control'?'conversations':key==='trial'?'lab':key)) el.setAttribute('aria-current','page');
         else el.removeAttribute('aria-current');
       });
       document.title = routes[key][0] + ' · Commuter Bench';
-      document.body.dataset.page = key;
+      document.body.dataset.page = key==='trial' ? 'conversations' : key;
       root.replaceChildren();
       window.scrollTo(0, 0);
-      routes[key][1](s, parts);
-      root.removeAttribute('aria-busy');
+      if (!routes[key][1](s, parts)) root.removeAttribute('aria-busy');
     }
     document.querySelector('.skip').addEventListener('click', event => {
       event.preventDefault(); root.focus();

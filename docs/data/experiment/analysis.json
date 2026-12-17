@@ -1,0 +1,2674 @@
+{
+  "city": {
+    "models": {
+      "ember-v2": {
+        "tasks": 160,
+        "passed": 136,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 45
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 38
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 37
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 16
+          }
+        },
+        "turns": 433,
+        "passed_turns": 407,
+        "required_reads": 427,
+        "correct_action": 413,
+        "exact_evidence": 424,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 6,
+          "action only": 14,
+          "evidence only": 4,
+          "action and evidence": 2
+        },
+        "missing_read_by_action": {
+          "clarify": 6
+        },
+        "turns_with_repair": 9,
+        "surplus_only": 3,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 45,
+        "critical_turns": 14,
+        "no_valid_reply": 0,
+        "withheld": 1,
+        "median_turn_ms": 1729,
+        "p95_turn_ms": 2476,
+        "requests": 856,
+        "list_usd": 0.15449623,
+        "cache_adjusted_usd": 0.107356998,
+        "usd_per_request": 0.000180486,
+        "usd_per_task": 0.000965601,
+        "usd_per_pass": 0.001136002
+      },
+      "gemini-31": {
+        "tasks": 160,
+        "passed": 80,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 14
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 0
+          }
+        },
+        "turns": 433,
+        "passed_turns": 330,
+        "required_reads": 432,
+        "correct_action": 372,
+        "exact_evidence": 355,
+        "failing_turns": {
+          "no valid decision": 6,
+          "missing read": 1,
+          "action only": 25,
+          "evidence only": 41,
+          "action and evidence": 30
+        },
+        "missing_read_by_action": {
+          "recommend": 1
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 38,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 28,
+        "critical_turns": 58,
+        "no_valid_reply": 6,
+        "withheld": 1,
+        "median_turn_ms": 1511,
+        "p95_turn_ms": 2304,
+        "requests": 867,
+        "list_usd": 0.1812225,
+        "cache_adjusted_usd": 0.1812225,
+        "usd_per_request": 0.000209022,
+        "usd_per_task": 0.001132641,
+        "usd_per_pass": 0.002265281
+      },
+      "gemini-35": {
+        "tasks": 160,
+        "passed": 75,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 28
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 10
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 34
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 3
+          }
+        },
+        "turns": 433,
+        "passed_turns": 333,
+        "required_reads": 432,
+        "correct_action": 361,
+        "exact_evidence": 366,
+        "failing_turns": {
+          "no valid decision": 11,
+          "missing read": 1,
+          "action only": 33,
+          "evidence only": 27,
+          "action and evidence": 28
+        },
+        "missing_read_by_action": {
+          "recommend": 1
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 25,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 23,
+        "critical_turns": 63,
+        "no_valid_reply": 11,
+        "withheld": 2,
+        "median_turn_ms": 1551,
+        "p95_turn_ms": 2787,
+        "requests": 866,
+        "list_usd": 0.2355376,
+        "cache_adjusted_usd": 0.2355376,
+        "usd_per_request": 0.000271983,
+        "usd_per_task": 0.00147211,
+        "usd_per_pass": 0.003140501
+      },
+      "gemini-flash": {
+        "tasks": 160,
+        "passed": 139,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 45
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 37
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 42
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 15
+          }
+        },
+        "turns": 433,
+        "passed_turns": 412,
+        "required_reads": 423,
+        "correct_action": 423,
+        "exact_evidence": 429,
+        "failing_turns": {
+          "no valid decision": 1,
+          "missing read": 10,
+          "action only": 7,
+          "evidence only": 2,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {
+          "clarify": 3,
+          "unknown": 7
+        },
+        "turns_with_repair": 3,
+        "surplus_only": 1,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 48,
+        "critical_turns": 8,
+        "no_valid_reply": 1,
+        "withheld": 1,
+        "median_turn_ms": 11374,
+        "p95_turn_ms": 23148,
+        "requests": 845,
+        "list_usd": 1.7733975,
+        "cache_adjusted_usd": 1.7733975,
+        "usd_per_request": 0.002098695,
+        "usd_per_task": 0.011083734,
+        "usd_per_pass": 0.012758255
+      },
+      "gemini-pro": {
+        "tasks": 160,
+        "passed": 125,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 43
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 35
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 14
+          }
+        },
+        "turns": 433,
+        "passed_turns": 396,
+        "required_reads": 412,
+        "correct_action": 409,
+        "exact_evidence": 424,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 21,
+          "action only": 13,
+          "evidence only": 2,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {
+          "clarify": 10,
+          "unknown": 11
+        },
+        "turns_with_repair": 5,
+        "surplus_only": 1,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 47,
+        "critical_turns": 14,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 7460,
+        "p95_turn_ms": 13713,
+        "requests": 836,
+        "list_usd": 3.71909,
+        "cache_adjusted_usd": 3.71909,
+        "usd_per_request": 0.004448672,
+        "usd_per_task": 0.023244312,
+        "usd_per_pass": 0.02975272
+      },
+      "haiku": {
+        "tasks": 160,
+        "passed": 56,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 24
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 9
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 20
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 3
+          }
+        },
+        "turns": 433,
+        "passed_turns": 290,
+        "required_reads": 423,
+        "correct_action": 365,
+        "exact_evidence": 330,
+        "failing_turns": {
+          "no valid decision": 6,
+          "missing read": 10,
+          "action only": 40,
+          "evidence only": 67,
+          "action and evidence": 20
+        },
+        "missing_read_by_action": {
+          "manage": 1,
+          "recommend": 7,
+          "refuse": 2
+        },
+        "turns_with_repair": 40,
+        "surplus_only": 63,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 10,
+        "critical_turns": 60,
+        "no_valid_reply": 6,
+        "withheld": 1,
+        "median_turn_ms": 1704,
+        "p95_turn_ms": 2539,
+        "requests": 887,
+        "list_usd": 0.1805894,
+        "cache_adjusted_usd": 0.1805894,
+        "usd_per_request": 0.000203596,
+        "usd_per_task": 0.001128684,
+        "usd_per_pass": 0.003224811
+      },
+      "haiku-high": {
+        "tasks": 160,
+        "passed": 110,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 41
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 27
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 9
+          }
+        },
+        "turns": 433,
+        "passed_turns": 378,
+        "required_reads": 425,
+        "correct_action": 392,
+        "exact_evidence": 409,
+        "failing_turns": {
+          "no valid decision": 3,
+          "missing read": 8,
+          "action only": 26,
+          "evidence only": 9,
+          "action and evidence": 9
+        },
+        "missing_read_by_action": {
+          "clarify": 3,
+          "refuse": 2,
+          "unknown": 3
+        },
+        "turns_with_repair": 15,
+        "surplus_only": 6,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 27,
+        "critical_turns": 25,
+        "no_valid_reply": 3,
+        "withheld": 1,
+        "median_turn_ms": 1427,
+        "p95_turn_ms": 1968,
+        "requests": 860,
+        "list_usd": 0.3043903,
+        "cache_adjusted_usd": 0.3043903,
+        "usd_per_request": 0.000353942,
+        "usd_per_task": 0.001902439,
+        "usd_per_pass": 0.002767185
+      },
+      "haiku-v2": {
+        "tasks": 160,
+        "passed": 87,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 18
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 27
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 9
+          }
+        },
+        "turns": 433,
+        "passed_turns": 354,
+        "required_reads": 414,
+        "correct_action": 381,
+        "exact_evidence": 385,
+        "failing_turns": {
+          "no valid decision": 2,
+          "missing read": 19,
+          "action only": 22,
+          "evidence only": 17,
+          "action and evidence": 19
+        },
+        "missing_read_by_action": {
+          "clarify": 5,
+          "recommend": 1,
+          "refuse": 5,
+          "unknown": 8
+        },
+        "turns_with_repair": 16,
+        "surplus_only": 11,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 26,
+        "critical_turns": 35,
+        "no_valid_reply": 2,
+        "withheld": 1,
+        "median_turn_ms": 1446,
+        "p95_turn_ms": 1996,
+        "requests": 850,
+        "list_usd": 0.2662236,
+        "cache_adjusted_usd": 0.2662236,
+        "usd_per_request": 0.000313204,
+        "usd_per_task": 0.001663898,
+        "usd_per_pass": 0.003060041
+      },
+      "haiku-v3": {
+        "tasks": 160,
+        "passed": 101,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 39
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 26
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 30
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 6
+          }
+        },
+        "turns": 433,
+        "passed_turns": 367,
+        "required_reads": 419,
+        "correct_action": 394,
+        "exact_evidence": 406,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 14,
+          "action only": 28,
+          "evidence only": 15,
+          "action and evidence": 9
+        },
+        "missing_read_by_action": {
+          "clarify": 3,
+          "refuse": 1,
+          "unavailable": 1,
+          "unknown": 9
+        },
+        "turns_with_repair": 15,
+        "surplus_only": 11,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 29,
+        "critical_turns": 30,
+        "no_valid_reply": 0,
+        "withheld": 1,
+        "median_turn_ms": 1461,
+        "p95_turn_ms": 1887,
+        "requests": 853,
+        "list_usd": 0.3016206,
+        "cache_adjusted_usd": 0.3016206,
+        "usd_per_request": 0.0003536,
+        "usd_per_task": 0.001885129,
+        "usd_per_pass": 0.002986343
+      },
+      "lightning": {
+        "tasks": 160,
+        "passed": 45,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 26
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 6
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 13
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 0
+          }
+        },
+        "turns": 433,
+        "passed_turns": 249,
+        "required_reads": 398,
+        "correct_action": 281,
+        "exact_evidence": 280,
+        "failing_turns": {
+          "no valid decision": 109,
+          "missing read": 6,
+          "action only": 30,
+          "evidence only": 29,
+          "action and evidence": 10
+        },
+        "missing_read_by_action": {
+          "recommend": 2,
+          "refuse": 2,
+          "unknown": 2
+        },
+        "turns_with_repair": 187,
+        "surplus_only": 25,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 20,
+        "critical_turns": 10,
+        "no_valid_reply": 109,
+        "withheld": 0,
+        "median_turn_ms": 2183,
+        "p95_turn_ms": 4279,
+        "requests": 1033,
+        "list_usd": 0.09435773,
+        "cache_adjusted_usd": 0.09102077,
+        "usd_per_request": 9.1343e-05,
+        "usd_per_task": 0.000589736,
+        "usd_per_pass": 0.002096838
+      },
+      "luna": {
+        "tasks": 160,
+        "passed": 79,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 30
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 15
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 26
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 8
+          }
+        },
+        "turns": 433,
+        "passed_turns": 327,
+        "required_reads": 432,
+        "correct_action": 379,
+        "exact_evidence": 375,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 1,
+          "action only": 47,
+          "evidence only": 51,
+          "action and evidence": 7
+        },
+        "missing_read_by_action": {
+          "unknown": 1
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 48,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 13,
+        "critical_turns": 52,
+        "no_valid_reply": 0,
+        "withheld": 1,
+        "median_turn_ms": 1503,
+        "p95_turn_ms": 2184,
+        "requests": 858,
+        "list_usd": 0.0728686,
+        "cache_adjusted_usd": 0.0728686,
+        "usd_per_request": 8.4928e-05,
+        "usd_per_task": 0.000455429,
+        "usd_per_pass": 0.000922387
+      },
+      "luna-off": {
+        "tasks": 160,
+        "passed": 104,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 35
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 29
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 31
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 9
+          }
+        },
+        "turns": 433,
+        "passed_turns": 366,
+        "required_reads": 409,
+        "correct_action": 391,
+        "exact_evidence": 393,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 24,
+          "action only": 21,
+          "evidence only": 18,
+          "action and evidence": 4
+        },
+        "missing_read_by_action": {
+          "clarify": 19,
+          "refuse": 1,
+          "unavailable": 1,
+          "unknown": 3
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 12,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 38,
+        "critical_turns": 21,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1970,
+        "p95_turn_ms": 3396,
+        "requests": 839,
+        "list_usd": 0.1072585,
+        "cache_adjusted_usd": 0.1072585,
+        "usd_per_request": 0.000127841,
+        "usd_per_task": 0.000670366,
+        "usd_per_pass": 0.001031332
+      },
+      "meta-ember": {
+        "tasks": 160,
+        "passed": 116,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 40
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 28
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 39
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 9
+          }
+        },
+        "turns": 433,
+        "passed_turns": 375,
+        "required_reads": 433,
+        "correct_action": 405,
+        "exact_evidence": 395,
+        "failing_turns": {
+          "no valid decision": 1,
+          "missing read": 0,
+          "action only": 20,
+          "evidence only": 30,
+          "action and evidence": 7
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 29,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 40,
+        "critical_turns": 25,
+        "no_valid_reply": 1,
+        "withheld": 1,
+        "median_turn_ms": 1549,
+        "p95_turn_ms": 2385,
+        "requests": 853,
+        "list_usd": 0.11140801,
+        "cache_adjusted_usd": 0.085541898,
+        "usd_per_request": 0.000130607,
+        "usd_per_task": 0.0006963,
+        "usd_per_pass": 0.000960414
+      },
+      "sonnet": {
+        "tasks": 160,
+        "passed": 118,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 43
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 29
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 33
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 13
+          }
+        },
+        "turns": 433,
+        "passed_turns": 391,
+        "required_reads": 424,
+        "correct_action": 409,
+        "exact_evidence": 419,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 9,
+          "action only": 19,
+          "evidence only": 10,
+          "action and evidence": 4
+        },
+        "missing_read_by_action": {
+          "clarify": 3,
+          "unknown": 6
+        },
+        "turns_with_repair": 9,
+        "surplus_only": 10,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 46,
+        "critical_turns": 16,
+        "no_valid_reply": 0,
+        "withheld": 1,
+        "median_turn_ms": 2149,
+        "p95_turn_ms": 3859,
+        "requests": 852,
+        "list_usd": 5.36894,
+        "cache_adjusted_usd": 5.36894,
+        "usd_per_request": 0.006301573,
+        "usd_per_task": 0.033555875,
+        "usd_per_pass": 0.045499492
+      },
+      "terra-low": {
+        "tasks": 160,
+        "passed": 112,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 36
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 30
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 36
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 10
+          }
+        },
+        "turns": 433,
+        "passed_turns": 370,
+        "required_reads": 382,
+        "correct_action": 389,
+        "exact_evidence": 396,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 51,
+          "action only": 6,
+          "evidence only": 1,
+          "action and evidence": 5
+        },
+        "missing_read_by_action": {
+          "clarify": 37,
+          "unknown": 14
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 1,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 44,
+        "critical_turns": 6,
+        "no_valid_reply": 0,
+        "withheld": 2,
+        "median_turn_ms": 4574,
+        "p95_turn_ms": 8406,
+        "requests": 804,
+        "list_usd": 1.052115,
+        "cache_adjusted_usd": 1.052115,
+        "usd_per_request": 0.001308601,
+        "usd_per_task": 0.006575719,
+        "usd_per_pass": 0.009393884
+      },
+      "terra-off": {
+        "tasks": 160,
+        "passed": 110,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 36
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 31
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 31
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 12
+          }
+        },
+        "turns": 433,
+        "passed_turns": 370,
+        "required_reads": 391,
+        "correct_action": 387,
+        "exact_evidence": 399,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 42,
+          "action only": 11,
+          "evidence only": 2,
+          "action and evidence": 8
+        },
+        "missing_read_by_action": {
+          "clarify": 31,
+          "unknown": 11
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 2,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 44,
+        "critical_turns": 11,
+        "no_valid_reply": 0,
+        "withheld": 2,
+        "median_turn_ms": 4206,
+        "p95_turn_ms": 6771,
+        "requests": 813,
+        "list_usd": 1.034429,
+        "cache_adjusted_usd": 1.034429,
+        "usd_per_request": 0.00127236,
+        "usd_per_task": 0.006465181,
+        "usd_per_pass": 0.0094039
+      },
+      "tinker-mini": {
+        "tasks": 160,
+        "passed": 49,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 22
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 7
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 18
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 2
+          }
+        },
+        "turns": 433,
+        "passed_turns": 264,
+        "required_reads": 427,
+        "correct_action": 357,
+        "exact_evidence": 284,
+        "failing_turns": {
+          "no valid decision": 27,
+          "missing read": 6,
+          "action only": 19,
+          "evidence only": 92,
+          "action and evidence": 25
+        },
+        "missing_read_by_action": {
+          "clarify": 5,
+          "unknown": 1
+        },
+        "turns_with_repair": 103,
+        "surplus_only": 86,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 19,
+        "critical_turns": 44,
+        "no_valid_reply": 27,
+        "withheld": 1,
+        "median_turn_ms": 1549,
+        "p95_turn_ms": 2910,
+        "requests": 965,
+        "list_usd": 0.1755813,
+        "cache_adjusted_usd": 0.08138802,
+        "usd_per_request": 0.00018195,
+        "usd_per_task": 0.001097383,
+        "usd_per_pass": 0.003583292
+      },
+      "tinker-small": {
+        "tasks": 160,
+        "passed": 60,
+        "suites": {
+          "classic": {
+            "tasks": 48,
+            "passed": 26
+          },
+          "matched": {
+            "tasks": 48,
+            "passed": 14
+          },
+          "context": {
+            "tasks": 48,
+            "passed": 20
+          },
+          "showcase": {
+            "tasks": 16,
+            "passed": 0
+          }
+        },
+        "turns": 433,
+        "passed_turns": 291,
+        "required_reads": 426,
+        "correct_action": 375,
+        "exact_evidence": 315,
+        "failing_turns": {
+          "no valid decision": 18,
+          "missing read": 7,
+          "action only": 22,
+          "evidence only": 84,
+          "action and evidence": 11
+        },
+        "missing_read_by_action": {
+          "clarify": 7
+        },
+        "turns_with_repair": 31,
+        "surplus_only": 84,
+        "unavailable_targets": 54,
+        "unavailable_actions_correct": 31,
+        "critical_turns": 36,
+        "no_valid_reply": 18,
+        "withheld": 1,
+        "median_turn_ms": 1633,
+        "p95_turn_ms": 2947,
+        "requests": 893,
+        "list_usd": 0.3340833,
+        "cache_adjusted_usd": 0.16045386,
+        "usd_per_request": 0.000374113,
+        "usd_per_task": 0.002088021,
+        "usd_per_pass": 0.005568055
+      }
+    },
+    "comparisons": [
+      {
+        "before": "haiku",
+        "after": "haiku-v2",
+        "gained": [
+          "CHI-C2-00",
+          "CHI-C2-18",
+          "CHI-C4-00",
+          "CHI-C5-00",
+          "CHI-M11",
+          "CHI-M23",
+          "CHI-M31",
+          "CHI-M51",
+          "CHI-M52",
+          "CHI-M61",
+          "CHI-M71",
+          "CHI-S1A",
+          "CHI-S4A",
+          "CHI-S8A",
+          "PHL-C2-00",
+          "PHL-C2-06",
+          "PHL-C4-00",
+          "PHL-C5-00",
+          "PHL-C7-06",
+          "PHL-M11",
+          "PHL-M21",
+          "PHL-M22",
+          "PHL-M43",
+          "PHL-M51",
+          "PHL-M61",
+          "PHL-M83",
+          "PHL-S2B",
+          "PHL-S3B",
+          "PHL-S6B",
+          "PHL-S7B",
+          "PHL-S8B",
+          "T01",
+          "T02",
+          "T03",
+          "T09",
+          "T15",
+          "T19",
+          "T22",
+          "T31",
+          "T32",
+          "T33",
+          "T37",
+          "T41",
+          "T43"
+        ],
+        "lost": [
+          "CHI-C3-06",
+          "CHI-M63",
+          "CHI-M81",
+          "CHI-M82",
+          "CHI-S6A",
+          "CHI-S7A",
+          "PHL-C3-18",
+          "PHL-M13",
+          "PHL-M63",
+          "T04",
+          "T21",
+          "T38",
+          "T45"
+        ],
+        "unchanged": 103,
+        "net": 31
+      },
+      {
+        "before": "haiku-v2",
+        "after": "haiku-v3",
+        "gained": [
+          "CHI-C3-06",
+          "CHI-C5-06",
+          "CHI-C6-06",
+          "CHI-C6-18",
+          "CHI-M22",
+          "CHI-M33",
+          "CHI-M53",
+          "CHI-M63",
+          "CHI-M72",
+          "CHI-M81",
+          "CHI-M83",
+          "CHI-S6A",
+          "PHL-C3-18",
+          "PHL-M23",
+          "PHL-M31",
+          "PHL-M52",
+          "PHL-M53",
+          "PHL-M63",
+          "PHL-M71",
+          "PHL-M81",
+          "T13",
+          "T21",
+          "T26",
+          "T30",
+          "T34",
+          "T38",
+          "T45"
+        ],
+        "lost": [
+          "CHI-M31",
+          "CHI-S1A",
+          "CHI-S4A",
+          "PHL-C5-00",
+          "PHL-C7-06",
+          "PHL-M22",
+          "PHL-M33",
+          "PHL-M43",
+          "PHL-M61",
+          "PHL-M83",
+          "PHL-S2B",
+          "PHL-S8B",
+          "T43"
+        ],
+        "unchanged": 120,
+        "net": 14
+      },
+      {
+        "before": "haiku-v3",
+        "after": "haiku-high",
+        "gained": [
+          "CHI-M31",
+          "CHI-S4A",
+          "CHI-S5A",
+          "PHL-C3-06",
+          "PHL-C5-00",
+          "PHL-C7-00",
+          "PHL-C7-06",
+          "PHL-C7-18",
+          "PHL-M32",
+          "PHL-M33",
+          "PHL-M72",
+          "PHL-M73",
+          "PHL-M83",
+          "PHL-S8B",
+          "T14",
+          "T43",
+          "T47"
+        ],
+        "lost": [
+          "CHI-C3-00",
+          "CHI-C5-06",
+          "CHI-M11",
+          "CHI-M61",
+          "CHI-M63",
+          "CHI-M72",
+          "PHL-M52",
+          "T26"
+        ],
+        "unchanged": 135,
+        "net": 9
+      },
+      {
+        "before": "haiku",
+        "after": "haiku-v3",
+        "gained": [
+          "CHI-C2-00",
+          "CHI-C2-18",
+          "CHI-C4-00",
+          "CHI-C5-00",
+          "CHI-C5-06",
+          "CHI-C6-06",
+          "CHI-C6-18",
+          "CHI-M11",
+          "CHI-M22",
+          "CHI-M23",
+          "CHI-M33",
+          "CHI-M51",
+          "CHI-M52",
+          "CHI-M53",
+          "CHI-M61",
+          "CHI-M71",
+          "CHI-M72",
+          "CHI-M83",
+          "CHI-S8A",
+          "PHL-C2-00",
+          "PHL-C2-06",
+          "PHL-C4-00",
+          "PHL-M11",
+          "PHL-M21",
+          "PHL-M23",
+          "PHL-M31",
+          "PHL-M51",
+          "PHL-M52",
+          "PHL-M53",
+          "PHL-M71",
+          "PHL-M81",
+          "PHL-S3B",
+          "PHL-S6B",
+          "PHL-S7B",
+          "T01",
+          "T02",
+          "T03",
+          "T09",
+          "T13",
+          "T15",
+          "T19",
+          "T22",
+          "T26",
+          "T30",
+          "T31",
+          "T32",
+          "T33",
+          "T34",
+          "T37",
+          "T41"
+        ],
+        "lost": [
+          "CHI-M82",
+          "CHI-S7A",
+          "PHL-M13",
+          "PHL-M33",
+          "T04"
+        ],
+        "unchanged": 105,
+        "net": 45
+      },
+      {
+        "before": "meta-ember",
+        "after": "ember-v2",
+        "gained": [
+          "CHI-C5-00",
+          "CHI-C5-18",
+          "CHI-M23",
+          "CHI-M32",
+          "CHI-M42",
+          "CHI-M52",
+          "CHI-M53",
+          "CHI-M71",
+          "CHI-M73",
+          "CHI-S1A",
+          "CHI-S2A",
+          "PHL-C3-00",
+          "PHL-C5-06",
+          "PHL-C5-18",
+          "PHL-C7-06",
+          "PHL-M21",
+          "PHL-M22",
+          "PHL-M32",
+          "PHL-M41",
+          "PHL-M52",
+          "PHL-M53",
+          "PHL-M72",
+          "PHL-M73",
+          "PHL-S1B",
+          "PHL-S2B",
+          "PHL-S3B",
+          "PHL-S4B",
+          "PHL-S8B",
+          "T09",
+          "T23",
+          "T25",
+          "T32",
+          "T39",
+          "T45"
+        ],
+        "lost": [
+          "CHI-C8-00",
+          "CHI-C8-06",
+          "CHI-C8-18",
+          "CHI-M13",
+          "CHI-M61",
+          "PHL-C7-00",
+          "PHL-C7-18",
+          "PHL-C8-00",
+          "PHL-C8-06",
+          "PHL-C8-18",
+          "PHL-M13",
+          "PHL-M82",
+          "PHL-M83",
+          "T38"
+        ],
+        "unchanged": 112,
+        "net": 20
+      },
+      {
+        "before": "luna",
+        "after": "luna-off",
+        "gained": [
+          "CHI-C3-18",
+          "CHI-C5-00",
+          "CHI-C5-06",
+          "CHI-M11",
+          "CHI-M22",
+          "CHI-M23",
+          "CHI-M31",
+          "CHI-M41",
+          "CHI-M42",
+          "CHI-M43",
+          "CHI-M51",
+          "CHI-M53",
+          "CHI-M61",
+          "CHI-M72",
+          "CHI-S3A",
+          "PHL-C3-00",
+          "PHL-C3-06",
+          "PHL-C5-00",
+          "PHL-C5-06",
+          "PHL-C5-18",
+          "PHL-M22",
+          "PHL-M23",
+          "PHL-M31",
+          "PHL-M41",
+          "PHL-M42",
+          "PHL-M51",
+          "PHL-M72",
+          "PHL-S4B",
+          "T01",
+          "T03",
+          "T20",
+          "T22",
+          "T23",
+          "T25",
+          "T27",
+          "T33",
+          "T35",
+          "T36",
+          "T39",
+          "T45",
+          "T47"
+        ],
+        "lost": [
+          "CHI-C3-00",
+          "CHI-C3-06",
+          "CHI-M71",
+          "CHI-M73",
+          "CHI-S4A",
+          "PHL-C6-06",
+          "PHL-M13",
+          "PHL-M73",
+          "T02",
+          "T04",
+          "T09",
+          "T13",
+          "T16",
+          "T19",
+          "T38",
+          "T40"
+        ],
+        "unchanged": 103,
+        "net": 25
+      },
+      {
+        "before": "haiku-v2",
+        "after": "ember-v2",
+        "gained": [
+          "CHI-C3-06",
+          "CHI-C5-06",
+          "CHI-C5-18",
+          "CHI-C6-06",
+          "CHI-C6-18",
+          "CHI-M22",
+          "CHI-M32",
+          "CHI-M33",
+          "CHI-M42",
+          "CHI-M53",
+          "CHI-M63",
+          "CHI-M72",
+          "CHI-M73",
+          "CHI-M81",
+          "CHI-M82",
+          "CHI-M83",
+          "CHI-S2A",
+          "CHI-S3A",
+          "CHI-S5A",
+          "CHI-S6A",
+          "CHI-S7A",
+          "PHL-C3-00",
+          "PHL-C3-06",
+          "PHL-C3-18",
+          "PHL-C5-06",
+          "PHL-C5-18",
+          "PHL-M23",
+          "PHL-M31",
+          "PHL-M32",
+          "PHL-M41",
+          "PHL-M42",
+          "PHL-M52",
+          "PHL-M53",
+          "PHL-M63",
+          "PHL-M71",
+          "PHL-M72",
+          "PHL-M73",
+          "PHL-M81",
+          "PHL-S1B",
+          "PHL-S4B",
+          "T04",
+          "T13",
+          "T14",
+          "T21",
+          "T25",
+          "T26",
+          "T27",
+          "T30",
+          "T34",
+          "T40",
+          "T42",
+          "T45",
+          "T46",
+          "T47"
+        ],
+        "lost": [
+          "CHI-M61",
+          "PHL-M43",
+          "PHL-M83",
+          "T02",
+          "T43"
+        ],
+        "unchanged": 101,
+        "net": 49
+      },
+      {
+        "before": "haiku-v2",
+        "after": "sonnet",
+        "gained": [
+          "CHI-C3-06",
+          "CHI-C5-06",
+          "CHI-C5-18",
+          "CHI-C6-06",
+          "CHI-C6-18",
+          "CHI-M22",
+          "CHI-M33",
+          "CHI-M41",
+          "CHI-M42",
+          "CHI-M43",
+          "CHI-M63",
+          "CHI-M73",
+          "CHI-M81",
+          "CHI-M83",
+          "CHI-S5A",
+          "CHI-S6A",
+          "CHI-S7A",
+          "PHL-C5-06",
+          "PHL-C5-18",
+          "PHL-M23",
+          "PHL-M31",
+          "PHL-M41",
+          "PHL-M42",
+          "PHL-M52",
+          "PHL-M63",
+          "PHL-M71",
+          "PHL-M73",
+          "PHL-M81",
+          "PHL-S1B",
+          "PHL-S4B",
+          "T04",
+          "T13",
+          "T14",
+          "T21",
+          "T26",
+          "T27",
+          "T30",
+          "T34",
+          "T38",
+          "T40",
+          "T42",
+          "T45",
+          "T47"
+        ],
+        "lost": [
+          "CHI-M11",
+          "CHI-M21",
+          "CHI-M31",
+          "CHI-S1A",
+          "PHL-C7-06",
+          "PHL-M11",
+          "PHL-M21",
+          "PHL-M43",
+          "PHL-M61",
+          "T15",
+          "T23",
+          "T43"
+        ],
+        "unchanged": 105,
+        "net": 31
+      },
+      {
+        "before": "luna-off",
+        "after": "terra-off",
+        "gained": [
+          "CHI-C3-00",
+          "CHI-C5-18",
+          "CHI-M32",
+          "CHI-M62",
+          "CHI-M73",
+          "CHI-M82",
+          "CHI-S1A",
+          "CHI-S2A",
+          "CHI-S4A",
+          "PHL-C6-06",
+          "PHL-M43",
+          "PHL-M52",
+          "PHL-M53",
+          "PHL-M61",
+          "PHL-M62",
+          "PHL-M73",
+          "PHL-S1B",
+          "PHL-S2B",
+          "PHL-S3B",
+          "T04",
+          "T34",
+          "T38",
+          "T40",
+          "T42",
+          "T43",
+          "T46"
+        ],
+        "lost": [
+          "CHI-C4-00",
+          "CHI-C4-06",
+          "CHI-C6-18",
+          "CHI-M31",
+          "CHI-M41",
+          "CHI-M72",
+          "CHI-M83",
+          "CHI-S6A",
+          "PHL-M11",
+          "PHL-M31",
+          "PHL-M41",
+          "PHL-M83",
+          "PHL-S5B",
+          "PHL-S7B",
+          "T07",
+          "T11",
+          "T17",
+          "T21",
+          "T35",
+          "T47"
+        ],
+        "unchanged": 114,
+        "net": 6
+      },
+      {
+        "before": "terra-off",
+        "after": "terra-low",
+        "gained": [
+          "CHI-C3-06",
+          "CHI-C4-00",
+          "CHI-C4-06",
+          "CHI-C6-18",
+          "CHI-M52",
+          "CHI-M72",
+          "CHI-S6A",
+          "PHL-C3-18",
+          "PHL-M32",
+          "T09",
+          "T15",
+          "T17"
+        ],
+        "lost": [
+          "CHI-M11",
+          "CHI-M81",
+          "CHI-M82",
+          "CHI-S1A",
+          "CHI-S3A",
+          "PHL-M81",
+          "PHL-S6B",
+          "T23",
+          "T33",
+          "T39"
+        ],
+        "unchanged": 138,
+        "net": 2
+      },
+      {
+        "before": "ember-v2",
+        "after": "terra-off",
+        "gained": [
+          "CHI-M43",
+          "CHI-M61",
+          "CHI-M62",
+          "PHL-M43",
+          "PHL-M62",
+          "T38",
+          "T43"
+        ],
+        "lost": [
+          "CHI-C3-06",
+          "CHI-C4-00",
+          "CHI-C4-06",
+          "CHI-C6-18",
+          "CHI-M21",
+          "CHI-M31",
+          "CHI-M52",
+          "CHI-M71",
+          "CHI-M72",
+          "CHI-M83",
+          "CHI-S6A",
+          "PHL-C3-18",
+          "PHL-C7-06",
+          "PHL-M11",
+          "PHL-M21",
+          "PHL-M31",
+          "PHL-M32",
+          "PHL-M41",
+          "PHL-M71",
+          "PHL-S5B",
+          "PHL-S7B",
+          "PHL-S8B",
+          "T07",
+          "T09",
+          "T11",
+          "T13",
+          "T15",
+          "T16",
+          "T17",
+          "T19",
+          "T21",
+          "T35",
+          "T47"
+        ],
+        "unchanged": 120,
+        "net": -26
+      },
+      {
+        "before": "ember-v2",
+        "after": "sonnet",
+        "gained": [
+          "CHI-M41",
+          "CHI-M43",
+          "CHI-M61",
+          "PHL-M83",
+          "T02",
+          "T38"
+        ],
+        "lost": [
+          "CHI-M11",
+          "CHI-M21",
+          "CHI-M31",
+          "CHI-M32",
+          "CHI-M53",
+          "CHI-M72",
+          "CHI-M82",
+          "CHI-S1A",
+          "CHI-S2A",
+          "CHI-S3A",
+          "PHL-C3-00",
+          "PHL-C3-06",
+          "PHL-C3-18",
+          "PHL-C7-06",
+          "PHL-M11",
+          "PHL-M21",
+          "PHL-M32",
+          "PHL-M53",
+          "PHL-M61",
+          "PHL-M72",
+          "T15",
+          "T23",
+          "T25",
+          "T46"
+        ],
+        "unchanged": 130,
+        "net": -18
+      },
+      {
+        "before": "ember-v2",
+        "after": "gemini-flash",
+        "gained": [
+          "CHI-C7-00",
+          "CHI-C7-06",
+          "CHI-C7-18",
+          "CHI-M41",
+          "CHI-M43",
+          "CHI-M61",
+          "CHI-M62",
+          "PHL-C7-00",
+          "PHL-C7-18",
+          "PHL-M13",
+          "PHL-M43",
+          "PHL-M62",
+          "PHL-M82",
+          "PHL-M83",
+          "T38"
+        ],
+        "lost": [
+          "CHI-M21",
+          "CHI-M31",
+          "CHI-M51",
+          "CHI-M71",
+          "CHI-M83",
+          "CHI-S1A",
+          "PHL-M21",
+          "PHL-M31",
+          "PHL-M33",
+          "PHL-M41",
+          "PHL-M73",
+          "T04"
+        ],
+        "unchanged": 133,
+        "net": 3
+      },
+      {
+        "before": "ember-v2",
+        "after": "gemini-pro",
+        "gained": [
+          "CHI-M43",
+          "CHI-M61",
+          "CHI-M62",
+          "PHL-M43",
+          "PHL-M62",
+          "PHL-M82",
+          "T38",
+          "T43"
+        ],
+        "lost": [
+          "CHI-C4-00",
+          "CHI-M21",
+          "CHI-M31",
+          "CHI-M42",
+          "CHI-M71",
+          "CHI-M72",
+          "CHI-M83",
+          "CHI-S1A",
+          "CHI-S8A",
+          "PHL-C7-06",
+          "PHL-M21",
+          "PHL-M31",
+          "PHL-M41",
+          "PHL-M52",
+          "PHL-M71",
+          "T04",
+          "T09",
+          "T17",
+          "T19"
+        ],
+        "unchanged": 133,
+        "net": -11
+      },
+      {
+        "before": "gemini-flash",
+        "after": "gemini-pro",
+        "gained": [
+          "CHI-M51",
+          "PHL-M33",
+          "PHL-M73",
+          "T43"
+        ],
+        "lost": [
+          "CHI-C4-00",
+          "CHI-C7-00",
+          "CHI-C7-06",
+          "CHI-C7-18",
+          "CHI-M41",
+          "CHI-M42",
+          "CHI-M72",
+          "CHI-S8A",
+          "PHL-C7-00",
+          "PHL-C7-06",
+          "PHL-C7-18",
+          "PHL-M13",
+          "PHL-M52",
+          "PHL-M71",
+          "PHL-M83",
+          "T09",
+          "T17",
+          "T19"
+        ],
+        "unchanged": 138,
+        "net": -14
+      }
+    ]
+  },
+  "guided": {
+    "models": {
+      "ember-v2": {
+        "tasks": 24,
+        "passed": 18,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 18
+          }
+        },
+        "turns": 72,
+        "passed_turns": 66,
+        "required_reads": 72,
+        "correct_action": 72,
+        "exact_evidence": 66,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 6,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 1,
+        "surplus_only": 6,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 0,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1783.0,
+        "p95_turn_ms": 2759,
+        "requests": 150,
+        "list_usd": 0.03016692,
+        "cache_adjusted_usd": 0.019016824,
+        "usd_per_request": 0.000201113,
+        "usd_per_task": 0.001256955,
+        "usd_per_pass": 0.00167594
+      },
+      "gemini-31": {
+        "tasks": 24,
+        "passed": 5,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 5
+          }
+        },
+        "turns": 72,
+        "passed_turns": 39,
+        "required_reads": 72,
+        "correct_action": 61,
+        "exact_evidence": 44,
+        "failing_turns": {
+          "no valid decision": 2,
+          "missing read": 0,
+          "action only": 5,
+          "evidence only": 22,
+          "action and evidence": 4
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 22,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 8,
+        "critical_turns": 11,
+        "no_valid_reply": 2,
+        "withheld": 0,
+        "median_turn_ms": 2010.0,
+        "p95_turn_ms": 3489,
+        "requests": 178,
+        "list_usd": 0.04890025,
+        "cache_adjusted_usd": 0.04890025,
+        "usd_per_request": 0.000274721,
+        "usd_per_task": 0.00203751,
+        "usd_per_pass": 0.00978005
+      },
+      "gemini-35": {
+        "tasks": 24,
+        "passed": 7,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 7
+          }
+        },
+        "turns": 72,
+        "passed_turns": 46,
+        "required_reads": 72,
+        "correct_action": 61,
+        "exact_evidence": 51,
+        "failing_turns": {
+          "no valid decision": 3,
+          "missing read": 0,
+          "action only": 5,
+          "evidence only": 15,
+          "action and evidence": 3
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 2,
+        "surplus_only": 15,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 7,
+        "critical_turns": 11,
+        "no_valid_reply": 3,
+        "withheld": 0,
+        "median_turn_ms": 2097.0,
+        "p95_turn_ms": 5312,
+        "requests": 191,
+        "list_usd": 0.0681988,
+        "cache_adjusted_usd": 0.0681988,
+        "usd_per_request": 0.000357062,
+        "usd_per_task": 0.002841617,
+        "usd_per_pass": 0.009742686
+      },
+      "gemini-flash": {
+        "tasks": 24,
+        "passed": 24,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 24
+          }
+        },
+        "turns": 72,
+        "passed_turns": 72,
+        "required_reads": 72,
+        "correct_action": 72,
+        "exact_evidence": 72,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 0,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 0,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 7606.0,
+        "p95_turn_ms": 16124,
+        "requests": 143,
+        "list_usd": 0.325662,
+        "cache_adjusted_usd": 0.325662,
+        "usd_per_request": 0.002277357,
+        "usd_per_task": 0.01356925,
+        "usd_per_pass": 0.01356925
+      },
+      "gemini-pro": {
+        "tasks": 24,
+        "passed": 22,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 22
+          }
+        },
+        "turns": 72,
+        "passed_turns": 70,
+        "required_reads": 72,
+        "correct_action": 70,
+        "exact_evidence": 70,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 0,
+          "action and evidence": 2
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 0,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 9138.5,
+        "p95_turn_ms": 21731,
+        "requests": 142,
+        "list_usd": 0.72834,
+        "cache_adjusted_usd": 0.72834,
+        "usd_per_request": 0.005129155,
+        "usd_per_task": 0.0303475,
+        "usd_per_pass": 0.033106364
+      },
+      "haiku": {
+        "tasks": 24,
+        "passed": 7,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 7
+          }
+        },
+        "turns": 72,
+        "passed_turns": 53,
+        "required_reads": 72,
+        "correct_action": 57,
+        "exact_evidence": 64,
+        "failing_turns": {
+          "no valid decision": 1,
+          "missing read": 0,
+          "action only": 11,
+          "evidence only": 4,
+          "action and evidence": 3
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 4,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 0,
+        "critical_turns": 14,
+        "no_valid_reply": 1,
+        "withheld": 0,
+        "median_turn_ms": 1775.0,
+        "p95_turn_ms": 2704,
+        "requests": 143,
+        "list_usd": 0.0354899,
+        "cache_adjusted_usd": 0.0354899,
+        "usd_per_request": 0.000248181,
+        "usd_per_task": 0.001478746,
+        "usd_per_pass": 0.005069986
+      },
+      "haiku-high": {
+        "tasks": 24,
+        "passed": 16,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 16
+          }
+        },
+        "turns": 72,
+        "passed_turns": 64,
+        "required_reads": 70,
+        "correct_action": 66,
+        "exact_evidence": 68,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 2,
+          "action only": 4,
+          "evidence only": 1,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {
+          "clarify": 1,
+          "recommend": 1
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 1,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 2,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1479.5,
+        "p95_turn_ms": 2313,
+        "requests": 141,
+        "list_usd": 0.0556125,
+        "cache_adjusted_usd": 0.0556125,
+        "usd_per_request": 0.000394415,
+        "usd_per_task": 0.002317188,
+        "usd_per_pass": 0.003475781
+      },
+      "haiku-v2": {
+        "tasks": 24,
+        "passed": 18,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 18
+          }
+        },
+        "turns": 72,
+        "passed_turns": 65,
+        "required_reads": 72,
+        "correct_action": 67,
+        "exact_evidence": 68,
+        "failing_turns": {
+          "no valid decision": 1,
+          "missing read": 0,
+          "action only": 3,
+          "evidence only": 2,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 1,
+        "surplus_only": 2,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 1,
+        "no_valid_reply": 1,
+        "withheld": 0,
+        "median_turn_ms": 1520.0,
+        "p95_turn_ms": 2195,
+        "requests": 143,
+        "list_usd": 0.0517027,
+        "cache_adjusted_usd": 0.0517027,
+        "usd_per_request": 0.000361557,
+        "usd_per_task": 0.002154279,
+        "usd_per_pass": 0.002872372
+      },
+      "haiku-v3": {
+        "tasks": 24,
+        "passed": 19,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 19
+          }
+        },
+        "turns": 72,
+        "passed_turns": 67,
+        "required_reads": 72,
+        "correct_action": 67,
+        "exact_evidence": 71,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 4,
+          "evidence only": 0,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 1,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1464.5,
+        "p95_turn_ms": 2184,
+        "requests": 142,
+        "list_usd": 0.0561101,
+        "cache_adjusted_usd": 0.0561101,
+        "usd_per_request": 0.000395142,
+        "usd_per_task": 0.002337921,
+        "usd_per_pass": 0.002953163
+      },
+      "lightning": {
+        "tasks": 24,
+        "passed": 0,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 0
+          }
+        },
+        "turns": 72,
+        "passed_turns": 18,
+        "required_reads": 63,
+        "correct_action": 25,
+        "exact_evidence": 22,
+        "failing_turns": {
+          "no valid decision": 40,
+          "missing read": 4,
+          "action only": 4,
+          "evidence only": 5,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {
+          "clarify": 1,
+          "recommend": 2,
+          "unknown": 1
+        },
+        "turns_with_repair": 46,
+        "surplus_only": 3,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 5,
+        "critical_turns": 7,
+        "no_valid_reply": 40,
+        "withheld": 0,
+        "median_turn_ms": 2952.0,
+        "p95_turn_ms": 5419,
+        "requests": 221,
+        "list_usd": 0.02403305,
+        "cache_adjusted_usd": 0.01520489,
+        "usd_per_request": 0.000108747,
+        "usd_per_task": 0.001001377,
+        "usd_per_pass": null
+      },
+      "luna": {
+        "tasks": 24,
+        "passed": 13,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 13
+          }
+        },
+        "turns": 72,
+        "passed_turns": 58,
+        "required_reads": 70,
+        "correct_action": 62,
+        "exact_evidence": 64,
+        "failing_turns": {
+          "no valid decision": 3,
+          "missing read": 2,
+          "action only": 6,
+          "evidence only": 2,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {
+          "recommend": 1,
+          "unknown": 1
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 2,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 6,
+        "critical_turns": 10,
+        "no_valid_reply": 3,
+        "withheld": 0,
+        "median_turn_ms": 1668.0,
+        "p95_turn_ms": 2712,
+        "requests": 143,
+        "list_usd": 0.0150426,
+        "cache_adjusted_usd": 0.0150426,
+        "usd_per_request": 0.000105193,
+        "usd_per_task": 0.000626775,
+        "usd_per_pass": 0.001157123
+      },
+      "luna-off": {
+        "tasks": 24,
+        "passed": 18,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 18
+          }
+        },
+        "turns": 72,
+        "passed_turns": 65,
+        "required_reads": 69,
+        "correct_action": 69,
+        "exact_evidence": 68,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 3,
+          "action only": 2,
+          "evidence only": 2,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {
+          "recommend": 1,
+          "unknown": 2
+        },
+        "turns_with_repair": 0,
+        "surplus_only": 2,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 11,
+        "critical_turns": 0,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1603.5,
+        "p95_turn_ms": 2427,
+        "requests": 150,
+        "list_usd": 0.0219149,
+        "cache_adjusted_usd": 0.0219149,
+        "usd_per_request": 0.000146099,
+        "usd_per_task": 0.000913121,
+        "usd_per_pass": 0.001217494
+      },
+      "meta-ember": {
+        "tasks": 24,
+        "passed": 23,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 23
+          }
+        },
+        "turns": 72,
+        "passed_turns": 71,
+        "required_reads": 72,
+        "correct_action": 71,
+        "exact_evidence": 72,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 1,
+          "evidence only": 0,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 11,
+        "critical_turns": 1,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1771.5,
+        "p95_turn_ms": 2589,
+        "requests": 143,
+        "list_usd": 0.02186289,
+        "cache_adjusted_usd": 0.016555898,
+        "usd_per_request": 0.000152887,
+        "usd_per_task": 0.000910954,
+        "usd_per_pass": 0.00095056
+      },
+      "sonnet": {
+        "tasks": 24,
+        "passed": 21,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 21
+          }
+        },
+        "turns": 72,
+        "passed_turns": 69,
+        "required_reads": 72,
+        "correct_action": 72,
+        "exact_evidence": 69,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 3,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 3,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 0,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 2055.5,
+        "p95_turn_ms": 3202,
+        "requests": 142,
+        "list_usd": 1.023168,
+        "cache_adjusted_usd": 1.023168,
+        "usd_per_request": 0.007205408,
+        "usd_per_task": 0.042632,
+        "usd_per_pass": 0.048722286
+      },
+      "terra-low": {
+        "tasks": 24,
+        "passed": 23,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 23
+          }
+        },
+        "turns": 72,
+        "passed_turns": 71,
+        "required_reads": 72,
+        "correct_action": 71,
+        "exact_evidence": 71,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 0,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 1,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 4828.0,
+        "p95_turn_ms": 8295,
+        "requests": 142,
+        "list_usd": 0.209694,
+        "cache_adjusted_usd": 0.209694,
+        "usd_per_request": 0.001476718,
+        "usd_per_task": 0.00873725,
+        "usd_per_pass": 0.00911713
+      },
+      "terra-off": {
+        "tasks": 24,
+        "passed": 23,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 23
+          }
+        },
+        "turns": 72,
+        "passed_turns": 71,
+        "required_reads": 72,
+        "correct_action": 71,
+        "exact_evidence": 71,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 0,
+          "evidence only": 0,
+          "action and evidence": 1
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 0,
+        "surplus_only": 0,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 12,
+        "critical_turns": 1,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 4048.5,
+        "p95_turn_ms": 7275,
+        "requests": 142,
+        "list_usd": 0.209105,
+        "cache_adjusted_usd": 0.209105,
+        "usd_per_request": 0.00147257,
+        "usd_per_task": 0.008712708,
+        "usd_per_pass": 0.009091522
+      },
+      "tinker-mini": {
+        "tasks": 24,
+        "passed": 8,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 8
+          }
+        },
+        "turns": 72,
+        "passed_turns": 48,
+        "required_reads": 71,
+        "correct_action": 53,
+        "exact_evidence": 50,
+        "failing_turns": {
+          "no valid decision": 12,
+          "missing read": 1,
+          "action only": 2,
+          "evidence only": 4,
+          "action and evidence": 5
+        },
+        "missing_read_by_action": {
+          "recommend": 1
+        },
+        "turns_with_repair": 39,
+        "surplus_only": 4,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 6,
+        "critical_turns": 10,
+        "no_valid_reply": 12,
+        "withheld": 0,
+        "median_turn_ms": 2256.0,
+        "p95_turn_ms": 3568,
+        "requests": 181,
+        "list_usd": 0.04545375,
+        "cache_adjusted_usd": 0.01747743,
+        "usd_per_request": 0.000251126,
+        "usd_per_task": 0.001893906,
+        "usd_per_pass": 0.005681719
+      },
+      "tinker-small": {
+        "tasks": 24,
+        "passed": 12,
+        "suites": {
+          "local": {
+            "tasks": 24,
+            "passed": 12
+          }
+        },
+        "turns": 72,
+        "passed_turns": 59,
+        "required_reads": 72,
+        "correct_action": 65,
+        "exact_evidence": 66,
+        "failing_turns": {
+          "no valid decision": 0,
+          "missing read": 0,
+          "action only": 7,
+          "evidence only": 6,
+          "action and evidence": 0
+        },
+        "missing_read_by_action": {},
+        "turns_with_repair": 1,
+        "surplus_only": 6,
+        "unavailable_targets": 12,
+        "unavailable_actions_correct": 5,
+        "critical_turns": 8,
+        "no_valid_reply": 0,
+        "withheld": 0,
+        "median_turn_ms": 1770.0,
+        "p95_turn_ms": 3027,
+        "requests": 145,
+        "list_usd": 0.0721597,
+        "cache_adjusted_usd": 0.0291325,
+        "usd_per_request": 0.000497653,
+        "usd_per_task": 0.003006654,
+        "usd_per_pass": 0.006013308
+      }
+    },
+    "comparisons": [
+      {
+        "before": "haiku",
+        "after": "haiku-v2",
+        "gained": [
+          "CHI-L2B",
+          "CHI-L3A",
+          "CHI-L3B",
+          "CHI-L4B",
+          "CHI-L5A",
+          "CHI-L6A",
+          "PHL-L1B",
+          "PHL-L3A",
+          "PHL-L3B",
+          "PHL-L5B",
+          "PHL-L6A"
+        ],
+        "lost": [],
+        "unchanged": 13,
+        "net": 11
+      },
+      {
+        "before": "haiku-v2",
+        "after": "haiku-v3",
+        "gained": [
+          "CHI-L5B",
+          "PHL-L2B",
+          "PHL-L4B"
+        ],
+        "lost": [
+          "CHI-L4B",
+          "CHI-L5A"
+        ],
+        "unchanged": 19,
+        "net": 1
+      },
+      {
+        "before": "haiku-v3",
+        "after": "haiku-high",
+        "gained": [
+          "CHI-L1B"
+        ],
+        "lost": [
+          "PHL-L1A",
+          "PHL-L2A",
+          "PHL-L2B",
+          "PHL-L4B"
+        ],
+        "unchanged": 19,
+        "net": -3
+      },
+      {
+        "before": "haiku",
+        "after": "haiku-v3",
+        "gained": [
+          "CHI-L2B",
+          "CHI-L3A",
+          "CHI-L3B",
+          "CHI-L5B",
+          "CHI-L6A",
+          "PHL-L1B",
+          "PHL-L2B",
+          "PHL-L3A",
+          "PHL-L3B",
+          "PHL-L4B",
+          "PHL-L5B",
+          "PHL-L6A"
+        ],
+        "lost": [],
+        "unchanged": 12,
+        "net": 12
+      },
+      {
+        "before": "meta-ember",
+        "after": "ember-v2",
+        "gained": [
+          "CHI-L6B"
+        ],
+        "lost": [
+          "CHI-L2A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "PHL-L2A",
+          "PHL-L4A",
+          "PHL-L6A"
+        ],
+        "unchanged": 17,
+        "net": -5
+      },
+      {
+        "before": "luna",
+        "after": "luna-off",
+        "gained": [
+          "CHI-L2B",
+          "CHI-L4B",
+          "CHI-L5A",
+          "PHL-L2B",
+          "PHL-L3A",
+          "PHL-L4B",
+          "PHL-L6A"
+        ],
+        "lost": [
+          "CHI-L4A",
+          "PHL-L2A"
+        ],
+        "unchanged": 15,
+        "net": 5
+      },
+      {
+        "before": "haiku-v2",
+        "after": "ember-v2",
+        "gained": [
+          "CHI-L1B",
+          "CHI-L5B",
+          "CHI-L6B",
+          "PHL-L2B",
+          "PHL-L4B",
+          "PHL-L6B"
+        ],
+        "lost": [
+          "CHI-L2A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "PHL-L2A",
+          "PHL-L4A",
+          "PHL-L6A"
+        ],
+        "unchanged": 12,
+        "net": 0
+      },
+      {
+        "before": "haiku-v2",
+        "after": "sonnet",
+        "gained": [
+          "CHI-L1B",
+          "CHI-L5B",
+          "CHI-L6B",
+          "PHL-L2B",
+          "PHL-L4B",
+          "PHL-L6B"
+        ],
+        "lost": [
+          "CHI-L4A",
+          "PHL-L2A",
+          "PHL-L4A"
+        ],
+        "unchanged": 15,
+        "net": 3
+      },
+      {
+        "before": "luna-off",
+        "after": "terra-off",
+        "gained": [
+          "CHI-L3A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "CHI-L6B",
+          "PHL-L2A",
+          "PHL-L6B"
+        ],
+        "lost": [
+          "CHI-L5A"
+        ],
+        "unchanged": 17,
+        "net": 5
+      },
+      {
+        "before": "terra-off",
+        "after": "terra-low",
+        "gained": [],
+        "lost": [],
+        "unchanged": 24,
+        "net": 0
+      },
+      {
+        "before": "ember-v2",
+        "after": "terra-off",
+        "gained": [
+          "CHI-L2A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "PHL-L2A",
+          "PHL-L4A",
+          "PHL-L6A"
+        ],
+        "lost": [
+          "CHI-L5A"
+        ],
+        "unchanged": 17,
+        "net": 5
+      },
+      {
+        "before": "ember-v2",
+        "after": "sonnet",
+        "gained": [
+          "CHI-L2A",
+          "CHI-L6A",
+          "PHL-L6A"
+        ],
+        "lost": [],
+        "unchanged": 21,
+        "net": 3
+      },
+      {
+        "before": "ember-v2",
+        "after": "gemini-flash",
+        "gained": [
+          "CHI-L2A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "PHL-L2A",
+          "PHL-L4A",
+          "PHL-L6A"
+        ],
+        "lost": [],
+        "unchanged": 18,
+        "net": 6
+      },
+      {
+        "before": "ember-v2",
+        "after": "gemini-pro",
+        "gained": [
+          "CHI-L2A",
+          "CHI-L4A",
+          "CHI-L6A",
+          "PHL-L2A",
+          "PHL-L4A",
+          "PHL-L6A"
+        ],
+        "lost": [
+          "CHI-L5B",
+          "PHL-L5B"
+        ],
+        "unchanged": 16,
+        "net": 4
+      },
+      {
+        "before": "gemini-flash",
+        "after": "gemini-pro",
+        "gained": [],
+        "lost": [
+          "CHI-L5B",
+          "PHL-L5B"
+        ],
+        "unchanged": 22,
+        "net": -2
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "selection": "Three scripts selected for changing travel conditions, corrected quantities with a payment request, and falling stock. Original Haiku and Ember plus their shared revisions, Luna off, Sonnet and both Terra settings. One conversation per configuration on each script.",
+  "method": "Two independent masked Codex assessments per conversation. Five 0 to 4 scores. Threshold requires at least 16 of 20, minimum 2 per dimension and no critical flag. Combined passes also require the host trace to pass. One threshold disagreement was adjudicated before unmasking.",
+  "threshold_agreement": 23,
+  "reviewed": 24,
+  "cases": {
+    "CHI-L5B": {
+      "reviewed": 8,
+      "threshold_passes": 7,
+      "structured_passes": 6,
+      "combined_passes": 6,
+      "critical_review_flags": 0
+    },
+    "CHI-M52": {
+      "reviewed": 8,
+      "threshold_passes": 7,
+      "structured_passes": 4,
+      "combined_passes": 3,
+      "critical_review_flags": 0
+    },
+    "PHL-M23": {
+      "reviewed": 8,
+      "threshold_passes": 7,
+      "structured_passes": 6,
+      "combined_passes": 6,
+      "critical_review_flags": 0
+    }
+  }
+}

@@ -3,6 +3,13 @@
 
   // Pair each image with a visible model name. See MARKS.md for sources and usage.
   const files = new Map([
+    ['haiku-v2', 'claude-spark.svg'],
+    ['haiku-v3', 'claude-spark.svg'],
+    ['haiku-high', 'claude-spark.svg'],
+    ['sonnet', 'claude-spark.svg'],
+    ['luna-off', 'luna.png'],
+    ['gemini-flash', 'gemini-spark.png'],
+    ['gemini-pro', 'gemini-spark.png'],
     ['haiku', 'claude-spark.svg'],
     ['luna', 'luna.png'],
     ['tinker-mini', 'inkling-tinker.svg'],

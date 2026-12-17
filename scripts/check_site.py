@@ -130,6 +130,51 @@ def check_shops(page, fits):
     loc('body[data-page="conversations"] .cv-toolbar').wait_for()
 
 
+def check_lab(page, url, fits):
+    loc = page.locator
+    page.goto(url + "#lab")
+    loc(".lab-bars").wait_for()
+    assert "31" in loc(".lab-ticket").inner_text()
+    assert loc(".lab-tuned").count() == 2
+    assert loc(".lab-city [data-outcome='0'] strong").inner_text() == "44"
+    assert loc(".lab-guided [data-outcome='1'] strong").inner_text() == "0"
+    fits()
+    for metric in ("request", "value", "latency", "cost"):
+        loc(f"[data-measure='{metric}']").click()
+        assert loc(".lab-bars").get_attribute("data-chart") == metric
+        assert "NaN" not in loc(".lab-bars").inner_text()
+        fits()
+    assert "claude-sonnet-5-5" in loc(".lab-settings").inner_text()
+    assert "gemini-3.1-pro-preview" in loc(".lab-settings").inner_text()
+    loc("[data-profile=original]").click()
+    assert loc(".lab-settings tbody tr").count() == 8
+    loc(".lab-caption input").check()
+    assert loc(".lab-bars tbody tr").count() == 18
+    loc(".lab-select select").first.select_option("terra-off")
+    loc(".lab-select select").last.select_option("terra-low")
+    assert page.url.endswith("#lab/terra-low/terra-off/cost")
+    assert loc(".lab-city [data-outcome='0'] strong").inner_text() == "12"
+    assert loc(".lab-city [data-outcome='1'] strong").inner_text() == "10"
+    loc(".lab-city [data-outcome='1']").click()
+    loc(".lab-city .lab-links a").first.click()
+    loc(".cv-toolbar").wait_for()
+    assert "#trial/" in page.url and page.url.endswith("/terra-off/terra-low")
+    assert loc(".cv-turn").count() * 2 == loc(".cv-answer").count()
+    fits()
+    loc(".cv-toolbar a[href^='#lab/']").click()
+    loc(".lab-bars").wait_for()
+    assert page.url.endswith("#lab/terra-low/terra-off/success")
+    for cid, count in (("T13", 1), ("CHI-L1B", 3)):
+        page.goto(url + f"#trial/{cid}/haiku-v3/sonnet")
+        loc(".cv-meta").filter(has_text=cid).wait_for()
+        assert loc(".cv-turn").count() == count
+        loc(".cv-details summary").first.click()
+        assert "Final tool" in loc(".cv-details").first.inner_text()
+        fits()
+        loc(".cv-toolbar a[href^='#lab/']").click()
+        loc(".lab-bars").wait_for()
+
+
 def check(url):
     study = json.loads((DOCS / "data/study.json").read_bytes())
     with sync_playwright() as pw:
@@ -206,13 +251,14 @@ def check(url):
             filt.select_option(label="Anthropic")
             assert "1,506" in page.locator(".cat-bar").inner_text()
             filt.select_option(index=0)
+            check_lab(page, url, fits)
             page.goto(url + "#methods")
             page.locator(".process").wait_for()
             fits()
         browser.close()
         assert not errors, errors
         print(
-            "Verified site bytes, errands, shops, charts, conversations, data, methods and four screen widths."
+            "Verified site bytes, errands, shops, agent lab, charts, conversations, data, methods and four screen widths."
         )
 
 

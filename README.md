@@ -6,7 +6,15 @@
 
 ![A train passes a neighborhood café, bakery, barber and nail salon](docs/assets/high-street.svg)
 
-## Pick a study
+## Does a bigger model help?
+
+[**Open the agent lab**](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab) · [See the tool-call diagnosis](DIAGNOSIS.md) · [Read the experiment and model settings](EXPERIMENT.md) · [Download the follow-up](docs/data/experiment.zip) · [SHA-256](docs/data/experiment.zip.sha256)
+
+Haiku spotted a stock shortage but still told the app to show a confirmation screen. Giving each action its own tool and revising the instructions moved Haiku from **7 to 18 of 24 errands** and **56 to 87 of 160 city tasks**. A second prompt reached **101 city tasks and 19 errands**. Raising effort with the same prompt reached **110 and 16**.
+
+Compare [Sonnet with Haiku](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/sonnet/haiku-v2/cost), [Gemini Flash with Ember](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/gemini-flash/ember-v2/success), [Terra with Luna, both off](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/terra-off/luna-off/value) or [Terra with and without low reasoning effort](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/terra-low/terra-off/latency). Choose a gain or loss to inspect both conversations. We reused the original scripts to diagnose and refine the agent. The follow-up measures these configurations on familiar tasks.
+
+## Pick an original study
 
 The benchmark includes **184 scripted scenarios**. The two studies test different skills, so each has its own score. Eight hosted assistants completed both the city study and the guided errands.
 
@@ -21,7 +29,7 @@ The benchmark includes **184 scripted scenarios**. The two studies test differen
 
 Haiku passed **56 of 160** city tasks, **7 of 24** guided errands and **5 of 24** control errands. In [the bakery pickup](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L1B/haiku/meta-ember) it noticed only one roll remained. It still sent the app the action to continue reviewing a two-roll order. The transcript shows why a clear reply can fail the task.
 
-All scored Haiku replies came from Anthropic’s Claude API. Its 1,506 direct requests, including the memory and repeat checks, cost an estimated **$0.31513**. Earlier rate-limited Vertex attempts are separate in the [request history](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts). See [image sources and usage terms](MARKS.md).
+All scored Haiku replies came from Anthropic’s Claude API. The original study’s 1,506 direct Haiku requests, including the memory and repeat checks, cost an estimated **$0.31513**. Earlier rate-limited Vertex attempts are separate in the [request history](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts). See [image sources and usage terms](MARKS.md).
 
 ## Neighborhood errands
 
@@ -64,7 +72,7 @@ Muse Ember completed the most matched conversations. It still missed 20. Its lea
 
 [Compare two assistants on individual tasks](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results/tinker-small/tinker-mini). Inkling 2 Small passed twice as many matched conversations as Mini. It cost about 1.9 times as much for all 160 cases.
 
-Luna had the lowest estimated cost. The 1,280 completed conversations cost **$1.38565 at list prices** or **$1.08862 with reported cache reads**. Including repeats and other checks, the 10,214 city requests cost an estimated $1.96935 at list or $1.51187 with cache reads. These are estimates in USD on 17 December 2026. [Inspect the individual requests](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts).
+In the original city study, Luna had the lowest estimated cost. The 1,280 completed conversations cost **$1.38565 at list prices** or **$1.08862 with reported cache reads**. Including repeats and other checks, the 10,214 city requests cost an estimated $1.96935 at list or $1.51187 with cache reads. These are estimates in USD on 17 December 2026. [Inspect the individual requests](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts).
 
 ### How the city study works
 
@@ -86,7 +94,7 @@ Each assistant uses the same NVIDIA NeMo Object-Oriented Agents strategy. An aut
 
 The 160 cases comprise 48 matched conversations, 48 single questions, 16 city-specific examples and 48 memory tests. The latter repeat 16 tasks with 0, 6 and 18 intervening exchanges. Each model handles 433 scored turns. [See the study guide](https://elouafiqali.github.io/cannel-bench/commuter-bench/#methods).
 
-**The replies are AI-generated and can be wrong.** The benchmark combines dated city records with simulated travel, stock and booking information. No actual user conversations, live reservations or real payments are involved. Eight city replies are withheld after disclosure review and 178 turns yielded no valid answer. Their scores remain visible. Only publishable model results are included. Credentials, hidden reasoning and private review notes are excluded.
+**The replies are AI-generated and can be wrong.** The benchmark combines dated city records with simulated travel, stock and booking information. No actual user conversations, live reservations or real payments are involved. In the original study, eight city replies are withheld after disclosure review and 178 turns yielded no valid answer. Their scores remain visible. Only publishable model results are included. Credentials, hidden reasoning and private review notes are excluded.
 
 ### City files
 

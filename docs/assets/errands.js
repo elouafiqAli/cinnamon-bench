@@ -65,6 +65,7 @@
         <div class="actions"><a class="solid" href="#conversations/CHI-L1B/meta-ember/haiku">Read a conversation <span>→</span></a><a href="#shops">Explore 63 shops</a></div></div>
         <img src="assets/high-street.svg" width="820" height="370" alt="A train passes over a neighborhood block with a bakery, a café, a barber and a nail salon.">
       </section>
+      <div class="frame"><a class="to-lab" href="#lab"><span class="route-label">Agent lab</span><span>Haiku went from <b>7 to 18</b> successful errands. What changed, and when does a larger model help?</span><b>Compare runs →</b></a></div>
       <div id="local-explorer" class="frame"></div>
       <div id="local-board"></div>
       <section class="frame block errand-choices">

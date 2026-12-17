@@ -1,0 +1,125 @@
+{
+  "models": {
+    "ember-v2": {
+      "calls": 1006,
+      "cost_usd": 0.18466315,
+      "cache_adjusted_usd": 0.126373822,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 1006,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "gemini-flash": {
+      "calls": 1000,
+      "cost_usd": 2.1179925,
+      "cache_adjusted_usd": 2.1179925,
+      "completed": 184,
+      "held_usd": 0.76536,
+      "settled": 997,
+      "rejected": 1,
+      "pending": 0,
+      "held": 2
+    },
+    "gemini-pro": {
+      "calls": 982,
+      "cost_usd": 4.463878,
+      "cache_adjusted_usd": 4.463878,
+      "completed": 184,
+      "held_usd": 0.512288,
+      "settled": 981,
+      "rejected": 0,
+      "pending": 0,
+      "held": 1
+    },
+    "haiku-high": {
+      "calls": 1001,
+      "cost_usd": 0.3600028,
+      "cache_adjusted_usd": 0.3600028,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 1001,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "haiku-v2": {
+      "calls": 993,
+      "cost_usd": 0.3179263,
+      "cache_adjusted_usd": 0.3179263,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 993,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "haiku-v3": {
+      "calls": 995,
+      "cost_usd": 0.3577307,
+      "cache_adjusted_usd": 0.3577307,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 995,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "luna-off": {
+      "calls": 989,
+      "cost_usd": 0.1291734,
+      "cache_adjusted_usd": 0.1291734,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 989,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "sonnet": {
+      "calls": 1052,
+      "cost_usd": 6.725016,
+      "cache_adjusted_usd": 6.725016,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 1050,
+      "rejected": 2,
+      "pending": 0,
+      "held": 0
+    },
+    "terra-low": {
+      "calls": 946,
+      "cost_usd": 1.261809,
+      "cache_adjusted_usd": 1.261809,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 946,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "terra-off": {
+      "calls": 955,
+      "cost_usd": 1.243534,
+      "cache_adjusted_usd": 1.243534,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 955,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    }
+  },
+  "total": {
+    "calls": 9919,
+    "cost_usd": 17.16172585,
+    "cache_adjusted_usd": 17.103436522,
+    "completed": 1840,
+    "held_usd": 1.277648,
+    "settled": 9913,
+    "rejected": 3,
+    "pending": 0,
+    "held": 3
+  }
+}
