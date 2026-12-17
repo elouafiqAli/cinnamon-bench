@@ -59,8 +59,16 @@ def fits(page):
 def capture(page, directory, name, element=None):
     if directory:
         width = page.viewport_size["width"]
-        target = page.locator(element) if element else page
-        target.screenshot(path=directory / f"{name}-{width}.png")
+        path = directory / f"{name}-{width}.png"
+        if element:
+            # The sticky navigation can cover the first lines of a tall element.
+            scroll = page.evaluate("scrollY")
+            page.evaluate("window.scrollTo(0, 0)")
+            box = page.locator(element).bounding_box()
+            page.screenshot(path=path, full_page=True, clip=box)
+            page.evaluate("y => window.scrollTo(0, y)", scroll)
+        else:
+            page.screenshot(path=path)
 
 
 def keyboard_to(page, selector):
@@ -97,6 +105,9 @@ def check_reader(page, case, a, b, cards, results):
         grade = "Pass" if row["primary"] else "Miss"
         if row["invalid"]:
             grade = "Invalid" if trace else "Unavailable"
+        if result.get("reason") == "service interruption":
+            step = "next" if trace else "first"
+            assert f"interruption prevented the {step} reply" in reply.inner_text()
         assert reply.locator(".ef-setup strong").text_content() == grade, (key, case)
     fits(page)
 
@@ -168,6 +179,13 @@ def check_results(page, release, a, b, screenshots):
         "revised": keys - LARGE - original,
         "all": keys,
     }
+    for key in (a, b):
+        records = [results[key, case]["row"] for case in cards]
+        missing = sum(r["primary"] for r in records if r["id"].endswith("-missing"))
+        known = sum(r["primary"] for r in records) - missing
+        bars = page.locator(f'.ef-rates tr[data-brand="{key}"] .ef-bar span')
+        assert bars.all_inner_texts() == [f"{known} / 32", f"{missing} / 16"], key
+    capture(page, screenshots, "pair", "#effort-pair")
     page.locator('.ef-hero a[data-jump="results"]').click()
     table = page.locator("#effort-results")
     expect(table).to_be_in_viewport()
@@ -192,7 +210,7 @@ def check_results(page, release, a, b, screenshots):
         assert ("Historical control" in row.inner_text()) == (key == "haiku-v3"), key
     table.evaluate("el => el.scrollIntoView()")
     capture(page, screenshots, "scores")
-    for view in ("questions", "cost", "passes"):
+    for view in ("questions", "cost", "passes", "script"):
         button = table.locator(f'button[data-view="{view}"]')
         button.press("Enter")
         assert button.get_attribute("aria-pressed") == "true"
@@ -206,6 +224,18 @@ def check_results(page, release, a, b, screenshots):
             assert "¢" in rows.first.inner_text()
         assert not re.search(r"NaN|undefined|null", table.inner_text())
         fits(page)
+
+    # Follow one row, then return to the same measure, filter and setup pair.
+    page.locator("#effort-filter").select_option("large")
+    table.locator('[data-setup="terra-low"] a').click()
+    expect(page.locator("#effort-a")).to_have_value("terra-low")
+    page.go_back()
+    expect(table).to_be_in_viewport()
+    expect(page.locator("#effort-filter")).to_have_value("large")
+    expect(table.locator('[data-view="script"]')).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    assert [page.locator(control).input_value() for control in SETUPS] == [a, b]
 
 
 def check_links(page, url):
