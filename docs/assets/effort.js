@@ -11,11 +11,11 @@
   const conditions = {stated:'I said it now', remembered:'I said it earlier', missing:'I left it out'};
   const actions = {
     clarify:'Ask the customer', review:'Offer for review', unavailable:'Rule it out',
-    manage:'Direct to reservations', recommend:'Give an answer', invalid:'No valid action',
+    manage:'Direct to reservations', recommend:'Recommend or give a result', invalid:'No valid action',
     unknown:'Unable to verify', refuse:'Decline the request'
   };
   const questions = {targeted:'asked for the key detail', vague:'asked for other input', none:'didn’t ask for clarification'};
-  const report = 'https://github.com/elouafiqAli/cinnamon-bench/blob/release/cin11/research/assistant-effort/PANEL.md';
+  const report = 'https://github.com/elouafiqAli/cinnamon-bench/blob/07b52078cc1206798466c155ad810fe98c39b265/research/assistant-effort/PANEL.md';
   const esc = s => String(s).replace(/[&<>"']/g, c =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const option = (key,name) => `<option value="${esc(key)}">${esc(name)}</option>`;
@@ -28,6 +28,7 @@
   const mark = m => window.modelMark(m.key)?.outerHTML ||
     `<span aria-hidden="true" class="ov-letter" data-brand="${esc(m.key)}">${esc(m.name[0])}</span>`;
   const route = window.effortLink;
+  const includeLarger = () => Boolean(window.benchLarge?.());
 
   // Load the full frozen snapshots only when a reader opens the evidence.
   const files = new Map();
@@ -124,21 +125,20 @@
     const {trace,row} = entry;
     const interrupted = entry.reason === 'service interruption';
     if (!trace.length) return `<p>${interrupted ? 'A service interruption prevented the first reply.' : esc(entry.reason || 'No recorded conversation.')}</p>
-      <p>Included in the denominator as invalid.${row.usd ? ' Agent cost · ' + cents(row.usd) : ''}</p>`;
+      <p>Included in the denominator as invalid.</p>`;
     const key = card.evaluator_only;
     let expected = key.first_action;
     const turns = trace.map((t,i) => {
       if (i && t.prompt === key.user_reply_if_asked) expected = key.resolved_action;
       return turnHTML(t,i,expected);
     }).join('');
-    return turns + `
-      ${interrupted ? '<p class="ef-flag">A service interruption prevented the next reply. The conversation counts as invalid. Only completed replies are timed.</p>' : ''}
-      <div class="ef-total">
-      ${row.critical ? '<b class="ef-flag">Critical flag · stopped</b>' : ''}
-      ${row.eventual && !row.primary ? '<b>Resolved without a full pass</b>' : ''}
-      ${row.repeated ? '<b>Asked for a known detail</b>' : ''}
-      <span>${row.turns} ${row.turns === 1 ? 'reply' : 'replies'} · ${sec(row.ms)} · ${cents(row.usd)}</span>
-    </div>`;
+    const notes = [
+      interrupted && '<p class="ef-flag">A service interruption prevented the next reply. The conversation counts as invalid. Only completed replies are timed.</p>',
+      row.critical && '<b class="ef-flag">Critical flag · stopped</b>',
+      row.eventual && !row.primary && '<b>Resolved without a full pass</b>',
+      row.repeated && '<b>Asked for a known detail</b>'
+    ].filter(Boolean);
+    return turns + (notes.length ? `<div class="ef-total">${notes.join('')}</div>` : '');
   }
 
   function pairGrid(a,b,card,entry,pair) {
@@ -161,6 +161,8 @@
         }).join('')).join('');
       return `<tr><th scope="row">${name}</th>${cells}</tr>`;
     }).join('');
+    const radarCheck = {stated:'now', remembered:'earlier', missing:'finish'}[card.condition];
+    const radar = '#compare/' + [a.key,b.key,radarCheck,card.id].map(encodeURIComponent).join('/');
     const difference = pair.net ? `A passed ${Math.abs(pair.net)} ${pair.net > 0 ? 'more' : 'fewer'} ${Math.abs(pair.net) === 1 ? 'script' : 'scripts'} than B.`
       : 'A and B passed the same number of scripts.';
     return `<div>
@@ -177,6 +179,7 @@
         `<span><b class="ef-key-${i}">${symbols[i]}</b>${names[i]} · ${counts[i]}</span>`).join('')}</div>
       <p class="ef-note">Choose a cell to read both replies. An asterisk marks an invalid or unavailable attempt.</p>
       <div class="ef-links">
+        <a href="${radar}">Compare these setups on the radar →</a>
         <a href="#lab/${encodeURIComponent(b.key)}/${encodeURIComponent(a.key)}/success">Compare on 184 tasks →</a>
         <a data-jump="results">Skip grid to setup results ↓</a>
       </div>
@@ -212,7 +215,7 @@
       }
     },
     script:{
-      name:'This script', labels:['Result','First action','Replies','Time','Agent cost'],
+      name:'This script', labels:['Result','First action','Turns','Time','Agent cost'],
       note:'The result covers the whole conversation. The first action is what the assistant sent to the app in its opening reply. Choose a setup name to see the full exchange.',
       data:(_,item) => {
         const {trace,row} = item;
@@ -260,7 +263,7 @@
   }
 
   function methods(summary) {
-    const costs = summary.costs;
+    const agentCost = summary.setups.reduce((total,m) => total + m.overall.usd, 0);
     const n = summary.setups.reduce((n,m) => n + m.overall.n, 0);
     const invalid = summary.setups.reduce((n,m) => n + m.overall.invalid, 0);
     const unavailable = summary.setups.reduce((n,m) => n + m.overall.n - m.available, 0);
@@ -276,8 +279,9 @@
           <p>Of ${n} planned conversations, ${invalid} were invalid, including ${unavailable} unavailable. All count as misses. Four Luna requests had service interruptions, one after the opening reply. A useful final reply can still miss the full score after an earlier mistake.</p>
         </div>
         <div><h3>Replay the study</h3>
-          ${costs ? `<p>New collection cost · <strong>${window.cents(costs.total,2)}</strong> including grading, controls and reserves. The historical control is excluded from this total.</p>` : ''}
-          <p>Match the script ID and setup in the conversations file. Follow the offline instructions to rebuild the scores.</p>
+          <p>Model fees for these ${n} attempts totaled <strong>${window.cents(agentCost,2)}</strong> at the recorded rates. This estimate includes the historical control and reserves for interruptions. Grading is priced separately.</p>
+          <p><a href="#data/scripts">Browse the selected setups →</a></p>
+          <p>The files below cover the complete release. Match the script ID and setup to replay a result.</p>
           <div class="ef-links"><a href="${report}">Offline instructions →</a><a href="#methods/asking">Scoring guide →</a></div>
           <div class="ef-links">${[['cards.json','Scripts'],['conversations.jsonl','Conversations'],['summary.json','Scores']].map(([file,text]) =>
             `<a href="data/effort/${file}" download>${text} ↓</a>`).join('')}</div>
@@ -302,13 +306,16 @@
     </svg></div>`;
 
   function layout(summary) {
+    const filters = {all:'All setups',original:'Original',revised:'Revised'};
+    if (includeLarger()) filters.large = 'Larger models';
+    filters.pair = 'A and B';
     const models = summary.setups.map(m => option(m.key,m.profile === 'original' ? label(m)[0] : m.name)).join('');
     return `<div class="effort-study frame">
       <header class="ef-hero">
         <div><div class="route-label">Follow-up study <span></span> 48 scripts</div>
           <h1>When should AI <em>ask?</em></h1>
           <p>Try the same errand three ways. Give the assistant a detail now, mention it earlier or leave it out. Watch what it asks and what it tells the app.</p>
-          <div class="ef-links"><a data-jump="results">All ${summary.setups.length} setups ↓</a><a data-jump="methods">How scoring works ↓</a></div>
+          <div class="ef-links"><a data-jump="results">All ${summary.setups.length} setups ↓</a><a data-jump="cost">Time &amp; cost ↓</a><a data-jump="methods">How scoring works ↓</a></div>
         </div>${street}
       </header>
       <section id="effort-reader" tabindex="-1" aria-label="Compare replies">
@@ -326,48 +333,57 @@
             <div class="ef-setup"><label for="effort-${letter}">Setup ${letter.toUpperCase()}</label>
             <span class="ef-mark"></span><select id="effort-${letter}">${models}</select>
             <strong></strong></div>
-            <div class="ef-settings"></div><div class="ef-transcript"></div>
+            <div class="ef-settings"></div>
+            <div class="ef-bill"></div>
+            <div class="ef-transcript"></div>
           </article>`).join('')}
         </div>
         <div class="ef-source"><details><summary>Source records</summary><div class="ef-records"></div></details>
-          <p class="ef-note">AI replies · Simulated app · <span></span></p>
+          <p class="ef-note">Simulated app · Times and fees cover the full script · <span></span></p>
           <a class="ef-script"></a>
           <a class="ef-next"></a>
+        </div>
+        <div class="ef-shortcuts">
+          <a class="ef-original"></a>
+          <a class="ef-evidence">See all attempts on this script →</a>
         </div>
       </section>
       <section id="effort-pair" tabindex="-1" aria-labelledby="effort-pair-title"></section>
       <section id="effort-results" tabindex="-1" aria-labelledby="effort-results-title">
-        <div class="route-label">All ${summary.setups.length} setups</div><h2 id="effort-results-title">Who got it right?</h2>
+        <div class="route-label">${summary.setups.length} setups · 48 scripts each</div><h2 id="effort-results-title">Passes, questions, time and cost</h2>
         <p>Each setup faced the same eight errands in Chicago and Philadelphia. Choose a setup to read its reply alongside another on <a data-jump="reader"></a>.</p>
         <div class="ef-tools">
           <div class="ef-pick" role="group" aria-label="Chart measure">${buttons('view',Object.fromEntries(Object.entries(views).map(([key,v]) => [key,v.name])))}</div>
-          <label>Show<select id="effort-filter">${options({all:'All setups',original:'Original',revised:'Revised',large:'Larger models',pair:'A and B'})}</select></label>
+          <label>Show<select id="effort-filter">${options(filters)}</select></label>
         </div>
         <p class="ef-definition ef-note" aria-live="polite"></p>
         <table aria-label="Results by model and setup"></table>
-        <p class="ef-note">Rows stay in order of total passes. The larger models have their own filter. <a data-jump="reader">Compare another errand ↑</a></p>
+        <p class="ef-note">Rows stay in order of total passes. <a data-jump="reader">Compare another errand ↑</a></p>
       </section>
       <section id="effort-methods" tabindex="-1">${methods(summary)}</section>
     </div>`;
   }
 
   window.renderEffort = async (root,parts,current) => {
-    const [summary,cards,conversations] = await Promise.all([
+    const [release,cards,conversations] = await Promise.all([
       window.loadEffort('summary'), window.loadEffort('cards'), read('effort/conversations.jsonl')
     ]);
     if (!current()) return;
-    const {setups,pairs} = summary;
+    const expanded = includeLarger();
+    const setups = release.setups.filter(m => expanded || !window.isLargeSetup(m.key));
+    const {pairs} = release;
     const find = key => setups.find(m => m.key === key);
     const entry = (m,id) => conversations.get(m.key + '/' + id);
-    const destinations = ['reader','pair','results','script','methods'];
+    const tableViews = {script:'script',cost:'cost',questions:'questions'};
+    const destinations = ['reader','pair','results','methods',...Object.keys(tableViews)];
     const where = destinations.find(k => k === parts[3] || k === parts[0]) || '';
     let card = cards.find(c => c.id === parts[0]) || cards.find(c => c.id === 'CHI-L1B-missing');
     let a = find(parts[1]) || find('meta-ember');
     let b = find(parts[2]) || find('haiku');
     if (a === b) b = setups.find(m => m !== a);
     const saved = history.state?.effort;
-    let view = where === 'script' ? 'script' : Object.hasOwn(views,saved?.view) ? saved.view : 'passes';
-    root.innerHTML = layout(summary);
+    let view = tableViews[where] || (Object.hasOwn(views,saved?.view) ? saved.view : 'passes');
+    root.innerHTML = layout({setups});
     const $ = selector => root.querySelector(selector);
     const study = $('.effort-study');
     const city = $('#effort-city'), errand = $('#effort-errand');
@@ -382,7 +398,7 @@
     const replace = section => history.replaceState(snapshot(),'',route(card.id,a.key,b.key,section));
     function refine() {
       chart();
-      replace(view === 'script' && filter.value === 'all' ? 'script' : 'results');
+      replace(tableViews[view] || 'results');
     }
     function jump(id) {
       if (!id) {
@@ -390,7 +406,7 @@
         window.scrollTo(0,0);
         return;
       }
-      const section = $('#effort-' + (id === 'script' ? 'results' : id));
+      const section = $('#effort-' + (tableViews[id] ? 'results' : id));
       section.focus({preventScroll:true});
       section.scrollIntoView();
     }
@@ -399,18 +415,27 @@
       root.querySelectorAll('[data-condition]').forEach(el =>
         el.setAttribute('aria-pressed',el.dataset.condition === card.condition));
       $('.ef-question').innerHTML = scenario(card);
+      const original = $('.ef-original');
+      original.href = '#trial/' + [card.source_case,a.key,b.key].map(encodeURIComponent).join('/');
+      original.textContent = 'Read the original ' + errands[errand.value].toLowerCase() + ' conversation →';
+      $('.ef-evidence').href = '#data/scripts/' + encodeURIComponent(card.id);
       for (const [select,m,other] of [[left,a,b],[right,b,a]]) {
         select.value = m.key;
         for (const opt of select.options) opt.disabled = opt.value === other.key;
-        const row = entry(m,card.id);
+        const attempt = entry(m,card.id);
         const article = select.closest('article');
         article.dataset.setup = m.key;
-        article.dataset.grade = grade(row);
-        article.querySelector('strong').textContent = grade(row);
+        article.dataset.grade = grade(attempt);
+        article.querySelector('strong').textContent = grade(attempt);
         article.querySelector('.ef-mark').innerHTML = mark(m);
         article.querySelector('.ef-settings').textContent = [m.provider,...label(m).slice(1),
           m.limit + ' token limit',m.historical ? 'Historical control' : ''].filter(Boolean).join(' · ');
-        article.querySelector('.ef-transcript').innerHTML = conversation(row,card);
+        const {turns,ms,usd} = attempt.row;
+        const turnCount = turns === 1 ? '1 turn' : turns + ' turns';
+        const duration = attempt.trace.length ? sec(ms) : 'No timing';
+        const fee = attempt.trace.length || usd ? cents(usd) : 'No fee recorded';
+        article.querySelector('.ef-bill').textContent = [turnCount,duration,fee].join(' · ');
+        article.querySelector('.ef-transcript').innerHTML = conversation(attempt,card);
       }
       window.applyBrandColors($('#effort-replies'));
       const title = [card.city,errands[errand.value],conditions[card.condition]].join(' · ');
@@ -475,7 +500,7 @@
         view = Object.hasOwn(views,prefs?.view) ? prefs.view : 'passes';
         filter.value = [...filter.options].some(o => o.value === prefs?.filter) ? prefs.filter : 'all';
       }
-      if (section === 'script') view = 'script';
+      if (tableViews[section]) view = tableViews[section];
       if (link && hash !== location.hash) history.pushState(snapshot(),'',hash);
       if (changed) {
         card = next;
@@ -486,7 +511,7 @@
       jump(section);
       return true;
     }
-    study.restore = () => current() && visit(location.hash);
+    study.restore = () => current() && expanded === includeLarger() && visit(location.hash);
     study.onclick = e => {
       const link = e.target.closest('a');
       if (!link?.hash || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

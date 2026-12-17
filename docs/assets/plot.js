@@ -40,7 +40,7 @@
   }
 
   window.mountPlot = (host,models,format) => {
-    const {modelName,detail,mark} = format;
+    const {modelName,detail,mark,units} = format;
     function shortName(m) {
       const choice = m.prompt === 'follow-up' ? 'Prompt 2 · '+m.effort
         : /^(terra|luna)-/.test(m.key) ? (m.effort==='none'?'Revised · off':'Revised · '+m.effort)
@@ -51,10 +51,6 @@
     const sorted = [...models].sort((a,b)=>window.setupName(a).localeCompare(window.setupName(b)));
     host.innerHTML = `
       <aside class="cp-focus" aria-label="Selected setup">
-        <label class="cp-large">
-          <input type="checkbox" role="switch" aria-controls="cp-chart cp-select" autocomplete="off">
-          Show larger models
-        </label>
         <label class="cp-picker">Inspect a setup
           <select id="cp-select"></select>
         </label>
@@ -73,14 +69,14 @@
       </div>`;
     const at = selector => host.querySelector(selector);
     const plot=at('.cp-plot'), tip=at('.cp-tip'), select=at('select');
-    const toggle=at('.cp-large input');
+    const expanded = window.benchLarge();
     const saved = history.state?.cinnamonPoint;
     let group, points=[], active='', width=0;
     let lastCompact=compact.some(m=>m.key===saved) ? saved : 'ember-v2';
-    let current=lastCompact;
+    let current=models.some(m=>m.key === saved) ? saved : lastCompact;
     let visible;
     function setScope() {
-      visible=toggle.checked ? models : compact;
+      visible=expanded ? models : compact;
       if (!visible.some(m=>m.key===current)) current=lastCompact;
       select.innerHTML=sorted.filter(m=>visible.includes(m))
         .map(m=>`<option value="${m.key}">${shortName(m)}</option>`).join('');
@@ -93,16 +89,18 @@
       const {m,r,x,y,radius} = p;
       if (active!==key) {
         active=key;
+        const labels=units(group);
         const peer=window.setupPeer(key);
+        const link=group==='scripts'?`#compare/${key}/${peer}`:`#lab/${key}/${peer}/latency`;
         const comparison={'ember-v2':'Ember','haiku-high':'Haiku','luna-low':'Luna · low','luna-off':'Luna · off'}[peer];
         at('.cp-stats').innerHTML=`
           <div class="cp-name">${mark(m)}<div><strong>${modelName(m)}</strong><small>${detail(m)}</small></div></div>
           <dl>
-            <div><dt>Tasks passed <small>${r.passed} of ${r.tasks}</small></dt><dd>${pct(r)}</dd></div>
-            <div><dt>Median turn</dt><dd>${sec(r.ms)}</dd></div>
-            <div><dt>Cost per task</dt><dd>${price(r)}</dd></div>
+            <div><dt>${labels.passed} <small>${r.passed} of ${r.tasks}</small></dt><dd>${pct(r)}</dd></div>
+            <div><dt>${labels.time}</dt><dd>${sec(r.ms)}</dd></div>
+            <div><dt>${labels.cost}</dt><dd>${price(r)}</dd></div>
           </dl>
-          <a href="#lab/${key}/${peer}/latency">${['city','errands'].includes(group)?'Compare with '+comparison:'Compare on all tasks'} →</a>`;
+          <a href="${link}">${['city','errands','scripts'].includes(group)?'Compare with '+comparison:'Compare on all tasks'} →</a>`;
         at('.cp-name').style.setProperty('--color',ink(m));
         plot.querySelectorAll('[data-dot]').forEach(g=>{
           g.classList.toggle('cp-lit',g.dataset.dot===key);
@@ -137,9 +135,12 @@
       // Use one area scale per view, including the reference circles. Keep a
       // consistent scale across task sets unless a new observation exceeds it.
       const maxCost=Math.max(...visible.map(m=>100*m[group].usd/m[group].tasks));
-      const scale=(mobile ? .63 : 1)*Math.min(toggle.checked?17.5:34,40/Math.sqrt(maxCost));
-      const samples=toggle.checked?[.1,.5,1]:[.05,.1,.2];
-      at('.cp-guide').innerHTML='Cost per task '+samples.map(c=>{
+      const scale=(mobile ? .63 : 1)*Math.min(expanded?17.5:34,40/Math.sqrt(maxCost));
+      const samples=expanded?[.1,.5,1]:[.05,.1,.2];
+      const axis=units(group);
+      at('.cp-legend strong').textContent=axis.passed+' ↑';
+      plot.setAttribute('aria-label',`Median seconds per ${axis.interval} versus share of ${axis.unit}s passed. Bubble area represents mean cost per ${axis.unit} in US cents. Choose a setup using the model selector.`);
+      at('.cp-guide').innerHTML=axis.cost+' '+samples.map(c=>{
         const r=scale*Math.sqrt(c), size=2*r+2;
         return `<svg aria-hidden="true" width="${size}" height="${size}"><circle fill="#ead8c2" stroke="#8e725e" r="${r}" cx="${r+1}" cy="${r+1}"/></svg>${c}¢`;
       }).join('');
@@ -153,7 +154,7 @@
       const start=log ? shortest*(snapshot ? .61 : .8) : Math.max(0,Math.floor(shortest*10-1)/10);
       const end=log ? longest*1.2 : Math.ceil(longest*10+1)/10;
       const x=v=>left+(right-left)*(log?Math.log(v/start)/Math.log(end/start):(v-start)/(end-start));
-      at('.cp-unit').textContent='Median seconds per turn'+(log?' · log scale':'');
+      at('.cp-unit').textContent='Median seconds per '+axis.interval+(log?' · log scale':'');
       points=visible.map(m=>{
         const r=m[group];
         return {m,r,x:x(r.ms/1000),y:y(rate(r)),radius:scale*Math.sqrt(100*r.usd/r.tasks)};
@@ -171,7 +172,7 @@
       }
       const dots=points.map(({m,r,x,y,radius})=>`
         <g class="cp-dot" data-dot="${m.key}" role="button" tabindex="0" transform="translate(${x},${y})"
-           aria-label="${window.setupName(m)}, ${pct(r)} passed, median ${sec(r.ms)}, ${price(r)} per task">
+           aria-label="${window.setupName(m)}, ${pct(r)} passed, median ${sec(r.ms)}, ${price(r)} per ${axis.unit}">
           <circle r="${Math.max(radius,12)}" fill="transparent"/>
           <circle class="cp-area" r="${radius}" fill="${ink(m)}" stroke="${ink(m)}"/>
           <circle class="cp-ring" r="${radius+4}" stroke="${ink(m)}" fill="none"/>
@@ -252,7 +253,6 @@
     };
     plot.onpointerleave=()=>inspect(current);
     select.onchange=()=>choose(select.value);
-    toggle.onchange=setScope;
     setScope();
     const observer=new ResizeObserver(()=>{
       if (!host.isConnected) observer.disconnect();

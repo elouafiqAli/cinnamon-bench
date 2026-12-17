@@ -85,12 +85,15 @@ def test_examples_quote_published_prompts_actions_and_replies_verbatim():
         + reader.read("luna/results.json")
     }
     examples = json.loads(reader.SUMMARY.read_bytes())["examples"]
-    assert set(examples) == {"CHI-L1B", "T42", "PHL-M83", "T15"}
+    assert set(examples) == {"CHI-L1B", "T42", "PHL-M83", "T15", "CHI-M11", "PHL-L4B"}
     for cid, example in examples.items():
         index = example["turn"] - 1
         assert example["prompt"] == cases[cid]["turns"][index]["prompt"]
         assert [r["passed"] for r in example["replies"]] == [True, False]
         for reply in example["replies"]:
-            turn = results[reply["key"], cid]["turns"][index]
+            result = results[reply["key"], cid]
+            assert reply["task_ms"] == result["latency_ms"]
+            assert reply["task_usd"] == result["cost_usd"]
+            turn = result["turns"][index]
             for field in ("answer", "passed", "decision"):
                 assert reply[field] == turn[field]

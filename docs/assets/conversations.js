@@ -133,7 +133,15 @@
     "PHL-S8B": "A drinking fountain in Lawncrest"
   };
   // Introduce a range of errands before grouping the remaining cases by set.
-  const examples = ["CHI-L1B","CHI-M11","PHL-L5A","PHL-L1A","PHL-M51","CHI-L2B","CHI-M21","PHL-S3B","CHI-C6-18","PHL-M72","CHI-M81","T01"];
+  const examples = [
+    "CHI-L1B", "PHL-S3B", "CHI-M11", "PHL-L5A", "CHI-C6-18", "PHL-M71", "CHI-L2B",
+    "PHL-L4B", "CHI-M21", "PHL-M51", "CHI-M81", "T01"
+  ];
+  // These 16 tasks also have a script with a key detail withheld.
+  const missing = {
+    L1B:"budget", L4B:"time limit", L5B:"number of bags", L6B:"time limit",
+    M13:"meeting branch", M61:"kiosk", M71:"group size", M73:"booking day"
+  };
   const sets = {
     local: "Local errands", matched: "City pairs", classic: "Quick questions", showcase: "City highlights", context: "Memory tests"
   };
@@ -164,6 +172,7 @@
   const human = v => String(v ?? "").replaceAll("_"," ");
   const elapsed = n => Number.isFinite(n) ? (n / 1000).toFixed(2) + " s" : "—";
   const cost = n => Number.isFinite(n) ? window.cents(n,5) : "—";
+  const fee = n => Number.isFinite(n) ? window.cents(n,4) : "—";
   const amount = (n,word) => n + " " + word + (n === 1 ? "" : "s");
   const isMemory = c => c.suite === "context";
   const title = c => c.title || titles[isMemory(c) ? c.id.replace(/-\d+$/, "") : c.id] || c.turns[0].prompt;
@@ -420,10 +429,8 @@
     stream.setAttribute("aria-label","Conversation transcript");
     const guide = c.id==="CHI-L1B" ?
       "On turn three, only one roll is left. Does the app still ask you to confirm two?" :
-      "Check the app action under each reply. Open the answer key to see what the assistant looked up.";
-    const intro=el("div","intro",el("p","guide",guide),el("p",null,local ?
-      "AI replies can be wrong. We simulate stock, prices, appointments and travel times." :
-      "AI replies can be wrong. We simulate the tasks using saved records."));
+      "Open an answer key to check the app action and the records the assistant used.";
+    const intro=el("div","intro",el("p","guide",guide),el("small",null,"Simulated task"));
     if (local) intro.append(localCredit(c.city));
     stream.append(intro);
     c.turns.forEach((task,i) => {
@@ -454,7 +461,8 @@
     stream.append(el("section","recap",el("h2",null,"Task score"),summary,
       el("p","note","Every turn must pass, and a critical error in review fails the task. ",
         "The grader checks actions, lookups and citations. Even a passing reply can contain mistakes. ",
-        link("#methods/grading","How scoring works"))));
+        link("#methods/grading","How scoring works")),
+      el("p","note","The assistants used saved records and simulated offers. Task time includes lookups. The price beside each assistant covers the full conversation at list rates.")));
     return stream;
   }
 
@@ -481,7 +489,9 @@
     let right = (lookup(second) !== left && lookup(second)) || alternative(left);
     let comparing = Boolean(second && right);
     let warning = (id && id !== current.id) || (first && !lookup(first)) || (second && !lookup(second));
-    let suite = "", city = "", filtered = [];
+    const saved = history.state?.cv;
+    const prefs = saved?.id === current.id ? saved : {};
+    let suite = prefs.suite || "", city = prefs.city || "", filtered = [];
     const topicsFor = c => Object.keys(topics).find(k => topics[k].includes(c.family)) || "pin";
     const rank = c => examples.includes(c.id) ? examples.indexOf(c.id) : examples.length;
     const entries = cases.map(c => ({
@@ -502,8 +512,9 @@
     const search = el("input");
     search.id = "cv-search";
     search.type = "search";
-    search.placeholder = "Search conversations";
-    search.setAttribute("aria-label","Search conversations by title, question or ID");
+    search.placeholder = "Search questions and replies";
+    search.value = prefs.search || "";
+    search.setAttribute("aria-label","Search titles, IDs, questions and replies from the selected assistants");
     count.setAttribute("role","status");
     const bar = control("Browse conversations","list",()=>browse(true),"Browse");
     bar.id = "cv-browse";
@@ -515,9 +526,19 @@
     const levels = picker("Filter by set","set",[["","All sets"],
       ...Object.entries(sets).filter(([key]) => cases.some(c=>c.suite===key))],
       suite,value=>{suite=value;filter();});
+    const outcomes = picker("Filter by task result","outcome",[
+      ["","All results"],["different","One passed"],["pass","All passed"],["miss","All missed"]
+    ],prefs.outcome || "",filter);
+    const sort = picker("Order by totals for the first assistant","order",[
+      ["","Featured"],["fast","Fastest"],["cheap","Lowest fee"],["slow","Slowest"]
+    ],prefs.order || "",filter);
+    const outcome = outcomes.querySelector("select");
+    const order = sort.querySelector("select");
+    const legend = el("small","legend");
     rail.setAttribute("aria-label","Browse conversations");
     rail.append(el("div","railhead",el("div","row",heading,count,close),
-      el("label","search",icon("search"),search),el("div","filters",cityFilter,levels)),items);
+      el("label","search",icon("search"),search),el("div","filters",cityFilter,levels),
+      el("div","filters",outcomes,sort),legend),items);
     shell.append(rail,reader);
     function browse(open) {
       shell.classList.toggle("cv-browsing",open);
@@ -545,20 +566,56 @@
     function resetFilters() {
       city = cityFilter.querySelector("select").value = "";
       suite = levels.querySelector("select").value = "";
-      search.value = "";
+      search.value = outcome.value = order.value = "";
       filter();
     }
+    function snapshot() {
+      return {...history.state,cv:{id:current.id,city,suite,search:search.value,
+        outcome:outcome.value,order:order.value}};
+    }
     function filter() {
-      const words = normalize(search.value).trim().split(/\s+/);
-      filtered = [];
+      const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const selected = comparing ? [left,right] : [left];
+      outcome.querySelector('[value="different"]').disabled = !comparing;
+      if (!comparing && outcome.value === "different") outcome.value = "";
+      outcome.querySelector('[value="pass"]').textContent = comparing ? "Both passed" : "Passed";
+      outcome.querySelector('[value="miss"]').textContent = comparing ? "Both missed" : "Missed";
+      legend.textContent = (comparing ? "First assistant" : "Task totals")+" · time and list fee";
+      const matches = [];
+      for (const item of entries) {
+        const {c,terms} = item;
+        if ((city && city !== c.city) || (suite && suite !== c.suite)) continue;
+        const answers = selected.map(m=>runs.get(c.id+"/"+m.key));
+        const passed = answers.filter(r=>r?.passed).length;
+        if (outcome.value === "different" && passed !== 1) continue;
+        if (outcome.value === "pass" && passed !== answers.length) continue;
+        if (outcome.value === "miss" && passed !== 0) continue;
+        if (words.length) {
+          const replies = answers.flatMap(r=>r?.turns?.map(t=>t.answer) || []);
+          const text = terms + " " + normalize(replies.join(" "));
+          if (!words.every(word=>text.includes(word))) continue;
+        }
+        matches.push({...item,firstRun:answers[0],passed});
+      }
+      if (order.value) {
+        const value = ({firstRun}) => {
+          if (!firstRun) return Infinity;
+          if (order.value === "cheap") return firstRun.cost_usd;
+          return order.value === "slow" ? -firstRun.latency_ms : firstRun.latency_ms;
+        };
+        matches.sort((a,b)=>value(a)-value(b));
+      }
+      filtered = matches.map(item=>item.c);
       items.replaceChildren();
-      for (const {c,label,symbol,terms} of entries) {
-        if ((city && city !== c.city) || (suite && suite !== c.suite) || words.some(w=>!terms.includes(w))) continue;
-        filtered.push(c);
+      for (const {c,label,symbol,firstRun,passed} of matches) {
         const extra = isMemory(c) ? " · "+c.depth+" extra" : "";
         const hint = place(c)+" · "+amount(c.turns.length,"turn")+extra+(c.suite==="local" ? " · Errand" : "");
+        const resultLabel = comparing ? ["Both missed","One passed","Both passed"][passed] : passed ? "Passed" : "Missed";
+        const metrics = el("small","metrics",firstRun ? elapsed(firstRun.latency_ms)+" · "+fee(firstRun.cost_usd) : "Unscored",
+          el("span",null,resultLabel));
+        metrics.dataset.result = passed === selected.length ? "pass" : passed ? "mixed" : "miss";
         const entry = el("a","entry",el("span","symbol",icon(symbol)),
-          el("span",null,el("b",null,label),el("small",null,hint)));
+          el("span",null,el("b",null,label),el("small",null,hint),metrics));
         entry.dataset.topic = symbol;
         entry.title = c.id+" · "+c.turns[0].prompt;
         if (c === current) entry.setAttribute("aria-current","true");
@@ -576,6 +633,7 @@
       }
       items.scrollTop = 0;
       refreshArrows();
+      history.replaceState(snapshot(),"");
     }
     function refreshArrows() {
       const pos = filtered.indexOf(current);
@@ -587,7 +645,10 @@
     function selectCase(c) {
       if (!c) return;
       if (!filtered.includes(c)) resetFilters();
-      current = c;
+      if (current !== c) {
+        current = c;
+        history.pushState(snapshot(),"",url());
+      }
       shell.classList.remove("cv-browsing");
       draw();
       reader.scrollTop=0;
@@ -605,6 +666,7 @@
       const index = before.findIndex(node=>node.getBoundingClientRect().bottom>top);
       const gap = index < 0 ? 0 : before[index].getBoundingClientRect().top-top;
       const open = [...stream.querySelectorAll("details")].map(node=>node.open);
+      filter();
       draw();
       const next = reader.querySelector(".cv-stream");
       next.querySelectorAll("details").forEach((node,i)=>{node.open=open[i];});
@@ -631,8 +693,11 @@
         });
       // Native options keep keyboard and mobile pickers. A wrapping label
       // keeps the full selected name visible in narrow comparison columns.
+      const run = result(model);
       const caption = el("span","selected",modelTitle(model),
-        result(model) ? null : el("small",null,"Unscored"));
+        run ? el("span","selection-cost",elapsed(run.latency_ms)+" · "+fee(run.cost_usd)) : el("small",null,"Unscored"));
+      chooser.title = run ? "Full conversation · "+elapsed(run.latency_ms)+" · "+fee(run.cost_usd)+" at list rates" : "Unscored";
+      chooser.querySelector("select").setAttribute("aria-description",chooser.title);
       caption.setAttribute("aria-hidden","true");
       chooser.prepend(avatar(model),caption);
       return chooser;
@@ -682,17 +747,18 @@
       const local=current.suite==="local";
       const revised=selected.some(s=>s.model.profile==="revised");
       const block=el("div","context");
-      if (current.id==="CHI-L1B" || current.id==="PHL-L1B") {
+      const detail = missing[current.id.split("-")[1]];
+      if (detail && !study.isControl) {
         const a=left.key;
         const b=comparing ? right.key : a==="haiku" ? "meta-ember" : "haiku";
-        block.append(link(window.effortLink(current.id+"-missing",a,b),"What if the budget is missing?"));
+        block.append(link(window.effortLink(current.id+"-missing",a,b),"Leave out the "+detail));
       }
       if (study.isTrial) {
         const back=comparing ? "#lab/"+right.key+"/"+left.key+"/success" : "#lab";
         block.append(link(back,"Compare results"));
       } else if (!study.isControl) {
         const trial=url().replace(/^#conversations/,"#trial");
-        block.append(link(trial,"All 19 setups"));
+        block.append(link(trial,"Compare with revised setups"));
       }
       if (local) {
         if (revised) {
@@ -756,7 +822,17 @@
           "The earlier directory omits the self-service tag. That changes the expected answer on turn two." :
           "This control used an earlier shop directory and less detailed instructions. The questions stayed the same."));
       }
-      stream.append(related());
+      const more = related();
+      if (comparing && !study.isControl) {
+        more.append(link("#compare/"+left.key+"/"+right.key,"Radar for the same pair",icon("arrow")));
+      }
+      const top = control("Back to conversation controls","back",()=>{
+        reader.scrollTop = stream.scrollTop = 0;
+        const target = bar.offsetWidth ? bar : head;
+        target.focus({preventScroll:true});
+      },"Back to top");
+      more.append(top);
+      stream.append(more);
       const note = el("p","notice","The requested conversation or assistant is unavailable. Showing an available example.");
       reader.replaceChildren(toolbar,stream);
       if (warning) stream.prepend(note);
@@ -774,7 +850,7 @@
         }
       }
       refreshArrows();
-      if (!initial) history.replaceState(history.state,"",url());
+      if (!initial) history.replaceState(snapshot(),"",url());
     }
     filter();
     draw(true);

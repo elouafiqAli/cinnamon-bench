@@ -762,7 +762,7 @@
         if (paused) svg.pauseAnimations();
         else svg.unpauseAnimations();
         control.dataset.paused = String(paused);
-        control.title = paused ? 'Play street animation' : 'Pause street animation';
+        control.title = paused ? 'Play street and headline animation' : 'Pause street and headline animation';
         control.setAttribute('aria-label', control.title);
       };
       control.onclick = () => {

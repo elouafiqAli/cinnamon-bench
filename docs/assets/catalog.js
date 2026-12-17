@@ -3,9 +3,15 @@
   "use strict";
   const tabs = {
     cases:"Tasks", responses:"Answers", scores:"Task scores", receipts:"Requests",
-    observations:"City records", sources:"Sources", downloads:"Downloads"
+    scripts:"When to ask", observations:"City records", sources:"Sources", downloads:"Downloads"
   };
   const studies = {original:"Original", trial:"Follow-up", control:"Errand control"};
+  const when = {stated:"Given now", remembered:"Given earlier", missing:"Missing"};
+  const errands = {
+    M71:"Repair clinic", M73:"Print workshop", M13:"Library", M61:"Map kiosk",
+    L1B:"Bakery", L5B:"Laundry", L4B:"Nail salon", L6B:"Bike shop"
+  };
+  const hasScript = id => Object.hasOwn(errands, id.split("-")[1]);
   const studyTab = tab => ["cases","responses","scores","receipts"].includes(tab);
   const tableRoute = (tab, id, arm) => "#data/"+tab+(id ? "/"+encodeURIComponent(id) : "")+
     (studyTab(tab) && arm && arm!=="original" ? "/"+arm : "");
@@ -32,6 +38,7 @@
     observations:"M3 4h18v16H3zM3 9h18m-12 0v11m-6-6h18",
     sources:"M3 8 12 3l9 5ZM5 11v6m5-6v6m4-6v6m5-6v6M3 20h18",
     receipts:"M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 4h6m-6 4h2",
+    scripts:"M13 2a9 9 0 0 1 0 18h-3l-6 2 1-5A9 9 0 0 1 13 2ZM10 9a2.5 2.5 0 1 1 3 2.45v1M13 15h.01",
     scores:"M3 20h18M5 16v-5h3v5m3 0V4h3v12m3 0V8h3v8",
     shop:"M4 10v10h16V10M2 9l3-5h14l3 5a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2ZM9 20v-5h6v5",
     books:"M3 4h4v16H3ZM7 6h4v14H7Zm6 0 4-1 4 14-4 1Z",
@@ -82,6 +89,10 @@
     return "#"+page+"/"+[id,model].filter(Boolean).map(encodeURIComponent).join("/");
   };
   const openCase = r => link(route(r.id,r.modelKey,r.arm),"Read conversation ",icon("link"));
+  function scriptLink(id) {
+    if (!hasScript(id)) return null;
+    return link(tableRoute("scripts",id),"What if a detail changed?",icon("link"));
+  }
   const role = (n,r,title) => {
     n.setAttribute("role",r);
     n.setAttribute("aria-label",title);
@@ -172,7 +183,7 @@
         {title:"Turns",key:r=>r.data.turns.length,style:"number"}],
       detail:r=>node("div","",
         node("div","links",openCase(r),...["responses","scores","receipts"].map(tab=>
-          link(tableRoute(tab,r.id,arm),tabs[tab]))),
+          link(tableRoute(tab,r.id,arm),tabs[tab])),scriptLink(r.id)),
         ...r.data.turns.map((t,i) => node("div","turn",
           node("b","","Turn "+(i+1)), node("p","",t.prompt),
           node("p","",node("strong","","Reference · "),t.reference),raw(t))))
@@ -199,7 +210,7 @@
     rows.sort((a,b)=>byTask.get(a.id)-byTask.get(b.id) || (byTurn && a.data.turn-b.data.turn) || cmp(a.model,b.model));
     const jump = r => node("div","links",openCase(r),
       link(tableRoute(byTurn ? "scores" : "responses",r.id,arm),byTurn ? "Task scores" : "All answers"),
-      link(tableRoute("receipts",r.id,arm),"Requests"));
+      link(tableRoute("receipts",r.id,arm),"Requests"),scriptLink(r.id));
     const check = {title:"Result",key:r=>r.status,show:r=>badge(r.status)};
     const filters=[modelFilter,cityFilter,suiteFilter,resultFilter];
     if (!byTurn) return {
@@ -241,7 +252,9 @@
     const primary=completed(study.results), controls=completed(local?.control || []);
     const rows=(await Promise.all(ledgers.map(async ([path,prefix,experiment])=>{
       const receipts=parseReceipts(await load(path),!!prefix);
-      return receipts.map((v,i)=>{
+      // Keep each published receipt's original CSV position when the setup scope changes.
+      return receipts.flatMap((v,i)=>{
+        if (arm==="trial" && !models.has(v.model)) return [];
         const m=rates.get(v.model);
         const earlier=m?.prior_rejections;
         v.provider ??= earlier?.receipt_ids.includes(v.id) ? earlier.provider : m?.provider;
@@ -281,6 +294,86 @@
         r.link ? openCase(r) : null,raw(r.data))
     };
   }
+  function scriptDetail(r) {
+    const {card, trace, row, requests, reason} = r.data;
+    const key = card.evaluator_only;
+    const receipt = u => node("li","", u.status==="reserved" ? "Reserved fee" :
+      num(u.input)+" tokens in · "+num(u.output)+" out", " · "+cents(u.usd)+" · "+elapsed(u.ms));
+    return node("div","",
+      node("div","links",link(r.href,"Compare two replies ",icon("link")),
+        link(route(card.source_case,r.modelKey,"trial"),"Original task ",icon("link")),
+        link("#methods/asking","How we scored it")),
+      properties({
+        "Script ID":card.id,"Earlier message":card.dialogue[0],"Key detail":key.needed_detail,
+        "Expected first action":key.first_action,"Expected outcome":key.resolution
+      }),
+      ...trace.map((t,i) => node("div","turn",
+        node("b","","Turn "+(i+1)+" · "+elapsed(t.latency_ms)),
+        node("p","",t.prompt),node("p","",node("strong","","AI answer · "),displayAnswer(t)),
+        properties({"App action":t.decision,"App check":outcome(t.passed),
+          "Text rating":t.judge?.label || "Unavailable", "Question":t.judge?.question,
+          "Tools used":t.reads?.join(", "),"Records cited":t.evidence?.join(", ")}))),
+      reason ? node("p","","A service interruption ended the attempt. Its cost includes a reserve.") : null,
+      row.eventual && !row.primary ? node("p","","A later reply resolved the request after an earlier miss.") : null,
+      requests.length ? node("details","raw",node("summary","",requests.length+(requests.length===1 ? " model request · " : " model requests · ")+cents(row.usd)),
+        node("ol","calls",...requests.map(receipt))) :
+        node("p","","Historical attempt. Individual charges appear in the ",
+          link(repo+"research/assistant-effort/evidence/usage.jsonl","Haiku pilot ledger"),"."),
+      raw(r.data));
+  }
+
+  async function scriptsTab() {
+    const [cards,summary,transcripts,ledger]=await Promise.all([
+      load("effort/cards.json"), load("effort/summary.json"),
+      load("effort/conversations.jsonl"), load("effort/usage.jsonl")
+    ]);
+    const models=new Map(summary.setups
+      .filter(m=>window.benchLarge() || !window.isLargeSetup(m.key))
+      .map(m=>[m.key, m.name]));
+    const byId=new Map(cards.map(card=>[card.id,card]));
+    const charges=new Map();
+    // An interrupted call can have a reservation even when no turn was saved.
+    for (const line of ledger.trim().split("\n")) {
+      const call=JSON.parse(line);
+      if (!models.has(call.setup)) continue;
+      const id=call.name.split(".")[2];
+      const key=call.setup+"/"+id;
+      if (!charges.has(key)) charges.set(key,[]);
+      charges.get(key).push(call);
+    }
+    const rows=[];
+    for (const line of transcripts.trim().split("\n")) {
+      const entry=JSON.parse(line);
+      const {setup,row}=entry;
+      if (!models.has(setup)) continue;
+      const card=byId.get(row.id);
+      const peer=setup==="meta-ember" ? "haiku" : "meta-ember";
+      const requests=charges.get(setup+"/"+row.id) || [];
+      rows.push({
+        id:row.id, sourceId:card.source_case, city:card.city, group:when[card.condition],
+        title:errands[card.source_case.split("-")[1]], latency:row.ms || null,
+        modelKey:setup, model:models.get(setup), href:window.effortLink(row.id,setup,peer,"reader"),
+        status:row.invalid ? "Invalid" : outcome(row.primary),
+        data:{...entry, card, requests}
+      });
+    }
+    rows.sort((a,b)=>cmp(a.id,b.id) || cmp(a.model,b.model));
+    return {
+      rows, item:"attempt", hint:"Search replies or script IDs",
+      filters:[modelFilter,cityFilter,["When given","group"],resultFilter],
+      description:"Each setup faced 48 scripts. Expand a row for the conversation, grades and request fees. Timing covers recorded turns. Costs include reserves and exclude grading.",
+      columns:[
+        {title:"Errand",key:r=>r.title,show:r=>node("div","",link(r.href,r.title," ",icon("link")),muted(r.city+" · "+r.group))},
+        modelCol,
+        {title:"User request",key:r=>r.data.card.dialogue[2],style:"wide",show:r=>preview(r.data.card.dialogue[2])},
+        {title:"Result",key:r=>r.status,show:r=>badge(r.status)},
+        {title:"Replies",key:r=>r.data.row.turns,style:"number"},timeCol,
+        {title:"Cost",key:r=>r.data.row.usd,style:"number",show:r=>cents(r.data.row.usd)}
+      ],
+      detail:scriptDetail
+    };
+  }
+
   function cityRecords(snapshot) {
     const rows = snapshot.sources.flatMap(source => (snapshot.observations[source.key] || []).map(row => {
       const name=row.branch_?.replace("Washtington","Washington") || row.asset_name || row.name || row.park_name || row.label || row.park;
@@ -347,6 +440,7 @@
   }
 
   async function readTab(tab,study,arm,local) {
+    if (tab==="scripts") return scriptsTab();
     if (tab==="observations" || tab==="sources") {
       const sourceData=await snapshots();
       return tab==="sources" ? sourcesTab(sourceData) : cityRecords(sourceData);
@@ -355,7 +449,9 @@
     if (arm==="control") study={...study,results:local.control};
     else if (arm==="trial") {
       const lab=await window.loadLab();
-      study={...study,models:lab.models.filter(m=>m.profile!=="original"),results:lab.results};
+      const models=lab.models.filter(m=>m.profile!=="original");
+      const allowed=new Set(models.map(m=>m.key));
+      study={...study,models,results:lab.results.filter(r=>allowed.has(r.model))};
     }
     // Use the scripts as published, without the reader's extra lookup rows.
     if (local) study={...study,cases:arm==="control" ? local.controlCases :
@@ -370,15 +466,15 @@
   function saveRows(tab, rows, study, arm) {
     const payload = {
       table:tab, study:studyTab(tab) ? studies[arm] : undefined, reuse:license, rows:rows.map(r=>r.data),
-      ...(["responses","scores"].includes(tab) ? {notice:"AI-generated replies can contain errors.",
+      ...(["responses","scores","scripts"].includes(tab) ? {notice:"AI-generated replies can contain errors.",
         models:Object.fromEntries(rows.map(r=>[r.modelKey,r.model]))} : {}),
-      ...(rows.some(r=>r.data.suite==="local" || r.task?.suite==="local") ? {neighborhoods:{
+      ...(rows.some(r=>r.data.suite==="local" || r.task?.suite==="local" || r.sourceId?.includes("-L")) ? {neighborhoods:{
         attribution:"City of Chicago, Department of Business Affairs and Consumer Protection · © OpenStreetMap contributors",
         philadelphia:"https://www.openstreetmap.org/copyright",chicago:"https://data.cityofchicago.org/d/r5kz-chrr",
         notice:"Prices, stock, appointments and trips are simulated."
       }} : {}),
       sources:tab==="observations" ? [...new Set(rows.map(r=>r.source))] :
-        (["cases","responses","scores"].includes(tab) ? study.sources : undefined)
+        (["cases","responses","scores","scripts"].includes(tab) ? study.sources : undefined)
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const a=document.createElement("a");
@@ -387,12 +483,22 @@
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
+  function pathsIntoData() {
+    const picks=[
+      ["shop","Philadelphia","Which market takes SNAP?", "Read the answers", "#data/responses/PHL-S3B"],
+      ["receipts","Chicago","How much did a stock check cost?", "Inspect requests", "#data/receipts/CHI-L1B"],
+      ["scripts","Both cities","When should it ask for a detail?", "Explore 48 scripts", "#data/scripts"]
+    ];
+    return role(node("div","picks",...picks.map(([symbol,city,title,action,href])=>
+      link(href, node("span","symbol",icon(symbol)), node("div","",
+        muted(city),node("b","",title),node("span","pick-link",action," →"))))),"navigation","Explore an example");
+  }
   function hero() {
     return node("div","hero",node("div","",
       node("h1","","Benchmark ",node("em","","data"))),
       node("div","bundle",link("#conversations",icon("responses"),"Conversations"),
         link("#shops",icon("map"),"Storefronts"),
-        link("#effort/results",icon("scores"),"When to ask")));
+        link("#compare",icon("scores"),"Compare")));
   }
   function localNotice() {
     return node("aside","local",node("span","","Stock, bookings, prices and travel times are simulated."),
@@ -424,16 +530,16 @@
     return node("section","effort",
       node("div","",
         node("h2","","When to ask"),
-        node("p","","A separate study of 19 setups. In 32 scripts the user gave the deciding detail. In 16 the assistant needed to ask."),
+        node("p","","In 32 scripts the user gave the deciding detail. In 16 the assistant needed to ask. These source files include every setup in the study."),
         node("div","links",link("#effort/CHI-L1B-missing/meta-ember/haiku","Read the replies"),
-          link("#effort/results","Compare results"),link("#methods/asking","Verify offline")),
+          link("#data/scripts","Browse attempts"),link("#methods/asking","Verify offline")),
         node("p","","In the ",link("effort/index.html","earlier Haiku study"),", we tested one extra sentence on the same 48 scripts. This comparison reuses Haiku’s answers from the unchanged prompt.")),
       node("div","filelist",...items.map(([path,info])=>file("effort/"+path,
         node("span","",path,muted(info)),icon("archive")))));
   }
   function library() {
     return node("section","library",
-      node("p","hint","Download a complete study or open individual files. Costs in files use US dollars. Keep the source credits and AI disclosure with extracts. ",
+      node("p","hint",node("strong","","Full archives. "),"Downloads retain all published setups and original checksums. For a filtered extract, use Export JSON in the tables. Files use US dollars. Keep source credits and AI disclosures with extracts. ",
         link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
       effortFiles(),
       node("div","packages",
@@ -463,7 +569,7 @@
           ["local/pins.json","Seven map positions"],
           ["local/manifest.json","File list and checksums"]
         ]),
-        archive("experiment","Follow-up","Ten setups on the same 184 tasks, including Luna with reasoning off.","EXPERIMENT",[
+        archive("experiment","Follow-up","Recorded follow-up runs on the same 184 tasks, including Luna with reasoning off.","EXPERIMENT",[
           ["experiment/models.json","Model settings and rates"],
           ["experiment/results.json","Follow-up responses and tool calls"],
           ["experiment/analysis.json","Task scores and paired comparisons"],
@@ -502,7 +608,7 @@
       nav.append(a);
     }
     const note=partial ? "Neighborhood files couldn’t load. Showing city data only." : arm==="trial" ?
-      node("span","","Ten follow-up setups plus a separate run with Luna’s reasoning set to low. ",
+      node("span","",window.benchLarge() ? "Eleven follow-up setups. " : "Six compact follow-up setups. ",
         link("#trial/CHI-L1B/luna-low/luna-off","Compare Luna’s answers →")) :
       arm==="control" ? "We used an earlier directory and instructions. Gemini 3.5 Flash-Lite finished 11 of 24 errands." :
       tab==="receipts" ? "Includes the city tasks, guided errands, errand control and repeat runs." :
@@ -628,6 +734,7 @@
       return th;
     });
     const guide=tab==="cases" && !partial ? link(tableRoute("responses","CHI-L1B",arm),"Compare the bakery answers →") :
+      tab==="scripts" ? link("#methods/asking","How the scripts work") :
       tab==="receipts" ? link("#methods/cost","Cost calculator") :
       tab==="scores" || tab==="responses" ? link("#methods/grading","Scoring rules") : null;
     panel.replaceChildren(node("p","hint",spec.description," ",guide),
@@ -665,7 +772,7 @@
       matching=spec.rows.filter(row=>{
         if (!active.every(key=>row[key]===filters[key])) return false;
         if (!terms.length) return true;
-        if (byCase && query.value===byCase.id) return row.id===byCase.id;
+        if (byCase && query.value===byCase.id) return row.id===byCase.id || row.sourceId===byCase.id;
         row.search ??= clean([row.task?.title,row.task?.turns.map(t=>t.prompt).join(" "),row.title,row.model,row.city,row.group,row.family,row.dataset,
           row.status,JSON.stringify(row.data)].join(" ").replaceAll("_"," "));
         return terms.every(term=>row.search.includes(term) || row.search.includes(term.replaceAll("_"," ")));
@@ -694,6 +801,14 @@
         const unknown=matching.filter(r=>!present(r.data.cache_adjusted_usd ?? r.data.cost_usd)).length;
         total.textContent=unknown && unknown===matching.length ? "Cost unavailable" :
           "Estimated total "+cents(sum)+(unknown ? " · "+num(unknown)+" unpriced" : "");
+      } else if (tab==="scripts" && n) {
+        total.hidden=false;
+        const passed=matching.filter(r=>r.data.row.primary).length;
+        const timed=matching.map(r=>r.latency).filter(present).sort((a,b)=>a-b);
+        const middle=Math.floor(timed.length/2);
+        const median=timed.length%2 ? timed[middle] : timed.length ? (timed[middle-1]+timed[middle])/2 : null;
+        const mean=matching.reduce((sum,r)=>sum+r.data.row.usd,0)/n;
+        total.textContent=num(passed)+" passed · "+elapsed(median)+" median ("+num(timed.length)+" timed) · "+cents(mean,4)+" mean fee";
       } else total.hidden=true;
       count.textContent = num(n)+(n===spec.rows.length?"":" of "+num(spec.rows.length))+" "+spec.item+(spec.rows.length===1?"":"s");
       save.disabled=n===0;
@@ -713,10 +828,11 @@
   window.renderData = async (root,study,segments=[],local)=>{
     const tab=Object.hasOwn(tabs,segments[0]) ? segments[0] : "cases";
     const arm=studyTab(tab) && Object.hasOwn(studies,segments.at(-1)) ? segments.at(-1) : "original";
-    const byCase=studyTab(tab) && study.cases.find(c=>c.id===segments[1]);
+    let byCase=studyTab(tab) && study.cases.find(c=>c.id===segments[1]);
     const section=node("section","explorer",node("p","empty","Loading "+tabs[tab].toLowerCase()+"…"));
     section.dataset.tab=tab;
-    const wrapper=node("div","catalog",hero(),navigation(tab,arm,byCase?.id),section,localNotice());
+    const wrapper=node("div","catalog",hero(), !segments.length && study?.cases ? pathsIntoData() : null,
+      navigation(tab,arm,byCase?.id),section,localNotice());
     root.replaceChildren(wrapper);
     if (tab==="downloads") {
       section.replaceChildren(library());
@@ -725,6 +841,9 @@
     try {
       const spec=await readTab(tab,study,arm,local);
       if (!root.contains(wrapper)) return;
+      if (tab==="scripts" && segments[1] && spec.rows.some(r=>r.id===segments[1] || r.sourceId===segments[1])) {
+        byCase={id:segments[1]};
+      }
       const source=tab==="observations" && spec.rows.find(r=>r.source.key===segments[1]);
       const key=tableRoute(tab,null,arm);
       // Explicit task and dataset links must always open the named selection.

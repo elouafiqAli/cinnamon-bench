@@ -304,3 +304,55 @@
   .cv-anchor { font-size: .8rem }
   .cv-runlog, .cv-meter { font-size: .8rem }
 }
+
+/* Inbox totals refer to the first assistant, even while comparing two setups. */
+.cv-filters + .cv-filters {margin-top:7px}
+.cv-legend {display:block; margin-top:10px; color:var(--muted); font-size:.78rem}
+.cv-railhead {padding:18px 18px 10px}
+.cv-search {margin-top:13px}
+.cv-entry {gap:10px; padding:12px 10px}
+.cv-entry > span:last-child {flex:1; min-width:0}
+.cv-entry small.cv-metrics {
+  display:flex; justify-content:space-between; flex-wrap:wrap; column-gap:5px;
+  font-variant-numeric:tabular-nums; font-size:.77rem; margin-top:6px;
+}
+.cv-metrics span {color:var(--muted); font-weight:625}
+.cv-metrics[data-result="pass"] span {color:#246147}
+.cv-metrics[data-result="mixed"] span {color:var(--accent)}
+.cv-selection-cost {
+  display:block; width:fit-content; font-size:.81rem; color:var(--green);
+  font-weight:615; margin-top:3px; font-variant-numeric:tabular-nums
+}
+.cv-related button svg {transform:rotate(90deg)}
+.cv-reader .cv-toolbar {padding-block:12px 8px}
+.cv-reader .cv-title {margin:2px 0 12px}
+.cv-context {margin-top:6px}
+.cv-intro {margin-bottom:14px}
+.cv-intro .cv-guide {flex:1 1 45%; line-height:1.4}
+.cv-intro small {font-size:.8rem}
+.cv-question {margin-bottom:14px}
+.cv-bubble {padding:12px 17px}
+@media(max-width:800px) {
+  .cv-railhead {padding:13px var(--gap) 9px}
+  .cv-filters .cv-picker select {height:40px}
+  .cv-reader .cv-toolbar {padding-block:9px 7px}
+  .cv-entry {padding:12px}
+  .cv-reader .cv-title {margin:0 0 9px}
+  .cv-reader .cv-meta {margin-block:2px 0}
+  .cv-intro .cv-guide {display:none}
+  .cv-intro {margin-bottom:6px}
+  .cv-context {margin-top:5px; gap:0 15px; line-height:1.2; font-size:.8rem}
+  .cv-context a, .cv-context button {min-height:32px}
+  .cv-context .cv-jump {order:-1; margin-left:0}
+  .cv-selection-cost {font-size:.77rem}
+}
+@media(max-width:620px) {
+  .cv-stream {padding-top:9px}
+  .cv-reader .cv-switches {gap:5px}
+  .cv-switches .cv-picker {padding-block:6px}
+  .cv-switches .cv-selected {font-size:.83rem}
+  .cv-switches .cv-model small {font-size:.75rem}
+  .cv-switches:has(.cv-picker:nth-child(2)) #cv-compare {min-height:34px}
+  .cv-bubble {padding:10px 14px}
+  .cv-reader .cv-anchor {margin-bottom:4px}
+}

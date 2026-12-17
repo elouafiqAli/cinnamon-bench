@@ -2,7 +2,7 @@
   'use strict';
 
   const measures = ['Task success', 'Speed', 'Savings'];
-  const suites = {city:'City tasks', errands:'Errands', matched:'Matched tasks', chicago:'Chicago', philadelphia:'Philadelphia'};
+  const suites = {city:'City tasks', errands:'Errands', matched:'Matched tasks', chicago:'Chicago', philadelphia:'Philadelphia', scripts:'48 scripts'};
   const start = [45, 30, 25];
   const dot = (a,b) => a.reduce((total,v,i) => total + v*b[i], 0);
   const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
@@ -128,7 +128,7 @@
     return ordered.filter((row,i) => ordered.findIndex(x => x.name===row.name)===i);
   }
 
-  window.mountPriority = (host,models,{modelName,detail,mark},onScope) => {
+  window.mountPriority = (host,models,{modelName,detail,mark,units},onScope) => {
     host.innerHTML = `<section class="priority" aria-label="Choose your priorities">
       <div class="priority-intro">
         <h3>Which model balances <em>accuracy, speed and cost?</em></h3>
@@ -136,7 +136,7 @@
       </div>
       <p class="priority-hint">Drag the dot toward what matters most. A model gets a region only where it leads. The bars show the score for every model in the comparison.</p>
       <div class="priority-scope" role="group" aria-label="Models in the triangle">
-        <button type="button" data-scope="core">All eight models</button>
+        <button type="button" data-scope="core">All ${new Set(models.map(modelName)).size} models</button>
         <button type="button" data-scope="focus">Inkling vs Gemini</button>
         <span aria-live="polite"></span>
       </div>
@@ -152,7 +152,7 @@
       <p class="priority-hint">Each bar shows that model’s best setup for your priorities. Select a model to see where it earned its points.</p>
       <div class="priority-ranking" role="group" aria-label="Scores for the selected priorities"></div>
       <details><summary>How the scores work</summary>
-        <p>You have 100 points to split between success, speed and savings. We score each setup against the leader on each measure. Half the best pass rate earns half the success points. Twice the fastest median turn or twice the lowest cost per task earns half the points for that measure.</p>
+        <p>You have 100 points to split between success, speed and savings. We score each setup against the leader on each measure. Half the best pass rate earns half the success points. Taking twice as long as the fastest setup earns half the speed points. Spending twice as much as the cheapest earns half the savings points.</p>
         <p>The highest total wins for the selected models and tasks. Switching to Inkling vs Gemini recalculates all three measures using just those four models. Ties favor more passes, then lower cost, then less time. A larger region means more combinations of priorities favor that setup. We calculate gaps before rounding the scores.</p>
       </details>
     </section>`;
@@ -219,7 +219,8 @@
       const diff = score-other.score;
       const gap = diff===0 ? 'Tied with' : (Math.abs(diff)<.05 ? 'Under 0.1' : Math.abs(diff).toFixed(1)) +
         (diff>0 ? ' points ahead of' : ' points behind');
-      const metrics = [['Tasks passed',r.passed+' of '+r.tasks],['Median turn',seconds(r.ms)],['Cost per task',window.cents(price)]];
+      const labels=units(suite);
+      const metrics = [[labels.passed,r.passed+' of '+r.tasks],[labels.time,seconds(r.ms)],[labels.cost,window.cents(price)]];
       inspection.dataset.model = m.key;
       inspection.innerHTML = `
         <div class="priority-best">${suites[suite]} · ${score.toFixed(1)} points</div>
@@ -227,7 +228,9 @@
         <p class="priority-gap">${gap} ${other.name}</p>
         <dl>${metrics.map(([label,val],i) => `<div><dt>${label}<b>${val}</b></dt>
           <dd>${weights[i] ? (weights[i]*ratios[i]).toFixed(1)+' / '+weights[i]+' pts' : 'No weight'}</dd></div>`).join('')}</dl>
-        <a href="#lab/${m.key}/${other.m.key}/success">Compare both on all tasks →</a>`;
+        ${suite==='scripts' ?
+          `<a href="#compare/${m.key}/${other.m.key}">Compare both on 48 scripts →</a>` :
+          `<a href="#lab/${m.key}/${other.m.key}/success">Compare both on all tasks →</a>`}`;
       const active = buttons[ranked.indexOf(chosen)];
       if (active.nextElementSibling!==inspection) active.after(inspection);
     }
@@ -256,9 +259,9 @@
         <div class="priority-best">Best fit · ${suites[suite]}</div>
         <div class="priority-name">${mark(m)}<div><strong>${modelName(m)}</strong><small>${detail(m)}</small></div></div>
         <dl>
-          <div><dt>Tasks passed <small>${r.passed} of ${r.tasks}</small></dt><dd>${(100*pass).toFixed(1)}%</dd></div>
-          <div><dt>Median turn</dt><dd>${seconds(r.ms)}</dd></div>
-          <div><dt>Cost per task</dt><dd>${window.cents(price)}</dd></div>
+          <div><dt>${units(suite).passed} <small>${r.passed} of ${r.tasks}</small></dt><dd>${(100*pass).toFixed(1)}%</dd></div>
+          <div><dt>${units(suite).time}</dt><dd>${seconds(r.ms)}</dd></div>
+          <div><dt>${units(suite).cost}</dt><dd>${window.cents(price)}</dd></div>
         </dl>`;
     }
     function redraw() {

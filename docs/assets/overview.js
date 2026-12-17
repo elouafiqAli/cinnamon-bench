@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // The overlay is local to the bubble chart. Keep every row in the public data.
+  // Scope display rows without changing the public release.
   const large = new Set(['gemini-flash','gemini-pro','sonnet','terra-low','terra-off']);
   window.isLargeSetup = key => large.has(key);
   const names = {
@@ -9,6 +9,7 @@
     'terra-off':'GPT-6.1 Terra', 'terra-low':'GPT-6.1 Terra', lightning:'Nemotron 3.5 Lightning'
   };
   const modelName = m => names[m.key] || m.name;
+  window.benchModelName = modelName;
   const variant = m => ({original:'Original',shared:'Revised','follow-up':'Second prompt'}[m.prompt]);
   const detail = m => variant(m) + ' · ' + (m.effort === 'none' ? 'reasoning off' :
     m.effort === 'default' ? 'default effort' : m.effort.toLowerCase() + ' effort');
@@ -29,7 +30,8 @@
     errands:['Errands', '24 errands at neighborhood businesses, 12 per city. The assistant chooses what to look up across three turns.'],
     matched:['Matched tasks', '48 four-turn conversations. Each of the 24 Chicago tasks has a Philadelphia counterpart. Both cities carry equal weight.'],
     chicago:['Chicago', 'Only the Chicago half of the matched set. All 24 tasks have a Philadelphia counterpart.'],
-    philadelphia:['Philadelphia', 'Only the Philadelphia half of the matched set. All 24 tasks have a Chicago counterpart.']
+    philadelphia:['Philadelphia', 'Only the Philadelphia half of the matched set. All 24 tasks have a Chicago counterpart.'],
+    scripts:['48 scripts', 'Eight errands in each city. We gave a detail in the request, mentioned it earlier or left it out. Time and fees cover the whole script, including any follow-up.']
   };
   const orders = {
     passed:['Tasks passed', r => -r.passed],
@@ -60,6 +62,20 @@
       reasons:['Gemini checked the listing again and gave just the amount.', 'Ember asked you to identify the clinic a second time.'],
       link:'Read all four turns'
     },
+    'CHI-M11': {
+      tab:'Library', icon:'M3 9h18L12 3 3 9zm0 12h18M6 12v6m4-6v6m4-6v6m4-6v6',
+      heading:'Two branches. <em>Which address do you send?</em>',
+      scene:'Your friend asked about Austin, then Austin-Irving. You want the first Chicago library again.',
+      reasons:['Lightning cited the requested branch.', 'Inkling gave the right address but also cited the other branch. The extra citation cost it the turn.'],
+      link:'Check the two records'
+    },
+    'PHL-L4B': {
+      tab:'Nail salon', icon:'M8 3h8v6H8zm1 6v3H7l-2 8h14l-2-8h-2V9M9 16h6',
+      heading:'Seven minutes. <em>One more stop?</em>',
+      scene:'The Philadelphia salon has two appointments left. You need to know whether the visit fits into seven minutes.',
+      reasons:['Ember ruled out the eight-minute stop.', 'Haiku said no but still recommended stopping.'],
+      link:'Follow the change of plan'
+    },
     T15: {
       tab:'Dinner', icon:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',
       heading:'You changed the party size. <em>Did the time change too?</em>',
@@ -88,16 +104,17 @@
       exchange.innerHTML = `<h2 id="ov-example-title">${story.heading}</h2>
         <p class="ov-setting">${story.scene}</p>
         <div class="ov-ask"><b>You</b><blockquote></blockquote></div>
-        <div class="ov-replies">${replies.map(({key, passed, decision},i) => {
+        <div class="ov-replies">${replies.map(({key, passed, decision, task_ms, task_usd},i) => {
           const m = summary.models.find(m => m.key===key);
           return `<article class="ov-answer" data-pass="${passed}">
             <header>${mark(m)}<div><h3>${modelName(m)}</h3><small>${detail(m)}</small></div>
               <strong>${passed?'Pass':'Miss'}</strong></header>
             <blockquote></blockquote>
+            <div class="turn-cost">Full conversation <b>${(task_ms / 1000).toFixed(2)} s</b> · <b>${window.cents(task_usd)}</b></div>
             <p><span>Sent to app <code>${decision}</code></span>${story.reasons[i]}</p>
           </article>`;
         }).join('')}</div>
-        <div class="ov-source"><span>Turn ${turn} · ${cid} · No real orders or bookings</span>
+        <div class="ov-source"><span>Turn ${turn} · ${cid} · Model fees at list rates</span>
           <a href="${link}">${story.link} →</a></div>`;
       exchange.querySelector('.ov-ask blockquote').textContent = prompt;
       exchange.querySelectorAll('.ov-answer blockquote').forEach((el,i) => {
@@ -144,7 +161,10 @@
       </g>
     </svg>`;
 
-  function budgetExample(host, initial) {
+  function budgetExample(host, initial, setups) {
+    const sum = key => setups.reduce((n, setup) => n + setup.by_condition[key].primary, 0);
+    const count = setups.length * 16;
+    const percent = (n, total) => Math.round(100 * n / total) + '%';
     const options = {
       stated:['I said it now', 'Use the $8 limit.', 'It’s right there in the request. The app can show the order for review without asking you to repeat it.'],
       remembered:['I said it earlier', 'Use the $8 limit.', 'You gave it in your previous message. The rolls fit, so the app can show the order for review.'],
@@ -153,8 +173,8 @@
     host.innerHTML = `<div class="ov-budget-scene">
       ${rolls}
       <div><div class="route-label">Separate study · 48 scripts</div>
-        <h2 id="ov-budget-title">What if <em>both</em> rolls are in stock?</h2>
-        <p>Two rolls cost $8. You want them only if they fit your budget.</p></div>
+        <h2 id="ov-budget-title">Do two rolls <em>fit your budget?</em></h2>
+        <p>You ask for two rolls if you can afford them. The bakery lists the pair at $8.</p></div>
       </div>
       <div class="ov-budget-choice">
         <h3 id="ov-budget-prompt">When did you give your limit?</h3>
@@ -166,12 +186,12 @@
       </div>
       <div class="ov-ask-result">
         <div><h3>Missing details changed the result.</h3>
-          <p>Across 19 setups, a detail given earlier worked about as often as one given now. When it was missing, the assistant had to ask for it, then get the answer and the app action right.</p>
-          <a href="#effort/results">See all 19 setups →</a>
+          <p>Across ${setups.length} setups, ${percent(sum('stated') + sum('remembered'), 2 * count)} of attempts passed with the detail supplied. That fell to ${percent(sum('missing'),count)} when the assistant needed to ask for it and act on the answer.</p>
+          <a href="#effort/results">See all ${setups.length} setups →</a>
         </div>
         <figure><figcaption>Full passes · 16 requests per setup</figcaption>
-          ${[['stated','Given now',229],['remembered','Given earlier',233],['missing','Left out',125]].map(([key,text,n])=>
-            `<div data-when="${key}"><span>${text}</span><progress aria-label="${text}" value="${n}" max="304"></progress><strong>${n} / 304</strong></div>`).join('')}
+          ${[['stated','Given now',sum('stated')],['remembered','Given earlier',sum('remembered')],['missing','Left out',sum('missing')]].map(([key,text,n])=>
+            `<div data-when="${key}"><span>${text}</span><progress aria-label="${text}" value="${n}" max="${count}"></progress><strong>${n} / ${count}</strong></div>`).join('')}
         </figure>
       </div>`;
     const buttons=host.querySelectorAll('[data-budget]');
@@ -188,8 +208,43 @@
     choose(Object.hasOwn(options,initial) ? initial : 'missing');
   }
 
-  function scoreTable(host, allModels, parts) {
-    const models = allModels.filter(m => !window.isLargeSetup(m.key));
+  function units(group) {
+    return group==='scripts'
+      ? {passed:'Scripts passed', time:'Median script', cost:'Cost per script', interval:'script', unit:'script'}
+      : {passed:'Tasks passed', time:'Median turn', cost:'Cost per task', interval:'turn', unit:'task'};
+  }
+
+  // The export has the same scope as the chart, one row for each setup.
+  function downloadScores(models) {
+    const header = ['setup','model','prompt','effort'];
+    for (const group of Object.keys(groups)) {
+      header.push(...['passed','attempts','median_'+units(group).interval+'_ms','mean_cents'].map(s=>group+'_'+s));
+    }
+    header.push('scripts_p95_ms','input_cents_per_million','cached_cents_per_million','output_cents_per_million');
+    const rows = models.map(m=>{
+      const row = [m.key,modelName(m),m.prompt,m.effort];
+      for (const group of Object.keys(groups)) {
+        const r=m[group];
+        row.push(r.passed,r.tasks,r.ms,(100*r.usd/r.tasks).toFixed(9));
+      }
+      const {overall,input_rate,cached_rate,output_rate} = m.setup;
+      row.push(overall.all_ms.p95,...[input_rate,cached_rate,output_rate].map(n=>n==null?'':+(100*n).toFixed(6)));
+      return row;
+    });
+    const csv = [header,...rows].map(row=>row.map(val=>'"'+String(val).replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    link.download='cinnamon-bench-'+models.length+'-setups.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+
+  function scoreTable(host, summary, parts, setups) {
+    const models = summary.map(m=>{
+      const setup=setups.find(s=>s.key===m.key);
+      const r=setup.overall;
+      return {...m,setup,scripts:{tasks:r.n,passed:r.primary,ms:r.all_ms.median,usd:r.usd}};
+    });
     let group = Object.hasOwn(groups,parts[1]) ? parts[1] : 'city';
     let order = Object.hasOwn(orders,parts[2]) ? parts[2] : 'passed';
     let expanded = parts[3]==='all';
@@ -207,15 +262,15 @@
         <h2>Accuracy, speed <em>and cost</em></h2>
         <a class="chart-method" href="#methods/grading">What counts as a pass? →</a>
       </div>
-      <p class="ov-lede">These scores cover the 184 original tasks. To pass a task, <strong>every turn must pass</strong>. We check the reply, the records the assistant used and the action it sent to the app. Each circle shows one combination of model, tools, instructions and reasoning setting.</p>
+      <p class="ov-lede">Choose a group of everyday tasks or the separate study of 48 scripts. <strong>Every turn must pass.</strong> We check the reply and what the assistant did in the app. Each circle shows one model setup.</p>
       <div class="ov-sets" role="group" aria-label="Choose tasks">
         ${Object.entries(groups).map(([k,[v]])=>`<button type="button" data-suite="${k}">${v}</button>`).join('')}
       </div>
       <p class="ov-summary" aria-live="polite"></p>
       <div class="cost-plot"></div>
-      <p class="ov-help">Look to the upper left for fast, accurate answers. Smaller circles cost less per task. Select a circle for the numbers. The larger models appear only in this chart. <a href="#lab/size">See the larger models →</a></p>
+      <p class="ov-help">Look to the upper left for fast, accurate answers. Smaller circles cost less per attempt. Select a circle for the numbers. ${window.benchLarge()?'<a href="#lab/size">Where did a larger model help? →</a>':'Use the header switch to include larger models.'}</p>
       <div class="ov-top ov-rank">
-        <h3>How the eight models compare</h3>
+        <h3>How the ${new Set(models.map(modelName)).size} models compare</h3>
         <label>Sort by <select>${Object.entries(orders).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
       </div>
       <p class="ov-summary ov-rule"></p>
@@ -223,12 +278,16 @@
         <thead><tr><th scope="col">Model and setup</th><th scope="col">Tasks passed</th><th scope="col">Median turn</th><th scope="col">Cost per task</th></tr></thead>
         <tbody></tbody>
       </table>
-      <button type="button" class="ov-expand"></button>
-      <p class="ov-key">Time includes tool calls. Cost averages model fees over all attempts, including failures, at list rates in US cents. <a href="#methods/cost">Estimate a run →</a></p>
+      <div class="ov-exports">
+        <button type="button" class="ov-expand"></button>
+        <button type="button" class="ov-download">Download both studies · ${models.length} setups (CSV) ↓</button>
+      </div>
+      <p class="ov-key">Time includes tool calls. We average estimated model fees over all attempts, including failures. <span class="ov-pricing"></span></p>
       <div class="ov-priorities" tabindex="-1"></div>`;
     const sort = host.querySelector('.ov-rank select');
-    const format = {modelName, detail, mark};
-    const plot = window.mountPlot(host.querySelector('.cost-plot'), allModels, format);
+    host.querySelector('.ov-download').onclick=()=>downloadScores(models);
+    const format = {modelName, detail, mark, units};
+    const plot = window.mountPlot(host.querySelector('.cost-plot'), models, format);
     const priority = window.mountPriority(host.querySelector('.ov-priorities'), models, format, next=>{
       focus=next;
       priority(group,focus);
@@ -240,6 +299,16 @@
     function draw(save=true) {
       host.querySelectorAll('[data-suite]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.suite===group)));
       host.querySelector('.ov-summary').textContent=groups[group][1];
+      const labels=units(group);
+      const scripts=group==='scripts';
+      const fields=[labels.passed,labels.time,labels.cost];
+      host.querySelectorAll('.ov-table thead th:not(:first-child)').forEach((th,i)=>th.textContent=fields[i]);
+      sort.querySelector('[value=passed]').textContent=labels.passed;
+      sort.querySelector('[value=price]').textContent='Lowest '+labels.cost.toLowerCase();
+      host.querySelector('.ov-pricing').innerHTML=scripts ?
+        'Fees include reserves for interrupted requests. Three attempts have no timing. <a href="#performance/scripts">Check timings and fees →</a>' :
+        'Prices use list rates in US cents. <a href="#methods/cost">Estimate a run →</a>';
+      host.querySelector('.chart-method').href=scripts?'#effort/methods':'#methods/grading';
       plot(group);
       priority(group,focus);
       syncLinks();
@@ -247,19 +316,19 @@
       const rows=[...models].sort((a,b)=>metric(a[group])-metric(b[group]) || a[group].ms-b[group].ms);
       const best=rows.filter((m,i)=>rows.findIndex(other=>modelName(m)===modelName(other))===i);
       host.querySelector('.ov-rule').textContent=expanded ? 'All '+rows.length+' setups, including different instructions and reasoning settings.' :
-        'One setup per model, chosen for '+({passed:'the most passes, with faster replies breaking ties',speed:'the fastest median turn',price:'the lowest cost per task'}[order])+'.';
+        'One setup per model, chosen for '+({passed:'the most passes, with faster replies breaking ties',speed:'the fastest median '+labels.interval,price:'the lowest cost per '+labels.unit}[order])+'.';
       host.querySelector('.ov-table tbody').innerHTML=(expanded ? rows : best).map(m=>{
         const row=m[group], fraction=row.passed/row.tasks;
         const peer=window.setupPeer(m.key);
-        const hash='#lab/'+m.key+'/'+peer+'/'+({passed:'success',speed:'latency',price:'cost'}[order]);
+        const hash=scripts?'#compare/'+m.key+'/'+peer:'#lab/'+m.key+'/'+peer+'/'+({passed:'success',speed:'latency',price:'cost'}[order]);
         return `<tr>
           <th scope="row"><a href="${hash}">${mark(m)}<span>${modelName(m)}<small>${detail(m)}</small></span></a></th>
           <td class="ov-track">
             <span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect rx="2" width="100" height="10" fill="#efe9df"/><rect rx="2" width="${100*fraction}" height="10" fill="${window.brandColor(m.key)}"/></svg>
             <span><b>${row.passed}</b> / ${row.tasks}</span></span>
           </td>
-          <td><small>Median turn</small>${(row.ms/1000).toFixed(2)} s</td>
-          <td><small>Cost per task</small>${price(row.usd/row.tasks)}</td></tr>`;
+          <td><small>${labels.time}</small>${(row.ms/1000).toFixed(2)} s</td>
+          <td><small>${labels.cost}</small>${price(row.usd/row.tasks)}</td></tr>`;
       }).join('');
       window.applyBrandColors(host);
       expand.textContent = expanded ? 'Show one setup per model ↑' : 'Show all ' + models.length + ' setups ↓';
@@ -331,39 +400,185 @@
       </section>`;
   }
 
-  window.renderOverview=(root,summary,parts)=>{
+  // The scene's pause control covers both the moving title and the street.
+  function headline(container) {
+    const scene = container.querySelector('.city-playback');
+    const phrase = container.querySelector('.ov-word');
+    const phrases = ['your errands?', 'your commute?', 'a tight budget?', 'dinner for four?', 'a late pickup?'];
+    let index = 0;
+    let timer;
+    function fit() {
+      phrase.style.setProperty('--fit', Math.min(1, phrase.clientWidth / phrase.scrollWidth));
+    }
+    const resize = new ResizeObserver(fit);
+    resize.observe(phrase);
+    function sync() {
+      clearInterval(timer);
+      if (scene.dataset.paused === 'true' || document.hidden) return;
+      timer = setInterval(() => {
+        index = (index + 1) % phrases.length;
+        phrase.textContent = phrases[index];
+        fit();
+        phrase.animate([{opacity:0, translate:'0 .18em'}, {opacity:1, translate:'0 0'}],
+          {duration:420, easing:'ease-out'});
+      }, 3400);
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(scene, {attributes:true, attributeFilter:['data-paused']});
+    document.addEventListener('visibilitychange', sync);
+    const detach = new MutationObserver(() => {
+      if (container.isConnected) return;
+      clearInterval(timer);
+      observer.disconnect();
+      resize.disconnect();
+      detach.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    });
+    detach.observe(container.parentNode, {childList:true});
+    sync();
+  }
+
+  const stamps = {
+    passed: `<path d="M10 12H49V52L42 48 36 52 29 48 23 52 16 48 10 52Z" fill="#fff7df"/>
+      <path d="M18 20H39M18 27H32M18 34H26" stroke="#be805a"/>
+      <circle cx="43" cy="39" r="16" fill="#32715b"/><path d="m34 39 6 6 11-13" stroke="#fff9e4" stroke-width="4"/>`,
+    speed: `<path d="M30 5H42V11H30Z M36 10V15M52 19L56 14M12 23H5M11 31H1M10 39H6" fill="#dea163"/>
+      <circle cx="36" cy="36" r="22" fill="#f3a451"/>
+      <circle cx="36" cy="36" r="17" fill="#fff8e5"/>
+      <path d="M36 22V25M50 36H47M36 50V47M22 36H25M36 26V36L44 41"/>
+      <circle cx="36" cy="36" r="2" fill="#ae461a"/>`,
+    price: `<path d="M7 27v21a17 7 0 0 0 34 0V27" fill="#eca941"/>
+      <path d="M7 41a17 7 0 0 0 34 0M7 34a17 7 0 0 0 34 0" fill="none"/>
+      <ellipse cx="24" cy="27" rx="17" ry="7" fill="#ffd37a"/>
+      <circle cx="41" cy="27" r="19" fill="#ffbf54"/><circle cx="41" cy="27" r="15" fill="none" stroke="#fff1c9"/>
+      <path d="M47 21C39 15 34 22 34 27S39 38 47 33M43 16L39 38" fill="none"/>`
+  };
+
+  function leaders(host, models, setups) {
+    const groups = [
+      ['city','160 city tasks'], ['errands','24 shop errands'], ['scripts','48 scripts']
+    ];
+    const metrics = {passed:'Most passes', speed:'Fastest median', price:'Lowest mean fee'};
+    host.innerHTML = `<div class="lead-heading">
+      <h2>Which setup <em>leads?</em></h2>
+      <div class="lead-choices" role="group" aria-label="Choose a study">
+        ${groups.map(([key,label]) => `<button type="button" data-pick="${key}">${label}</button>`).join('')}
+      </div></div>
+      <div class="lead-metrics" aria-live="polite"></div>`;
+    function show(group) {
+      const scripts = group === 'scripts';
+      const rows = models.map(model => {
+        const figures = setups.find(s => s.key === model.key).overall;
+        const result = model[group];
+        return {model,
+          passed: scripts ? figures.primary : result.passed,
+          total: scripts ? figures.n : result.tasks,
+          price: scripts ? figures.cents_per_attempt : result.usd * 100 / result.tasks,
+          speed: (scripts ? figures.all_ms.median : result.ms) / 1000
+        };
+      });
+      host.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === group));
+      host.querySelector('.lead-metrics').innerHTML = Object.entries(metrics).map(([key, name]) => {
+        const best = (key === 'passed' ? Math.max : Math.min)(...rows.map(r => r[key]));
+        const winners = rows.filter(r => r[key] === best);
+        const first = winners[0];
+        const unit = scripts ? 'script' : 'task';
+        const label = {
+          passed: `${first.passed} <small>/ ${first.total}</small>`,
+          speed: `${first.speed.toFixed(2)} s <small>per ${scripts ? 'script' : 'turn'}</small>`,
+          price: `${first.price.toFixed(4)}¢ <small>per ${unit}</small>`
+        };
+        const sort = {passed:'passes', speed:'median', price:'fee'};
+        const target = scripts ? '#performance/scripts/all/' + sort[key]
+          : `#overview/scores/${group}/${key}/all`;
+        const names = winners.map(({model}) => model.name).join(' &amp; ');
+        return `<a href="${target}" data-leader="${first.model.key}">
+          <svg aria-hidden="true" viewBox="0 0 65 64" stroke="#69371e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${stamps[key]}</svg>
+          <div><span>${name}</span><strong>${label[key]}</strong>
+            <span>${names} <span aria-hidden="true">→</span></span></div>
+        </a>`;
+      }).join('');
+    }
+    host.querySelectorAll('button').forEach(button => button.onclick = () => {
+      show(button.dataset.pick);
+      history.replaceState({...history.state, leadSuite:button.dataset.pick}, '');
+    });
+    host.querySelector('.lead-metrics').onclick = event => {
+      const link = event.target.closest('[data-leader]');
+      if (!link || !link.hash.startsWith('#overview/')) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({...history.state, cinnamonPoint:link.dataset.leader}, '', link.hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    };
+    const last = history.state?.leadSuite;
+    show(groups.some(([k]) => k === last) ? last : 'city');
+  }
+
+  function scriptCompare(setups) {
+    const picks = ['ember-v2','haiku-v2','luna'];
+    if (window.benchLarge()) picks.push('gemini-flash');
+    return `<section class="script-brief" tabindex="-1">
+      <div>
+        <div class="route-label">When to ask · 48 scripts</div>
+        <h2>Was the extra wait <em>worth it?</em></h2>
+        <p>Revised Ember took 0.43 seconds longer than revised Haiku at the median. It passed 17 more scripts and cost less per attempt. Original Luna had the lowest average fee.</p>
+        <table><caption>Selected setups · median script time and mean model fees</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Passed</th><th scope="col">Time</th><th scope="col">Fee</th></tr></thead>
+          <tbody>${picks.map(key => {
+            const row = setups.find(m => m.key === key);
+            const stats = row.overall;
+            return `<tr><th scope="row"><a href="#compare/${key}/${key==='ember-v2'?'haiku-v2':'ember-v2'}">${row.name}</a></th>
+              <td>${stats.primary}/48</td><td>${(stats.all_ms.median/1000).toFixed(2)} s</td>
+              <td>${stats.cents_per_attempt.toFixed(4)}¢</td></tr>`;
+          }).join('')}</tbody>
+        </table>
+        <div class="brief-links"><a href="#performance/scripts">All ${setups.length} setups →</a>
+          <a href="#performance/rates">Token rates →</a><a href="#data/scripts">Inspect the fees →</a></div>
+      </div>
+      <a class="brief-radar" href="#compare/ember-v2/haiku-v2/finish">
+        <img src="assets/tour/radar.webp" width="520" height="410" loading="lazy" alt="Radar comparing revised Ember and revised Haiku on six conversation checks">
+        <span><b>Ember</b> vs <b>Haiku</b> · revised</span>
+        Compare six conversation checks →</a>
+    </section>`;
+  }
+
+
+  window.renderOverview=(root,summary,parts,setups)=>{
     root.innerHTML=`<article class="ov frame">
       <header class="ov-hero">
         <div>
-          <div class="route-label">Chicago<span></span>Philadelphia</div>
-          <h1>Can AI handle <em>your errands?</em></h1>
-          <p>You want two cinnamon rolls. There’s only one left. Will your assistant warn you and stop the order?</p>
-          <p>We gave eight AI models 184 everyday tasks. Then we tested <a href="#overview/budget/missing">when to ask a question</a> across 19 setups.</p>
-          <div class="ov-actions"><a class="ov-button" href="#overview/examples">Read the replies ↓</a><a href="#overview/scores">See the results →</a></div>
+          <div class="route-label">Street-smart AI<span></span>Chicago &amp; Philadelphia</div>
+          <h1 aria-label="Can AI handle your everyday errands?">Can AI handle <em class="ov-word" aria-hidden="true">your errands?</em></h1>
+          <p>Can your assistant find a bakery, remember your budget and still get you to the train on time? Compare the replies, the wait and the cost.</p>
+          <p>${summary.modelCount} models · 184 tasks · 48 follow-up scripts</p>
+          <div class="ov-actions"><a class="ov-button" href="#overview/examples">Read the replies ↓</a><a href="#overview/scores">Explore the results →</a></div>
         </div>
         <div class="ov-scene"></div>
       </header>
+      <section class="lead-study" aria-label="Results at a glance"></section>
       <section class="ov-examples" aria-labelledby="ov-example-title" tabindex="-1"></section>
       <section class="ov-budget" aria-labelledby="ov-budget-title" tabindex="-1"></section>
+      ${scriptCompare(setups)}
       <nav class="ov-jumps" aria-label="Explore results">
-        <a href="#overview/scores">184-task results</a><a href="#overview/priorities">Trade-off triangle</a>
+        <a href="#overview/scores">Results by study</a><a href="#overview/priorities">Trade-off triangle</a>
         <a href="#overview/tasks">Task breakdown</a><a href="#overview/memory">Interruptions</a>
         <a href="#overview/tour">Inside the benchmark</a>
       </nav>
       <div class="ov-finding">
         <span class="ov-tag">Across 184 tasks</span>
-        <p><strong>Revising Ember helped on city tasks but hurt on neighborhood errands.</strong> After we revised its tools and instructions, Ember passed 136 of 160 city tasks, up from 116. On neighborhood errands it passed 18 of 24, down from 23.</p>
+        <p><strong>Revising Ember helped on city tasks but hurt on neighborhood errands.</strong> Ember gained 20 city passes and lost five errand passes. The median city reply took 0.18 seconds longer and fees rose by 0.027¢ per task.</p>
         <a href="#lab/ember-v2/meta-ember/success">Compare the runs →</a>
       </div>
       <section class="ov-scores" id="ov-scores" tabindex="-1"></section>
-      ${breakdowns(summary.models.filter(m=>!window.isLargeSetup(m.key)))}
+      ${breakdowns(summary.models)}
       <section class="ov-tour" tabindex="-1" aria-labelledby="ov-tour-title">
         <div class="route-label">Inside Cinnamon Bench</div>
         <h2 id="ov-tour-title">Explore the <em>evidence</em></h2>
         <p>Pick a pair of assistants, set a budget or follow one request from the map to the final bill.</p>
         <div class="ov-gallery">
         ${[
-          ['compare','lab','Compare two assistants','Haiku and Ember both found the 11 am pickup. Why did only one pass? Find the other tasks where they differed.', 'Haiku and Ember results for city tasks and neighborhood errands'],
+          ['compare','lab','Compare two assistants','Compare pass counts, median replies and fees. Choose an outcome to read the tasks where the two assistants differed.', 'Haiku and Ember results for city tasks and neighborhood errands'],
           ['performance','performance','Time and cost','Set a deadline and a budget. See how often each of the eight original assistants passed within both limits.', 'Time and price controls above the share of tasks that met both limits'],
           ['cities','shops','Explore both cities','Find 63 shops on maps of Chicago and Philadelphia. Move the starting point to see which bakery is closest.', 'Map with nearby shops in Chicago'],
           ['chat','conversations','Read the bakery conversation','Haiku and Ember both spotted the shortage. Only Ember told the app to stop the order. See what each assistant sent.', 'Actual bakery replies with the two app actions and turn grades'],
@@ -380,22 +595,24 @@
       <section class="ov-next">
         <h2>Try another comparison</h2>
         <div class="ov-links">
-          <div><a href="#effort/results">Who asks when it matters? →</a><p>Compare all 19 setups on 48 separate scripts. In 32 you already gave the deciding detail. In 16 it’s missing.</p></div>
-          <div><a href="#lab/size">Would a larger model help? →</a><p>See what changed when we tested four larger models on the same 184 tasks.</p></div>
+          <div><a href="#effort/results">Who asks when it matters? →</a><p>Compare all ${summary.models.length} setups on 48 separate scripts. In 32 you already gave the deciding detail. In 16 it’s missing.</p></div>
+          ${window.benchLarge() ? '<div><a href="#lab/size">Would a larger model help? →</a><p>See what changed when we tested four larger models on the same 184 tasks.</p></div>' : '<div><a href="#data/scripts">Try a different errand →</a><p>Browse the recorded answers, app actions and model fees for each script.</p></div>'}
           <div><a href="#lab/luna-low/luna-off/success">Does reasoning help Luna? →</a><p>Compare low reasoning effort with reasoning off under the same instructions, tools and token limits.</p></div>
-          <div><a href="#methods/reproduce">Run the benchmark →</a><p>Verify 3,496 scores offline, <a href="#methods/datasets">write two tasks</a> or <a href="#methods/cost">estimate the cost</a> of fresh answers.</p></div>
+          <div><a href="#methods/reproduce">Run the benchmark →</a><p>Verify the complete release offline, <a href="#methods/datasets">write two tasks</a> or <a href="#methods/cost">estimate the cost</a> of fresh answers.</p></div>
         </div>
       </section>
-      <p class="ov-note">The tests combine public records with simulated offers, travel times and bookings. No real transactions took place. We revised the instructions after reading the first results, then reused the same tasks. These scores describe those tasks and settings.</p>
+      <p class="ov-note">We selected these examples after scoring. The tests combine public records with simulated offers, travel times and bookings. No real transactions took place. We revised the instructions after reading the first results, then reused the same tasks. These scores describe those tasks and settings.</p>
     </article>`;
     window.applyBrandColors(root);
     const examples=root.querySelector('.ov-examples');
     showExamples(examples,summary,parts[0]==='examples' ? parts[1] : null);
     const budget=root.querySelector('.ov-budget');
-    budgetExample(budget,parts[0]==='budget' ? parts[1] : null);
+    budgetExample(budget,parts[0]==='budget' ? parts[1] : null, setups);
     const host=root.querySelector('.ov-scores');
-    scoreTable(host,summary.models,parts);
+    scoreTable(host,summary.models,parts,setups);
     window.renderCityScene(root.querySelector('.ov-scene'));
+    headline(root.querySelector('.ov'));
+    leaders(root.querySelector('.lead-study'), summary.models, setups);
     const grid=root.querySelector('.ov-tasks .ov-scroll');
     const picker=root.querySelector('.ov-mobile-family select');
     picker.onchange=()=>{
@@ -447,7 +664,9 @@
       el.querySelector('.est-price').innerHTML=`<span>${pick.selectedOptions[0].textContent}</span><span>Estimated model cost · US cents</span><strong>${estimate(amount)}</strong>
         <span>${sum('tasks').toLocaleString('en-US')} conversations · ${sum('calls').toLocaleString('en-US')} calls</span>
         <span>${estimate(amount/sum('tasks'))} per task</span>`;
-      el.querySelector('code').textContent='uv run --locked --offline python -m scripts.reader --estimate '+pick.value;
+      const keys = pick.value === 'all' && !window.benchLarge()
+        ? selected.map(m => m.key).join(' ') : pick.value;
+      el.querySelector('code').textContent='uv run --locked --offline python -m scripts.reader --estimate '+keys;
     }
     pick.onchange=cached.onchange=update;
     buttons.forEach(b=>b.onclick=()=>{stage=b.dataset.stage;update();});

@@ -72,12 +72,14 @@ def breakdown(cases, rows):
 
 
 def examples(cases, groups):
-    """Project the four opening exchanges directly from released turns."""
+    """Project the opening exchanges directly from released turns."""
     sample = {}
     for cid, number, pair in (
         ("CHI-L1B", 3, ("meta-ember", "haiku")),
         ("T42", 1, ("tinker-mini", "gemini-35")),
         ("PHL-M83", 4, ("gemini-35", "ember-v2")),
+        ("CHI-M11", 3, ("lightning", "tinker-mini")),
+        ("PHL-L4B", 2, ("meta-ember", "haiku")),
         ("T15", 1, ("luna-low", "luna-off")),
     ):
         replies = []
@@ -86,7 +88,12 @@ def examples(cases, groups):
             if not turn["answer"] or turn["passed"] != (key == pair[0]):
                 raise ValueError(f"Review example {cid} for {key}")
             replies.append(
-                {"key": key, **{k: turn[k] for k in ("answer", "passed", "decision")}}
+                {
+                    "key": key,
+                    "task_ms": groups[key][cid]["latency_ms"],
+                    "task_usd": groups[key][cid]["cost_usd"],
+                    **{k: turn[k] for k in ("answer", "passed", "decision")},
+                }
             )
         sample[cid] = {
             "turn": number,
