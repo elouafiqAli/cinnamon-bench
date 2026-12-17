@@ -1,0 +1,31 @@
+[project]
+name = "commuter-bench"
+version = "0.1.0"
+description = "Read-only commuter assistant benchmark for NVIDIA NeMo Object-Oriented Agents"
+requires-python = ">=3.12,<3.14"
+dependencies = ["nooa==0.0.13"]
+
+[project.optional-dependencies]
+providers = ["google-auth[requests]>=2.40,<3", "httpx>=0.28,<1"]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "ruff>=0.14,<1"]
+
+[project.scripts]
+commuter-bench = "commuter_bench.cli:main"
+
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["commuter_bench", "commuter_bench.data"]
+package-dir = { "commuter_bench.data" = "docs/data" }
+include-package-data = false
+
+[tool.setuptools.package-data]
+"commuter_bench.data" = ["cases.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

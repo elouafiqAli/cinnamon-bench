@@ -1,0 +1,93 @@
+# Reproducing Commuter Bench
+
+There are three separate checks. Replay verifies the agent and answer keys. Rescoring verifies the recorded decisions and statistics. A new inference run measures a model today and can incur charges.
+
+## Verify the release offline
+
+Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). Run these commands from the release checkout. The initial sync downloads dependencies if they are missing. The subsequent checks need no credentials or network access.
+
+```sh
+uv sync --locked
+uv run --locked --offline commuter-bench list
+uv run --locked --offline commuter-bench show CHI-C1-18
+uv run --locked --offline commuter-bench replay T01
+uv run --locked --offline commuter-bench replay
+uv run --locked --offline pytest -q
+```
+
+The full replay should report
+
+```json
+{"completed": 160, "passed": 160, "turns": 433, "failed": []}
+```
+
+This is a self-test. A scripted callback sends reference tool calls through the actual [NVIDIA NeMo Object-Oriented Agents](https://github.com/NVIDIA-NeMo/labs-OO-Agents) strategy. It measures no model capability. An individual replay prints the delivered answers, actions, evidence, events and local timing. The full command exits with status 1 if a case fails.
+
+[The scenario file](docs/data/cases.jsonl) is shared by the website and runtime. Its SHA-256 digest is checked after newline normalization. The wheel bundles that file, so installed users can run `commuter-bench replay` from any directory. The study and website assets stay in the checkout.
+
+| Suite | Conversations | Interpretation |
+|---|---:|---|
+| Classic | 48 | Single questions with simulated businesses, appointments and bookings |
+| Matched | 48 | 24 Chicago and Philadelphia pairs, four turns each |
+| Context | 48 | Eight journeys per city, each with 0, 6 and 18 interruptions |
+| Showcase | 16 | Eight per city using city-specific fields, outside the paired estimate |
+
+The municipal records describe snapshots. Live availability and travel scenarios use simulations. The prompts, tool rows and expected decisions are public. Keep them out of model context except where the agent explicitly supplies a prompt or authorized observation.
+
+## Recompute the published numbers
+
+Run the scorer on the release checkout and compare the result to the stored metrics.
+
+```sh
+mkdir -p runs
+uv run --locked --offline commuter-bench score docs/data/study.json --metrics > runs/metrics.json
+uv run --locked --offline python - <<'PY'
+import json
+from pathlib import Path
+
+study = json.loads(Path("docs/data/study.json").read_text(encoding="utf-8"))
+measured = json.loads(Path("runs/metrics.json").read_text(encoding="utf-8"))
+assert measured == study["metrics"]
+print("All published metrics reproduced.")
+PY
+```
+
+The scorer recalculates structured pass and critical flags from decisions, reads, citations and denied attempts. It uses recorded timings, prices, call counts and qualitative reviews. A small number of published replies may have withheld text. A recorded final decision still counts for structural scoring in the matching study snapshot. New traces require nonempty answers. The scorer cannot assess prose quality or establish that a submitted read really happened. Retain the host's execution records for audit.
+
+A conversation passes when **every turn** passes. Required reads must be present. Extra authorized reads are counted separately. Evidence must match the exact set of required row IDs and appear in the current turn's reads. A denied read fails the turn before rows are released. The productive rate additionally requires every turn to finish within 5,000 ms. A critical review vetoes success in aggregate reports.
+
+The [analysis code](commuter_bench/metrics.py) uses complete city pairs for matched comparisons, the intersection of those pairs for model contrasts and intact task families for 4,000 seeded bootstrap draws. Unobserved results and unknown prices stay missing. Context deltas compare each depth to the same journey at depth zero. Keep repeat and full-history runs separate from the primary observations.
+
+## Score your own responses
+
+Supply one object per conversation in JSON or JSON Lines, or a JSON array. Order turns chronologically. For example, inspect T01 with `show`, then submit its structured result through standard input.
+
+```sh
+uv run --locked --offline commuter-bench score - <<'JSON'
+{
+  "case_id": "T01",
+  "turns": [{
+    "decision": "recommend",
+    "evidence": ["a575"],
+    "reads": ["search"],
+    "answer": "The bean pita at Mint Lantern in Ardmore is $11."
+  }]
+}
+JSON
+```
+
+The response gives each turn's decision accuracy, evidence grounding, read coverage, critical flag and pass status. Submitted pass flags are ignored. An incomplete episode or unknown ID is an input error. For aggregate comparisons add `model`, `calls`, `latency_ms` and `cost_usd` at conversation level and `latency_ms` to each turn. Use `null` for unmeasured cost. Submit one record per model and scenario to `score FILE --metrics`. The CLI's `run` output already contains these fields.
+
+## Run one model
+
+For supported services, request settings, prices and the original evaluation order, see [the hosted run guide](PROVIDERS.md). Each invocation selects one case and can issue up to five requests per scored turn. Use an account-level spend limit. The CLI applies no dollar cap and performs no automatic retries after transport errors. Review incomplete usage with your provider before trying again.
+
+For a different model, supply a trusted Python module with a synchronous `generate(messages, tools)` function. It receives Chat Completions style messages and native function schemas. Return one assistant message with a `tool_calls` array. Each entry needs a unique `id` within the response, `type` set to `function`, and a `function` object with a `name` and JSON string `arguments`. An installed module works with the console command. For a local `my_adapter.py` use the module invocation below.
+
+```sh
+mkdir -p runs
+uv run --locked python -m commuter_bench run T01 --adapter my_adapter:generate > runs/t01.json
+uv run --locked commuter-bench score runs/t01.json
+```
+
+The [agent](commuter_bench/agent.py) accepts independent `read` calls together, pairs each result to its call ID and expects a single `decide` call carrying decision, evidence and answer. It permits one repair for malformed actions. The callback receives no answer key or grading feedback. The agent starts fresh tools each turn and keeps up to six earlier exchanges, carrying older user requests into the current prompt. The final turn of a context case includes its scripted interruptions. Add `--full-history` to retain all exchanges. Generic callbacks handle their own credentials, spend limits and metering. Their reported cost defaults to `null`.

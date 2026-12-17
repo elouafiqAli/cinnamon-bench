@@ -1,0 +1,64 @@
+{
+  "name": "Commuter Bench",
+  "schema_version": 1,
+  "counts": {
+    "routes": 3,
+    "completed_routes": 3,
+    "cases": 160,
+    "case_turns": 433,
+    "conversations": 480,
+    "turns": 1299,
+    "answers": 1187,
+    "withheld": 2,
+    "reviewed": 15,
+    "receipts": 3781,
+    "observations": 6591
+  },
+  "files": [
+    {
+      "path": "DATA.md",
+      "bytes": 5631,
+      "sha256": "6ecec5d382df144f270e07468486f83033589d472e6da1c657495fc3169d3aa4"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 5408,
+      "sha256": "797b084353b41810255132fc80244f8888b99d66cadbd058643517f1bc089874"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 8463,
+      "sha256": "4e03eacf1c494d5af5041685a05dac2844153220d4edaa0c57a14eae1a7785bb"
+    },
+    {
+      "path": "docs/data/cases.jsonl",
+      "bytes": 316902,
+      "sha256": "368bb2504cc6f8af48e1b52b5594cd0836db1f842e600a671a14392a6f208bba"
+    },
+    {
+      "path": "docs/data/observations.json",
+      "bytes": 1129866,
+      "sha256": "eba694e381babdb195f955edfc46aa91fe01dbfa6b1749b6f629a25d1c867810"
+    },
+    {
+      "path": "docs/data/receipts.csv",
+      "bytes": 486682,
+      "sha256": "0540a9fa51a4184493552c7f1c90c946f402c791121ae7e641805cc09fa59008"
+    },
+    {
+      "path": "docs/data/scores.csv",
+      "bytes": 43340,
+      "sha256": "e51825e37d2b1f9563395899dd298237a3979a3c1ff9b79d3c9f89c6cd418a76"
+    },
+    {
+      "path": "docs/data/study.json",
+      "bytes": 813343,
+      "sha256": "b7da283af9e7d502f21c9cd4a7617e1dc244db5d3e47c44a7b5be75ed141a800"
+    },
+    {
+      "path": "docs/data/turns.jsonl",
+      "bytes": 928715,
+      "sha256": "f54a5f99882dd515bd387fa241625471edd4c20c178f0d20d2ff4f495f3e0eca"
+    }
+  ]
+}
