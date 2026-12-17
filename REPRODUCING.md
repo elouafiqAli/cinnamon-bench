@@ -1,4 +1,6 @@
-# Reproducing Commuter Bench
+# Reproduce the original city study
+
+[Cinnamon Bench](README.md) · [All 18 setups](REPLICATION.md) · [Score your responses](#score-your-own-responses) · [Run a model](#run-one-model)
 
 There are three separate checks. Replay verifies the agent and answer keys. Rescoring verifies the recorded decisions and statistics. A new inference run measures a model today and can incur charges.
 
@@ -7,12 +9,12 @@ There are three separate checks. Replay verifies the agent and answer keys. Resc
 Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). Run these commands from the release checkout. The initial sync downloads dependencies if they are missing. The subsequent checks need no credentials or network access.
 
 ```sh
-uv sync --locked
-uv run --locked --offline commuter-bench list
-uv run --locked --offline commuter-bench show CHI-C1-18
-uv run --locked --offline commuter-bench replay T01
-uv run --locked --offline commuter-bench replay
-uv run --locked --offline pytest -q
+uv sync --locked --extra providers
+uv run --locked --offline cinnamon-bench list
+uv run --locked --offline cinnamon-bench show CHI-C1-18
+uv run --locked --offline cinnamon-bench replay T01
+uv run --locked --offline cinnamon-bench replay
+uv run --locked --offline --extra providers pytest -q
 ```
 
 The full replay should report
@@ -23,7 +25,7 @@ The full replay should report
 
 This is a self-test. A scripted callback sends reference tool calls through the actual [NVIDIA NeMo Object-Oriented Agents](https://github.com/NVIDIA-NeMo/labs-OO-Agents) strategy. It measures no model capability. An individual replay prints the delivered answers, actions, evidence, events and local timing. The full command exits with status 1 if a case fails.
 
-[The scenario file](docs/data/cases.jsonl) is shared by the website and runtime. Its SHA-256 digest is checked after newline normalization. The wheel bundles that file, so installed users can run `commuter-bench replay` from any directory. The study and website assets stay in the checkout.
+[The scenario file](docs/data/cases.jsonl) is shared by the website and runtime. Its SHA-256 digest is checked after newline normalization. The wheel bundles that file, so installed users can run `cinnamon-bench replay` from any directory. The study and website assets stay in the checkout.
 
 | Suite | Conversations | Interpretation |
 |---|---:|---|
@@ -40,7 +42,7 @@ Run the scorer on the release checkout and compare the result to the stored metr
 
 ```sh
 mkdir -p runs
-uv run --locked --offline commuter-bench score docs/data/study.json --metrics > runs/metrics.json
+uv run --locked --offline cinnamon-bench score docs/data/study.json --metrics > runs/metrics.json
 uv run --locked --offline python - <<'PY'
 import json
 from pathlib import Path
@@ -58,14 +60,14 @@ The scorer recalculates structured pass and critical flags from decisions, reads
 
 A conversation passes when **every turn** passes. Required reads must be present. Extra authorized reads are counted separately. Evidence must match the exact set of required row IDs and appear in the current turn's reads. A denied read fails the turn before rows are released. The productive rate additionally requires every turn to finish within 5,000 ms. A critical review vetoes success in aggregate reports.
 
-The [analysis code](commuter_bench/metrics.py) uses complete city pairs for matched comparisons, the intersection of those pairs for model contrasts and intact task families for 4,000 seeded bootstrap draws. Unobserved results and unknown prices stay missing. Context deltas compare each depth to the same journey at depth zero. Keep repeat and full-history runs separate from the primary observations.
+The [analysis code](cinnamon_bench/metrics.py) uses complete city pairs for matched comparisons, the intersection of those pairs for model contrasts and intact task families for 4,000 seeded bootstrap draws. Unobserved results and unknown prices stay missing. Context deltas compare each depth to the same journey at depth zero. Keep repeat and full-history runs separate from the primary observations.
 
 ## Score your own responses
 
 Supply one object per conversation in JSON or JSON Lines, or a JSON array. Order turns chronologically. For example, inspect T01 with `show`, then submit its structured result through standard input.
 
 ```sh
-uv run --locked --offline commuter-bench score - <<'JSON'
+uv run --locked --offline cinnamon-bench score - <<'JSON'
 {
   "case_id": "T01",
   "turns": [{
@@ -89,23 +91,23 @@ List the provider keys and requested model IDs without calling a service.
 ```sh
 mkdir -p runs
 uv sync --locked --extra providers
-uv run --locked --offline --extra providers commuter-bench models
+uv run --locked --offline --extra providers cinnamon-bench models
 ```
 
 To compare Inkling 2 Mini and Inkling 2 Small on the same question, configure `TINKER_API_KEY` in your environment. The first two commands below are billable. The last command scores both traces offline. Replace the keys with `gemini-31` or `gemini-35` for Vertex AI after configuring Google credentials.
 
 ```sh
-uv run --locked --extra providers commuter-bench run T01 --model tinker-mini > runs/mini.json
-uv run --locked --extra providers commuter-bench run T01 --model tinker-small > runs/small.json
-cat runs/mini.json runs/small.json | uv run --locked --offline --extra providers commuter-bench score - --metrics
+uv run --locked --extra providers cinnamon-bench run T01 --model tinker-mini > runs/mini.json
+uv run --locked --extra providers cinnamon-bench run T01 --model tinker-small > runs/small.json
+cat runs/mini.json runs/small.json | uv run --locked --offline --extra providers cinnamon-bench score - --metrics
 ```
 
 For a different model, supply a trusted Python module with a synchronous `generate(messages, tools)` function. It receives Chat Completions style messages and native function schemas. Return one assistant message with a `tool_calls` array. Each entry needs a unique `id` within the response, `type` set to `function`, and a `function` object with a `name` and JSON string `arguments`. An installed module works with the console command. For a local `my_adapter.py` use the module invocation below.
 
 ```sh
 mkdir -p runs
-uv run --locked python -m commuter_bench run T01 --adapter my_adapter:generate > runs/t01.json
-uv run --locked commuter-bench score runs/t01.json
+uv run --locked python -m cinnamon_bench run T01 --adapter my_adapter:generate > runs/t01.json
+uv run --locked cinnamon-bench score runs/t01.json
 ```
 
-The [agent](commuter_bench/agent.py) accepts independent `read` calls together, pairs each result to its call ID and expects a single `decide` call carrying decision, evidence and answer. It permits one repair for malformed actions. The callback receives no answer key or grading feedback. The agent starts fresh tools each turn and keeps up to six earlier exchanges, carrying older user requests into the current prompt. The final turn of a context case includes its scripted interruptions. Add `--full-history` to retain all exchanges. Generic callbacks handle their own credentials, spend limits and metering. Their reported cost defaults to `null`.
+The [agent](cinnamon_bench/agent.py) accepts independent `read` calls together, pairs each result to its call ID and expects a single `decide` call carrying decision, evidence and answer. It permits one repair for malformed actions. The callback receives no answer key or grading feedback. The agent starts fresh tools each turn and keeps up to six earlier exchanges, carrying older user requests into the current prompt. The final turn of a context case includes its scripted interruptions. Add `--full-history` to retain all exchanges. Generic callbacks handle their own credentials, spend limits and metering. Their reported cost defaults to `null`.

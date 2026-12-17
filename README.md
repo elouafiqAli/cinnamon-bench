@@ -1,85 +1,65 @@
-# Commuter Bench
+# Cinnamon Bench
 
-Can an AI assistant help you pick up two rolls before the train? When the bakery sells one, both Claude Haiku and Muse Ember say there’s only one left. Haiku still tells the app to show the order for review. Ember marks it unavailable. [Read the conversation](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L1B/haiku/meta-ember).
+Can an AI assistant stop an order for two when only one cinnamon roll remains? In a [Chicago bakery test](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), Claude Haiku and Muse Ember both spotted the shortage. Haiku still sent the order for two to the app for review. Ember marked it unavailable.
 
-**[Explore the benchmark](https://elouafiqali.github.io/cannel-bench/commuter-bench/)** · [Compare models](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab) · [Explore the cities](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops) · [Methods](https://elouafiqali.github.io/cannel-bench/commuter-bench/#methods) · [Browse the data](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data) · [Run it yourself](REPLICATION.md)
+**[Open the chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)** · [Take the tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) · [Explore the cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Run the tests](REPLICATION.md) · [Build a dataset](examples/README.md)
 
-![A train passes a neighborhood café, bakery, barber and nail salon](docs/assets/high-street.svg)
+[![City task results. Flash and Ember lead on pass rate. Ember has a shorter median turn and lower cost per task. Open the interactive chart.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
 
-## What we tested
+*The chart shows average cost per city task. The table below totals all 184 tasks, including errands.*
 
-Twelve models handled the same 184 scripted conversations in 18 setups. A setup specifies the model, instructions, tools and reasoning settings. A task passes only if **every turn** passes. We score two kinds of work separately.
+## Flash passed more tasks. Ember replied faster.
 
-* [**160 city tasks**](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results) test changes of plan. When the traveler switches libraries, can the assistant find the new address and cite the correct record? The 48 matched tasks give Chicago and Philadelphia equal weight. The rest cover single questions, interruptions and city-specific examples.
-* [**24 neighborhood errands**](https://elouafiqali.github.io/cannel-bench/commuter-bench/#errands) test shop search, prices, stock and timing over three turns. Each city contributes 12 tasks. We use the guided directory for the main comparison. A separate control changes both the directory and the instructions.
+We tested **12 models on 184 conversations**. Each of the [18 setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combined a model with instructions, tools and a reasoning setting. All faced the same 160 city tasks and 24 guided errands.
 
-The listings come from public sources. We simulated the trips, offers, stock and bookings. No real purchase took place. We revised the agent after reading the original results, then tested it on the same tasks. These scores describe familiar cases. They cannot establish how well the models generalize.
+[Compare Flash and Ember](https://elouafiqali.github.io/cinnamon-bench/#lab/gemini-flash/ember-v2/latency) with revised instructions. Flash passed three more city tasks and six more errands at 11.4 times Ember’s total cost. On the 48 city tasks matched across Chicago and Philadelphia, Ember led 38 to 37.
 
-## How the setups compare
+| Model and effort | City / 160 | Errands / 24 | Median city turn | Cost for 184 |
+|---|---:|---:|---:|---:|
+| Gemini 3.8 Flash · low | 139 | 24 | 11.37 s | 209.9060¢ |
+| Muse Ember 1.1 · minimal | 136 | 18 | 1.73 s | 18.4663¢ |
 
-With revised instructions, **Gemini 3.8 Flash passed 139 city tasks** and **Muse Ember passed 136**. Ember’s median city turn took 1.73 seconds, compared with 11.37 for Flash. On the matched subset Ember led by one task. Flash passed all 24 errands.
+Prices are estimated model fees in **US cents** at list rates, including failed tasks. [Price another setup](https://elouafiqali.github.io/cinnamon-bench/#methods/cost) or [inspect the requests](docs/data/experiment/receipts.csv).
 
-Each row shows completed conversations, median time per city turn and estimated list cost for all 184 tasks in US dollars. Cost includes failures. [Sort the results](https://elouafiqali.github.io/cannel-bench/commuter-bench/#overview/scores/city/passed/all) or [set time and cost limits for the original models](https://elouafiqali.github.io/cannel-bench/commuter-bench/#performance).
+A conversation passes only if **every turn passes**. The grader checks the required lookups, app action, exact citations and reply format. Extra authorized lookups are allowed. Prohibited requests require a refusal with zero lookups. Critical errors rule out a pass. [Follow the bakery turn](https://elouafiqali.github.io/cinnamon-bench/#methods) or see [how changing the tools and instructions helped Haiku](DIAGNOSIS.md).
 
-| Model | Instructions and effort | City / 160 | Matched / 48 | Errands / 24 | Median city turn | Total cost |
-|---|---|---:|---:|---:|---:|---:|
-| Gemini 3.8 Flash | Revised · low | 139 | 37 | 24 | 11.374 s | $2.0991 |
-| Muse Ember 1.1 | Revised · minimal | 136 | 38 | 18 | 1.729 s | $0.1847 |
-| Gemini 3.1 Pro Preview | Revised · low | 125 | 33 | 22 | 7.460 s | $4.4474 |
-| Claude Sonnet 5.5 | Revised · low | 118 | 29 | 21 | 2.149 s | $6.3921 |
-| Muse Ember 1.1 | Original · minimal | 116 | 28 | 23 | 1.549 s | $0.1333 |
-| GPT-6.1 Terra | Revised · low | 112 | 30 | 23 | 4.574 s | $1.2618 |
-| Claude Haiku 5.5 | Second prompt · high | 110 | 27 | 16 | 1.427 s | $0.3600 |
-| GPT-6.1 Terra | Revised · off | 110 | 31 | 23 | 4.206 s | $1.2435 |
-| GPT-6 Luna | Revised · off | 104 | 29 | 18 | 1.970 s | $0.1292 |
-| Claude Haiku 5.5 | Second prompt · low | 101 | 26 | 19 | 1.461 s | $0.3577 |
-| Claude Haiku 5.5 | Revised · low | 87 | 18 | 18 | 1.446 s | $0.3179 |
-| Gemini 3.1 Flash-Lite | Original · minimal | 80 | 14 | 5 | 1.511 s | $0.2301 |
-| GPT-6 Luna | Original · off | 79 | 15 | 13 | 1.503 s | $0.0879 |
-| Gemini 3.5 Flash-Lite | Original · minimal | 75 | 10 | 7 | 1.551 s | $0.3037 |
-| Inkling 2 Small | Original · minimal | 60 | 14 | 12 | 1.633 s | $0.4062 |
-| Claude Haiku 5.5 | Original · low | 56 | 9 | 7 | 1.704 s | $0.2161 |
-| Inkling 2 Mini | Original · minimal | 49 | 7 | 8 | 1.549 s | $0.2210 |
-| Nemotron 3.5 Lightning | Original · default | 45 | 6 | 0 | 2.183 s | $0.1184 |
+We revised the agent after seeing earlier mistakes and reused the same tasks. Results on new tasks may differ. **AI replies can be wrong.** We simulated trips, stock, prices and bookings. No real transactions took place.
 
-### Do larger models help?
+## Verify the scores offline
 
-[Sonnet passed 31 more city tasks than Haiku](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/sonnet/haiku-v2/cost) under the shared revision. Its average city task cost about 20 times as much. Gemini 3.1 Pro Preview cost more than Flash and passed fewer tasks. Tool settings and output limits also varied. [Compare the tradeoffs](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/size) and [read the exact settings](EXPERIMENT.md).
-
-### Can the same model do better?
-
-Haiku originally passed 7 of 24 errands. With revised instructions and a separate tool for each final action, it passed 18. A second prompt reached 19. Raising effort with that prompt brought the count down to 16. The city score rose from 101 to 110. [Trace the changes](DIAGNOSIS.md) or [inspect the two effort settings](https://elouafiqali.github.io/cannel-bench/commuter-bench/#lab/haiku-high/haiku-v3/success).
-
-## How an answer earns a pass
-
-![The assistant checks the selected café’s offer and cites the returned record](docs/assets/agent-map.svg)
-
-The NVIDIA NeMo Object-Oriented Agents host gives the assistant a question, recent conversation history and a set of read-only tools. It checks permissions before each lookup. [City tasks](commuter_bench/agent.py) use prepared records. [Neighborhood errands](LOCAL_AGENT.md) use a local SQLite database. The assistant sends an action to the app, identifies its evidence and writes a reply.
-
-The grader checks the required lookups, decision, citations and response format. A critical error overrides a pass. A separate [writing review](.agents/skills/commuter-judge/SKILL.md) covered small samples. Most replies received only automated checks. **AI replies can be wrong.** Withheld and invalid answers retain their scores. [Follow one turn through the grader](https://elouafiqali.github.io/cannel-bench/commuter-bench/#methods).
-
-## Check the results for free
-
-With Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/), run these commands from the checkout.
+From the checkout, use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). The first sync may download dependencies. These checks need no API key and cost **0¢ in model fees**.
 
 ```sh
 uv sync --locked --extra providers
 uv run --locked --offline python -m scripts.reader --check
-uv run --locked --offline python -m scripts.reader --estimate all
+uv run --locked --offline cinnamon-bench replay T01
+uv run --locked --offline python -m scripts.reader --estimate ember-v2
 ```
 
-Expect **3,312 conversations and 9,090 scored turns**. These commands make no inference requests. Generating fresh answers for the ten follow-up setups would cost about **$16.79** at recorded token counts and list rates, before interruptions. [Estimate one run](https://elouafiqali.github.io/cannel-bench/commuter-bench/#methods/cost), [replay the tools](REPLICATION.md), [build two comparable tasks](examples/README.md) or [test your own assistant](REPRODUCING.md).
+The check covers **3,312 conversations and 9,090 turns**. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
 
-## Download the evidence
+## Where to find things
 
-| Study | Data and checksum | Guide |
+| Folder | Start here |
+|---|---|
+| [Examples](examples/) | [Two editable trips](examples/cases.json) and [sample replies](examples/responses.json) |
+| [Agent](cinnamon_bench/) | [City tools](cinnamon_bench/agent.py), [errand tools](cinnamon_bench/local_agent.py) and [scoring](cinnamon_bench/cases.py) |
+| [Scripts](scripts/) | [Check scores and estimate costs](scripts/reader.py) or [run an experiment](scripts/run_experiment.py) |
+| [Website](docs/) | [Browse the evidence](https://elouafiqali.github.io/cinnamon-bench/#data) or [run the site locally](REPLICATION.md#check-the-website) |
+| [Tests](tests/) | [Contribute a case or correction](CONTRIBUTING.md) |
+
+### Download the data
+
+The [archived study notes](archive/README.md) and downloads retain the original name, Commuter Bench, so their checksums stay valid.
+
+| Study | Files | Archive |
 |---|---|---|
-| Original city tasks | [ZIP](docs/data/commuter-bench.zip) · [SHA-256](docs/data/commuter-bench.zip.sha256) | [Cases and scoring](DATA.md) · [Services](PROVIDERS.md) |
-| Guided and control errands | [ZIP](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) | [Design](LOCAL_DESIGN.md) · [Results](NEIGHBORHOODS.md) |
-| Revised agent and model comparisons | [ZIP](docs/data/experiment.zip) · [SHA-256](docs/data/experiment.zip.sha256) | [Experiment](EXPERIMENT.md) · [Request costs](docs/data/experiment/receipts.csv) |
+| [Original city tasks](DATA.md) | [Cases](docs/data/cases.jsonl) · [Replies](docs/data/turns.jsonl) | [ZIP](docs/data/commuter-bench.zip) · [SHA-256](docs/data/commuter-bench.zip.sha256) |
+| [Guided and control errands](NEIGHBORHOODS.md) | [Directories and results](docs/data/local/) | [ZIP](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) |
+| [Follow-up experiment](EXPERIMENT.md) | [Models and results](docs/data/experiment/) | [ZIP](docs/data/experiment.zip) · [SHA-256](docs/data/experiment.zip.sha256) |
 
 ## Credit and reuse
 
-Please cite [Commuter Bench by Ali Elouafiq and contributors](CITATION.cff). Original prompts, reference writing, illustrations, documentation and dataset arrangement use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software uses MIT. See [licenses](LICENSE.md), [source credits](SOURCES.md) and [brand marks](MARKS.md) for the separate terms that apply to records, model replies, fonts and logos.
+Cite [Cinnamon Bench by Ali Elouafiq and contributors](CITATION.cff). Software uses MIT. Original writing, illustrations and dataset arrangement use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [licenses](LICENSE.md), [source credits](SOURCES.md) and [brand marks](MARKS.md) for terms covering records, AI replies, fonts and logos.
 
-Storefronts come from the [City of Chicago, Department of Business Affairs and Consumer Protection](CHICAGO.md) and [Philadelphia listings](PHILADELPHIA.md) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [street maps for both cities](docs/assets/maps/README.md) also use OpenStreetMap. The OpenStreetMap data is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Chicago listings come from the [City of Chicago, Department of Business Affairs and Consumer Protection](CHICAGO.md). [Philadelphia listings](PHILADELPHIA.md) and [street maps](docs/assets/maps/README.md) use data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

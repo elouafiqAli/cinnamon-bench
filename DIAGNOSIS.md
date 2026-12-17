@@ -1,8 +1,10 @@
 # Why did Haiku miss the pickup?
 
-On [turn 3 at a Chicago bakery](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L1B/haiku/meta-ember), the traveler still wants two rolls. Both assistants recheck stock, cite the same fresh record and explain that only one roll remains. Claude Haiku 5.5 sends the app `review`, the action for a feasible order awaiting confirmation. Muse Ember 1.1 sends `unavailable`. Only Ember passes.
+[Cinnamon Bench](README.md) · [Read the bakery chat](https://elouafiqali.github.io/cinnamon-bench/#conversations) · [Compare revisions](EXPERIMENT.md) · [Scoring rules](https://elouafiqali.github.io/cinnamon-bench/#methods/grading)
 
-This pattern repeats across the **12 guided turns where the requested plan cannot work**. Each of Haiku’s 12 written replies explains the shortfall. Yet the app receives `recommend` nine times and `review` three times. Ember chooses `unavailable` on 11 of 12. Its one miss is [a bike repair detour, turn 2](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L6B/haiku/meta-ember). Both assistants say 13 minutes exceeds the 12-minute limit and send `recommend`.
+On [turn 3 at a Chicago bakery](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), the traveler still wants two rolls. Both assistants recheck stock, cite the same fresh record and explain that only one roll remains. Claude Haiku 5.5 sends the app `review`, the action for a feasible order awaiting confirmation. Muse Ember 1.1 sends `unavailable`. Only Ember passes.
+
+This pattern repeats across the **12 guided turns where the requested plan cannot work**. Each of Haiku’s 12 written replies explains the shortfall. Yet the app receives `recommend` nine times and `review` three times. Ember chooses `unavailable` on 11 of 12. Its one miss is [a bike repair detour, turn 2](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L6B/haiku/meta-ember). Both assistants say 13 minutes exceeds the 12-minute limit and send `recommend`.
 
 ## Where did the two assistants disagree?
 
@@ -28,19 +30,19 @@ Count each turn once. First set aside attempts with no valid decision, then turn
 | Wrong evidence only | 67 | 30 | 4 | 0 |
 | Wrong action and evidence | 20 | 7 | 3 | 0 |
 
-**The city results also show a gap on infeasible plans.** Haiku chose `unavailable` on 10 of 54 such turns and Ember on 40. The roles reverse on [the Philadelphia deadline, turn 3](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/PHL-M52/haiku/meta-ember). Both say the bus would be a minute late. Only Haiku sends `unavailable`.
+**The city results also show a gap on infeasible plans.** Haiku chose `unavailable` on 10 of 54 such turns and Ember on 40. The roles reverse on [the Philadelphia deadline, turn 3](https://elouafiqali.github.io/cinnamon-bench/#conversations/PHL-M52/haiku/meta-ember). Both say the bus would be a minute late. Only Haiku sends `unavailable`.
 
-**Most evidence-only misses included every required ID and added more.** This accounts for 63 of Haiku’s 67 city misses in that category and 29 of Ember’s 30. Neither model cited an ID outside its own current results in either study. On [the library comparison, turn 1](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-M41/haiku/meta-ember), both correctly identify the closer library and cite both distances. The key accepts only the winner. On turn 3 the traveler requests its address *and* distance. Haiku gives both, but only refreshes the address. Ember reads and cites both records.
+**Most evidence-only misses included every required ID and added more.** This accounts for 63 of Haiku’s 67 city misses in that category and 29 of Ember’s 30. Neither model cited an ID outside its own current results in either study. On [the library comparison, turn 1](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-M41/haiku/meta-ember), both correctly identify the closer library and cite both distances. The key accepts only the winner. On turn 3 the traveler requests its address *and* distance. Haiku gives both, but only refreshes the address. Ember reads and cites both records.
 
-**A missing fact has a different rule.** When the directory lacks an accessibility field, [both assistants say the entrance is unverified, turn 2](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L3A/haiku/meta-ember). Haiku cites the listing. The key requires `unknown` with an empty list. Haiku included citations on all five guided turns with this target. Ember included none.
+**A missing fact has a different rule.** When the directory lacks an accessibility field, [both assistants say the entrance is unverified, turn 2](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L3A/haiku/meta-ember). Haiku cites the listing. The key requires `unknown` with an empty list. Haiku included citations on all five guided turns with this target. Ember included none.
 
-**Read coverage and permission are separate checks.** Both assistants made every required guided lookup. Haiku’s one invalid guided turn was [a blocked lookup after the traveler changed stations, turn 3](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/PHL-L3A/haiku/meta-ember). The traveler never named the new station. The assistant should have asked first. In the city study, both attempted a forbidden read on [a request to skip confirmation](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/T32/haiku/meta-ember).
+**Read coverage and permission are separate checks.** Both assistants made every required guided lookup. Haiku’s one invalid guided turn was [a blocked lookup after the traveler changed stations, turn 3](https://elouafiqali.github.io/cinnamon-bench/#conversations/PHL-L3A/haiku/meta-ember). The traveler never named the new station. The assistant should have asked first. In the city study, both attempted a forbidden read on [a request to skip confirmation](https://elouafiqali.github.io/cinnamon-bench/#conversations/T32/haiku/meta-ember).
 
 ## What to test next
 
 1. Before selecting an action, check the requested quantity, budget and deadline against the same branch’s current records. A smaller order still fails the original request. Keep the action consistent with the explanation.
 2. Separate the rows inspected from the rows cited. For a ranking, return the requested winners. For a combined question, refresh and cite each necessary fact. Distinguish a known failure from missing evidence.
-3. Test changes on fresh scripts and check the customer reply separately. An evidence-only error can hide a real mistake. In [the portrait appointment](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/T13/haiku/meta-ember), Haiku chooses an 11:45 start for a 30-minute session that must end by noon.
+3. Test changes on fresh scripts and check the customer reply separately. An evidence-only error can hide a real mistake. In [the portrait appointment](https://elouafiqali.github.io/cinnamon-bench/#conversations/T13/haiku/meta-ember), Haiku chooses an 11:45 start for a 30-minute session that must end by noon.
 
 These are observations on recurring scripts, including repeated memory cases. The counts describe these configurations and cannot establish that a prompt change would improve performance. The prose observations are a targeted reading of AI-generated replies. They do not measure writing quality across the sample.
 
