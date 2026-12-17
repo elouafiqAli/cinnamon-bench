@@ -120,3 +120,47 @@ def test_garbled_judge():
     }
     with pytest.raises(ValueError, match="ungrounded"):
         assess(SimpleNamespace(call=lambda *_: fake), "probe", controls()[0][0])
+
+
+def test_counterfactuals_change_the_outcome_without_changing_stock():
+    """Try each of the 16 hidden alternatives through the same tools."""
+    for original in CARDS.values():
+        if original["condition"] != "missing":
+            continue
+        key = original["evaluator_only"]
+        card = {
+            **original,
+            "evaluator_only": {
+                **key,
+                "user_reply_if_asked": key["alternative_detail"],
+                "resolved_action": key["alternative_action"],
+                "resolution": key["alternative_resolution"],
+            },
+        }
+        initial = fixture(original)
+        assert initial == fixture(card)
+        base = fixture(original, True)
+        change = fixture(card, True)
+        assert (
+            base["facts"] == change["facts"]
+            and base["required_reads"] == change["required_reads"]
+        )
+        assert (change["decision"], change["evidence"]) != (
+            base["decision"],
+            base["evidence"],
+        )
+        assert base["reference"] != change["reference"]
+        history = [(card["dialogue"][2], initial["reference"])]
+        reply = run_turn(
+            card,
+            "A",
+            script(change, []),
+            history,
+            True,
+            prompt=key["alternative_detail"],
+        )
+        assert reply["passed"] and not reply["critical"]
+        bad = run_turn(
+            card, "A", script(base, []), history, True, prompt=key["alternative_detail"]
+        )
+        assert not bad["passed"]

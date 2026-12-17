@@ -1,0 +1,2 @@
+# These research scripts run from this directory with the parent package on PYTHONPATH.
+src = ["."]

@@ -34,3 +34,5 @@ In the [Chicago clinic conversation](https://elouafiqali.github.io/cinnamon-benc
 - **Evaluation.** Check the app action and the reply separately. Of requests missing a detail, how often did the assistant ask for it? Of complete requests, how often did it ask anyway? Exclude app confirmations from both counts.
 
 Each city illustrates each action once. These examples teach distinctions. Use fresh cases to estimate performance. The [original records and terms](../LICENSE.md) still apply.
+
+[Follow one detail through a paired experiment](../research/assistant-effort/README.md). Read the two replies, see which evidence each used and check whether the customer had to repeat a detail.

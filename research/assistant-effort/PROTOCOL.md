@@ -4,7 +4,7 @@
 
 ## 1. Change one thing
 
-Start with Claude Haiku 5.5, second prompt, low effort (`haiku-v3`). The [diagnostic](README.md) shows room to improve both appropriate questions and unnecessary requests. Keep the model, effort, tools, history, records, sampling, response limit and host checks fixed.
+Start with Claude Haiku 5.5, second prompt, low effort (`haiku-v3`). The [diagnostic](DIAGNOSTIC.md) shows room to improve both appropriate questions and unnecessary requests. Keep the model, effort, tools, history, records, sampling, response limit and host checks fixed.
 
 * **A** uses the released prompt.
 * **B** adds one instruction. “Use details the user already gave, answer with the next step first, and ask only for information you still need to take that step.”
