@@ -48,7 +48,7 @@
   function shortLabel(m) {
     const names = {haiku:'Haiku', luna:'Luna', 'meta-ember':'Ember', ember:'Ember'};
     const setup = m.prompt === 'follow-up' ? (m.effort === 'high' ? 'High' : 'Low') :
-      m.key === 'luna-low' ? 'Low' : m.prompt === 'original' ? 'Original' : 'Revised';
+      m.key === 'luna-low' ? 'Low' : m.key === 'luna-off' ? 'Off' : m.prompt === 'original' ? 'Original' : 'Revised';
     return [names[m.key] || names[m.key.split('-')[0]] || m.name.split(' ')[0], setup];
   }
 

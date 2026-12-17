@@ -137,7 +137,7 @@
 .cat-pager { padding: 13px var(--space); font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line) }
 .cat-pager select { height: 37px; color: var(--ink) }
 .cat-pager button { border: 1px solid var(--line) }
-.cat-packages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: start }
+.cat-packages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start }
 .cat-package { padding: clamp(16px,1.8vw,24px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px }
 .cat-package h2 { font-size: clamp(1.5rem,2vw,1.8rem) }
 .cat-package p { margin: 10px 0 16px; min-height: 3em; font-size: .95rem; color: var(--muted) }

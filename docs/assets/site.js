@@ -240,9 +240,11 @@
     return window.localStudy();
   });
   window.loadLab = () => once('followup', async () => {
-    const [models,results,spend] = await Promise.all(['models','results','spend'].map(name =>
-      json('data/experiment/' + name + '.json')));
-    return {models,results,spend};
+    const loadRun = dir => Promise.all(['models','results','spend'].map(name =>
+      json('data/' + dir + '/' + name + '.json')));
+    const [[models,results,spend],[added,answers,lunaSpend]] =
+      await Promise.all([loadRun('experiment'),loadRun('luna')]);
+    return {models:[...models,...added], results:[...results,...answers],spend,lunaSpend};
   });
   const titles = {
     overview:'Overview', lab:'Compare models', trial:'Compare conversations',

@@ -369,6 +369,7 @@
     const mark = el("span","avatar",image || initials[model.key] || model.name.charAt(0));
     if (image) mark.classList.add("with-mark");
     mark.dataset.key = model.key;
+    mark.style.setProperty('--brand',window.brandColor(model.key));
     mark.setAttribute("aria-hidden","true");
     return mark;
   }
@@ -683,7 +684,7 @@
         block.append(link(back,"Compare results"));
       } else if (!study.isControl) {
         const trial=url().replace(/^#conversations/,"#trial");
-        block.append(link(trial,"All 18 setups"));
+        block.append(link(trial,"All 19 setups"));
       }
       if (local) {
         if (revised) {

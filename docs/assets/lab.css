@@ -291,3 +291,5 @@
   .lab-chart .switcher { display:grid; grid-template-columns:1fr 1fr; border-radius:16px }
   .lab-chart .switcher button:last-child { grid-column:1 / -1 }
 }
+
+.lab-luna {max-width:77ch;line-height:1.6;margin:26px 0;padding-left:18px;border-left:3px solid var(--ink)}

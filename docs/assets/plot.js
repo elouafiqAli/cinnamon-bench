@@ -72,7 +72,8 @@
       const {m,r,x,y,radius} = p;
       if (active!==key) {
         active=key;
-        const peer=key==='ember-v2'?'haiku-high':'ember-v2';
+        const peer=window.setupPeer(key);
+        const comparison={'ember-v2':'Ember','haiku-high':'Haiku','luna-low':'Luna · low','luna-off':'Luna · off'}[peer];
         at('.cp-stats').innerHTML=`
           <div class="cp-name">${mark(m)}<div><strong>${modelName(m)}</strong><small>${detail(m)}</small></div></div>
           <dl>
@@ -80,7 +81,7 @@
             <div><dt>Median turn</dt><dd>${sec(r.ms)}</dd></div>
             <div><dt>Cost per task</dt><dd>${price(r)}</dd></div>
           </dl>
-          <a href="#lab/${key}/${peer}/latency">${['city','errands'].includes(group)?'Compare with '+(peer==='ember-v2'?'Ember':'Haiku'):'Compare on all tasks'} →</a>`;
+          <a href="#lab/${key}/${peer}/latency">${['city','errands'].includes(group)?'Compare with '+comparison:'Compare on all tasks'} →</a>`;
         at('.cp-name').style.setProperty('--color',ink(m));
         plot.querySelectorAll('[data-dot]').forEach(g=>{
           g.classList.toggle('cp-lit',g.dataset.dot===key);

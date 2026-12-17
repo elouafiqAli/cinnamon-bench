@@ -12,7 +12,7 @@ def test_summary_rescores_all_published_setups():
     assert summary == json.loads(reader.SUMMARY.read_bytes())
     assert summary["modelCount"] == 12
     models = {m["key"]: m for m in summary["models"]}
-    assert len(models) == 18
+    assert len(models) == 19
     for model in models.values():
         assert model["matched"]["tasks"] == 48
         assert model["matched"]["passed"] == sum(
@@ -21,7 +21,11 @@ def test_summary_rescores_all_published_setups():
         assert (model["city"]["tasks"], model["errands"]["tasks"]) == (160, 24)
     assert models["gemini-flash"]["city"]["passed"] == 139
     assert models["ember-v2"]["city"]["passed"] == 136
-    plans = [m["plan"] for m in models.values() if "plan" in m]
+    assert models["luna-low"]["effort"] == "low"
+    assert models["luna-low"]["plan"]["full"]["tasks"] == 184
+    plans = [
+        m["plan"] for m in models.values() if "plan" in m and m["key"] != "luna-low"
+    ]
     assert len(plans) == 10
     for plan in plans:
         assert [plan[k]["tasks"] for k in ("probe", "pilot", "full")] == [2, 14, 184]
@@ -47,7 +51,9 @@ def test_breakdowns_link_to_real_cases_and_count_only_full_passes():
     cases = {c["id"]: c for c in study["cases"]}
     results = {
         (r["model"], r["case_id"]): r
-        for r in study["results"] + reader.read("experiment/results.json")
+        for r in study["results"]
+        + reader.read("experiment/results.json")
+        + reader.read("luna/results.json")
     }
     for model in json.loads(reader.SUMMARY.read_bytes())["models"]:
         assert (

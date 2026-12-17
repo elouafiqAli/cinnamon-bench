@@ -9,12 +9,12 @@ Everything through the cost estimate runs locally for **0¢ in model fees**. The
 Use Git, [uv](https://docs.astral.sh/uv/), Python 3.12 or 3.13 and a POSIX shell. The first sync may download dependencies. Run the rest of the commands from the repository root.
 
 ```sh
-git clone --branch v0.8.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
+git clone --branch v0.9.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
 cd cinnamon-bench
 uv sync --locked --extra providers
 ```
 
-The checkout includes [city data](docs/data/), [neighborhood records](docs/data/local/) and [follow-up results](docs/data/experiment/). The offline checks need no account, GPU or separate database.
+The checkout includes [city data](docs/data/), [neighborhood records](docs/data/local/), [follow-up results](docs/data/experiment/) and the [Luna reasoning study](docs/data/luna/). The offline checks need no account, GPU or separate database.
 
 ## Check the results
 
@@ -22,7 +22,7 @@ The checkout includes [city data](docs/data/), [neighborhood records](docs/data/
 uv run --locked --offline python -m scripts.reader --check
 ```
 
-Expect **18 setups, 3,312 conversations and 9,090 turns**. Each setup faced 160 city tasks and 24 guided errands. Together they contain 433 city turns and 72 errand turns. The totals exclude the control and repeat runs.
+Expect **19 setups, 3,496 conversations and 9,595 turns**. Each setup faced 160 city tasks and 24 guided errands. Together they contain 433 city turns and 72 errand turns. The totals exclude the control and repeat runs.
 
 The [reader](scripts/reader.py) rescores each saved turn and compares the regenerated [chart data](docs/assets/overview.json) byte for byte. It uses recorded timings and usage. It cannot verify every sentence.
 
@@ -36,9 +36,10 @@ uv run --locked --offline python scripts/build_release.py --check
 uv run --locked --offline python scripts/package_local.py --check
 uv run --locked --offline python scripts/analyze_experiment.py --check
 uv run --locked --offline python scripts/package_experiment.py --check
+uv run --locked --offline python -m scripts.package_luna --check
 ```
 
-The archives preserve the original study name, files and instructions. Use the commands on this page with v0.8.0.
+The original archives preserve their study names, files and instructions. The Luna results ship separately. Use the commands on this page with v0.9.0.
 
 </details>
 
@@ -72,21 +73,21 @@ uv run --locked --offline python -m scripts.reader --estimate ember-v2
 uv run --locked --offline python -m scripts.reader --estimate all
 ```
 
-The first command prints list prices in US cents for revised Ember. The second covers the ten follow-up setups. Pick another revised key from [models.json](docs/data/experiment/models.json) or [use the calculator](https://elouafiqali.github.io/cinnamon-bench/#methods/cost).
+The first command prints list prices in US cents for revised Ember. The second covers all eleven revised setups, including [Luna with low reasoning](LUNA.md). Pick another revised key from [models.json](docs/data/experiment/models.json) or [use the calculator](https://elouafiqali.github.io/cinnamon-bench/#methods/cost).
 
-| Stage per setup | Revised Ember | All ten setups | Calls for all ten |
+| Stage per setup | Revised Ember | All eleven setups | Calls for all eleven |
 |---|---:|---:|---:|
-| Probe · 1 city task + 1 errand | 0.1567¢ | 14.5636¢ | 81 |
-| Pilot · 10 city tasks + 4 errands | 1.0198¢ | 100.2680¢ | 546 |
-| Full · 160 city tasks + 24 errands | 18.4663¢ | 1,679.3437¢ | 9,845 |
+| Probe · 1 city task + 1 errand | 0.1567¢ | 14.6747¢ | 89 |
+| Pilot · 10 city tasks + 4 errands | 1.0198¢ | 101.0550¢ | 604 |
+| Full · 160 city tasks + 24 errands | 18.4663¢ | 1,692.3884¢ | 10,832 |
 
 **Use one row.** Later stages include the earlier tasks. These amounts are US cents at list prices for completed conversations, including failures. Each turn can require several model calls. The estimates exclude local computing costs. New answers, discounts and service prices can change the bill.
 
-The [spending record](docs/data/experiment/spend.json) uses US dollars. Multiply `cost_usd` by 100 for cents. Including interrupted attempts, 9,913 metered calls cost an estimated **1,716.1726¢**. The runner held up to **127.7648¢** separately for three timeouts with unknown charges. Check provider records for actual charges. See the [experiment log](EXPERIMENT.md#metering-and-reproducibility).
+The separate [Luna spending record](docs/data/luna/spend.json) covers low reasoning. The [earlier spending record](docs/data/experiment/spend.json) uses US dollars. Multiply `cost_usd` by 100 for cents. Including interrupted attempts, 9,913 metered calls cost an estimated **1,716.1726¢**. The runner held up to **127.7648¢** separately for three timeouts with unknown charges. Check provider records for actual charges. See the [experiment log](EXPERIMENT.md#metering-and-reproducibility).
 
 ## Run a model
 
-**The probe, pilot and full run can bill your provider account.** Check access, current prices and the provider’s spending limit first. For Ember, set `MUSE_API_KEY` privately. Other routes use `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GOOGLE_CLOUD_PROJECT` with Application Default Credentials. On Vertex, `--gcloud` selects the signed-in CLI account. Keep credentials outside Git.
+**The probe, pilot and full run can bill your provider account.** Check access, current prices and the provider’s spending limit first. For Ember, set `MUSE_API_KEY` privately. For the [Luna comparison](LUNA.md), use `OPENAI_API_KEY` and replace `ember-v2` with `luna-low` in all three stages. Other routes use `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GOOGLE_CLOUD_PROJECT` with Application Default Credentials. On Vertex, `--gcloud` selects the signed-in CLI account. Keep credentials outside Git.
 
 ### Probe two tasks
 

@@ -1,0 +1,119 @@
+{
+  "name": "Cinnamon Bench \u00b7 GPT-6 Luna with low reasoning",
+  "schema_version": 1,
+  "release": "0.9.0",
+  "counts": {
+    "cases": 184,
+    "city_conversations": 160,
+    "guided_conversations": 24,
+    "conversations": 184,
+    "turns": 505,
+    "complete_routes": 1,
+    "receipts": 987,
+    "interrupted_receipts": 0,
+    "rejected": 0,
+    "held": 0
+  },
+  "files": [
+    {
+      "path": "CHICAGO.md",
+      "bytes": 5123,
+      "sha256": "cb9a50bcf01aa5cd64bb7e9d100cfd4ab10e00891118114a469f1943691c3fd0"
+    },
+    {
+      "path": "DATA.md",
+      "bytes": 7670,
+      "sha256": "aac7c1af44dac98b2c87566be467963e440b1ffcc90ec4d3ba97a37a7227f638"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 8700,
+      "sha256": "6119543502d8865eb8bcd2d293273b97de8f6b96fa83b7648d60b28008d65658"
+    },
+    {
+      "path": "LOCAL_AGENT.md",
+      "bytes": 4902,
+      "sha256": "7ea18ac1aad84ee88f9bd6659735bc572f1882d3052e82fc8ba6eb7b44745906"
+    },
+    {
+      "path": "LOCAL_PROTOCOL.md",
+      "bytes": 4592,
+      "sha256": "c020958756b1b1a03dc326eca1a43e91e00bf7dbf55138d5e251ed58a048deef"
+    },
+    {
+      "path": "LUNA.md",
+      "bytes": 6757,
+      "sha256": "59b85c81ce783460930c7faff0cbe3c6f8e3721e2fc9b5b32e280e8ea01d8916"
+    },
+    {
+      "path": "NEIGHBORHOODS.md",
+      "bytes": 11319,
+      "sha256": "b18b5b2ee7d169db400aa8178f3085d17bff8115017bd4ba614855be395416fc"
+    },
+    {
+      "path": "PHILADELPHIA.md",
+      "bytes": 3707,
+      "sha256": "6241d68820c871d0504b623af9e2880f2e61dfbab1ab73b923d96f30e3ee5c82"
+    },
+    {
+      "path": "PROVIDERS.md",
+      "bytes": 15466,
+      "sha256": "0bcaa1b60f9d0f5ca41cc20de48fda8d6b39708f00ae9f0d78e7abeebbf63121"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 9008,
+      "sha256": "a54851a477430d15868c6857cffc383699f2264f45af9a26413c2506bbaecd41"
+    },
+    {
+      "path": "docs/data/cases.jsonl",
+      "bytes": 316902,
+      "sha256": "368bb2504cc6f8af48e1b52b5594cd0836db1f842e600a671a14392a6f208bba"
+    },
+    {
+      "path": "docs/data/local/cases.json",
+      "bytes": 31354,
+      "sha256": "cb5772b8ee82751f2bfd454ae4a93dbd768a721b0a86761d13a297321078bf92"
+    },
+    {
+      "path": "docs/data/local/chicago.json",
+      "bytes": 10996,
+      "sha256": "62f92d964ed55530d8305570afac117f92820dc7fd176679da5cb8f96dc55895"
+    },
+    {
+      "path": "docs/data/local/philadelphia.json",
+      "bytes": 16032,
+      "sha256": "9bf4f21d7c51691d97c7909919a4c879353549802f7d9140aa66e6bf12ae86ec"
+    },
+    {
+      "path": "docs/data/local/pins.json",
+      "bytes": 306,
+      "sha256": "5bc127c09cc255b2a5badf8eb433ef94284597224de48c55ad8f6135365fb106"
+    },
+    {
+      "path": "docs/data/local/records.json",
+      "bytes": 79741,
+      "sha256": "cfe8058273631a82a30ccfcbe8a55736bff358a35749b5372b1b7527adc62fae"
+    },
+    {
+      "path": "docs/data/luna/models.json",
+      "bytes": 347,
+      "sha256": "2e173629129bbb7e44e0fa13ec138691305736f715bf6584c9065d8dbc6ca77c"
+    },
+    {
+      "path": "docs/data/luna/receipts.csv",
+      "bytes": 86810,
+      "sha256": "2ca63502559c9e57f93a6f8b2e30c6e518a72823f8ca6046093e3ec4a320ed8b"
+    },
+    {
+      "path": "docs/data/luna/results.json",
+      "bytes": 592381,
+      "sha256": "3f8de08ea963eb040ada49991be2aba92b6f0b3ad264673a557686b3073f463f"
+    },
+    {
+      "path": "docs/data/luna/spend.json",
+      "bytes": 470,
+      "sha256": "b7a2cbdb891e44d31638d7ac092abcd3f30ab52578c4385f362928fdc97a8728"
+    }
+  ]
+}

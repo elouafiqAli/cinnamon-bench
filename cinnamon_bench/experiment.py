@@ -57,6 +57,12 @@ ROUTES = {
         "none",
         "required",
     ),
+    "luna-low": Route(
+        Model("Luna · low", "OpenAI", "gpt-6-luna", 0.1, 0.5, 0.01),
+        "luna",
+        "low",
+        "required",
+    ),
     "terra-off": Route(
         Model("Terra · off", "OpenAI", "gpt-6.1-terra", 1, 5, 0.05),
         "luna",
