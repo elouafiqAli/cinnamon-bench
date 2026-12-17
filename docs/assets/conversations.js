@@ -226,7 +226,7 @@
     const n = lines.length || c.depth;
     if (!n) return null;
     const note = el("p",null,
-      "These scripted exchanges are unscored. The assistant sees the last six exchanges and receives earlier task requests as text.");
+      "These interruptions don’t count toward the score. The assistant sees the last six exchanges and gets the earlier requests as text.");
     return disclosure(amount(n,"scripted exchange")+" before the final question",note,
       ...lines.map(t => el("div","aside",el("p",null,t.prompt),el("p",null,t.answer))));
   }
@@ -312,7 +312,7 @@
       ["Required citations",expected.evidence?.join(", ") || "None"]
     ]));
     if (local) panel.append(el("p","guide",
-      "Each model call can trigger several lookups. SQL time measures the database search. Find the returned record IDs below."));
+      "One model call can trigger several lookups. SQL time covers just the database search. Compare the returned IDs with the records the assistant cited."));
     const traces = el("div","columns");
     const citations = new Map();
     for (const {model,run} of selected) {
@@ -418,9 +418,12 @@
     stream.tabIndex = 0;
     stream.setAttribute("role","region");
     stream.setAttribute("aria-label","Conversation transcript");
-    const intro=el("div","intro",el("p",null,local ?
-      "AI replies can be wrong. Stock, prices, appointments and travel times are simulated." :
-      "AI replies can be wrong. The app uses saved records. All tasks are simulated."));
+    const guide = c.id==="CHI-L1B" ?
+      "On turn three, only one roll is left. Does the app still ask you to confirm two?" :
+      "Check the app action under each reply. Open the answer key to see what the assistant looked up.";
+    const intro=el("div","intro",el("p","guide",guide),el("p",null,local ?
+      "AI replies can be wrong. We simulate stock, prices, appointments and travel times." :
+      "AI replies can be wrong. We simulate the tasks using saved records."));
     if (local) intro.append(localCredit(c.city));
     stream.append(intro);
     c.turns.forEach((task,i) => {
@@ -438,7 +441,7 @@
         const reviewed = review && el("span","review",review.score+"/20 ",badge(review));
         group.append(pairs([
           ["Turns passed",run.turns.filter(t=>t.passed).length+" of "+run.turns.length],
-          ["Elapsed",elapsed(run.latency_ms)],["Model calls",run.calls],
+          ["Total time",elapsed(run.latency_ms)],["Model calls",run.calls],
           ["List cost (US cents)",cost(run.cost_usd)],
           ["With cache discounts",cost(run.cache_adjusted_usd)],
           ...(reviewed ? [["Blind review",reviewed]] : []),
@@ -449,8 +452,8 @@
       summary.append(group);
     }
     stream.append(el("section","recap",el("h2",null,"Task score"),summary,
-      el("p","note","A task passes when every turn passes and no critical error comes up in review. ",
-        "Checks cover actions, lookups and citations. A pass cannot guarantee the wording is accurate. ",
+      el("p","note","Every turn must pass, and a critical error in review fails the task. ",
+        "The grader checks actions, lookups and citations. Even a passing reply can contain mistakes. ",
         link("#methods/grading","How scoring works"))));
     return stream;
   }
@@ -698,7 +701,12 @@
           block.append(link(other,study.isControl ? "Guided run" : "Control run"));
         }
       }
-      block.append(link("#data/responses/"+id+(study.isControl ? "/control" : revised ? "/trial" : ""),"Task data"));
+      const data="#data/responses/"+id;
+      if (revised && selected.some(s=>s.model.profile==="original")) {
+        block.append(link(data,"Original answers"),link(data+"/trial","Follow-up answers"));
+      } else {
+        block.append(link(data+(study.isControl ? "/control" : revised ? "/trial" : ""),"Answer data"));
+      }
       const failed=current.turns.findIndex((_,i)=>selected.some(s=>s.run?.turns[i]?.passed===false));
       if (failed>0) {
         const target=stream.querySelectorAll(".cv-turn")[failed];
@@ -706,7 +714,7 @@
           target.tabIndex=-1;
           target.focus({preventScroll:true});
           target.scrollIntoView({block:"start"});
-        },"See turn "+(failed+1));
+        },"First miss · Turn "+(failed+1));
         jump.className="cv-jump";
         block.append(jump);
       }

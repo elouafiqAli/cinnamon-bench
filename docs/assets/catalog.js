@@ -163,7 +163,7 @@
       || cmp(a.data.pair,b.data.pair) || a.data.depth-b.data.depth || cmp(a.city,b.city));
     return {
       rows, hint:"Search tasks", item:"task",
-      description:"Select a task ID to read the conversation. Expand a row for the answer key.",
+      description:"Select an ID to read the conversation. Expand its row for the answer key, scores and request costs.",
       filters:[cityFilter,suiteFilter,["All topics","family"]],
       columns:[caseCol,
         {title:"First question",key:r=>r.data.turns[0].prompt,style:"wide",show:r=>summary(r.data)},
@@ -204,7 +204,7 @@
     const filters=[modelFilter,cityFilter,suiteFilter,resultFilter];
     if (!byTurn) return {
       rows, filters, hint:"Search scores", item:"score",
-      description:"Every turn must pass. We show list prices in US cents. Raw files use US dollars.",
+      description:"Each row covers one conversation. Every turn must pass. Costs use list prices in US cents. The files use US dollars.",
       columns:[caseCol,modelCol,
         {title:"Task",key:r=>r.task.turns[0].prompt,show:r=>summary(r.task)},check,
         {title:"Calls",key:r=>r.data.calls,style:"number"},timeCol,
@@ -218,7 +218,7 @@
     };
     return {
       rows, filters, hint:"Search answers", item:"turn",
-      description:"Scores check each turn’s action, lookups and citations. AI replies can still contain errors.",
+      description:"Expand a turn to check the app action, lookups and citations against the reference answer. AI replies can contain errors.",
       columns:[caseCol,modelCol,
         {title:"AI answer",key:r=>r.data.answer,style:"wide",show:r=>node("div","",
           preview(displayAnswer(r.data)),muted("Turn "+r.data.turn+" · "+r.group))},check,timeCol],
@@ -264,7 +264,7 @@
     const qty = n => present(n) ? num(n) : "—";
     return {
       rows, hint:"Search requests", item:"request",
-      description:"One turn can require several API requests. Costs in US cents include reported cache discounts. Held requests have no usage data.",
+      description:"One turn can take several API requests. Costs in US cents include reported cache discounts. Held requests lack usage data.",
       filters:[modelFilter,["All providers","provider"],["All phases","phase"],["All statuses","status"]],
       columns:[
         {title:"Request",key:r=>r.data.id,show:r=>node("div","","#"+r.data.id,muted(r.phase))},modelCol,caseCol,
@@ -295,7 +295,7 @@
     }));
     return {
       rows, item:"record", hint:"Search places",
-      description:"These snapshots show what the sources reported at the time. Check with the publisher for current conditions.",
+      description:"Expand a place to see the records we saved and who published them. Check with the publisher for current conditions.",
       filters:[cityFilter,["All datasets","dataset"]],
       columns:[
         {title:"Place",key:r=>r.name,style:"wide",show:r=>node("div","",r.name, r.detail ? muted(r.detail) : null)},
@@ -413,7 +413,7 @@
   }
   function library() {
     return node("section","library",
-      node("p","hint","Files record costs in US dollars. Keep the source credits and AI disclosure with extracts. ",
+      node("p","hint","Download a complete study or open individual files. Costs in files use US dollars. Keep the source credits and AI disclosure with extracts. ",
         link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
       node("div","packages",
         archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.","DATA",[
@@ -481,11 +481,11 @@
       nav.append(a);
     }
     const note=partial ? "Neighborhood files couldn’t load. Showing city data only." : arm==="trial" ?
-      node("span","","Ten follow-up setups and a separate run with Luna’s reasoning set to low. ",
+      node("span","","Ten follow-up setups plus a separate run with Luna’s reasoning set to low. ",
         link("#trial/CHI-L1B/luna-low/luna-off","Compare Luna’s answers →")) :
-      arm==="control" ? "These errands used an earlier directory and instructions. Gemini 3.5 completed 11 of 24." :
-      tab==="receipts" ? "Includes the city tests, guided errands, controls and repeat runs." :
-      "Eight models tried the city tasks and guided errands.";
+      arm==="control" ? "We used an earlier directory and instructions. Gemini 3.5 Flash-Lite finished 11 of 24 errands." :
+      tab==="receipts" ? "Includes the city tasks, guided errands, errand control and repeat runs." :
+      "Eight models tried 160 city tasks and 24 guided errands.";
     return node("div","study",nav,node("p","",note));
   }
 
@@ -606,7 +606,8 @@
       columns.append(th);
       return th;
     });
-    const guide=tab==="receipts" ? link("#methods/cost","Cost calculator") :
+    const guide=tab==="cases" && !partial ? link(tableRoute("responses","CHI-L1B",arm),"Compare the bakery answers →") :
+      tab==="receipts" ? link("#methods/cost","Cost calculator") :
       tab==="scores" || tab==="responses" ? link("#methods/grading","Scoring rules") : null;
     panel.replaceChildren(node("p","hint",spec.description," ",guide),
       node("div","frame",studyTab(tab) ? switchStudy(tab,arm,byCase,partial) : null,

@@ -43,9 +43,9 @@
   const shopTypes = ['bakery','coffee','barber','nails','laundry','bikes'];
   const scenarioTitle = ['Two rolls, one left','A new meeting place for coffee','Two haircuts at 4 pm','Which salon is closest now?','Room for two bags of laundry?','Can the second shop lend me a bike?'];
   const primer = `<div class="how-flow">
-    <div class="route-label">How the assistant checks an offer</div>
+    <div class="route-label">Checking an offer</div>
     <h2>Can I get two iced lattes for $10?</h2>
-    <p>Choosing a café on the map tells the assistant which shop you mean. To check your budget, it needs to look up both the price and the number of drinks left.</p>
+    <p>You picked the café. The assistant needs two more facts before it can show you an order to review. How much is each drink? Are two still available?</p>
     <figure><div role="region" aria-label="How the assistant looks up the offer and how we score the answer" tabindex="0">
       <img src="assets/agent-map.svg" alt="The assistant checks the selected café. After checking access, the app returns two iced lattes at $5 each. The scorer checks the lookup, action and citations against the hidden answer key." width="1040" height="460">
     </div><figcaption><a href="#conversations/CHI-L2B/meta-ember/tinker-small">See which records Ember and Inkling checked at the café →</a></figcaption></figure>
@@ -63,51 +63,51 @@
       <section class="hero frame streets">
         <div class="hero-copy"><div class="route-label">Chicago<span></span>Philadelphia</div>
         <h1>Can I fit in <br><em>a bike repair?</em></h1>
-        <p>A rider has 12 minutes. The stop takes 13. Muse Ember warned the rider, then told the app to recommend the stop. It passed the other 23 simulated errands in the guided run.</p>
-        <div class="actions"><a class="solid" href="#conversations/CHI-L6B/meta-ember/gemini-35">Compare replies <span>→</span></a><a href="#shops">Explore 63 shops</a></div></div>
+        <p>The detour and repair take 13 minutes. You have 12. What should the assistant tell the app? What if you find one more minute?</p>
+        <div class="actions"><a class="solid" href="#conversations/CHI-L6B/meta-ember/gemini-35">Compare replies <span>→</span></a><a href="#shops">Map of 63 shops</a></div></div>
         <img src="assets/high-street.svg" width="820" height="370" alt="A train passes over a neighborhood block with a bakery, a café, a barber and a nail salon.">
+      </section>
+      <section class="frame block mismatch"><div>
+        <div class="route-label">Chicago · Simulated errands</div>
+        <h2>Did the action match the reply?</h2>
+        <div class="switcher" role="group" aria-label="Example conversation">
+          <button type="button" data-example="meta-ember">Bike repair</button>
+          <button type="button" data-example="haiku">Bakery</button>
+        </div>
+        <p class="explanation"></p>
+        <a class="to">Check all three turns →</a></div>
+        <div class="sample" aria-live="polite"><div class="sample-question"></div>
+        <div class="sample-reply"><div><span class="author"></span><small class="no">Failed</small></div>
+        <blockquote></blockquote><div class="verdict"><span>Sent to app <b></b></span><span>Expected <b></b></span></div></div><p></p></div>
       </section>
       <div id="local-explorer" class="frame"></div>
       <div id="local-board"></div>
-      <div class="frame"><a class="to-lab" href="#lab"><span class="route-label">Follow-up</span><span>With revised tools and instructions, Haiku passed <b>18 of 24</b> guided errands, up from <b>7</b>.</span><b>See what changed →</b></a></div>
+      <div class="frame"><a class="to-lab" href="#lab/haiku-v2/haiku/success"><span class="route-label">Follow-up</span><span>With revised tools and instructions, Haiku passed <b>18 of 24</b> guided errands, up from <b>7</b>.</span><b>See what changed →</b></a></div>
       <section class="frame block errand-choices">
-        <div class="section-title"><div class="route-label">Six sample errands</div><h2>Try the same request in both cities</h2>
-        <p>Choose a city to read two assistants’ replies and check the records they used. Select a shop category to see the Chicago listings.</p></div>
+        <div class="section-title"><div class="route-label">Six sample errands</div><h2>What happens when plans change?</h2>
+        <p>Each city has 12 errands at six kinds of shops. Pick a city to compare replies and check the records. Select a shop type to see the Chicago listings.</p></div>
         <div class="errand-list">${labels.map((label,i)=>{
           const id = 'L'+(i+1)+(i%2 ? 'A' : 'B');
           return `<div><a href="#shops/chicago/${shopTypes[i]}" class="route-label">${label} ↗</a><h3>${scenarioTitle[i]}</h3><div>
           <a href="#conversations/CHI-${id}/meta-ember/tinker-small" aria-label="Chicago · ${scenarioTitle[i]}">Chicago →</a> <a href="#conversations/PHL-${id}/meta-ember/tinker-small" aria-label="Philadelphia · ${scenarioTitle[i]}">Philadelphia →</a></div></div>`;
         }).join('')}</div>${creditNote}
       </section>
-      <section class="frame block mismatch"><div>
-        <div class="route-label">Chicago · Guided errands</div>
-        <h2>When the reply and the action disagree</h2>
-        <div class="switcher" role="group" aria-label="Example conversation">
-          <button type="button" data-example="haiku">Bakery</button>
-          <button type="button" data-example="meta-ember">Bike repair</button>
-        </div>
-        <p class="explanation"></p>
-        <a class="to">Read all three turns and check the evidence →</a></div>
-        <div class="sample" aria-live="polite"><div class="sample-question"></div>
-        <div class="sample-reply"><div><span class="author"></span><small class="no">Failed</small></div>
-        <blockquote></blockquote><div class="verdict"><span>Sent to app <b></b></span><span>Expected <b></b></span></div></div><p></p></div>
-      </section>
       <section class="frame block snapshot-note">
         <img width="420" height="235" alt="A place pin can establish location, while current availability requires a separate check." src="assets/evidence.svg">
         <div><div class="route-label">Philadelphia · Control and guided errands</div><h2>Does the laundromat have self-service machines?</h2>
-        <p>OpenStreetMap listed Mifflin’s Laundromat as self-service. The control directory left that detail out, so Ember couldn’t confirm it. The guided directory included it, and Ember answered yes. Compare the second reply in each conversation.</p>
-        <div class="actions"><a href="#control/PHL-L5A/meta-ember/tinker-small">Control · Basic directory →</a><a href="#conversations/PHL-L5A/meta-ember/tinker-small">Guided · Service tags →</a></div><p class="aside-text">${credit}</p></div>
+        <p>OpenStreetMap listed Mifflin’s Laundromat as self-service. The control directory left that detail out, so Ember couldn’t confirm it. With that detail in the guided directory, Ember answered yes. Both answers passed. See the second turn in each run.</p>
+        <div class="actions"><a href="#control/PHL-L5A/meta-ember/tinker-small">Control · Basic directory →</a><a href="#conversations/PHL-L5A/meta-ember/tinker-small">Guided · More detail →</a></div><p class="aside-text">${credit}</p></div>
       </section>
       <section class="frame block">${primer}<div class="supporting"><p>If a new question needs evidence, the assistant has to look up the records again. It can show you an offer to review but can’t confirm a purchase. All offers in this test are simulated.</p><a class="to" href="#methods/grading">How we check each answer →</a></div></section>
-      <section class="frame block neighborhood-bill"><div><div class="route-label">Original errands</div><h2>What did both runs cost?</h2></div><div>${costNote(local)}
+      <section class="frame block neighborhood-bill"><div><div class="route-label">24 simulated errands</div><h2>How much did both runs cost?</h2></div><div>${costNote(local)}
         <div class="actions"><a href="#data/receipts">Browse API requests →</a><a href="data/neighborhoods.zip" download>Download both runs (ZIP) ↓</a></div></div>
       </section>
       <div class="frame more"><div><div class="route-label">160 city tasks</div><h2>What if the destination changes?</h2><a href="#results">Compare city results →</a></div>
       <div><div class="route-label">Time and cost</div><h2>How long can you wait?</h2><a href="#performance/errands">Set a deadline and a budget →</a></div></div>
     </article>`;
     const examples = {
-      haiku:['CHI-L1B', 2, 'meta-ember', 'Haiku tells the customer there’s only one cinnamon roll left. It still asks the app to show the two-roll order for review. The app needs to know that the order is unavailable.'],
-      'meta-ember':['CHI-L6B', 1, 'gemini-35', 'Ember says the repair takes one minute too long, but it sends the app a recommendation. Of the eight original models, only Gemini 3.5 Flash-Lite marked the stop unavailable and passed the full errand.']
+      haiku:['CHI-L1B', 2, 'meta-ember', 'Haiku spotted the shortage. It still asked the app to show a two-roll order for review. With one roll left, the app needed to mark the order unavailable.'],
+      'meta-ember':['CHI-L6B', 1, 'gemini-35', 'Muse Ember warned the rider that the stop took too long, then told the app to recommend it. This was its only miss in 24 guided errands. Only Gemini 3.5 Flash-Lite passed all three turns of this errand.']
     };
     const pick = sel => root.querySelector('.mismatch ' + sel);
     const buttons = root.querySelectorAll('[data-example]');
@@ -127,7 +127,7 @@
       pick('.sample p').textContent = 'AI-generated reply · Simulated errand · Turn ' + (i+1) + ' of 3';
     }
     buttons.forEach(b=>b.addEventListener('click',()=>showExample(b.dataset.example)));
-    showExample('haiku');
+    showExample('meta-ember');
     window.renderExplorer(root.querySelector('#local-explorer'),study,local,'guided',true);
     window.renderLocalResults(root.querySelector('#local-board'),study,local);
   };

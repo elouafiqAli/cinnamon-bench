@@ -332,7 +332,7 @@
     return colored(p.category,el("div","detail",
       el("div","field",icon(p.category),categories[p.category][1]," · "+meters(p,origin).toLocaleString("en-US")+" m from start"),
       el("h3","",p.name),text(p.address),
-      el("div","detail-links",button(jump,"Related conversations ",icon("arrow")),
+      el("div","detail-links",button(jump,categories[p.category][1]+" errands ",icon("arrow")),
         link(href,"Source record ",icon("external"))),
       el("details","evidence",el("summary","","Location and category evidence"),
         text([p.lat,p.lon].join(", ")+" · "+p.source_id),text(fields))));
@@ -382,7 +382,7 @@
     const headingText=el("h2","");
     headingText.tabIndex=-1;
     const questions=el("div","questions");
-    scenarios.append(headingText,text("These examples use the same type of business. Each starts at the location shown on its card."),questions);
+    scenarios.append(headingText,text("Compare Ember and Inkling on two errands for this kind of shop. Each starts at the place shown on its card."),questions);
     const cityButtons=group("switch","Choose a city");
     for (const [route,name] of Object.entries(links)) {
       const b=button(()=>{
@@ -398,17 +398,20 @@
       },icon(type),type==="all"?"All shops":categories[type][0]));
       choices.append(b);
     }
-    const head=el("div","head",el("div","",el("h1","","Explore ",el("em","",city)),
-      text("Assistants used this directory of "+places.length+" real shops for "+bank.filter(c=>c.city===city).length+
-        " errands. Change the starting point to compare straight-line distances, or pick a shop to find a conversation.")),cityButtons);
+    const head=el("div","head",el("div","",el("h1","","Shops in ",el("em","",city)),
+      text("Which bakery is closest? Choose a starting point and a type of shop to compare straight-line distances. These "+places.length+
+        " real listings supplied the directory for "+bank.filter(c=>c.city===city).length+" simulated errands.")),cityButtons);
     const filters=el("div","filters",choices,el("div","search",icon("search"),search));
     const aside=el("div","directory",heading,list);
     const main=el("div","layout",el("div","map-box",map,current),aside);
-    const more=el("div","more",link("#conversations","Browse all conversations ",icon("arrow")),
-      link("#results","See city results ",icon("arrow")),link("#data/sources","Explore the sources ",icon("arrow")));
+    const more=el("div","more",link("#errands","See errand results ",icon("arrow")),
+      link("#conversations","Browse all conversations ",icon("arrow")),
+      link("#results","Compare city tasks ",icon("arrow")),link("#data/sources","Explore the sources ",icon("arrow")));
     const notes=el("section","notes",el("h3","","About these listings"),
-      text("These are real business records. Prices, stock and bookings in the conversations are simulated. The shortest straight-line distance may differ from the shortest walk."),
-      text("Numbered markers can shift to reveal nearby shops. A thin line connects each offset marker to its recorded position."),
+      el("p","","You can browse the whole sample. The assistant’s search returns up to three shops of the requested type within 1 km of the starting point. ",
+        link("#methods/design","How the search works")),
+      text("The nearest shop by straight-line distance can take longer to reach on foot. We simulated prices, stock and bookings."),
+      text("We move overlapping markers apart so you can select each shop. A thin line points back to its recorded position."),
       ...sources.map(s=>el("p","",s.attribution ? s.attribution+" · " : null,"Retrieved ",s.retrieved,". ",s.notice)),
       credit(key,sources[0]),el("p","credit",link("#data/observations/"+sources[0].key,"Browse the listings"),
         " · ",link("assets/maps/README.md","Map sources and license")));

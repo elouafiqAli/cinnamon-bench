@@ -118,7 +118,7 @@
     section.className = 'frame board lr';
     section.setAttribute('aria-label', 'Neighborhood task results');
     section.innerHTML = `
-      <div class="lr-head"><h2>Did more guidance help?</h2>
+      <div class="lr-head"><h2>What changed with guidance?</h2>
         ${hasControl ? buttons('arm','Agent setup',{guided:'Guided',control:'Control',compare:'Compare'}) : ''}
       </div>
       <p class="lr-copy"></p>
@@ -133,10 +133,10 @@
     const find = sel => section.querySelector(sel);
     const state = {arm:'guided', view:'success', price:'list'};
     const notes = {
-      success:'Each tile represents one errand. A colored tile means the assistant passed all three turns.',
-      checks:'We count each question and reply as one turn. Lookups must use the right inputs. Citations must match the records required for that turn. A pass also requires a valid reply and permission for every lookup.',
+      success:'Each tile is one errand. The assistant earns a colored tile by passing all three turns.',
+      checks:'One question and its reply make a turn. A pass requires the right action, the required lookups and exact citations. The app must also accept the reply format and allow every lookup.',
       speed:'Reply times include lookups. The 95th percentile shows how long it took to receive 95% of replies. For cost per pass, we divide the total cost in US cents, including failures, by errands passed. A dash means none passed.',
-      compare:'Gains are errands passed only with guidance. Losses are errands passed only in the control. Service tags and instructions changed together, so we can’t separate their effects. One tag changed the expected answer on the Philadelphia laundry question.'
+      compare:'Gains count errands passed only in the guided run. Losses count errands passed only in the control. The directory and instructions changed together, so we can’t tell how much each helped. One new detail changed the correct answer on a Philadelphia laundry question.'
     };
     function render() {
       const {arm, view, price} = state;
@@ -144,9 +144,9 @@
       const selected = arm === 'control' ? baseline : guided;
       const models = selected.complete;
       const profile = {
-        guided:'The guided run added details about self-service laundry and bike repair, plus instructions on which records to check and cite.',
+        guided:'In the guided run, assistants got instructions on which records to check and cite. The directory also had more details about self-service laundry and bike repair.',
         control:'The control run used a basic directory and general instructions.',
-        compare:'We ran the same errands twice. Only models that finished both sets appear here.'
+        compare:'Seven models finished both runs. Compare their results with and without the extra instructions and directory details.'
       }[arm];
       find('.lr-copy').textContent = `${cases.length} errands · ${turns} turns per model. ${profile}`;
       const story = find('.lr-story');

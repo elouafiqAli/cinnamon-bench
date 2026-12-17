@@ -7,7 +7,7 @@
     context6: '6 interruptions', context18: '18 interruptions'
   };
   const guide = {
-    errands: 'The guided run included service tags and detailed instructions on which records to check and cite.',
+    errands: 'The guided run included extra shop details and instructions on which records to check and cite.',
     control: 'The control run used a basic directory and general instructions.',
     matched: 'Each Chicago task has a Philadelphia counterpart. All four turns must pass.',
     classic: 'Each task asks one question about a simulated listing.',
@@ -18,9 +18,9 @@
     context18: 'Eighteen unrelated exchanges come before the last question.'
   };
   const units = {
-    request: ['API request', 'One request ends when the provider returns the full response. The time includes network and service delays.'],
+    request: ['API request', 'An API request is one call to a model. We time it until the full response arrives, including network and service delays.'],
     turn: ['User turn', 'A turn runs from one question to the final reply. It can include several API requests and lookups.'],
-    conversation: ['Conversation', 'A conversation includes every scored turn. We exclude human pauses and scripted interruptions.']
+    conversation: ['Conversation', 'We add the time spent on each scored turn. Human pauses and scripted interruptions are excluded.']
   };
   const outcomes = ['Met both limits', 'Too slow', 'Over budget', 'Over both', 'Failed task'];
   const sum = (list, field) => list.reduce((s, r) => s + r[field], 0);
@@ -132,7 +132,7 @@
     <header class="pf-hero">
       <div><div class="route-label"><span></span>Eight original models</div>
       <h1>On time, <em>on budget?</em></h1>
-      <p>Set a deadline and a budget for one complete conversation. A conversation qualifies when the model passes every turn and stays within both limits. <a href="#lab">Compare the follow-up results →</a></p></div>
+      <p>Set a deadline and a cost limit for one conversation. A task qualifies if the assistant passes every turn and stays within both limits. <a href="#lab">Compare follow-up runs →</a></p></div>
       <svg class="pf-clock" viewBox="0 0 286 132" aria-hidden="true" fill="none" stroke-linecap="round">
         <path stroke="#e7b47f" stroke-width="9" d="M8 47h43q16 0 25 16l17 31q10 18 28 18h75"/>
         <path stroke="#467b66" stroke-width="9" d="M30 90h24q18 0 28-16l22-37q10-15 25-15h65"/>
@@ -154,14 +154,14 @@
         <label><span>Cost limit <output for="pf-price"></output></span><input id="pf-price" aria-label="Conversation cost limit" type="range" min="0" max="4000" step="50"></label>
       </div>
       <div class="pf-panel">
-        <div class="pf-top"><h2>How often did each model qualify?</h2><button type="button" id="pf-reset">Reset limits</button></div>
+        <div class="pf-top"><h2>How many passes met both limits?</h2><button type="button" id="pf-reset">Reset limits</button></div>
         <p id="pf-coverage"></p>
         <div class="pf-key">${outcomes.map((s,i) => `<span><i class="pf-s${i}"></i>${s}</span>`).join('')}</div>
         <div id="pf-joint"></div>
         <p class="pf-note" id="pf-summary" aria-live="polite"></p>
         <p class="pf-note" id="pf-missing"></p>
         <details><summary>See the counts behind each bar</summary>
-          <p>Each conversation appears once. The first four groups passed the task. The last group failed, whatever the time or cost.</p>
+          <p>Each conversation counts once. We group successful tasks by the limits they met. A failed task goes in the last column whatever its time or cost.</p>
           <div id="pf-counts"></div>
         </details>
       </div>
@@ -172,12 +172,12 @@
           `<button type="button" data-unit="${key}">${text}</button>`).join('')}</div>
       </div>
       <p id="pf-unit"></p><div id="pf-times"></div>
-      <p class="pf-note">Taller bars mean more results in that time range. The green line marks the median, when half had finished. At least 95% had finished by the orange line. Times include failed tasks and can vary with provider load.</p>
+      <p class="pf-note">Taller bars show where more samples fell. Half finished by the green line (the median). At least 95% finished by the orange line. Times include failures and can vary with provider load.</p>
     </section>
     <section class="pf-section">
-      <h2>What did each success cost?</h2>
+      <h2>What did a successful task cost?</h2>
       <p id="pf-cost-copy"></p><div id="pf-cost"></div>
-      <p class="pf-note">For cost per pass, we divide the total cost, including failures, by the number of tasks passed. For cost per qualifying pass, we divide the same total by passes within both limits. A dash means there were none. <a href="#methods/cost">Estimate the cost of your own run →</a></p>
+      <p class="pf-note">Every average includes the cost of failures. For cost per pass, divide the total by all passes. For cost per qualifying pass, divide it by the passes within both limits. A dash means there were none. <a href="#methods/cost">Estimate the cost of your own run →</a></p>
       <details class="pf-rates"><summary>Token rates and cache use</summary>
         <p>Rates are US cents per million tokens when we ran the tests. Providers can reuse parts of an input at a discount. The cache share tells you how much of the input they reported reusing. Only that share gets the lower rate. Output rates stay the same.</p>
         <div id="pf-tokens"></div>
@@ -216,12 +216,14 @@
       }));
     const best = rows.filter(r => r.qualified === rows[0].qualified);
     const leaders = best.length > 2 ? best.length + ' models' : best.map(r => r.m.name).join(' and ');
-    find('#pf-summary').textContent = rows[0].qualified ?
-      `${leaders} ${best.length === 1 ? 'qualified most often' : 'tied for first'}, with ${rows[0].qualified} of ${n} tasks passed within both limits.` :
-      'No successful conversation met both limits. Try a longer deadline or a larger budget.';
+    const {passed, qualified} = rows[0];
+    find('#pf-summary').textContent = !qualified ?
+      'No successful conversation met both limits. Try a longer deadline or a larger budget.' :
+      best.length === 1 ? `${leaders} passed ${passed} of ${n} tasks. Of those passes, ${qualified} met both limits, the most of any model.` :
+      `${leaders} tied for first. Each passed ${qualified} of ${n} tasks within both limits.`;
     table(find('#pf-counts'), 'Outcome counts', outcomes, rows.map(r => [r.m, ...r.counts]));
     find('#pf-cost-copy').textContent =
-      `Estimates cover ${n} conversations per model in US cents ${basis === 'list' ? 'at list prices' : 'with reported cache discounts'}. Actual charges may differ.`;
+      `Estimates in US cents cover ${n} conversations per model ${basis === 'list' ? 'at list prices' : 'with reported cache discounts'}. Actual charges may differ.`;
     table(find('#pf-cost'), 'Estimated cost in US cents',
       ['Total', 'Per request', 'Per turn', 'Per conversation', 'Per pass', 'Per qualifying pass'],
       rows.map(r => [r.m, costPer(r[basis]), costPer(r[basis],r.calls.length), costPer(r[basis],r.turns.length),
