@@ -283,8 +283,7 @@ def release(root=ROOT):
             raw = raw.replace(b"\r\n", b"\n")
         require(sha(raw) == digest, f"Unapproved snapshot for {name}")
         members[name] = raw
-    for name in NOTICES:
-        members[name] = regular(root, name).replace(b"\r\n", b"\n")
+    members.update(city.archived_notices(root, NOTICES))
     manifest = {
         "name": "Commuter Bench Experiment",
         "schema_version": 1,

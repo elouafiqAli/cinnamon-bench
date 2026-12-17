@@ -43,6 +43,25 @@ APPROVED = {
 NOTICES = ("DATA.md", "LICENSE.md", "SOURCES.md")
 ARCHIVE = "commuter-bench.zip"
 
+# Original ZIP member paths and contents from v0.6.0. The working guides at
+# the repository root can change independently of the published study files.
+NOTICE_DIR = Path("archive/notices")
+NOTICE_SHA256 = {
+    ".agents/skills/commuter-judge/SKILL.md": "fc3b750ec6bcdd757f439be1fdbb722bfc43c11d96b211d41161008e64cdba39",
+    "CHICAGO.md": "f379d183ec8236a6d8f494b4f26c87dfac0db540353144cbd99ca2ffdd412e26",
+    "DATA.md": "b62aff4235acd4154093b1d05c3ab42c0d1db1cf9d829520997057f7ea932bbb",
+    "DIAGNOSIS.md": "86b3db2a15bf3990425266566603c74b0b2117d910c2b0beb12752ca05bc579f",
+    "EXPERIMENT.md": "1a03f822c249edc318c36aeb43266ab08929d0f0c67a560f28bc57bba3af41d3",
+    "LICENSE.md": "a387b7ce81ed5d156a0cba261dd6130d1c5c52c24d4d0fdeb53ca193dbfeabea",
+    "LOCAL_AGENT.md": "a781f99f0530873f18adc05ceb8d0746bb66f38d090007d5c70a58f75d064809",
+    "LOCAL_DESIGN.md": "a97ad3638bbbfc157575eaeb4615736f2f94bb5acad6c3cbbafb0a6d332fea67",
+    "LOCAL_PROTOCOL.md": "4f1def1e2fece49e1e8fb7ab9e597b0e4b512b344254ce22872501d589651786",
+    "NEIGHBORHOODS.md": "d4833fd4add3bbd0bb22918f4a49bbc537daaef2f58049830e21f871a76e40c5",
+    "PHILADELPHIA.md": "9468eba948f525001f534a97df92604f03b588ebee87049d9f336fc86d56cbd3",
+    "PROVIDERS.md": "479db2130990b0d9bd883d4459ec7cf6abaf669db82112235b0528eaffd03048",
+    "SOURCES.md": "48d7bc1ec2d89b3b89089c12fdfb2c1f506451549e72e25f38276d502fec781e",
+}
+
 
 def require(ok, message):
     if not ok:
@@ -51,6 +70,22 @@ def require(ok, message):
 
 def sha(blob):
     return hashlib.sha256(blob).hexdigest()
+
+
+def archived_notices(root, names):
+    """Validate historical notices before assembling any download."""
+    files = {}
+    for name in names:
+        require(name in NOTICE_SHA256, f"Unknown notice {name}")
+        path = root / NOTICE_DIR / name
+        require(
+            path.is_file() and path.resolve() == path,
+            f"Missing or unsafe file {path}",
+        )
+        raw = path.read_bytes()
+        require(sha(raw) == NOTICE_SHA256[name], f"Unapproved notice {name}")
+        files[name] = raw
+    return files
 
 
 def encode(row):
@@ -368,10 +403,7 @@ def release():
     files = approved_inputs()
     counts = derive(files)
     members = {"docs/data/" + name: raw for name, raw in files.items()}
-    for name in NOTICES:
-        p = ROOT / name
-        require(p.is_file() and not p.is_symlink(), f"Missing notice {name}")
-        members[name] = p.read_bytes().replace(b"\r\n", b"\n")
+    members.update(archived_notices(ROOT, NOTICES))
     manifest = {
         "name": "Commuter Bench",
         "schema_version": 1,

@@ -3,11 +3,13 @@
 import csv
 import io
 import json
+from shutil import copyfile
 from zipfile import ZipFile
 
 import pytest
 
 from scripts import package_experiment as pack
+from scripts.build_release import NOTICE_DIR
 
 DATA = pack.DATA
 
@@ -122,8 +124,9 @@ def root(files, tmp_path, monkeypatch):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     for name in pack.NOTICES:
-        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(name + "\n")
+        path = tmp_path / NOTICE_DIR / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(pack.ROOT / NOTICE_DIR / name, path)
     monkeypatch.setattr(
         pack, "PINNED", {k: pack.sha(files[DATA + k]) for k in pack.PINNED}
     )
@@ -169,19 +172,23 @@ def test_check_mode_never_replaces_stale_files(root):
     pack.package(root, check=True)
     before = (root / pack.ZIP).read_bytes()
     (root / "LICENSE.md").write_text("New notice")
-    with pytest.raises(ValueError, match="Stale download"):
+    pack.package(root, check=True)
+    (root / NOTICE_DIR / "LICENSE.md").write_text("Modified archived terms")
+    with pytest.raises(ValueError, match="Unapproved notice"):
         pack.package(root, check=True)
+    with pytest.raises(ValueError, match="Unapproved notice"):
+        pack.package(root)
     assert (root / pack.ZIP).read_bytes() == before
 
 
 def test_unapproved_or_linked_files_cannot_enter_release(root):
-    (root / pack.ZIP).symlink_to(root / "LICENSE.md")
+    (root / pack.ZIP).symlink_to(root / NOTICE_DIR / "LICENSE.md")
     with pytest.raises(ValueError, match="Unsafe output"):
         pack.package(root)
     assert not (root / pack.MANIFEST).exists()
     path = root / DATA / "analysis.json"
     path.unlink()
-    path.symlink_to(root / "LICENSE.md")
+    path.symlink_to(root / NOTICE_DIR / "LICENSE.md")
     with pytest.raises(ValueError, match="unsafe file"):
         pack.release(root)
     path.unlink()
