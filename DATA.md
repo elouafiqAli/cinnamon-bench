@@ -1,4 +1,6 @@
-# Commuter Bench data guide
+# City study data guide
+
+This guide covers 160 city tasks. The [24 neighborhood errands](NEIGHBORHOODS.md) have their own archive, guide and request ledger.
 
 To inspect one conversation, choose a case in [cases.jsonl](docs/data/cases.jsonl), then filter [turns.jsonl](docs/data/turns.jsonl) by `case_id` and `model`. Sort by the one-based `turn`. Each file uses UTF-8. JSON Lines files contain one object per line. CSV files include headers.
 
