@@ -52,7 +52,7 @@ print("All published metrics reproduced.")
 PY
 ```
 
-Seven of the eight routes completed all 160 primary conversations. Together they account for 1,120 scored conversations and 3,031 turns. Haiku completed none and has no score. The 21 comparisons between completed routes use the same 24 city pairs. The other seven comparisons have no shared observations.
+All eight configurations completed 160 primary conversations each. That gives 1,280 scored conversations and 3,464 turns. The 28 comparisons between models use the same 24 city pairs. For direct Claude Haiku 5.5 runs and the route-specific receipt history, see [provider settings](PROVIDERS.md#direct-haiku-replication).
 
 The scorer recalculates structured pass and critical flags from decisions, reads, citations and denied attempts. It uses recorded timings, prices, call counts and qualitative reviews. A small number of published replies may have withheld text. A recorded final decision still counts for structural scoring in the matching study snapshot. New traces require nonempty answers. The scorer cannot assess prose quality or establish that a submitted read really happened. Retain the host's execution records for audit.
 

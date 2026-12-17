@@ -8,12 +8,20 @@
 
 ## Pick a study
 
-The benchmark includes **184 scripted scenarios**. The two studies test different skills, so each has its own score. Seven hosted assistants completed both the city study and the guided errands.
+The benchmark includes **184 scripted scenarios**. The two studies test different skills, so each has its own score. Eight hosted assistants completed both the city study and the guided errands.
 
 | Study | Question | Explore | Download |
 |---|---|---|---|
 | 24 neighborhood errands | Can the assistant choose the right tool, branch and evidence? | [Guided and control results](https://elouafiqali.github.io/cannel-bench/commuter-bench/#errands) · [Method](NEIGHBORHOODS.md) | [Errand data](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) |
 | 160 city tasks | Can it keep track of changing plans using prepared views? | [City results](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results) · [Performance](https://elouafiqali.github.io/cannel-bench/commuter-bench/#performance) · [Method](DATA.md) | [City data](docs/data/commuter-bench.zip) · [SHA-256](docs/data/commuter-bench.zip.sha256) |
+
+## Explore the tradeoffs
+
+[Start with Claude Haiku 5.5](https://elouafiqali.github.io/cannel-bench/commuter-bench/#errands/chart/guided/haiku/latency/all). Pick a task set and city, then compare success with median turn time, price per task or price per request. Select a point or use the model list to inspect p95 latency, case counts and costs. The address follows your selection so you can share the comparison.
+
+Haiku passed **56 of 160** city tasks, **7 of 24** guided errands and **5 of 24** control errands. In [the bakery pickup](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L1B/haiku/meta-ember) it noticed only one roll remained. It still sent the app the action to continue reviewing a two-roll order. The transcript shows why a clear reply can fail the task.
+
+All scored Haiku replies came from Anthropic’s Claude API. Its 1,506 direct requests, including the memory and repeat checks, cost an estimated **$0.31513**. Earlier rate-limited Vertex attempts are separate in the [request history](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts). See [image sources and usage terms](MARKS.md).
 
 ## Neighborhood errands
 
@@ -23,7 +31,7 @@ Muse Ember passed **23 of 24** guided errands. Its [one miss](https://elouafiqal
 
 ![An assistant checks a two-latte order against a scoped SQLite database and cites the returned evidence](docs/assets/agent-map.svg)
 
-The host checks permissions before each read. Real directory records establish the place. Fictional merchant and trip records supply stock, prices and timing. The [agent guide](LOCAL_AGENT.md) follows each tool call. The [study report](NEIGHBORHOODS.md) explains the scoring rules, blinded review, limitations and costs. Across both errand runs, 2,356 metered requests cost an estimated **$0.52886** at list rates. One additional request has unresolved usage and a $0.07628 maximum estimate. One was rate limited.
+The host checks permissions before each read. Real directory records establish the place. Fictional merchant and trip records supply stock, prices and timing. The [agent guide](LOCAL_AGENT.md) follows each tool call. The [study report](NEIGHBORHOODS.md) explains the scoring rules, blinded review, limitations and costs. Across both errand runs, 2,646 metered requests cost an estimated **$0.59762** at list rates. One additional request has unresolved usage and a $0.07628 maximum estimate. One was rate limited.
 
 Directory credits include the [City of Chicago, Department of Business Affairs and Consumer Protection](CHICAGO.md) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) for the [Philadelphia selection](PHILADELPHIA.md) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -39,7 +47,7 @@ Try the [Philadelphia counterpart](https://elouafiqali.github.io/cannel-bench/co
 
 ### City results
 
-All seven measured configurations faced the same tasks. The main comparison counts **48 matched conversations**. Each city contributes 24 four-turn conversations across eight families. A single missed turn fails the whole conversation.
+All eight measured configurations faced the same tasks. The main comparison counts **48 matched conversations**. Each city contributes 24 four-turn conversations across eight families. A single missed turn fails the whole conversation.
 
 | Assistant | Chicago | Philadelphia | Matched | All 160 | Median turn | 95th percentile | List cost for 160 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -48,14 +56,15 @@ All seven measured configurations faced the same tasks. The main comparison coun
 | Gemini 3.1 Flash-Lite | 7/24 | 7/24 | 14/48 | 80 | 1.511 s | 2.304 s | $0.18122 |
 | Inkling 2 Small | 7/24 | 7/24 | 14/48 | 60 | 1.633 s | 2.947 s | $0.33408 |
 | Gemini 3.5 Flash-Lite | 5/24 | 5/24 | 10/48 | 75 | 1.551 s | 2.787 s | $0.23554 |
+| Claude Haiku 5.5 | 5/24 | 4/24 | 9/48 | 56 | 1.704 s | 2.539 s | $0.18059 |
 | Inkling 2 Mini | 4/24 | 3/24 | 7/48 | 49 | 1.549 s | 2.910 s | $0.17558 |
 | Nemotron 3.5 Lightning 30B A3B | 2/24 | 4/24 | 6/48 | 45 | 2.183 s | 4.279 s | $0.09436 |
 
 Muse Ember completed the most matched conversations. It still missed 20. Its lead over Luna was 27.1 percentage points, with a descriptive 95% interval of 12.5 to 37.5 points from 4,000 paired resamples of whole task families. These eight families are a small, deliberately difficult sample. The results describe the tested configurations on these cases.
 
-[Compare two assistants on individual tasks](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results/tinker-small/tinker-mini). Inkling 2 Small passed twice as many matched conversations as Mini. It cost about 1.9 times as much for all 160 cases. Claude Haiku 5.5 received HTTP 429 on four Vertex AI probes, so it has no completed conversations and no score.
+[Compare two assistants on individual tasks](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results/tinker-small/tinker-mini). Inkling 2 Small passed twice as many matched conversations as Mini. It cost about 1.9 times as much for all 160 cases.
 
-Luna had the lowest estimated cost. The 1,120 completed conversations cost **$1.20506 at list prices** or **$0.90803 with reported cache reads**. Including repeats and other checks, the 8,998 published requests cost an estimated $1.72298 at list or $1.26550 with cache reads. These are estimates in USD on 17 December 2026. [Inspect the individual requests](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts).
+Luna had the lowest estimated cost. The 1,280 completed conversations cost **$1.38565 at list prices** or **$1.08862 with reported cache reads**. Including repeats and other checks, the 10,214 city requests cost an estimated $1.96935 at list or $1.51187 with cache reads. These are estimates in USD on 17 December 2026. [Inspect the individual requests](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts).
 
 ### How the city study works
 
@@ -77,7 +86,7 @@ Each assistant uses the same NVIDIA NeMo Object-Oriented Agents strategy. An aut
 
 The 160 cases comprise 48 matched conversations, 48 single questions, 16 city-specific examples and 48 memory tests. The latter repeat 16 tasks with 0, 6 and 18 intervening exchanges. Each model handles 433 scored turns. [See the study guide](https://elouafiqali.github.io/cannel-bench/commuter-bench/#methods).
 
-**The replies are AI-generated and can be wrong.** The benchmark combines dated city records with simulated travel, stock and booking information. No actual user conversations, live reservations or real payments are involved. Seven replies are withheld after disclosure review and 172 turns yielded no valid answer. Their scores remain visible. Only publishable model results are included. Credentials, hidden reasoning and private review notes are excluded.
+**The replies are AI-generated and can be wrong.** The benchmark combines dated city records with simulated travel, stock and booking information. No actual user conversations, live reservations or real payments are involved. Eight city replies are withheld after disclosure review and 178 turns yielded no valid answer. Their scores remain visible. Only publishable model results are included. Credentials, hidden reasoning and private review notes are excluded.
 
 ### City files
 

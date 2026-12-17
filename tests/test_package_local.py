@@ -23,21 +23,21 @@ def snapshot(tmp_path):
 def test_reviewed_coverage_and_spend(snapshot):
     files = pack.release(snapshot)
     manifest = json.loads(files[pack.MANIFEST])
-    assert manifest["release"] == "0.3.0"
+    assert manifest["release"] == "0.4.0"
     assert manifest["counts"] == {
         "guided": {
             "cases": 24,
-            "conversations": 168,
-            "turns": 504,
-            "receipts": 1202,
-            "complete_routes": 7,
+            "conversations": 192,
+            "turns": 576,
+            "receipts": 1345,
+            "complete_routes": 8,
         },
         "control": {
             "cases": 24,
-            "conversations": 155,
-            "turns": 465,
-            "receipts": 1156,
-            "complete_routes": 6,
+            "conversations": 179,
+            "turns": 537,
+            "receipts": 1303,
+            "complete_routes": 7,
         },
     }
     guided = json.loads((snapshot / pack.DATA / "spend.json").read_bytes())["total"]
@@ -45,14 +45,14 @@ def test_reviewed_coverage_and_spend(snapshot):
         "total"
     ]
     assert (guided["settled"], guided["cost_usd"], guided["cache_adjusted_usd"]) == (
-        1202,
-        0.295651040,
-        0.210512368,
+        1345,
+        0.331140940,
+        0.246002268,
     )
     assert (control["settled"], control["cost_usd"], control["cache_adjusted_usd"]) == (
-        1154,
-        0.233212350,
-        0.168009486,
+        1301,
+        0.266481550,
+        0.201278686,
     )
     assert (control["held"], control["held_usd"], control["rejected"]) == (
         1,

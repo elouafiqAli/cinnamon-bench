@@ -6,22 +6,22 @@ To inspect one conversation, choose a case in [cases.jsonl](docs/data/cases.json
 
 **Model replies are AI-generated.** They can contain factual mistakes and unsupported promises. The prompts, scripted exchanges, reservations, prices, inventory and trip estimates are test scenarios. The nine municipal sources supply dated observations. Nothing here confirms a live booking, opening or route.
 
-## Release 0.2.0
+## Release 0.4.0
 
-Eight hosted routes were attempted. Seven completed all 160 cases. Claude Haiku 5.5 received four HTTP 429 rejections during verification and has no scored runs. It stays in the availability and receipt records. Missing results receive no performance score.
+All eight models completed 160 cases. The scored Claude Haiku 5.5 responses use the direct Anthropic API. The four earlier Vertex AI probes received HTTP 429. The Haiku entry in `study.json` identifies those ledger rows in `prior_rejections.receipt_ids`. All other Haiku receipts belong to Anthropic. Missing results receive no performance score.
 
 | Measure | Count |
 | --- | ---: |
-| Completed primary conversations | 1,120 |
-| Evaluated turns | 3,031 |
-| Published AI-generated replies | 2,852 |
-| Invalid outputs without a usable answer | 172 |
-| Replies withheld during disclosure review | 7 |
+| Completed primary conversations | 1,280 |
+| Evaluated turns | 3,464 |
+| Published AI-generated replies | 3,278 |
+| Invalid outputs without a usable answer | 178 |
+| Replies withheld during disclosure review | 8 |
 | Conversations with blind review | 39 |
-| Settled provider requests | 8,987 |
+| Settled provider requests | 10,203 |
 | Rejected requests | 11 |
 
-The ledger covers 8,998 requests across verification, primary runs and controls. Estimated spend totals $1.72298017 at list rates and $1.265496778 after reported cache reads. These estimates do not verify an invoice.
+The ledger covers 10,214 requests across verification, primary runs and controls. Estimated spend totals $1.96935127 at list rates and $1.511867878 after reported cache reads. These estimates do not verify an invoice.
 
 ## What each file measures
 

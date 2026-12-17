@@ -62,7 +62,9 @@ for source in data["sources"]:
     columns = source["observed_fields"].split(",")
     assert len(rows) == source["rows"] == len({r[columns[0]] for r in rows})
     assert set().union(*rows) == set(columns)
-    payload = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    payload = json.dumps(
+        rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
     assert hashlib.sha256(payload.encode()).hexdigest() == source["observed_sha256"]
 assert sum(map(len, tables.values())) == 6591
 ```

@@ -23,8 +23,8 @@ from commuter_bench.metrics import DEADLINE_MS, analyze
 # A new source, changed response or changed model requires a new public review.
 PINNED = {
     "cases.jsonl": PANEL_SHA256,
-    "study.json": "3854d070e0a1cce8ee9af2f60ed8d01868bb86f963adfb0edc7427e11e964d5f",
-    "receipts.csv": "73268531b935677064d00a870f8f1764c2a96e48795db9dd11742b5ece49e7b8",
+    "study.json": "d075ff8eb27298cd02e16f29a521bad4f4dc9780f45be26b673e31d3fe218f01",
+    "receipts.csv": "e2a7efc62a0b7b20f9a6a8099408e82d0da0d9c5874662fcef93f680cd6f9d39",
     "observations.json": "eba694e381babdb195f955edfc46aa91fe01dbfa6b1749b6f629a25d1c867810",
 }
 APPROVED = {
@@ -33,7 +33,7 @@ APPROVED = {
     "meta-ember": ("Meta", "muse-ember-1.1"),
     "gemini-31": ("Vertex AI", "gemini-3.1-flash-lite"),
     "gemini-35": ("Vertex AI", "gemini-3.5-flash-lite"),
-    "haiku": ("Vertex AI", "claude-haiku-5-5"),
+    "haiku": ("Anthropic", "claude-haiku-5-5"),
     "luna": ("OpenAI", "gpt-6-luna"),
     "lightning": (
         "HF / CoreWeave",
@@ -375,7 +375,7 @@ def release():
     manifest = {
         "name": "Commuter Bench",
         "schema_version": 1,
-        "release": "0.2.0",
+        "release": "0.4.0",
         "counts": counts,
         "files": [
             {"path": k, "bytes": len(v), "sha256": sha(v)}
