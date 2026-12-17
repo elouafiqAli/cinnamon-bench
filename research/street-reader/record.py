@@ -5,19 +5,25 @@ import os
 import shutil
 import subprocess
 import time
+from contextlib import nullcontext
 from tempfile import TemporaryDirectory
-
-from playwright.sync_api import sync_playwright
 
 from build import HERE
 from check import local
+from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("viewport", choices=["phone", "desktop"])
+server = parser.add_mutually_exclusive_group()
+server.add_argument(
+    "--public", action="store_true", help="Record the GitHub Pages build"
+)
+server.add_argument("--url", help="Record an already deployed site")
 args = parser.parse_args()
 mobile = args.viewport == "phone"
 w, h = (390, 844) if mobile else (1360, 820)
-with local() as url, TemporaryDirectory() as raw, sync_playwright() as x:
+site = nullcontext(args.url) if args.url else local(args.public)
+with site as url, TemporaryDirectory() as raw, sync_playwright() as x:
     b = x.chromium.launch(
         executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium")
     )

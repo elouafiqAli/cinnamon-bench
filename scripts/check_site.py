@@ -395,7 +395,8 @@ def check_lab(page, url, fits):
         loc(".lab-bars").wait_for()
 
 
-def check(url):
+def check(base_url):
+    url = base_url + "benchmark.html"
     study = json.loads((DOCS / "data/study.json").read_bytes())
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -417,7 +418,7 @@ def check(url):
         for path in DOCS.rglob("*"):
             if not path.is_file() or path.name.startswith("."):
                 continue
-            address = url + path.relative_to(DOCS).as_posix()
+            address = base_url + path.relative_to(DOCS).as_posix()
             digest = hashlib.sha256(path.read_bytes()).digest()
             with urlopen(address, timeout=25) as response:
                 assert hashlib.sha256(response.read()).digest() == digest, address

@@ -13,13 +13,15 @@ We tested **eight models on 184 everyday tasks**. We used public records from Ch
 
 **[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
-## What if the bakery has both rolls?
+## When should an assistant ask?
 
-The total is $8. You only want the rolls if they fit your budget. Should the assistant offer the order for review or ask how much you can spend?
+You have seven minutes. A nail salon visit takes eight. See what two assistants tell you and what they tell the app. Then try leaving out the time limit.
 
-We moved one detail across 48 scripts and ran 19 setups. **Giving the detail earlier worked about as often as giving it now.** Full passes fell from 233/304 and 229/304 respectively to 125/304 when the assistant needed to ask first. These results are separate from the 184 tasks.
+Across 14 compact setups, **320 of 448** attempts passed with the essential detail supplied. **83 of 224** passed when it was missing. Giving the detail now and one message earlier each produced 160 passes, but 30 paired outcomes changed. These results come from 48 scripts per setup, in a separate study from the 184 everyday tasks.
 
-[Compare the 19 setups](research/assistant-effort/PANEL.md) · [Browse the scripts](docs/data/effort/cards.json) · [See the controlled Haiku experiment](research/assistant-effort/README.md)
+[Try the salon](https://elouafiqali.github.io/cinnamon-bench/#try) · [Compare passes, time and cost](https://elouafiqali.github.io/cinnamon-bench/#compare) · [Read the companion paper](https://elouafiqali.github.io/cinnamon-bench/Companion.pdf) · [Review the methods](https://elouafiqali.github.io/cinnamon-bench/#method)
+
+The reader starts with compact models. Their regular input rates ranged from **5 to 30 US cents per million tokens**. The switch adds larger setups to the tables, conversations and exports.
 
 ## Which model fits a deadline and a budget?
 
@@ -32,7 +34,6 @@ Higher means more passes. Farther left means less time per turn, including tool 
 - [Set a time and cost limit](https://elouafiqali.github.io/cinnamon-bench/#performance) to count how many tasks each original assistant passed within both limits.
 - [Balance accuracy, speed and cost](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) to rank all eight models. Each region in the triangle shows where a setup leads. The bars include every model.
 - [Compare Inkling with Gemini](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities/city/passed/best/inkling-gemini) to score just those four models. On city tasks, Gemini 3.1 Flash-Lite passed 80 of 160. Inkling 2 Mini cost the least at 0.1097¢ per task.
-- [Check the four larger models](https://elouafiqali.github.io/cinnamon-bench/#lab/size) in a separate comparison or turn on **Show larger models** in the [interactive chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores).
 
 ## Does a change help on every task?
 

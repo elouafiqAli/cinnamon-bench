@@ -86,7 +86,7 @@ function drawSnapshot(){
  el('snapshot').innerHTML=`<p class="eyebrow">Cost and speed · 48 scripts per setup</p>
  <h2>How much for <em>one errand?</em></h2><p>Among compact setups, original Luna cost the least per attempt. Revised Ember passed nine more scripts for about 0.01¢ extra per attempt.</p>
  ${table(examples.map(k=>lookup[k]),'speed')}<p class="small">Selected examples. Prices include failed attempts and exclude grading. Time adds all recorded replies in a script, including tool use.</p>
- <div class="actions"><a class="btn" href="#results">See all ${group().length} setups →</a><a href="#results/rates">Cents per million tokens →</a></div>${larger()}`;
+ <div class="actions"><a class="btn" href="#compare">See all ${group().length} setups →</a><a href="#compare/rates">Cents per million tokens →</a></div>${larger()}`;
 }
 function drawTable(){
  const g=group(),s=numbers();
@@ -153,7 +153,7 @@ function conversation(){
  <div class="box"><h3>${count} of ${g.length} setups passed this script.</h3>
  <p>${detail==='missing'?'The assistant first needed to ask for the '+text(c.detail)+'. ':''}${text(c.answer)}</p>
  <p class="small">Costs include model requests, including any reserves. Times exclude the user’s wait between messages. This is a simulated errand.</p>
- <div class="actions"><a href="#results">Compare the full studies →</a><a href="#method">Check the rules →</a></div></div>`;
+ <div class="actions"><a href="#compare">Compare the full studies →</a><a href="#method">Check the rules →</a></div></div>`;
 }
 function method(){
  const s=numbers(),g=group();
@@ -168,13 +168,13 @@ function method(){
  <section><h3>How much time and money?</h3>
  <p>We add the recorded model and tool time within each script, then take the median across timed scripts. Partial conversations contribute their recorded time. Three attempts have no timing. We divide the model fee by all 48 scheduled scripts for each setup, including failures and reserved fees for four interrupted requests. Grading is excluded.</p>
  <p>Provider rates in the release use US dollars per million tokens. Here we multiply them by 100 to show US cents. The lowest input rate needn’t give the lowest bill. Model requests can use different numbers of tokens and cached inputs.</p>
- <a href="#results/rates">Compare token rates →</a></section>`;
+ <a href="#compare/rates">Compare token rates →</a></section>`;
 }
 function route(reset=true){
  const [name,...ids]=location.hash.slice(1).split('/');
- active=['read','method','results'].includes(name)?name:'home';
+ active=name==='compare'?'results':['read','method'].includes(name)?name:'home';
  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==active);
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(active==='results'?'compare':active)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  el('status').textContent='';
  if(active==='home'){showExample();drawFinding(numbers());drawSnapshot()}
  if(active==='results'){tab=['tasks','speed','rates'].includes(ids[0])?ids[0]:'tasks';drawTable()}
@@ -212,12 +212,17 @@ el('large').onchange=e=>{
 };
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]');
+ if(link?.classList.contains('skip')){
+  e.preventDefault();
+  el('main').focus();
+  return;
+ }
  if(link && link.hash!==location.hash && !e.ctrlKey && !e.metaKey){
   history.replaceState({returnY:scrollY,returnTo:link.hash},'',location.href);
  }
  const cond=e.target.closest('[data-cond]'),view=e.target.closest('[data-view]');
  if(cond){condition=cond.dataset.cond;showExample()}
- if(view){history.pushState({},'','#results/'+view.dataset.view);route(false);document.querySelector('[aria-pressed=true][data-view]').focus({preventScroll:true})}
+ if(view){history.pushState({},'','#compare/'+view.dataset.view);route(false);document.querySelector('[aria-pressed=true][data-view]').focus({preventScroll:true})}
 });
 history.scrollRestoration='manual';
 window.renderCityScene(el('street'));

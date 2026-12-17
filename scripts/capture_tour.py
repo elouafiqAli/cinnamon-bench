@@ -147,6 +147,6 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
-            capture(f"http://127.0.0.1:{server.server_port}/", args.chart_only)
+            capture(f"http://127.0.0.1:{server.server_port}/benchmark.html", args.chart_only)
         finally:
             server.shutdown()

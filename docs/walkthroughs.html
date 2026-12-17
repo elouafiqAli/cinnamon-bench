@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walkthroughs · Cinnamon Bench</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <style>
+    @font-face{font-family:DM;src:url(assets/fonts/dm-sans.woff2)}
+    @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2)}
+    *{box-sizing:border-box}
+    body{background:#fffdf9;color:#29180e;font:1rem/1.55 DM,sans-serif;margin:0}
+    header{border-bottom:1px solid #e8dacc}
+    header .frame{padding:1rem 0}
+    header a{display:inline-flex;align-items:center;gap:.55rem;font-family:Fraunces,serif}
+    a{color:#97370f;text-underline-offset:.22em}
+    a:focus-visible,video:focus-visible{outline:3px solid #237aa4;outline-offset:5px}
+    .frame{width:min(92%,66rem);margin:auto}
+    h1,h2{font-family:Fraunces,serif;line-height:1.06;font-weight:550}
+    h1{font-size:clamp(2.6rem,6vw,4.5rem);margin:2.5rem 0 0}
+    .intro{max-width:58ch}
+    .videos{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:2rem}
+    video{display:block;width:100%;height:auto;border:1px solid #d9c9b7;border-radius:.7rem;background:#29180e}
+    .short{max-width:20rem}
+    footer{margin:2.5rem 0}
+    @media(max-width:670px){.videos{grid-template-columns:1fr;gap:.5rem}}
+  </style>
+</head>
+<body>
+  <header><div class="frame"><a href="./#home"><img src="assets/mark.svg" width="28" height="28" alt="">Cinnamon Bench</a></div></header>
+  <main class="frame">
+    <h1>Read the reply. Check the action.</h1>
+    <p class="intro">Two silent walkthroughs show the same salon request, the model’s reply and the action the app received. Follow the comparison to time, cost and token rates.</p>
+    <div class="videos">
+      <article>
+        <h2>Desktop</h2>
+        <video controls playsinline preload="metadata" width="1360" height="820" aria-label="Desktop walkthrough" src="videos/Reader-desktop.mp4"></video>
+      </article>
+      <article class="short">
+        <h2>Phone</h2>
+        <video controls playsinline preload="metadata" width="390" height="844" aria-label="Phone walkthrough" src="videos/Reader-phone.mp4"></video>
+      </article>
+    </div>
+    <footer><a href="./#try">Try the errand</a> · <a href="./#compare/speed">Compare time and cost</a> · <a href="Companion.pdf">Companion paper</a></footer>
+  </main>
+</body>
+</html>

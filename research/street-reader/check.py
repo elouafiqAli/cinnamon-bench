@@ -1,18 +1,18 @@
 """Verify the editorial prototype with a local Chromium and public data only."""
 
+import argparse
 import csv
 import os
 import re
 import shutil
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
-
 from build import HERE, OPT_IN, build, digest
+from playwright.sync_api import sync_playwright
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,17 +21,19 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 @contextmanager
-def local():
-    folder = HERE / "build"
-    folder.mkdir(exist_ok=True)
-    (folder / "Reader.html").write_text(build())
+def local(public=False):
+    folder = HERE.parents[1] / "docs" if public else HERE / "build"
+    if not public:
+        folder.mkdir(exist_ok=True)
+        (folder / "Reader.html").write_text(build())
+    entry = "" if public else "Reader.html"
     server = ThreadingHTTPServer(
         ("127.0.0.1", 0), partial(Quiet, directory=str(folder))
     )
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"http://127.0.0.1:{server.server_port}/Reader.html"
+        yield f"http://127.0.0.1:{server.server_port}/{entry}"
     finally:
         server.shutdown()
         server.server_close()
@@ -79,7 +81,7 @@ def inspect(browser, width, height, url):
     assert "Gemini 3.8 Flash" in p.inner_text("#snapshot")
     p.click("#large")
     check("home")
-    p.click('nav a[href="#results"]')
+    p.click('nav a[href="#compare"]')
     check("results")
     for count in (14, 19):
         large = count == 19
@@ -160,11 +162,31 @@ def inspect(browser, width, height, url):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    server = parser.add_mutually_exclusive_group()
+    server.add_argument(
+        "--public", action="store_true", help="Serve the GitHub Pages build"
+    )
+    server.add_argument("--url", help="Test an already deployed site")
+    args = parser.parse_args()
     assert len(digest()["models"]) == 19
-    with local() as url, sync_playwright() as x:
+    site = nullcontext(args.url) if args.url else local(args.public)
+    with site as url, sync_playwright() as x:
         browser = x.chromium.launch(
             executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium")
         )
         for w, h in [(390, 844), (320, 700), (768, 970), (1360, 820)]:
             inspect(browser, w, h, url)
+        if args.public or args.url:
+            page = browser.new_page()
+            page.goto(url + "#results/tinker-small/tinker-mini")
+            page.wait_for_url("**/benchmark.html#results/tinker-small/tinker-mini")
+            page.locator('body[data-page="results"]').wait_for()
+            page.locator('a[href="./#home"]').first.click()
+            page.locator("#demo a").wait_for()
+            page.goto(url + "#method")
+            for name in ("Companion.pdf", "walkthroughs.html", "benchmark.html"):
+                response = page.request.get(url + name)
+                assert response.ok, (name, response.status)
+            print("Public links and legacy redirect OK")
         browser.close()

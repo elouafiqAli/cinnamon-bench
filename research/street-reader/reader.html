@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cinnamon Bench · Street-smart personal intelligence</title>
+<meta name="description" content="How do compact AI assistants handle everyday errands in Chicago and Philadelphia? Compare replies, app actions, timing and cost.">
+<meta property="og:title" content="Cinnamon Bench · Street-smart personal intelligence">
+<meta property="og:description" content="The stop takes eight minutes. You have seven. See what two assistants told you, and what they told the app.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fffdf9">
+<link rel="icon" href="@@MARK@@" type="image/svg+xml">
+@@HEAD@@
 <style>@@STYLE@@</style></head>
 <body><a class="skip" href="#main">Skip to story</a>
 <header><div class="wrap mast">
 <a class="brand" href="#home"><img src="@@MARK@@" width="34" height="34" alt="">Cinnamon Bench</a>
-<nav aria-label="Reader"><a href="#home">Story</a><a href="#results">Results</a><a href="#read">Conversations</a><a href="#method">Method</a></nav>
+<nav aria-label="Reader"><a href="#home">Story</a><a href="#compare">Results</a><a href="#read">Conversations</a><a href="#method">Method</a></nav>
 <label class="switch"><input id="large" type="checkbox" role="switch" aria-label="Include larger models"><span><span class="prefix">Include </span>larger models</span></label>
 </div></header>
 <main id="main" class="wrap" tabindex="-1">
+<noscript><p>Enable JavaScript to compare the recorded replies and costs. <a href="Companion.pdf">Read the companion paper</a>.</p></noscript>
 <div id="status" role="status"></div>
 <div id="home" class="page">
 <div class="hero"><div>
@@ -16,7 +24,7 @@
 <h1>Seven minutes.<br><em>One more stop?</em></h1>
 <p class="lead">You’ve told your assistant how much time you have. Can it check a Philadelphia nail salon and give you a straight answer before you walk past?</p>
 <p id="context" class="context"></p>
-<div class="actions"><a href="#try" class="btn">Try the errand ↓</a><a href="#results">Compare the results →</a></div>
+<div class="actions"><a href="#try" class="btn">Try the errand ↓</a><a href="#compare">Compare the results →</a></div>
 </div><div id="street"></div></div>
 <div id="try" class="box">
 <div class="line"><p class="eyebrow">Philadelphia &nbsp; / &nbsp; A simulated stop</p><span class="small">Recorded AI replies · Original setups</span></div>
@@ -54,12 +62,14 @@
 <p>For example, the salon’s price and available appointments are accurate in the simulation. Neither tells you whether you have enough time. A human review could ask which details changed the decision and which got in the way.</p>
 <div class="actions"><a class="btn" href="Companion.pdf">Read the compact study · PDF</a><a href="#read/PHL-L4B-missing/meta-ember/haiku">Check the example →</a></div>
 </section>
+@@GUIDE@@
 </div>
 </main>
-<footer><div class="wrap"><div class="line"><b>Cinnamon Bench &nbsp; / &nbsp; Editorial prototype</b><a href="Companion.pdf">Companion paper · Compact models only</a></div>
+<footer><div class="wrap"><div class="line"><b>Cinnamon Bench</b><a href="Companion.pdf">Companion paper · Compact models only</a></div>
 <p>Based on the 0.11.0 release. Real places, scripted situations and simulated prices, times and stock. No purchases or bookings. AI replies can be wrong.</p>
+@@ARCHIVE@@
 <details><summary>Sources and reuse</summary>
-<p>Adapted from <a href="https://github.com/elouafiqAli/cinnamon-bench/tree/e790e188b1559fdaef3a562f6323c7a89f80be9a">Cinnamon Bench</a> © 2026 Ali Elouafiq and contributors. This draft changes the presentation, selection and aggregation. Original writing and artwork under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Provider models, marks, generated text and third-party data retain separate terms. No endorsement implied.</p>
+<p>Adapted from <a href="https://github.com/elouafiqAli/cinnamon-bench/tree/e790e188b1559fdaef3a562f6323c7a89f80be9a">Cinnamon Bench</a> © 2026 Ali Elouafiq and contributors. This edition changes the presentation, selection and aggregation. Original writing and artwork under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Provider models, marks, generated text and third-party data retain separate terms. No endorsement implied.</p>
 <p>Philadelphia directories © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Chicago listings from the City of Chicago, Department of Business Affairs and Consumer Protection, Business Licenses. See <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/e790e188b1559fdaef3a562f6323c7a89f80be9a/SOURCES.md">sources</a> and <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/e790e188b1559fdaef3a562f6323c7a89f80be9a/LICENSE.md">reuse terms</a>. These links refer to the complete published archive.</p>
 <pre>@@NOTICES@@</pre></details></div></footer>
 <script type="application/json" id="release">@@DATA@@</script><script>@@SCENE@@</script><script>@@CODE@@</script></body></html>

@@ -382,12 +382,13 @@ def check_journeys(page, url, width, release, screenshots):
     check_pilot(page)
 
 
-def check(root, screenshots, url):
+def check(root, screenshots, base_url):
+    url = base_url + "benchmark.html"
     release = read_release(root)
     errors = []
 
     def local_only(route):
-        if route.request.url.startswith(url):
+        if route.request.url.startswith(base_url):
             route.continue_()
         else:
             errors.append("Off-site request")

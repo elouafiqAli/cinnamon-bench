@@ -184,7 +184,7 @@ teal = "#33836d"
 brown = "#8b361d"
 c = canvas.Canvas(path, pagesize=(W, H), pageCompression=1, invariant=1)
 c.setTitle("Cinnamon Bench | Street-smart personal intelligence")
-c.setAuthor("Cinnamon Bench | Companion paper draft")
+c.setAuthor("Cinnamon Bench | Companion paper")
 c.setSubject("Chicago and Philadelphia • Compact assistants • Release 0.11.0")
 c.setCreator("Cinnamon Bench")
 c.setKeywords(
@@ -192,7 +192,7 @@ c.setKeywords(
 )
 repo = "https://github.com/elouafiqAli/cinnamon-bench"
 blob = repo + "/blob/" + sha + "/"
-site = "https://elouafiqali.github.io/cinnamon-bench/#"
+site = "https://elouafiqali.github.io/cinnamon-bench/"
 
 
 def fc(cl):
@@ -349,16 +349,14 @@ def top(n, section):
     c.addOutlineEntry(section, str(n), level=0)
     pastry(L, 20, 0.49)
     label(L + 31, 37, "Cinnamon Bench", "h", 15.3, ink)
-    label(
-        R, 36, "COMPANION PAPER    /    DRAFT     •     17 DEC 2026", "b", 8.5, sub, "r"
-    )
+    label(R, 36, "COMPANION PAPER    /    17 DEC 2026", "b", 8.5, sub, "r")
     line(L, 54, R, 54, sub, 0.7)
     line(L, 748, R, 748, sub, 0.7)
     link(
         L,
         766,
         "elouafiqali.github.io/cinnamon-bench",
-        site + "overview",
+        site,
         8.6,
         color=sub,
     )
@@ -498,11 +496,11 @@ group(
     [
         (
             "Read the replies without a limit",
-            site + "effort/PHL-L4B-missing/meta-ember/haiku",
+            site + "#read/PHL-L4B-missing/meta-ember/haiku",
         ),
         (
             "Read the replies with a limit",
-            site + "effort/PHL-L4B-remembered/meta-ember/haiku",
+            site + "#read/PHL-L4B-remembered/meta-ember/haiku",
         ),
         ("Compare all 14 setups", "#4"),
     ],
@@ -567,7 +565,7 @@ p(
 group(
     511,
     [
-        ("Read Luna’s exchange", site + "effort/PHL-L4B-missing/luna/meta-ember"),
+        ("Read Luna’s exchange", site + "#read/PHL-L4B-missing/luna/meta-ember"),
         ("Inspect the scoring rules", blob + "research/assistant-effort/trial.py"),
     ],
 )
@@ -678,7 +676,10 @@ p(
 group(
     522,
     [
-        ("Compare all three turns", site + "trial/CHI-L1B/meta-ember/haiku"),
+        (
+            "Compare all three turns",
+            site + "benchmark.html#trial/CHI-L1B/meta-ember/haiku",
+        ),
         ("Check the answer key", blob + "docs/data/local/cases.json"),
         ("Inspect the stock records", blob + "docs/data/local/records.json"),
     ],
@@ -837,7 +838,7 @@ group(
     [
         (
             "Check the library example",
-            site + "effort/CHI-M13-missing/ember-v2/meta-ember",
+            site + "#read/CHI-M13-missing/ember-v2/meta-ember",
         ),
         ("View settings and scores", blob + "docs/data/effort/summary.json"),
         ("See the price list", "#5"),

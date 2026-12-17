@@ -1,9 +1,9 @@
 """Make an offline editorial prototype from the released, public records."""
 
+import argparse
 import base64
 import html
 import json
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -124,7 +124,32 @@ def uri(file, mime="font/woff2"):
     return "data:" + mime + ";base64," + base64.b64encode(file.read_bytes()).decode()
 
 
-def build():
+def public_links():
+    return {
+        "HEAD": (
+            '<link rel="canonical" href="https://elouafiqali.github.io/cinnamon-bench/">'
+            '<script src="assets/archive-redirect.js"></script>'
+        ),
+        "ARCHIVE": (
+            '<nav class="actions" aria-label="Study archive">'
+            '<a href="benchmark.html#shops">City explorer</a>'
+            '<a href="benchmark.html#data/downloads">Study data</a>'
+            '<a href="https://github.com/elouafiqAli/cinnamon-bench">GitHub</a>'
+            "</nav>"
+        ),
+        "GUIDE": (
+            "<section><h2>Follow the evidence</h2>"
+            "<p>Explore the local records and original benchmark, or watch a short walkthrough of the reader.</p>"
+            '<div class="actions">'
+            '<a href="benchmark.html#shops">Chicago and Philadelphia</a>'
+            '<a href="benchmark.html#methods/reproduce">Reproduce the study</a>'
+            '<a href="walkthroughs.html">Video walkthroughs</a>'
+            "</div></section>"
+        ),
+    }
+
+
+def build(public=False):
     font = ASSETS / "fonts"
     faces = ""
     for family, name, style in [
@@ -152,6 +177,9 @@ def build():
         "CODE": (HERE / "reader.js").read_text(),
         "DATA": data,
     }
+    replacements.update(
+        public_links() if public else dict.fromkeys(("HEAD", "ARCHIVE", "GUIDE"), "")
+    )
     page = (HERE / "reader.html").read_text()
     for key, value in replacements.items():
         page = page.replace("@@" + key + "@@", value)
@@ -160,6 +188,15 @@ def build():
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "build" / "Reader.html"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument(
+        "--public", action="store_true", help="Build the GitHub Pages home"
+    )
+    args = parser.parse_args()
+    default = (
+        ROOT / "docs" / "index.html" if args.public else HERE / "build" / "Reader.html"
+    )
+    target = args.output or default
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(build(), encoding="utf-8")
+    target.write_text(build(public=args.public), encoding="utf-8")
