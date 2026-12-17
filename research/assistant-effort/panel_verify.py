@@ -24,6 +24,7 @@ from panel_analysis import _judgment, summarize
 from panel_audit import repeats, shortlist
 from panel_host import run_setup
 from panel_meter import CAP, NEON, PRICE, quote, serialized
+from panel_public import USAGE, project
 from pilot import HERE
 from replay import lines
 from trial import packet, policy
@@ -338,6 +339,12 @@ def verify(root):
     for k, value in summarize(conversations).items():
         if summary[k] != value:
             raise ValueError(f"Published {k} disagree with the offline analysis")
+    index = {c["id"]: c for c in cards}
+    for entry in conversations:
+        for t in entry["trace"]:
+            project(index[entry["row"]["id"]], t)
+    if any(set(e) != USAGE for e in entries):
+        raise ValueError("Unexpected usage field")
     _review(conversations, audit)
     costs = _reconcile(cards, conversations, entries, audit)
     for k, amount in costs.items():

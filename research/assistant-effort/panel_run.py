@@ -94,10 +94,12 @@ def opening(m, setup, cid):
 
 
 def interrupted(m):
+    attempts = {r["name"].split(".attempt")[0]: r for r in m.entries("agent.")}
     return {
         (parts[1], parts[2], int(parts[3]))
-        for r in m.entries("agent.")
-        if r["status"] in ("pending", "reserved")
+        for r in attempts.values()
+        if r["status"] != "settled"
+        and (r["status"] != "http429" or r["name"].endswith(".attempt3"))
         for parts in [r["name"].split(".")]
     }
 
