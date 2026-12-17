@@ -146,8 +146,15 @@ def _verify(card, entry):
             host(card, t, revealed)
             _judgment(t, n)
             flags, prompt, revealed = policy(card, trace[:n])
-        if prompt is not None or row["ms"] != sum(t["latency_ms"] for t in trace):
-            raise ValueError("Truncated dialogue or inconsistent latency")
+        interrupted = entry.get("reason") == "service interruption"
+        if interrupted != (prompt is not None):
+            raise ValueError("Unexpected interruption or truncated dialogue")
+        if interrupted:
+            # Only completed assistant turns enter the timings. Verification
+            # separately requires a failed dispatch for the next user message.
+            flags["invalid"] = True
+        if row["ms"] != sum(t["latency_ms"] for t in trace):
+            raise ValueError("Inconsistent latency")
     if row != {"id": card["id"], **flags, "usd": row["usd"], "ms": row["ms"]}:
         raise ValueError("Outcome disagrees with policy")
 
