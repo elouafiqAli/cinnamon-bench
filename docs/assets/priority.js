@@ -46,6 +46,9 @@
   }
 
   function shortLabel(m) {
+    const focus = {'gemini-31':['Gemini','3.1 Lite'], 'gemini-35':['Gemini','3.5 Lite'],
+      'tinker-mini':['Inkling','2 Mini'], 'tinker-small':['Inkling','2 Small']};
+    if (focus[m.key]) return focus[m.key];
     const names = {haiku:'Haiku', luna:'Luna', 'meta-ember':'Ember', ember:'Ember'};
     const setup = m.prompt === 'follow-up' ? (m.effort === 'high' ? 'High' : 'Low') :
       m.key === 'luna-low' ? 'Low' : m.key === 'luna-off' ? 'Off' : m.prompt === 'original' ? 'Original' : 'Revised';
@@ -115,10 +118,28 @@
     return {mid,side,height,top,point};
   }
 
-  window.mountPriority = (host,models,{modelName,detail,mark}) => {
+  const seconds = ms => (ms/1000).toFixed(4).replace(/0$/,'')+' s';
+
+  // Rank every setup before grouping. The best prompt and effort for the same
+  // model can change with the weights. Stable sorting preserves the tie-breaks.
+  function standings(rows,weights,modelName) {
+    const ordered = rows.map(row => ({...row,name:modelName(row.m),score:dot(weights,row.ratios)}))
+      .sort((a,b) => b.score-a.score);
+    return ordered.filter((row,i) => ordered.findIndex(x => x.name===row.name)===i);
+  }
+
+  window.mountPriority = (host,models,{modelName,detail,mark},onScope) => {
     host.innerHTML = `<section class="priority" aria-label="Choose your priorities">
-      <h3>Which setup fits <em>your priorities?</em></h3>
-      <p class="priority-hint">Drag the dot toward what matters most. Each region shows which setup leads for that mix.</p>
+      <div class="priority-intro">
+        <h3>Which model balances <em>accuracy, speed and cost?</em></h3>
+        <a href="#overview/scores">Change tasks ↑</a>
+      </div>
+      <p class="priority-hint">Drag the dot toward what matters most. A model gets a region only where it leads. The bars show the score for every model in the comparison.</p>
+      <div class="priority-scope" role="group" aria-label="Models in the triangle">
+        <button type="button" data-scope="core">All eight models</button>
+        <button type="button" data-scope="focus">Inkling vs Gemini</button>
+        <span aria-live="polite"></span>
+      </div>
       <div class="priority-layout">
         <div class="priority-weights">
           <div class="priority-heading"><strong>Your priorities</strong><button type="button">Reset</button></div>
@@ -127,15 +148,89 @@
         <svg class="priority-map" role="img" aria-label="Priority triangle. Use the three sliders to adjust the mix."></svg>
         <div class="priority-pick" aria-live="polite" aria-atomic="true"></div>
       </div>
-      <details><summary>How we pick a setup</summary>
+      <h4>Scores out of 100</h4>
+      <p class="priority-hint">Each bar shows that model’s best setup for your priorities. Select a model to see where it earned its points.</p>
+      <div class="priority-ranking" role="group" aria-label="Scores for the selected priorities"></div>
+      <details><summary>How the scores work</summary>
         <p>You have 100 points to split between success, speed and savings. We score each setup against the leader on each measure. Half the best pass rate earns half the success points. Twice the fastest median turn or twice the lowest cost per task earns half the points for that measure.</p>
-        <p>The highest total wins among the core setups for the selected tasks. Ties favor more passes, then lower cost, then less time. A larger region means more combinations of priorities favor that setup.</p>
+        <p>The highest total wins for the selected models and tasks. Switching to Inkling vs Gemini recalculates all three measures using just those four models. Ties favor more passes, then lower cost, then less time. A larger region means more combinations of priorities favor that setup. We calculate gaps before rounding the scores.</p>
       </details>
     </section>`;
     const svg = host.querySelector('.priority-map');
     const result = host.querySelector('.priority-pick');
     const controls = [...host.querySelectorAll('.priority-weights input')];
-    let rows, suite, geometry, drag, weights = start;
+    const ranking = host.querySelector('.priority-ranking');
+    const inspection = document.createElement('aside');
+    inspection.className = 'priority-inspect';
+    inspection.id = 'priority-inspect';
+    inspection.setAttribute('aria-label','Score breakdown');
+    const buttons = [];
+    const scope = host.querySelector('.priority-scope');
+    const focusKeys = new Set(['tinker-mini','tinker-small','gemini-31','gemini-35']);
+    scope.querySelectorAll('button').forEach(b => {
+      b.onclick = () => onScope(b.dataset.scope==='focus');
+    });
+    let rows, suite, focused, geometry, drag, selected, weights = start;
+    // Preserve the selected trade-off when a reader returns from Compare.
+    const saved = history.state?.cinnamonPriorities;
+    if (Array.isArray(saved?.weights) && saved.weights.length===3 &&
+        saved.weights.every(n => Number.isInteger(n) && n>=0) && saved.weights.reduce((a,b) => a+b)===100) {
+      weights = saved.weights;
+      selected = saved.selected;
+    }
+    inspection.onclick = e => {
+      if (e.target.closest('a')) history.replaceState({...history.state,cinnamonPriorities:{weights,selected}},'');
+    };
+    // Reuse the buttons as weights change, including their focus and images.
+    function scoreBars(ranked) {
+      const leader = ranked[0];
+      const chosen = ranked.find(row => row.name===selected) || ranked[1];
+      ranked.forEach(({m,name,score},i) => {
+        if (!buttons[i]) {
+          const button = document.createElement('button');
+          button.className = 'priority-row';
+          button.type = 'button';
+          button.setAttribute('aria-controls',inspection.id);
+          button.innerHTML = `<span class="priority-place">${i+1}</span><span class="priority-model"></span>
+            <span class="priority-track"><span></span></span><span class="priority-score"></span>`;
+          button.onclick = () => {
+            selected = button.dataset.name;
+            update();
+            button.scrollIntoView({block:'nearest'});
+          };
+          ranking.append(button);
+          buttons.push(button);
+        }
+        const button = buttons[i];
+        if (button.dataset.model!==m.key) {
+          button.dataset.name = name;
+          button.dataset.model = m.key;
+          button.style.setProperty('--color',window.brandColor(m.key));
+          button.querySelector('.priority-model').innerHTML =
+            `${mark(m)}<span>${name}<small>${detail(m)}</small></span>`;
+        }
+        button.setAttribute('aria-pressed',String(name===chosen.name));
+        button.setAttribute('aria-label',`${i+1}. ${name}, ${detail(m)}, ${score.toFixed(1)} points`);
+        button.style.setProperty('--score',score+'%');
+        button.querySelector('.priority-score').textContent = score.toFixed(1);
+      });
+      const {m,r,price,name,score,ratios} = chosen;
+      const other = chosen===leader ? ranked[1] : leader;
+      const diff = score-other.score;
+      const gap = diff===0 ? 'Tied with' : (Math.abs(diff)<.05 ? 'Under 0.1' : Math.abs(diff).toFixed(1)) +
+        (diff>0 ? ' points ahead of' : ' points behind');
+      const metrics = [['Tasks passed',r.passed+' of '+r.tasks],['Median turn',seconds(r.ms)],['Cost per task',window.cents(price)]];
+      inspection.dataset.model = m.key;
+      inspection.innerHTML = `
+        <div class="priority-best">${suites[suite]} · ${score.toFixed(1)} points</div>
+        <strong>${name}</strong><small>${detail(m)}</small>
+        <p class="priority-gap">${gap} ${other.name}</p>
+        <dl>${metrics.map(([label,val],i) => `<div><dt>${label}<b>${val}</b></dt>
+          <dd>${weights[i] ? (weights[i]*ratios[i]).toFixed(1)+' / '+weights[i]+' pts' : 'No weight'}</dd></div>`).join('')}</dl>
+        <a href="#lab/${m.key}/${other.m.key}/success">Compare both on all tasks →</a>`;
+      const active = buttons[ranked.indexOf(chosen)];
+      if (active.nextElementSibling!==inspection) active.after(inspection);
+    }
     function update() {
       controls.forEach((control,i) => {
         control.value = weights[i];
@@ -143,8 +238,9 @@
         control.previousElementSibling.textContent = weights[i]+'%';
         control.setAttribute('aria-valuetext', weights[i]+' percent');
       });
-      const winner = rows.reduce((a,b) => dot(weights,b.ratios)>dot(weights,a.ratios) ? b : a);
-      const {m,r,price,pass} = winner;
+      const ranked = standings(rows,weights,modelName);
+      scoreBars(ranked);
+      const {m,r,price,pass} = ranked[0];
       if (geometry) {
         const [x,y] = geometry.point(weights.map(v => v/100));
         svg.querySelector('.priority-handle').setAttribute('transform',`translate(${x} ${y})`);
@@ -161,7 +257,7 @@
         <div class="priority-name">${mark(m)}<div><strong>${modelName(m)}</strong><small>${detail(m)}</small></div></div>
         <dl>
           <div><dt>Tasks passed <small>${r.passed} of ${r.tasks}</small></dt><dd>${(100*pass).toFixed(1)}%</dd></div>
-          <div><dt>Median turn</dt><dd>${(r.ms/1000).toFixed(4).replace(/0$/,'')} s</dd></div>
+          <div><dt>Median turn</dt><dd>${seconds(r.ms)}</dd></div>
           <div><dt>Cost per task</dt><dd>${window.cents(price)}</dd></div>
         </dl>`;
     }
@@ -189,7 +285,16 @@
       };
       control.onchange = () => { proportion = null; };
     });
-    host.querySelector('.priority-heading button').onclick = () => { weights = start; update(); };
+    host.querySelector('.priority-heading button').onclick = () => { weights = start; selected = null; update(); };
+    host.querySelector('.priority-intro a').onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const chooser = host.closest('.ov-scores')?.querySelector('[data-suite][aria-pressed="true"]');
+      if (chooser) {
+        e.preventDefault();
+        chooser.focus({preventScroll:true});
+        chooser.closest('.ov-scores').scrollIntoView();
+      }
+    };
     function move(e) {
       const {mid,side,height,top} = geometry;
       const {x,y} = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -207,10 +312,21 @@
     };
     svg.onpointermove = e => { if (drag===e.pointerId) move(e); };
     svg.onlostpointercapture = () => { drag = null; };
-    return group => {
-      if (group===suite) return;
+    return (group, focus) => {
+      if (group===suite && focus===focused) return;
+      if (focused!==focus) {
+        if (focused!==undefined) selected = null;
+        focused = focus;
+        scope.querySelectorAll('button').forEach(b =>
+          b.setAttribute('aria-pressed',String((b.dataset.scope==='focus')===focus)));
+        scope.querySelector('span').textContent = focus ?
+          'Scores use the leaders among these four models. The main results stay the same.' : '';
+        ranking.replaceChildren();
+        buttons.length = 0;
+        ranking.classList.toggle('priority-four',focus);
+      }
       suite = group;
-      rows = measure(models,suite);
+      rows = measure(focus ? models.filter(m=>focusKeys.has(m.key)) : models,suite);
       redraw();
     };
   };

@@ -45,7 +45,53 @@
 .ov-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:23px}
 .ov .ov-button {color:white;background:var(--accent);border-radius:32px;padding:13px 22px;transition:background .18s}
 .ov .ov-button:hover {text-decoration:none;background:#80341e}
-.ov-finding {display:flex;align-items:center;gap:28px;border-block:var(--rule);padding:22px 0;line-height:1.55}
+.ov-hero p+p {margin-top:10px;color:var(--ink);font-weight:560}
+.ov-examples {padding:26px 0 22px;border-block:var(--rule);outline:none}
+.ov-choice,.ov-source,.ov-answer header {display:flex;align-items:center;gap:14px;justify-content:space-between}
+.ov-stories {display:flex;flex-wrap:wrap;gap:6px}
+.ov-stories button {display:flex;align-items:center;justify-content:center;gap:7px;font-weight:560;font-size:.91rem;border:var(--rule);padding:8px 15px;border-radius:24px;min-height:42px}
+.ov-stories svg {stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;width:20px;height:20px}
+.ov-stories button:hover {background:var(--soft)}
+.ov-stories button[aria-pressed=true] {color:white;background:var(--ink);border-color:var(--ink)}
+.ov-examples h2 {margin:16px 0 9px}
+.ov-setting {color:var(--muted);max-width:84ch;font-size:1.05rem}
+.ov-ask {display:flex;background:#f7ecdc;padding:14px 20px;gap:18px;border-radius:14px 14px 3px 14px;margin:17px 0;font-size:1.07rem}
+.ov-ask b {color:var(--accent)}
+.ov-examples blockquote {white-space:pre-line}
+.ov-replies {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ov-answer {display:flex;flex-direction:column;gap:14px;border:var(--rule);background:var(--surface);border-radius:4px 16px 16px;padding:20px 22px;--grade:var(--green);--tint:var(--chip)}
+.ov-answer[data-pass=false] {--grade:var(--accent);--tint:#f8e4db}
+.ov-answer h3 {font:660 1rem/1.24 DM,Arial,sans-serif;letter-spacing:-.01em}
+.ov-answer .ov-letter,.ov-answer img.model-mark {width:30px;height:30px;margin:0}
+.ov-answer header div {flex:1}
+.ov-answer small,.ov-source {color:var(--muted);font-size:.87rem}
+.ov-answer strong {color:var(--grade);background:var(--tint);font-size:.86rem;border-radius:24px;padding:4px 12px}
+.ov-answer blockquote {line-height:1.55;font-size:1.05rem}
+.ov-answer p {margin-top:auto;padding-top:13px;border-top:1px solid var(--line-light);font-size:.955rem}
+.ov-answer p span {display:block;color:var(--muted);font-size:.835rem;margin-bottom:4px}
+.ov-answer code {display:inline-block;margin-left:4px;color:var(--grade);font-size:.875rem;font-weight:650}
+.ov-source {margin-top:15px}
+.ov-source a {font-size:.95rem}
+.ov-lede {max-width:80ch;margin:12px 0 0;line-height:1.55}
+.ov-rule {margin-top:5px}
+@media(max-width:960px) {
+  .ov-choice {align-items:flex-start;flex-direction:column}
+  .ov-replies {gap:12px}
+  .ov-answer {padding:16px}
+  .ov-answer header {gap:9px}
+}
+@media(max-width:710px) {
+  .ov-replies {grid-template-columns:1fr}
+  .ov-ask {gap:10px;padding:14px}
+  .ov-stories {width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+  .ov-stories button {padding:7px 5px}
+  .ov-source {align-items:flex-start;flex-direction:column;gap:5px}
+  .ov-examples h2 {margin-top:21px}
+  .ov-setting,.ov-answer blockquote,.ov-ask {font-size:1rem}
+  .ov-source span {font-size:.8rem}
+  .ov-choice .route-label,.ov-hero .route-label {font-size:.68rem;letter-spacing:.09em}
+}
+.ov-finding {display:flex;align-items:center;gap:22px;background:var(--surface);border:var(--rule);padding:20px 22px;line-height:1.55;margin-top:18px;border-radius:16px}
 .ov-finding p {flex:1;max-width:80ch}
 .ov-finding a {margin-left:auto}
 .ov-tag {font-size:.76rem;color:var(--green);letter-spacing:.11em;text-transform:uppercase;display:flex;gap:9px;align-items:center;font-weight:720}
