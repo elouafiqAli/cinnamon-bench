@@ -457,7 +457,7 @@ def main():
     if args.replay:
         from tempfile import TemporaryDirectory
 
-        from commuter_bench.local_agent import replay
+        from cinnamon_bench.local_agent import replay
 
         with TemporaryDirectory() as d:
             path = Path(d) / "city.sqlite"

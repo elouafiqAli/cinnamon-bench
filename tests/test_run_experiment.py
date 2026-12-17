@@ -341,7 +341,7 @@ def test_reject_unsafe_paths_and_snapshot(scenario, monkeypatch):
 
 
 def test_gcloud_flag_selects_cli_auth_without_requesting_a_token(monkeypatch, tmp_path):
-    from commuter_bench import experiment
+    from cinnamon_bench import experiment
 
     monkeypatch.setattr(experiment.api, "_access_token", None)
     monkeypatch.setattr(

@@ -1,4 +1,4 @@
-"""Commuter Bench numerical reporting. The input contains completed episodes only.
+"""Cinnamon Bench numerical reporting. The input contains completed episodes only.
 
 One row per route and scenario. Keep repeats, architecture controls and transport
 receipts in separate panels. Costs here describe completed conversations, not

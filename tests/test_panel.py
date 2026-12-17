@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from commuter_bench.cases import panel
+from cinnamon_bench.cases import panel
 
 CHI = "Chicago"
 PHL = "Philadelphia"

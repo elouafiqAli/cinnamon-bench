@@ -2,11 +2,13 @@
 
 import io
 import json
+from shutil import copyfile
 from zipfile import ZipFile
 
 import pytest
 
 from scripts import package_local as pack
+from scripts.build_release import NOTICE_DIR
 
 
 @pytest.fixture
@@ -15,8 +17,9 @@ def snapshot(tmp_path):
         path = tmp_path / pack.DATA / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((pack.ROOT / pack.DATA / name).read_bytes())
+    (tmp_path / NOTICE_DIR).mkdir(parents=True)
     for name in pack.NOTICES:
-        (tmp_path / name).write_text(f"Notice for {name}\n")
+        copyfile(pack.ROOT / NOTICE_DIR / name, tmp_path / NOTICE_DIR / name)
     return tmp_path
 
 
@@ -78,11 +81,14 @@ def test_archive_is_reproducible_and_allowlisted(snapshot):
         assert archive.read(pack.MANIFEST) == files[pack.MANIFEST]
         for entry in manifest["files"]:
             raw = archive.read(entry["path"])
-            assert raw == (snapshot / entry["path"]).read_bytes()
+            source = (
+                snapshot / NOTICE_DIR if entry["path"] in pack.NOTICES else snapshot
+            )
+            assert raw == (source / entry["path"]).read_bytes()
             assert (len(raw), pack.sha(raw)) == (entry["bytes"], entry["sha256"])
 
 
-def test_check_is_read_only_and_detects_new_notices(snapshot):
+def test_only_the_archived_notices_affect_the_download(snapshot):
     with pytest.raises(ValueError, match="Stale download"):
         pack.package(snapshot, check=True)
     assert not (snapshot / pack.MANIFEST).exists()
@@ -90,15 +96,19 @@ def test_check_is_read_only_and_detects_new_notices(snapshot):
     pack.package(snapshot, check=True)
     before = (snapshot / pack.ZIP).read_bytes()
     (snapshot / "LICENSE.md").write_text("Updated terms")
-    with pytest.raises(ValueError, match="Stale download"):
+    pack.package(snapshot, check=True)
+    (snapshot / NOTICE_DIR / "LICENSE.md").write_text("Modified archived terms")
+    with pytest.raises(ValueError, match="Unapproved notice"):
         pack.package(snapshot, check=True)
+    with pytest.raises(ValueError, match="Unapproved notice"):
+        pack.package(snapshot)
     assert (snapshot / pack.ZIP).read_bytes() == before
 
 
 def test_unreviewed_data_or_linked_notice_rejected(snapshot):
-    notice = snapshot / "NEIGHBORHOODS.md"
+    notice = snapshot / NOTICE_DIR / "NEIGHBORHOODS.md"
     notice.unlink()
-    notice.symlink_to(snapshot / "LICENSE.md")
+    notice.symlink_to(pack.ROOT / NOTICE_DIR / "NEIGHBORHOODS.md")
     with pytest.raises(ValueError, match="unsafe file"):
         pack.release(snapshot)
     suspect = snapshot / pack.DATA / "control/results.json"

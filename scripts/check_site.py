@@ -30,12 +30,41 @@ def check_overview(page, url, fits):
         assert not loc(".ov-scene").evaluate(
             "el => el.getAnimations({subtree:true}).length"
         )
+    assert "Cinnamon Bench" in page.title()
+    loc('.ov-actions a[href="#overview/tour"]').click()
+    images = loc(".ov-gallery img")
+    assert images.count() == 4
+    images.evaluate_all("imgs => Promise.all(imgs.map(i => i.decode()))")
+    assert images.evaluate_all(
+        "imgs => imgs.every(i => i.naturalWidth === 1080 && i.naturalHeight === 650)"
+    )
+    fits()
     loc(".ov-button").click()
+    assert loc(".cp-area").count() == 18
+    loc('[data-dot="sonnet"]').hover()
+    loc(".cp-tip").wait_for()
+    assert (
+        "Sonnet" in loc(".cp-tip").inner_text()
+        and "3.3556¢" in loc(".cp-tip").inner_text()
+    )
+    loc('[data-dot="gemini-flash"]').focus()
+    assert "86.9%" in loc(".cp-tip").inner_text()
+    page.keyboard.press("Escape")
+    assert loc(".cp-tip").is_hidden()
+    loc('[data-dot="haiku-v2"]').evaluate(
+        "el => el.dispatchEvent(new MouseEvent('click',{bubbles:true}))"
+    )
+    assert loc(".cp-focus select").input_value() == "haiku-v2"
+    loc(".cp-focus select").select_option("ember-v2")
+    assert "0.0966¢" in loc(".cp-stats").inner_text()
+    summary = json.loads((DOCS / "assets/overview.json").read_bytes())
+    assert loc(".cp-focus option").count() == 18
     assert loc(".ov-table tbody tr").count() == 6
     assert "139" in loc(".ov-table tbody tr").first.inner_text()
     loc(".ov-expand").click()
     assert loc(".ov-table tbody tr").count() == 18
     for group, size in (
+        ("city", 160),
         ("errands", 24),
         ("matched", 48),
         ("chicago", 24),
@@ -43,8 +72,16 @@ def check_overview(page, url, fits):
     ):
         loc(f'[data-suite="{group}"]').click()
         assert f"/ {size}" in loc(".ov-track").first.inner_text()
+        # The area, not the radius, encodes the mean price per task.
+        radii = loc(".cp-dot").evaluate_all(
+            "dots=>Object.fromEntries(dots.map(el=>[el.dataset.dot,el.querySelector('.cp-area').r.baseVal.value]))"
+        )
+        ratios = [
+            radii[m["key"]] ** 2 * size / m[group]["usd"] for m in summary["models"]
+        ]
+        assert math.isclose(min(ratios), max(ratios), rel_tol=1e-6)
         fits()
-    loc(".ov-scores select").select_option("price")
+    loc(".ov-rank select").select_option("price")
     assert page.url.endswith("#overview/scores/philadelphia/price/all")
     loc(".ov-table th a").first.click()
     loc(".lab-bars").wait_for()
@@ -73,10 +110,10 @@ def check_methods(page, url, fits):
         loc(f'.mg-jumps a[href="#methods/{chapter}"]').click()
         loc(f'[id="methods/{chapter}"]').wait_for()
         fits()
-    assert "$0.184663" in loc(".est-price").inner_text()
+    assert "18.4663¢" in loc(".est-price").inner_text()
     loc(".est-choice select").select_option("all")
-    assert "$16.793437" in loc(".est-price").inner_text()
-    for stage, price in (("probe", "0.145636"), ("pilot", "1.002680")):
+    assert "1,679.3437¢" in loc(".est-price").inner_text()
+    for stage, price in (("probe", "14.5636¢"), ("pilot", "100.2680¢")):
         loc(f'[data-stage="{stage}"]').click()
         assert price in loc(".est-price").inner_text()
     loc(".est-check input").check()
@@ -150,8 +187,9 @@ def check_errands(page, fits):
         )
         assert int(calls) == sum(r["calls"] for r in ember)
         cost = sum(r[key] for r in ember)
-        assert abs(float(request[1:]) - cost / int(calls)) < 5.01e-8
-        assert abs(float(success[1:]) - cost / 23) < 5.01e-8
+        assert request.endswith("¢") and success.endswith("¢")
+        assert abs(float(request[:-1]) - 100 * cost / int(calls)) < 5.01e-6
+        assert abs(float(success[:-1]) - 100 * cost / 23) < 5.01e-6
         fits()
     loc('.lr [data-arm="control"]').click()
     assert "11 / 24" in loc(".lr-missing").inner_text()
@@ -293,7 +331,7 @@ def check(url):
             page.goto(url + "#errands/chart/guided/haiku/request/all")
             page.locator(".xp-row[aria-pressed=true]").first.wait_for()
             assert "Haiku" in page.locator(".xp-row[aria-pressed=true]").inner_text()
-            assert "$0.0002482" in page.locator(".xp-details").inner_text()
+            assert "0.02482¢" in page.locator(".xp-details").inner_text()
             fits()
             page.goto(url + "#results")
             for metric in ("matched", "overall", "speed", "cost"):

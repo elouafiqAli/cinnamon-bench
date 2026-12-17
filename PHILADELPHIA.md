@@ -1,5 +1,7 @@
 # Philadelphia storefronts
 
+[Cinnamon Bench](README.md) · [Philadelphia shops](https://elouafiqali.github.io/cinnamon-bench/#shops/philadelphia) · [Chicago directory](CHICAGO.md) · [Map data](docs/assets/maps/README.md)
+
 The [Philadelphia directory](docs/data/local/philadelphia.json) contains **33 storefront listings** collected on 17 December 2026. It supports questions such as “Which of these bakeries is closer to Rittenhouse Square?” A result is the nearest match **among the selected records**. The directory covers a small, deliberately chosen sample of Philadelphia.
 
 **[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).** This selected Philadelphia database is available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It is a separate downloadable database. Keep attribution visible on public displays, link to the license, and preserve the share-alike and access requirements when publicly using an adapted database. The project’s software license does not replace the data license.

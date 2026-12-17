@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite Commuter Bench and the city sources used in your analysis."
+message: "Please cite Cinnamon Bench and the city sources used in your analysis."
 type: dataset
-title: "Commuter Bench: AI assistance in Chicago and Philadelphia"
+title: "Cinnamon Bench: AI assistance in Chicago and Philadelphia"
 authors:
   - family-names: "Elouafiq"
     given-names: "Ali"
-version: "0.6.0"
+version: "0.7.0"
 date-released: 2026-12-17
-repository-code: "https://github.com/elouafiqAli/commuter-bench"
-url: "https://elouafiqali.github.io/cannel-bench/commuter-bench/"
-license-url: "https://github.com/elouafiqAli/commuter-bench/blob/main/LICENSE.md"
+repository-code: "https://github.com/elouafiqAli/cinnamon-bench"
+url: "https://elouafiqali.github.io/cinnamon-bench/"
+license-url: "https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md"

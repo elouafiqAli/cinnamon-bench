@@ -4,7 +4,7 @@ Use one private directory for probe, full, optional controls and export.
 All measurement phases require the same cumulative --max-usd limit. Export
 works offline and writes candidates for review only, never the public files.
 
-For measurement, install the providers extra and set COMMUTER_HAIKU_PROVIDER
+For measurement, install the providers extra and set CINNAMON_HAIKU_PROVIDER
 to anthropic with ANTHROPIC_API_KEY in the environment. Resume a completed
 batch with the same arguments. Reconcile partial or failed cases separately.
 """
@@ -31,7 +31,7 @@ from types import SimpleNamespace
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from commuter_bench.cases import (
+from cinnamon_bench.cases import (
     DECISIONS,
     PANEL_SHA256,
     panel,
@@ -534,7 +534,7 @@ def main():
     if args.phase == "export":
         export(args.root, args.base)
         return
-    from commuter_bench import agent, providers
+    from cinnamon_bench import agent, providers
 
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
         raise StopRun("missing_anthropic_credential")

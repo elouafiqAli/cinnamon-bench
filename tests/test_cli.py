@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from commuter_bench.cases import PANEL_SHA256, panel, schedule, score
-from commuter_bench.cli import main
+from cinnamon_bench.cases import PANEL_SHA256, panel, schedule, score
+from cinnamon_bench.cli import main
 
 
 def _trace():
@@ -176,7 +176,7 @@ def test_hosted_receipts_and_no_retries(monkeypatch, capsys):
     rates = SimpleNamespace(input_rate=1, output_rate=2, cached_rate=0.5)
     monkeypatch.setitem(
         sys.modules,
-        "commuter_bench.providers",
+        "cinnamon_bench.providers",
         SimpleNamespace(MODELS={"stub": rates}, generate=generate),
     )
     argv = ["run", "T01", "--model", "stub"]
@@ -201,7 +201,7 @@ def test_release_metrics_when_study_is_present(capsys):
 
 def test_all_provider_routes_offline(monkeypatch, capsys):
     pytest.importorskip("google.auth")
-    from commuter_bench import providers
+    from cinnamon_bench import providers
 
     expected = {
         "tinker-mini",

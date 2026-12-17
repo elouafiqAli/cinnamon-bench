@@ -1,4 +1,4 @@
-"""Commuter Bench · read-only NOOA conversation strategy.
+"""Cinnamon Bench · read-only NOOA conversation strategy.
 
 Each question gets fresh capabilities. Only visitor text and delivered replies
 survive across questions. The supplied callback owns inference and any network requests.
@@ -279,7 +279,7 @@ class _ReadOnly(GenerationStrategy):
         return None
 
 
-class CommuterAgent(Agent):
+class CinnamonAgent(Agent):
     @strategy(_ReadOnly())
     async def respond(self, prompt: str, history: list): ...
 
@@ -317,7 +317,7 @@ async def _play(case, generate, bounded):
             "authorized": set(turn.get("authorized_views", turn["views"]))
             & turn["views"].keys(),
         }
-        agent = CommuterAgent(
+        agent = CinnamonAgent(
             llm=_Client(generate),
             render_config=RenderConfig(block_formatter=_Messages()),
             context={

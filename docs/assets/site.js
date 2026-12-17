@@ -1,9 +1,9 @@
 (() => {
   'use strict';
   const root = document.querySelector('#main');
-  const repo = 'https://github.com/elouafiqAli/commuter-bench';
+  const repo = 'https://github.com/elouafiqAli/cinnamon-bench';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-  const dollars = (value, digits = 4) => '$' + value.toFixed(digits);
+  const cents = (value, digits = 4) => window.cents(value, digits - 2);
   const seconds = value => (value / 1000).toFixed(3) + ' s';
   const percent = value => (100 * value).toFixed(1) + '%';
   const word = key => key[0].toUpperCase() + key.slice(1);
@@ -22,7 +22,7 @@
     matched: ['Matched tasks', 'A pass takes four correct turns. Each model faces the same 24 tasks in each city.', 'Passed', 'Share passed', 'Chicago', 'Philadelphia'],
     overall: ['All tasks', 'All 160 conversations, including single questions, local examples and repeated tasks with interruptions.', 'Passed', 'Share passed', 'Turns passed', 'Within 5 s¹'],
     speed: ['Speed', 'Time from receiving a question to returning an answer, including tool calls. Shorter bars mean less waiting.', 'Median', 'Time per turn', '95th percentile', 'Turns'],
-    cost: ['Cost', 'Estimated US dollars at uncached list prices for all 160 conversations. Each conversation can take several API requests.', 'Total', 'Total cost', 'Per request', 'Per success']
+    cost: ['Cost', 'Estimated US cents at uncached list prices for all 160 conversations. Each conversation can take several API requests.', 'Total', 'Total cost', 'Per request', 'Per success']
   };
   function chart(s, key) {
     const items = models(s);
@@ -42,8 +42,8 @@
       } else if (key === 'speed') {
         value = seconds(measure(m)); left = seconds(d.turn_p95_ms); right = d.turns;
       } else {
-        value = dollars(measure(m), 5);
-        left = dollars(d.cost_per_call_usd, 7); right = dollars(d.cost_per_success_usd, 6);
+        value = cents(measure(m), 5);
+        left = cents(d.cost_per_call_usd, 7); right = cents(d.cost_per_success_usd, 6);
       }
       return `<tr class="${palette[m.key] || 'lake'}"><th scope="row">${dot(m)}${short(m)}</th>
         <td><strong>${value}</strong></td><td><div class="track" aria-hidden="true"><div data-width="${100*measure(m)/top}"></div></div>${extra ? `<span>${extra}</span>` : ''}</td>
@@ -275,7 +275,7 @@
       if (a.hash === '#' + active) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
-    document.title = titles[key] + ' · Commuter Bench';
+    document.title = titles[key] + ' · Cinnamon Bench';
     document.body.dataset.page = key === 'trial' ? 'conversations' : key;
   }
   const modules = {

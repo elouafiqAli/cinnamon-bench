@@ -7,7 +7,7 @@ from copy import deepcopy
 
 import pytest
 
-from commuter_bench.local_agent import TOOLS, grade, play, replay
+from cinnamon_bench.local_agent import TOOLS, grade, play, replay
 
 
 def read(tool, value):

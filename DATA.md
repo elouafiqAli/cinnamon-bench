@@ -1,5 +1,7 @@
 # City study data guide
 
+[Cinnamon Bench](README.md) · [City results](https://elouafiqali.github.io/cinnamon-bench/#results) · [Browse tasks](https://elouafiqali.github.io/cinnamon-bench/#data/cases) · [Repeat the checks](REPRODUCING.md)
+
 This guide covers 160 city tasks. The [24 neighborhood errands](NEIGHBORHOODS.md) have their own archive, guide and request ledger.
 
 To inspect one conversation, choose a case in [cases.jsonl](docs/data/cases.jsonl), then filter [turns.jsonl](docs/data/turns.jsonl) by `case_id` and `model`. Sort by the one-based `turn`. Each file uses UTF-8. JSON Lines files contain one object per line. CSV files include headers.
@@ -21,7 +23,7 @@ All eight models completed 160 cases. The scored Claude Haiku 5.5 responses use 
 | Settled provider requests | 10,203 |
 | Rejected requests | 11 |
 
-The ledger covers 10,214 requests across verification, primary runs and controls. Estimated spend totals $1.96935127 at list rates and $1.511867878 after reported cache reads. These estimates do not verify an invoice.
+The ledger covers 10,214 requests across verification, primary runs and controls. Estimated spend totals 196.935127¢ at list rates and 151.1867878¢ after reported cache reads. These estimates do not verify an invoice.
 
 ## What each file measures
 
@@ -34,7 +36,7 @@ The ledger covers 10,214 requests across verification, primary runs and controls
 | [receipts.csv](docs/data/receipts.csv) | One provider request, including reruns and any rejections | `id`, `attempt`, `phase`, `status`, token counts, quoted rates, latency and estimated costs |
 | [study.json](docs/data/study.json) | One public comparison | `models`, `cases`, `results`, `metrics`, `sources`, `budget`, `controls` and withheld count |
 
-The 160 cases contain 433 evaluated requests. The 48 Classic cases are single-turn regression checks. The 48 matched cases form 24 Chicago–Philadelphia pairs. The 48 context cases cover eight pairs at three depths. The other 16 showcase local differences. Keep these panels separate.
+The 160 cases contain 433 scored turns. The 48 Classic cases are single-turn regression checks. The 48 matched cases form 24 Chicago–Philadelphia pairs. The 48 context cases cover eight pairs at three depths. The other 16 showcase local differences. Keep these panels separate.
 
 ### Replay a case
 

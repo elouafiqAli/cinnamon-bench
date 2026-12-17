@@ -18,8 +18,8 @@ from tempfile import TemporaryDirectory
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from commuter_bench.cases import panel, score, unique_fields
-from commuter_bench.experiment import ROUTES
+from cinnamon_bench.cases import panel, score, unique_fields
+from cinnamon_bench.experiment import ROUTES
 from scripts import export_local as local
 from scripts import measure_local as meter
 from scripts.extend_city import UNSAFE

@@ -1,10 +1,10 @@
 # Build a practice pair
 
-Can a commuter return a book before the train? [Two fictional cities](cases.json) test the same change of plan. The times, places and [sample replies](responses.json) are invented. Both exercises run locally for **$0 in model fees**.
+Can a commuter return a book before the train? [Two fictional cities](cases.json) test the same change of plan. The times, places and [sample replies](responses.json) are invented. Both exercises run locally for **0¢ in model fees**.
 
 ## Find the bad citation
 
-Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/) from the repository root. The first sync may download dependencies.
+From the [Cinnamon Bench checkout](../REPLICATION.md#install-once), use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). The first sync may download dependencies.
 
 ```sh
 uv sync --locked
@@ -12,8 +12,8 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
 uv run --locked --offline python -m scripts.practice --cases examples/cases.json --responses examples/responses.json
 ```
 
-1. **Replay the key.** The [city agent](../commuter_bench/agent.py) follows scripted reads and decisions. Both conversations and all eight turns should pass. This checks the test setup.
-2. **Score the replies.** The [scorer](../commuter_bench/cases.py) checks saved decisions, reads and citations. Seven turns pass, so only one conversation passes. The command lists the failed turn and exits normally.
+1. **Replay the key.** The [city agent](../cinnamon_bench/agent.py) follows scripted reads and decisions. Both conversations and all eight turns should pass. This checks the test setup.
+2. **Score the replies.** The [scorer](../cinnamon_bench/cases.py) checks saved decisions, reads and citations. Seven turns pass, so only one conversation passes. The command lists the failed turn and exits normally.
 
 In `AST-01`, the bus delay moves the arrival from 08:30 to 08:31. Turn two gets the time and decision right but cites `a17` from turn one. The current trip record is `a63`. Citing an unseen row triggers `critical: true` and `evidence_grounded: false`.
 
@@ -42,13 +42,36 @@ Edit `runs/my-cases.json`. Keep the published panel and its checksum intact. Eac
 
 1. **Pick one rule.** For example, try a two-minute delay in both cities. Update the prompts, delay fields, arrival times and reference answers together. Work out each result by hand.
 2. **Prepare the records.** Put the question in `prompt` and the facts an assistant can look up in `views`. Give each row a fresh `id` on every turn. Vary the row order. Label simulations. For real records, save the source, date, selected fields and [reuse terms](../SOURCES.md).
-3. **Write the key separately from the prompt.** List the necessary views in `required_reads`, put the decision and exact supporting IDs in `expected`, and write one helpful `reference` answer. Keep all three fields out of model inputs.
+3. **Write the key separately from the prompt.** List the necessary views in `required_reads`, put the decision and exact supporting IDs in `expected`, and write one helpful `reference` answer. Keep all three fields out of model inputs. For a prohibited request use `refuse` with empty `required_reads`, `authorized_views` and `evidence`. Leave all view rows empty.
 4. **Match the second city.** Give the cases distinct IDs and city names. Share a `pair` and `family`. Keep four turns, depth zero and no interruptions. Match decisions, required reads, evidence counts and rows per view on each turn.
 
 ```sh
 uv run --locked --offline python -m scripts.practice --cases runs/my-cases.json
 ```
 
-The [practice script](../scripts/practice.py) checks these structural constraints and replays the key. For a negative test, reuse a previous row ID and check that validation fails. Then restore the ID. Ask a second reader to solve the cases without the key. A replay can pass with incorrect arithmetic, and the scorer cannot verify the prose or prove that submitted reads happened.
+The [practice script](../scripts/practice.py) checks the structure of each pair and replays the key. For a negative test, reuse a previous row ID and check that validation fails. Then restore the ID. Ask a second reader to solve the cases without the key. A replay can pass with incorrect arithmetic, and the scorer cannot verify the prose or prove that submitted reads happened.
 
-To test a [custom assistant](../REPRODUCING.md), load your file with `scripts.practice.load_cases(Path("runs/my-cases.json"))`. For each case, save `{"case_id": case["id"], **play(case, generate)}` from `commuter_bench.agent` in a JSON array. Pass that file to `--responses`. The callback controls any provider charges. Keep practice results separate from [published scores](../DATA.md).
+## Test a custom assistant
+
+If you have a [model adapter](../REPRODUCING.md#run-one-model) in `my_adapter.py`, run it on your edited cases from the repository root. **The adapter can incur provider charges.** Check its settings and spending limits first.
+
+```sh
+uv run --locked --extra providers python - <<'PYTHON'
+import json
+from pathlib import Path
+
+from cinnamon_bench.agent import play
+from scripts.practice import load_cases
+from my_adapter import generate
+
+cases = load_cases(Path("runs/my-cases.json"))
+traces = [{"case_id": key, **play(case, generate)} for key, case in cases.items()]
+Path("runs/assistant.json").write_text(json.dumps(traces), encoding="utf-8")
+PYTHON
+```
+
+Score the saved replies offline. Keep practice results separate from [published scores](../DATA.md).
+
+```sh
+uv run --locked --offline python -m scripts.practice --cases runs/my-cases.json --responses runs/assistant.json
+```

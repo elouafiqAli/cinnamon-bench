@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const repo = 'https://github.com/elouafiqAli/commuter-bench/blob/main/';
+  const repo = 'https://github.com/elouafiqAli/cinnamon-bench/blob/main/';
   async function readLocal(name) {
     const response = await fetch('data/local/' + name + '.json');
     if (!response.ok) throw Error('Neighborhood data unavailable');
@@ -55,8 +55,8 @@
   function costNote(local) {
     const sum = key => total(local.spend,key) + total(local.controlSpend,key);
     const count = key => sum(key).toLocaleString('en-US');
-    return `<p>The guided and control runs made ${count('calls')} requests in total. Providers reported usage for ${count('settled')} of them. We estimate <strong>$${sum('cost_usd').toFixed(5)}</strong> at list prices or <strong>$${sum('cache_adjusted_usd').toFixed(5)}</strong> with discounts for reused input.</p>
-      <p>One control request hit a rate limit. Another came back without usage data. We kept its maximum possible cost of $${sum('held_usd').toFixed(5)} separate. <a href="#methods/cost">How we estimated costs</a></p>`;
+    return `<p>The guided and control runs made ${count('calls')} requests in total. Providers reported usage for ${count('settled')} of them. We estimate <strong>${window.cents(sum('cost_usd'), 3)}</strong> at list prices or <strong>${window.cents(sum('cache_adjusted_usd'), 3)}</strong> with discounts for reused input.</p>
+      <p>One control request hit a rate limit. Another came back without usage data. We kept its maximum possible cost of ${window.cents(sum('held_usd'), 3)} separate. <a href="#methods/cost">How we estimated costs</a></p>`;
   }
   window.renderErrands = (root,study,local) => {
     root.innerHTML = `<article class="article errands">

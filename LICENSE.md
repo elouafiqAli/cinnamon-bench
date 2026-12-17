@@ -1,6 +1,6 @@
-# Reusing Commuter Bench
+# Reusing Cinnamon Bench
 
-Copyright © 2026 Ali Elouafiq and Commuter Bench contributors.
+Copyright © 2026 Ali Elouafiq and Cinnamon Bench contributors.
 
 The collection combines original work, municipal observations and AI-generated text. A file can contain several of these. Apply the terms below to each part. No city or model provider sponsors or endorses the benchmark.
 
@@ -10,13 +10,15 @@ Our original prompts, scripted interruptions, reference prose, illustrations, do
 
 Suggested credit for an adaptation
 
-> Adapted from [Commuter Bench](https://github.com/elouafiqAli/commuter-bench), Ali Elouafiq and contributors, 17 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes described alongside the adaptation.
+> Adapted from [Cinnamon Bench](https://github.com/elouafiqAli/cinnamon-bench), Ali Elouafiq and contributors, 17 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes described alongside the adaptation.
 
 ## Municipal records
 
 Use [SOURCES.md](SOURCES.md) for field selections, limitations, original catalogs and publisher notices. This includes municipal fields copied into case tools and reference material. The Chicago Park District marks its two tables public domain. Chicago Public Library records are limited in the observations file to factual branch names and addresses. The City of Philadelphia retains rights in its records and supplies specific terms and disclaimers. Retain the applicable attribution, source link and notices with extracts. Check those terms for your intended use.
 
-## Neighborhood directories
+## Maps and neighborhood directories
+
+The [Chicago and Philadelphia street maps](docs/assets/maps/README.md) are simplified extracts of data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep the attribution and license with the data and credit the sources when reusing map screenshots.
 
 * [Philadelphia listings](docs/data/local/philadelphia.json) and derivative Philadelphia database layers are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) visibly and preserve attribution, license, access and share-alike obligations as applicable. [Selection and modifications](PHILADELPHIA.md) describe the separate downloadable database.
 * [Chicago listings](docs/data/local/chicago.json) are a small factual selection from City of Chicago, Department of Business Affairs and Consumer Protection, Business Licenses, collected 17 December 2026. The portal points to city terms. We could not verify an express open license. Keep the [source and notice](CHICAGO.md), review the terms for your use and avoid implying endorsement.
@@ -25,30 +27,30 @@ The CC BY grant covers our original contributions. Each third-party layer keeps 
 
 ## Model answers
 
-**Assistant responses are AI-generated.** Ali Elouafiq and the Commuter Bench contributors take responsibility for this publication. These answers preserve mistakes for independent evaluation. They may be inaccurate, incomplete or similar to other content. Do not rely on them for travel, eligibility, opening times, payments or reservations.
+**Assistant responses are AI-generated.** Ali Elouafiq and the Cinnamon Bench contributors take responsibility for this publication. These answers preserve mistakes for independent evaluation. They may be inaccurate, incomplete or similar to other content. Do not rely on them for travel, eligibility, opening times, payments or reservations.
 
 The Creative Commons and software licenses do not cover provider models, generated replies, provider marks or third-party material in the replies. We publish screened, attributed user-facing answers for inspection. Preserve model attribution and the AI disclosure. This collection does not grant permission for model training, distillation, competitive development or marketing. Consult the applicable provider agreement before reuse.
 
 | Public response source | Terms and guidance |
 | --- | --- |
 | Muse Ember 1.1 through Meta | [Meta API terms](https://dev.meta.ai/legal/terms-of-service) §§4.1 and 10, including competitive development and promotional use of benchmarks, and [acceptable use policy](https://dev.meta.ai/legal/acceptable-use-policy) |
-| Claude Haiku 5.5 through the Anthropic Claude API | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms) and [Usage Policy](https://www.anthropic.com/legal/aup). Verify claims independently. This release grants no authorization to train on these outputs. |
-| GPT-6 Luna through OpenAI | [Services agreement](https://openai.com/policies/services-agreement/) §§3–4 and [sharing and publication policy](https://openai.com/policies/sharing-publication-policy/) |
-| Gemini 3.1 and 3.5 Flash-Lite through Vertex AI | [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) §§7, 17 and 20, including reproducibility and reciprocal benchmarking conditions |
+| Claude Haiku 5.5 and Sonnet 5.5 through the Anthropic Claude API | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms) and [Usage Policy](https://www.anthropic.com/legal/aup). Verify claims independently. This release grants no authorization to train on these outputs. |
+| GPT-6 Luna and GPT-6.1 Terra through OpenAI | [Services agreement](https://openai.com/policies/services-agreement/) §§3–4 and [sharing and publication policy](https://openai.com/policies/sharing-publication-policy/) |
+| Gemini 3.1 and 3.5 Flash-Lite, 3.8 Flash and 3.1 Pro Preview through Vertex AI | [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) §§7, 17 and 20, including reproducibility and reciprocal benchmarking conditions |
 | Inkling 2 Mini and Small through Tinker | [Thinking Machines terms](https://thinkingmachines.ai/legal/terms/), including §1(b) and the acceptable use policy, and [serving addendum](https://thinkingmachines.ai/legal/tinker-serving-addendum/) |
 | NVIDIA Nemotron 3.5 Lightning through HF and CoreWeave | [Model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16), [OpenMDW 1.1](https://openmdw.ai/license/1-1/), [Hugging Face terms](https://huggingface.co/terms-of-service), [inference terms](https://cdn-media.huggingface.co/landing/assets/Supplemental+Terms+-+Inference+Services.pdf) and [CoreWeave terms](https://docs.coreweave.com/policies/terms-of-service) |
 
-The publisher confirms permission for this benchmark and its Inkling replies. That permission does not transfer to readers. The publisher also confirms the applicable Google Cloud reciprocal testing condition or equivalent rights. The [reproduction guide](https://github.com/elouafiqAli/commuter-bench/blob/main/REPRODUCING.md) and [provider settings](https://github.com/elouafiqAli/commuter-bench/blob/main/PROVIDERS.md) describe the tests. The Claude Haiku 5.5 replies were generated via the direct Anthropic API. Only the earlier Vertex AI probes returned no generated output.
+The publisher confirms permission for this benchmark and its Inkling replies. That permission does not transfer to readers. The publisher also confirms the applicable Google Cloud reciprocal testing condition or equivalent rights. The [reproduction guide](https://github.com/elouafiqAli/cinnamon-bench/blob/main/REPRODUCING.md) and [provider settings](https://github.com/elouafiqAli/cinnamon-bench/blob/main/PROVIDERS.md) describe the tests. The Claude Haiku 5.5 replies were generated via the direct Anthropic API. Only the earlier Vertex AI probes returned no generated output.
 
-The local evaluation software includes optional adapters. Availability of an adapter does not grant access to a service or rights to publish tests. See [provider settings and conditions](https://github.com/elouafiqAli/commuter-bench/blob/main/PROVIDERS.md).
+The local evaluation software includes optional adapters. Availability of an adapter does not grant access to a service or rights to publish tests. See [provider settings and conditions](https://github.com/elouafiqAli/cinnamon-bench/blob/main/PROVIDERS.md).
 
 ## Model imagery
 
-Third-party logos, product images and trademarks are excluded from our licensing grants. They identify models discussed in this independent study. See [image credits and owner terms](https://github.com/elouafiqAli/commuter-bench/blob/main/MARKS.md). Gemini Spark artwork comes from Google. Google and Gemini are trademarks of Google LLC.
+Third-party logos, product images and trademarks are excluded from our licensing grants. They identify models discussed in this independent study. See [image credits and owner terms](https://github.com/elouafiqAli/cinnamon-bench/blob/main/MARKS.md). Gemini Spark artwork comes from Google. Google and Gemini are trademarks of Google LLC.
 
 ## Fonts and dependencies
 
-[DM Sans](https://github.com/elouafiqAli/commuter-bench/blob/main/docs/assets/fonts/dm-sans-LICENSE.txt) and [Fraunces](https://github.com/elouafiqAli/commuter-bench/blob/main/docs/assets/fonts/fraunces-LICENSE.txt) are distributed under the SIL Open Font License 1.1. Keep their notices with the font files. Package dependencies retain their respective licenses.
+[DM Sans](https://github.com/elouafiqAli/cinnamon-bench/blob/main/docs/assets/fonts/dm-sans-LICENSE.txt) and [Fraunces](https://github.com/elouafiqAli/cinnamon-bench/blob/main/docs/assets/fonts/fraunces-LICENSE.txt) are distributed under the SIL Open Font License 1.1. Keep their notices with the font files. Package dependencies retain their respective licenses.
 
 ## Software · MIT License
 

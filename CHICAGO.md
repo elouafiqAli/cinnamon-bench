@@ -1,5 +1,7 @@
 # Chicago storefronts
 
+[Cinnamon Bench](README.md) · [Chicago shops](https://elouafiqali.github.io/cinnamon-bench/#shops/chicago) · [Philadelphia directory](PHILADELPHIA.md) · [Map data](docs/assets/maps/README.md)
+
 This directory supports questions about **nearby businesses among a fixed set of candidates**. The [Chicago snapshot](docs/data/local/chicago.json) has 30 distinct names and street addresses across Wicker Park, Bucktown, West Town and nearby corridors. Five examples in each category give comparisons a common size. The sample does not establish market coverage, business ownership, employee count, current operation or the closest storefront in the entire city.
 
 ## Evidence and limits

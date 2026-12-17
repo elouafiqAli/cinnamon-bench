@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(REPO))
 
-from commuter_bench.cases import DECISIONS
+from cinnamon_bench.cases import DECISIONS
 
 CAP = 8_000_000_000
 OUTPUT = 512
@@ -311,7 +311,7 @@ def receipts(db, model, cid):
 
 
 def main():
-    from commuter_bench import local_agent, providers
+    from cinnamon_bench import local_agent, providers
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=providers.MODELS, required=True)

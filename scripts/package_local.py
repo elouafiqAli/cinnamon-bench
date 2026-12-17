@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
-from scripts.build_release import archive, require, sha
+from scripts.build_release import archive, archived_notices, require, sha
 
 DATA = "docs/data/local/"
 MANIFEST = DATA + "manifest.json"
@@ -142,8 +142,7 @@ def release(root=ROOT):
         raw = regular(root, DATA + name)
         require(sha(raw) == digest, f"Unapproved snapshot for {name}")
         members[DATA + name] = raw
-    for name in NOTICES:
-        members[name] = regular(root, name).replace(b"\r\n", b"\n")
+    members.update(archived_notices(root, NOTICES))
     manifest = {
         "name": "Commuter Bench Neighborhoods",
         "schema_version": 1,

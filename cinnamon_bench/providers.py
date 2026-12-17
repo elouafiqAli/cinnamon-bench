@@ -1,4 +1,4 @@
-"""Synchronous, one-attempt native function calling for the Commuter panel.
+"""Synchronous, one-attempt native function calling for the Cinnamon Bench panel.
 
 The agent owns all scheduling and recovery. Opaque Gemini signatures stay on the
 in-memory assistant object, outside its serializable mapping.
@@ -67,12 +67,16 @@ MODELS = {
 }
 
 # Select a single transport before starting a run. Never retry on a different host.
-_HAIKU_PROVIDER = os.getenv("COMMUTER_HAIKU_PROVIDER", "vertex")
+_HAIKU_PROVIDER = os.getenv(
+    "CINNAMON_HAIKU_PROVIDER", os.getenv("COMMUTER_HAIKU_PROVIDER", "vertex")
+)
 if _HAIKU_PROVIDER not in {"anthropic", "vertex"}:
     raise ValueError("Unsupported Haiku provider")
 # Vertex US and EU multi-region endpoints have a 10% premium. Set the region
 # once per process, before importing this module.
-_HAIKU_REGION = os.getenv("COMMUTER_HAIKU_REGION", "global")
+_HAIKU_REGION = os.getenv(
+    "CINNAMON_HAIKU_REGION", os.getenv("COMMUTER_HAIKU_REGION", "global")
+)
 if _HAIKU_REGION not in {"us", "eu", "global"}:
     raise ValueError("Unsupported Vertex region")
 if _HAIKU_PROVIDER == "anthropic":

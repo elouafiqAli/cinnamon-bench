@@ -1,5 +1,7 @@
 # A local service agent with scoped SQLite tools
 
+[Cinnamon Bench](README.md) · [Follow one turn](https://elouafiqali.github.io/cinnamon-bench/#methods) · [Read the tool code](cinnamon_bench/local_agent.py) · [Errand results](NEIGHBORHOODS.md)
+
 A traveler picks a city and a pin. The model chooses what to search for, which returned businesses to inspect and what to say. The host controls location, permissions and SQLite access. No tool can reserve a slot, change a booking, pay a merchant or contact a real business.
 
 ## Run and inspect
@@ -7,7 +9,7 @@ A traveler picks a city and a pin. The model chooses what to search for, which r
 The local agent uses NVIDIA NeMo Object-Oriented Agents 0.0.13. The original 160-case panel and its `read(view)` replay remain separate. Use the local case objects and matching database from the same snapshot.
 
 ```python
-from commuter_bench.local_agent import grade, play, replay
+from cinnamon_bench.local_agent import grade, play, replay
 
 # Reference actions take the same tool and database path as model actions.
 control = replay(case, db_path)

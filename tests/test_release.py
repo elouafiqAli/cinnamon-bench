@@ -7,6 +7,43 @@ import zipfile
 import pytest
 
 from scripts import build_release as release
+from scripts import package_experiment, package_local
+
+
+def test_frozen_notices_cover_only_the_published_downloads():
+    names = (
+        set(release.NOTICES)
+        | set(package_local.NOTICES)
+        | set(package_experiment.NOTICES)
+    )
+    assert names == set(release.NOTICE_SHA256)
+    for package, digest in (
+        (
+            package_local,
+            "cf3e11d01b9693dc29e8bbb2bb5120162a767ea4ef9c57c1cf75fd6e7d81b54d",
+        ),
+        (
+            package_experiment,
+            "56725c9feb31664605c728fad0f010c7b074062240bd50c7be1faa3fa072fa7b",
+        ),
+    ):
+        assert release.sha(package.release()[package.ZIP]) == digest
+
+
+def test_notice_inputs_cannot_follow_a_link_or_fall_back_to_current_files(tmp_path):
+    name = "LICENSE.md"
+    (tmp_path / name).write_bytes(
+        (release.ROOT / release.NOTICE_DIR / name).read_bytes()
+    )
+    with pytest.raises(ValueError, match="Missing or unsafe"):
+        release.archived_notices(tmp_path, [name])
+    directory = tmp_path / release.NOTICE_DIR
+    directory.parent.mkdir()
+    directory.symlink_to(release.ROOT / release.NOTICE_DIR, target_is_directory=True)
+    with pytest.raises(ValueError, match="Missing or unsafe"):
+        release.archived_notices(tmp_path, [name])
+    with pytest.raises(ValueError, match="Unknown notice"):
+        release.archived_notices(tmp_path, ["../LICENSE.md"])
 
 
 def test_downloads_match_verified_snapshot():
@@ -14,6 +51,10 @@ def test_downloads_match_verified_snapshot():
     for name, content in generated.items():
         assert (release.DATA / name).read_bytes() == content, name
     blob = generated[release.ARCHIVE]
+    assert (
+        release.sha(blob)
+        == "54e2649460121e0789c3c133d63b2f261014da22baa9ee0eb56f394a07970da8"
+    )
     assert generated[release.ARCHIVE + ".sha256"].decode().split()[0] == release.sha(
         blob
     )

@@ -163,7 +163,7 @@
   const normalize = text => text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[’']/g,"");
   const human = v => String(v ?? "").replaceAll("_"," ");
   const elapsed = n => Number.isFinite(n) ? (n / 1000).toFixed(2) + " s" : "—";
-  const cost = n => Number.isFinite(n) ? "$" + n.toFixed(6) : "—";
+  const cost = n => Number.isFinite(n) ? window.cents(n,5) : "—";
   const amount = (n,word) => n + " " + word + (n === 1 ? "" : "s");
   const isMemory = c => c.suite === "context";
   const title = c => c.title || titles[isMemory(c) ? c.id.replace(/-\d+$/, "") : c.id] || c.turns[0].prompt;
@@ -438,7 +438,7 @@
         group.append(pairs([
           ["Turns passed",run.turns.filter(t=>t.passed).length+" of "+run.turns.length],
           ["Elapsed",elapsed(run.latency_ms)],["Model calls",run.calls],
-          ["Estimated list cost",cost(run.cost_usd)],
+          ["List cost (US cents)",cost(run.cost_usd)],
           ["With cache discounts",cost(run.cache_adjusted_usd)],
           ...(reviewed ? [["Blind review",reviewed]] : []),
           ["Task data",link("#data/receipts/"+encodeURIComponent(c.id)+(study.isControl ? "/control" :

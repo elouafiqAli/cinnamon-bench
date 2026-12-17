@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import pytest
 
-from commuter_bench.metrics import CITIES, analyze
+from cinnamon_bench.metrics import CITIES, analyze
 
 
 def scene(i, city, *, family="park", suite="matched", depth=0, n=1):

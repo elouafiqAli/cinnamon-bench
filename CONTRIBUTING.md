@@ -1,33 +1,39 @@
-# Contributing to Commuter Bench
+# Contributing to Cinnamon Bench
 
-Questions, corrections and reproducible new city pairs are welcome. Open an issue with the case ID, turn and the relevant public source. Please do not paste API keys, personal information or unreviewed model traces.
+To report a correction, open an issue with the case ID, turn number and supporting public source. Keep personal information, credentials and unreviewed model replies out of the issue.
 
-## Proposing a case
+## Propose a case
 
-Write the conversational prompt first. Then list the observations the assistant can read, the action the evidence supports, the required tools and the exact supporting record IDs. Give the case a realistic change of mind or deadline. Preserve uncertainty when a source cannot establish the answer. Supply an equivalent case for the other city or mark it as a local example.
+Start with the [editable example](examples/README.md). Write a realistic request and one change of plan. For each turn, list the records the assistant can read, the required lookups, the action and the exact evidence IDs. If the facts cannot establish an answer, preserve that uncertainty. Match the case in the other city or label it as a local example.
 
-For new municipal data, include publisher, stable catalog URL, field selection, retrieval date, update date, checksum and reuse terms. Label simulation and derivation explicitly. Reuse published data only within its applicable rights. For model results, establish publication rights and screen every public reply. Keep private reasoning, secrets, reviewer notes and hosted service logs outside Git.
+For new public records, include the publisher, catalog URL, selected fields, retrieval and update dates, checksum and [reuse terms](SOURCES.md). Label simulations and derived values. For model results, check publication rights and screen each public reply. Keep private reasoning, secrets, review notes and service logs outside Git.
 
-## Checking changes
+## Check your changes
 
-Use Python 3.12 or 3.13 and uv. The test suite uses test doubles for provider requests. No paid API is required.
+Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). The first sync may download dependencies. Tests simulate provider requests and need no paid API.
 
 ```sh
 uv sync --locked --extra providers
-uv run --locked --extra providers pytest -q
-uv run --locked --extra providers ruff check .
-uv run --locked --extra providers python scripts/build_release.py --check
+uv run --locked --offline --extra providers pytest -q
+uv run --locked --offline --extra providers ruff check .
+uv run --locked --offline python -m scripts.reader --check
 ```
 
-To exercise the reader, charts and download links in Chromium, install Playwright separately from the inference environment.
+For interface changes, [preview the site](REPLICATION.md#check-the-website), try keyboard navigation and check a narrow screen. To test the chart, conversation reader and downloads in Chromium, install Playwright separately.
 
 ```sh
 uv run --no-project --with playwright python -m playwright install chromium
 uv run --no-project --with playwright python scripts/check_site.py
 ```
 
-Published datasets are pinned. A data correction requires review of the changed source, the affected scores, the publication rights and the hash change. Keep the prior release available under its version. Build new downloads with `python scripts/build_release.py` only after reviewing the input changes. Check the ZIP, manifest and checksum together. The static site is self-contained under `docs/`.
+To refresh the [tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) and the README chart after a visual change, install FFmpeg with WebP support. Run the capture script in the same environment as the browser checks. It serves the local site and screenshots the actual pages in reduced-motion mode. Inspect the resulting images before committing.
 
-## Opening a pull request
+```sh
+uv run --no-project --with playwright python scripts/capture_tour.py
+```
 
-Explain the reader-visible change, how you tested it and which case IDs it affects. Separate changes to scoring from new measurements. For an interface change, include a small-screen example and check keyboard navigation. Submit your original contributions under the [applicable project licenses](LICENSE.md).
+Published datasets have fixed checksums. For a correction, describe the source change, affected scores, publication rights and changed hashes. Preserve earlier releases, including their [original notices](archive/README.md). [Verify the downloads](REPLICATION.md#check-the-results) before proposing a replacement.
+
+## Open a pull request
+
+Explain what a reader will see, which case IDs changed and how you tested the result. Include a small-screen screenshot for interface changes. Separate scoring changes from new measurements. Submit original contributions under the [project licenses](LICENSE.md).

@@ -1,5 +1,7 @@
 # Neighborhood errands · experiment plan
 
+[Cinnamon Bench](README.md) · [Task design](LOCAL_DESIGN.md) · [Tools and permissions](LOCAL_AGENT.md) · [Results and costs](NEIGHBORHOODS.md)
+
 A commuter sees a nearby shop on the map. Can an assistant find the right branch, remember a change of plan and use the right source for a purchase or service question?
 
 ## Decisions before measurement

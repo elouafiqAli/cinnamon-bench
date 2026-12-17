@@ -58,6 +58,9 @@ def check(page):
         ), page.viewport_size
 
     def verify(case_ids, seconds=5, micro=1000, basis="cost_usd"):
+        limit = loc('[for="pf-price"]').inner_text()
+        assert limit.endswith("¢") and float(limit[:-1]) == micro / 10000
+        assert loc("#pf-price").get_attribute("aria-valuetext") == limit
         for model in study["models"]:
             key = model["key"]
             runs = [
@@ -87,6 +90,12 @@ def check(page):
             ] + [len(runs) - len(passed)]
             assert list(map(int, cells("counts", key))) == counts
             cost = sum(r[basis] for r in runs)
+            rates = cells("tokens", key)[:3]
+            for label, field in zip(
+                rates, ("input_rate", "cached_rate", "output_rate"), strict=True
+            ):
+                assert label.endswith("¢")
+                assert math.isclose(float(label[:-1]), 100 * model[field])
             requests = [c for r in runs for c in primary[key, r["case_id"]]]
             turns = [t for r in runs for t in r["turns"]]
             for actual, n in zip(
@@ -95,7 +104,8 @@ def check(page):
                 strict=True,
             ):
                 if n:
-                    assert abs(float(actual[1:]) - cost / n) <= 5.001e-8, actual
+                    assert actual.endswith("¢")
+                    assert abs(float(actual[:-1]) - 100 * cost / n) <= 5.001e-6, actual
                 else:
                     assert actual == "—"
         for unit in ("request", "conversation", "turn"):
@@ -129,6 +139,9 @@ def check(page):
     page.goto(URL)
     loc("#pf-joint tr").first.wait_for()
     accounting = loc("#pf-accounting").inner_text()
+    assert "$" not in accounting
+    for field in ("spent_usd", "cache_adjusted_usd"):
+        assert f"{100 * study['budget'][field]:.4f}¢" in accounting
     assert all(
         s in accounting
         for s in ["Claude Haiku", "429", "7,222", "2,957", "24", "11", "10,214"]

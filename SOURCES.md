@@ -1,8 +1,10 @@
-# Commuter Bench municipal data
+# Cinnamon Bench municipal data
+
+[Cinnamon Bench](README.md) · [Browse the records](https://elouafiqali.github.io/cinnamon-bench/#data/sources) · [Map sources](docs/assets/maps/README.md) · [Reuse terms](LICENSE.md)
 
 The [observation file](docs/data/observations.json) contains **6,591 records** from nine public datasets collected on **17 December 2026 UTC**. Chicago contributes 5,166 rows and Philadelphia 1,425. One row might describe a park, a tennis court within it, or a library branch. The count includes related records and does not measure distinct destinations or benchmark tasks.
 
-Use these records to check what an assistant could establish from a city directory. For example, a branch listing can settle an address mix-up. It cannot confirm that the doors are open now. The conversations are written scenarios. The cities did not supply user conversations, evaluate the assistants or endorse Commuter Bench.
+Use these records to check what an assistant could establish from a city directory. For example, a branch listing can settle an address mix-up. It cannot confirm that the doors are open now. The conversations are written scenarios. The cities did not supply user conversations, evaluate the assistants or endorse Cinnamon Bench.
 
 The [neighborhood study](NEIGHBORHOODS.md) uses separate [Chicago business license](CHICAGO.md) and [Philadelphia OpenStreetMap](PHILADELPHIA.md) selections. Their 63 listings are outside these counts.
 

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
-from commuter_bench.cases import unique_fields
+from cinnamon_bench.cases import unique_fields
 from scripts import build_release as city
 from scripts import package_local as local
 from scripts.build_release import archive, require, sha
@@ -283,8 +283,7 @@ def release(root=ROOT):
             raw = raw.replace(b"\r\n", b"\n")
         require(sha(raw) == digest, f"Unapproved snapshot for {name}")
         members[name] = raw
-    for name in NOTICES:
-        members[name] = regular(root, name).replace(b"\r\n", b"\n")
+    members.update(city.archived_notices(root, NOTICES))
     manifest = {
         "name": "Commuter Bench Experiment",
         "schema_version": 1,

@@ -80,7 +80,7 @@ def collect():
     request = Request(
         url,
         headers={
-            "User-Agent": "CommuterBench/1.0 (+https://github.com/elouafiqali/commuter-bench)"
+            "User-Agent": "CinnamonBench/1.0 (+https://github.com/elouafiqali/cinnamon-bench)"
         },
     )
     with urlopen(request, timeout=30) as response:
