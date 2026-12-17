@@ -142,7 +142,11 @@ def report(controls_done, judgments):
         for k, (_, _, _, again) in index.items()
         if again and verdict(judgments[k]) == verdict(judgments[k + "-repeat"])
     ]
-    missed = [k for k, v in anchors.items() if v[2] and not judgments[k]["critical"]]
+    missed = [
+        k
+        for k, v in judgments.items()
+        if anchors[k.removesuffix("-repeat")][2] and not v["critical"]
+    ]
     split = median(len(p["reply"].split()) for p, *_ in index.values())
     groups = {}
     for k, (p, cid, m, _) in index.items():
