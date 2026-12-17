@@ -6,7 +6,7 @@ To add a task, start with the [practice pair](examples/README.md). You can write
 
 ## Propose a case
 
-Write one everyday request and one change of plan. For each turn, list the records the assistant can read, the required lookups, the action and the exact evidence IDs. If the facts cannot establish an answer, preserve that uncertainty. Match the case in the other city or label it as a local example.
+Use the [four fields in the corpus](corpus/README.md) to describe each decision. Change one fact and check what the assistant should do differently. For each turn, list the records the assistant can read, the required lookups, the action and the exact evidence IDs. If the facts cannot establish an answer, preserve that uncertainty. Match the case in the other city or label it as a local example.
 
 For new public records, include the publisher, catalog URL, selected fields, retrieval and update dates, checksum and [reuse terms](SOURCES.md). Label simulations and derived values. For model results, check publication rights and screen each public reply. Keep private reasoning, secrets, review notes and service logs outside Git.
 
