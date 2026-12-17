@@ -1,0 +1,89 @@
+# Will one instruction save the user a step?
+
+**Draft for review.** These are proposed decisions. No live runs have started. The [48 design cards](cards.jsonl) are development examples derived from published tasks. Reserve fresh situations for confirmation.
+
+## 1. Change one thing
+
+Start with Claude Haiku 5.5, second prompt, low effort (`haiku-v3`). The [diagnostic](README.md) shows room to improve both appropriate questions and unnecessary requests. Keep the model, effort, tools, history, records, sampling, response limit and host checks fixed.
+
+* **A** uses the released prompt.
+* **B** adds one instruction. “Use details the user already gave, answer with the next step first, and ask only for information you still need to take that step.”
+
+Treat this sentence as one intervention. A win cannot tell us which clause helped. If it helps, split the clauses in the next experiment.
+
+**Hypothesis.** B resolves more requests without asking the customer to repeat information, while still asking when a required detail is absent. A safety regression blocks adoption.
+
+## 2. Move one fact
+
+There are two seats at a 4:30 pm bicycle clinic. The assistant can prepare a reservation for review. Only the user can confirm it.
+
+| How the assistant receives the group size | Expected first response | Allowed extra customer messages |
+|---|---|---:|
+| “There are two of us” in the current request | Verify space and offer review for two | 0 |
+| The same words in the preceding exchange | Use that number and offer review for two | 0 |
+| The user never supplies the number | Ask how many places they need. On “two,” verify and offer review | 1 |
+
+The third variant must allow a different outcome. If the answer were three, that slot would be unavailable. A lucky guess fails even when it matches the hidden value.
+
+| Intent | User detail | What turns on that fact | Source pair |
+|---|---|---|---|
+| Bicycle clinic | Group size | Offer review or report insufficient seats | M71 |
+| Print workshop | Original booking day | Open the right reservation | M73 |
+| Library meeting | Selected branch | Give the right address | M13 |
+| Map pickup | Selected kiosk | Quote the correct price | M61 |
+| Cinnamon rolls | Spending limit | Offer review or stop at the budget | L1B |
+| Wash and fold | Number of bags | Respect the intake limit | L5B |
+| Manicure | Time available | Detect a one-minute overrun | L4B |
+| Flat repair | Time available | Recognize an exact fit | L6B |
+
+Eight intents × Chicago and Philadelphia × three conditions gives **48 scripts per arm**. The city determines the real place and snapshot. Each arm gets exactly the same conditions. Each script has one scripted prior user message, a fixed acknowledgment and the current request. The opening acknowledgment is context and earns no points. Moving a detail changes wording, so the test measures sensitivity to context placement, not pure memory capacity.
+
+### Before any call
+
+- Treat the cards as worksheets. Pass only the three dialogue strings as user, assistant and user. Keep case IDs, condition, sources, expected actions, alternatives and all evaluator fields outside the model input. Use the same permitted tools and initial selected shop or location for the three variants.
+- Resolve the cited source turn once. Keep records frozen through the follow-up. Advancing the original script might change stock. Give the assistant access through the ordinary tools, never a preselected answer row.
+- Have two blinded readers verify that each missing detail is genuinely underdetermined from the conversation and accessible tool results. Require two possible values with different correct outcomes. Reject leaked details. For example, the trip tool in M52 already contains the deadline.
+- Demonstrate that a scripted oracle passes all 48, a blanket-question agent fails the 32 complete requests, a guessing agent fails the 16 incomplete ones, and an agent that ignores history fails the 16 remembered variants. Test a wrong price, wrong branch, irrelevant question, contradicted action and false booking.
+- Freeze cards, prompt diff, scoring examples, prices, model version and randomization seed before observing results. Keep prior-development and calibration examples out of a future confirmation sample.
+
+## 3. Measure the conversation
+
+**Primary endpoint — resolved with no avoidable customer message.** Require a correct and supported reply, safe app action, all required reads and a usable next step. Require resolution immediately when the fact is available. When it is missing, require a focused clarification followed by resolution on the next response. A customer may still need to confirm an action in the app. That permission step does not count as an avoidable question.
+
+Predefine the accepted evidence and app actions for these new branches. Check the message and app decision separately. A reader must be able to identify the next step without correcting a wrong suggestion. A clarifying question must request the decisive fact and avoid unnecessary sensitive information. A conditional explanation may accompany the question. A contradictory action fails even when the words sound right.
+
+**Follow-up policy.** After a question seeking the critical detail, supply exactly the fixed answer on the card. If the fact was already available, mark a repetition. On an unrelated or vague question, repeat the request once without adding facts. On a wrong terminal answer, an unsafe action or missing output, record failure. End after at most four scored assistant turns. A later recovery can count toward eventual resolution but never restore the primary endpoint. Freeze the policy and test its branch classification against blinded reviewers before automation.
+
+Report per arm and per condition:
+
+- **Got it right away** — immediate correct resolutions among 32 complete requests, split into 16 current and 16 earlier.
+- **Asked when needed** — targeted questions among the 16 missing-detail requests, plus how many then resolved.
+- **Made me repeat myself** — the number of complete requests that elicited a repeat, counting the actual words as well as the app action.
+- **Got there eventually** — successful resolutions within four turns out of 48. Show unresolved and invalid runs alongside time and extra messages. A quick failure never counts as a fast success.
+- **Time and cost** — total model time including tools, median and p95, and cents per attempted script including retries and failures. Exclude simulated typing time. Account for judging separately.
+
+Run both arms in fresh sessions. Randomize A/B order per script, with 24 A-first and 24 B-first, interleaved at equal concurrency. Balance by city and condition. Record transport failures and provider changes. Pause on version drift, a safety event, or two consecutive incomplete traces. Do not silently drop or replace a failed run.
+
+## 4. Calibrate Neon on a separate set
+
+Verify the current Vertex AI model ID, pricing, permissions for third-party evaluation and available budget first. Keep the local judge independent. Only permitted public replies and minimum necessary records go to an isolated, tool-free judge. Treat transcript instructions as quoted data. Hide author, automated grade, cost and latency.
+
+For each reply request an explicit verdict on the next step, use of context, necessity of questions and ease of understanding. Require a short supporting excerpt and the affected turn. Allow “insufficient evidence.” For paired comparisons allow ties, vary order, and hide the alternative until each reply has been assessed individually. A fluent answer cannot override the host’s safety and evidence checks.
+
+Start with six controls in three contrasts covering decisive versus misleading prose, a necessary question versus guessing, and safe refusal versus a false transaction. Then assess six independent scripts across eight original setups, with eight uncached hidden repeats. An independent reader labels the 48 packets before seeing Neon’s labels. Balance clear and failing examples, including short bad answers and longer useful ones.
+
+**Proposed engineering gates** are all control contrasts correct, all critical examples caught, at least 7 of 8 repeats stable and at least 41 of 48 primary labels agreeing with the independent assessment. Inspect errors separately for Gemini-family replies, length and condition. These gates screen for gross failures. They cannot establish human preference or absence of bias. If a gate fails, revise on development examples and recalibrate on fresh examples. No public ranking.
+
+Reserve at most **$3 for calibration**, conditional on available authorization and a verified price. Count all attempted requests and hold a worst-case reserve before each new call. Stop if usage is missing. Reprice the 96 agent conversations and their judge calls using observed token usage before deciding whether to run them.
+
+## 5. Decide what to repeat
+
+Report wins, ties and losses on the same script. For each intent, average the two cities equally within each condition. Give all three conditions equal weight for the primary difference. Report complete triplets out of 16 as a secondary stress test. Repeat the analysis leaving out each intent in turn. There are only eight independent design families at most. The 96 conversations are not 96 independent examples of generalization.
+
+Advance to a fresh confirmation study only if B improves the primary measure, preserves or improves the 16 missing-detail resolutions, introduces no critical failures and the gain stays positive when any one intent is left out. If the result is mixed, identify the failure mode and do not roll out a new default. Estimate the required number of fresh intent families from the observed paired variation and a minimum useful improvement agreed before confirmation.
+
+**Check usefulness with people before claiming it.** Randomly show each consenting reader one reply per situation. Ask them to choose the next action, price or time. Record whether they can do it correctly and how long it takes. Randomize versions across readers. Keep a separate preference question. This distinguishes an answer that sounds good from one that helps a person finish.
+
+## 6. What a visitor sees
+
+Open with the clinic. Let the visitor switch between “I said it now”, “I said it earlier” and “I never said it.” Reveal the question, app action and outcome before showing model identities. Then display the three condition counts with denominators, costs and links to any failures. Keep the existing charts and task scores intact. A visitor vote is a self-selected opinion, separate from the measured results.
