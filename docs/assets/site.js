@@ -16,8 +16,8 @@
   const passed = r => r.passed && !reviewFailed(r);
   const unavailable = s => s.models.filter(m => !s.metrics.models[m.key]?.overall.completed).map(m =>
     `<p class="aside-text">${short(m)} on ${esc(m.provider)} returned HTTP 429 on all four probes. No conversation completed, so it has no score.</p>`).join('');
-  const palette = {'meta-ember':'rust', luna:'seagreen','gemini-31':'lake','gemini-35':'iris',lightning:'gold','tinker-small':'berry','tinker-mini':'moss'};
-  const dot = m => `<span aria-hidden="true" class="pin ${palette[m.key] || 'lake'}"></span>`;
+  const palette = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen','gemini-31':'lake','gemini-35':'iris',lightning:'gold','tinker-small':'berry','tinker-mini':'moss'};
+  const dot = m => window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin ${palette[m.key] || 'lake'}"></span>`;
   const link = (c, ...keys) => '#conversations/' + [c, ...keys].map(encodeURIComponent).join('/');
   const chartOptions = {
     matched: ['Matched tasks', 'A pass takes four correct turns. Each model faces the same 24 tasks in each city.', 'Passed', 'Share passed', 'Chicago', 'Philadelphia'],
@@ -160,7 +160,7 @@
     if (parts.length >= 2) target.scrollIntoView();
   }
 
-  function results(s, parts) {
+  function results(s, parts, local) {
     const items = models(s);
     const challenger = 'luna';
     const matched = s.metrics.paired.find(p => p.a === 'meta-ember' && p.b === 'luna');
@@ -168,10 +168,11 @@
       <section class="hero frame">
         <div class="hero-copy"><div class="route-label"><i></i>Chicago<span></span>Philadelphia</div>
           <h1>Can AI keep up<br>when <em>plans change?</em></h1>
-          <p>We gave ${['zero','one','two','three','four','five','six','seven'][items.length] || items.length} AI assistants the same 160 conversations. Find a library, make a transfer, change a pickup. Could they follow the details all the way through?</p>
+          <p>We gave ${['zero','one','two','three','four','five','six','seven','eight'][items.length] || items.length} AI assistants the same 160 conversations. Find a library, make a transfer, change a pickup. Could they follow the details all the way through?</p>
           <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Read a conversation <span>→</span></a><a href="#methods">How we tested</a></div></div>
         <img src="assets/line.svg" alt="An illustrated commuter train crosses a viaduct between Chicago and Philadelphia at sunset." width="820" height="350">
       </section>
+      <div id="city-explorer" class="frame"></div>
       <section class="frame board">
         <div class="board-top"><h2>How the assistants did</h2><div role="group" aria-label="Chart metric" class="switcher">${Object.entries(chartOptions).map(([id,[name]]) => `<button type="button" data-option="${id}" aria-pressed="${id === 'matched'}">${name}</button>`).join('')}</div></div>
         <div id="comparison" aria-live="polite"></div>${unavailable(s)}
@@ -187,6 +188,7 @@
       buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
       chart(s, button.dataset.option);
     }));
+    window.renderExplorer(root.querySelector('#city-explorer'),s,local,'matched');
     chart(s, 'matched');
     setupPair(s, parts);
   }
@@ -228,6 +230,7 @@
         <section><h2>What the assistant sees</h2><div>
           <p>A common agent built with NVIDIA OO Agents 0.0.13 gives each model the user’s question and the tools available for that turn. It keeps six recent exchanges and carries forward earlier requests. Each turn starts a fresh session. The reference answer stays with the evaluator.</p>
           <p>Independent lookups can run together. The agent allows up to four rounds of reads, six lookups and one repair within five calls. The host enforces read permissions and returns results to the matching call. Models can propose a next step, never execute a transaction.</p>
+          <p>Claude Haiku 5.5 ran on the Anthropic Messages API with low effort and required tool use. Four earlier Vertex AI city probes returned HTTP 429. These attempts stay in the receipts and contribute no scored answers. Provider load and the time of measurement can affect speed.</p>
           <p>We also reran the 16 longest examples with full history and repeated ten cases four more times per assistant. Those checks have their own <a href="data/study.json">summary statistics</a> and stay outside the main scores.</p>
           <p>In a separate test, we changed how the two Inkling assistants prepared answers on the 48 single questions. A two-step setup passed 23 tasks for Mini and 33 for Small. The common agent passed 22 and 26 respectively. The two-step approach also made two forbidden lookups with Mini. Both the prompts and the way the agent wrote its answers changed, so we cannot isolate the effect of either choice.</p>
           <p><a href="${doc('PROVIDERS.md')}">Model versions, settings and request formats →</a></p></div></section>
@@ -244,7 +247,7 @@
         <p>The second row includes initial probes, repeats and full-history runs. Of ${s.budget.calls.toLocaleString('en-US')} requests, ${s.budget.settled.toLocaleString('en-US')} returned metered responses and ${s.budget.rejected} were rejected before inference. Timing includes tool handling and service delays. Provider load can change the result.</p>${unavailable(s)}
         <p><a href="#data/receipts">Inspect request costs →</a></p></div></section>
         <section><h2>Share and reuse</h2><div>
-        <p>Commuter Bench is an independent publication by Ali Elouafiq. All assistant replies are AI-generated. We are responsible for the presentation and conclusions. No agency or provider endorses this study.</p>
+        <p>Commuter Bench is an independent publication by Ali Elouafiq. All assistant replies are AI-generated. Independently verify any factual claims before acting on them. We are responsible for the presentation and conclusions. No agency or provider endorses this study.</p>
         <p>Our original questions, reference writing, diagrams and dataset arrangement use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit Commuter Bench, link the license and indicate changes. Code uses MIT. City records, fonts and model output have separate terms. This is an evaluation dataset. No license to train on third-party outputs is implied.</p>
         <p><a href="${doc('LICENSE.md')}">Read reuse conditions</a> · <a href="${doc('SOURCES.md')}">City credits</a> · <a href="data/commuter-bench.zip" download>Download the data</a></p></div></section>
       </div>
@@ -261,7 +264,7 @@
       shops: ['Shops', (s, parts) => window.renderShops(root, s, parts)],
       performance: ['Performance', (s, parts) => window.renderPerformance(root, s, parts, local)],
       control: ['Control conversation', (s, parts) => local ? window.renderConversations(root, window.readerData(s, local, true), parts) : missing()],
-      results: ['Results', results],
+      results: ['Results', (s, parts) => results(s, parts, local)],
       conversations: ['Conversations', (s, parts) => window.renderConversations(root, reader, parts)],
       data: ['Data', (s, parts) => window.renderData(root, reader, parts)],
       methods: ['Methods', s => { methods(s); if (local) window.extendMethods(root, local); }]

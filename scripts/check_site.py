@@ -22,10 +22,49 @@ class QuietServer(SimpleHTTPRequestHandler):
         pass
 
 
+def check_chart(page, fits):
+    loc = page.locator
+    loc(".xp-row").first.wait_for()
+    assert loc(".xp-row").count() == 8
+    assert loc(".xp-row img.model-mark").count() == 6
+    loc(".xp-row img").evaluate_all("imgs => Promise.all(imgs.map(i => i.decode()))")
+    assert loc(".xp-row img").evaluate_all(
+        "imgs => imgs.every(i => i.naturalWidth && i.alt === '')"
+    )
+    haiku = loc(".xp-row").filter(has_text="Haiku")
+    haiku.press("Enter")
+    assert page.url.endswith("#errands/chart/guided/haiku/latency/all")
+    assert "7 / 24" in loc(".xp-details").inner_text()
+    assert "143 API requests" in loc(".xp-details").inner_text()
+    loc(".xp [data-axis='task']").click()
+    loc(".xp [data-axis='request']").click()
+    loc(".xp select").last.select_option("Philadelphia")
+    assert "4 / 12" in loc(".xp-details").inner_text()
+    assert page.url.endswith("/haiku/request/philadelphia")
+    fits()
+    loc(".xp select").first.select_option("control")
+    assert loc(".xp-row").count() == 7
+    loc(".xp select").first.select_option("matched")
+    assert "4 / 24" in loc(".xp-details").inner_text()
+    loc(".xp select").first.select_option("city")
+    loc(".xp select").last.select_option("")
+    assert "56 / 160" in loc(".xp-details").inner_text()
+    assert loc(".xp svg g[data-index]").count() == 8
+    fits()
+    loc("[data-example='meta-ember']").click()
+    assert loc(".mismatch .verdict b").first.inner_text() == "recommend"
+    loc("[data-example='haiku']").click()
+    assert loc(".mismatch .verdict b").first.inner_text() == "review"
+    assert (
+        loc(".mismatch .to").get_attribute("href").endswith("CHI-L1B/haiku/meta-ember")
+    )
+    fits()
+
+
 def check_errands(page, fits):
     loc = page.locator
     loc(".lr-chart tbody tr").first.wait_for()
-    assert loc(".lr-chart tbody tr").count() == 7
+    assert loc(".lr-chart tbody tr").count() == 8
     assert loc(".lr-chart tbody tr").first.locator("td").first.inner_text() == "23 / 24"
     diagram = loc('.how-flow img[src="assets/agent-map.svg"]')
     diagram.evaluate("img => img.decode()")
@@ -54,7 +93,7 @@ def check_errands(page, fits):
     loc('.lr [data-arm="control"]').click()
     assert "11 / 24" in loc(".lr-missing").inner_text()
     loc('.lr [data-arm="compare"]').click()
-    assert loc(".lr-chart tbody tr").count() == 6
+    assert loc(".lr-chart tbody tr").count() == 7
     assert cells.last.text_content().strip() == "+5"
     fits()
 
@@ -121,8 +160,14 @@ def check(url):
                 ), (width, page.url)
 
             page.goto(url + "#errands")
+            check_chart(page, fits)
             check_errands(page, fits)
             check_shops(page, fits)
+            page.goto(url + "#errands/chart/guided/haiku/request/all")
+            page.locator(".xp-row[aria-pressed=true]").first.wait_for()
+            assert "Haiku" in page.locator(".xp-row[aria-pressed=true]").inner_text()
+            assert "$0.0002482" in page.locator(".xp-details").inner_text()
+            fits()
             page.goto(url + "#results")
             for metric in ("matched", "overall", "speed", "cost"):
                 page.locator(f'[data-option="{metric}"]').click()
@@ -157,6 +202,10 @@ def check(url):
                 page.locator(f".cat-rows-{tab} tbody tr").first.wait_for()
                 page.locator(f".cat-rows-{tab} tbody button").first.click()
                 fits()
+            filt = page.locator(".cat-filters select").filter(has_text="All providers")
+            filt.select_option(label="Anthropic")
+            assert "1,506" in page.locator(".cat-bar").inner_text()
+            filt.select_option(index=0)
             page.goto(url + "#methods")
             page.locator(".process").wait_for()
             fits()

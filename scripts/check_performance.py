@@ -43,7 +43,7 @@ def serve(route, *, broken=False):
 def check(page):
     study = json.loads((DOCS / "data/study.json").read_bytes())
     primary = paid_requests(study)
-    assert sum(map(len, primary.values())) == 6335
+    assert sum(map(len, primary.values())) == 7222
     loc = page.locator
 
     def cells(table, model):
@@ -131,9 +131,9 @@ def check(page):
     accounting = loc("#pf-accounting").inner_text()
     assert all(
         s in accounting
-        for s in ["Claude Haiku", "429", "6,335", "2,628", "24", "11", "8,998"]
+        for s in ["Claude Haiku", "429", "7,222", "2,957", "24", "11", "10,214"]
     )
-    assert loc("#pf-joint tbody tr").count() == 7
+    assert loc("#pf-joint tbody tr").count() == 8
     verify({c["id"] for c in study["cases"]})
     loc("#pf-price").fill("0")
     assert "No successful" in loc("#pf-summary").inner_text()
@@ -157,9 +157,9 @@ def check(page):
         page.set_viewport_size({"width": width, "height": 880})
         no_overflow()
     for mix, expected, calls in (
-        ("errands", 7, "1,202"),
-        ("control", 6, "1,156"),
-        ("all", 7, "8,998"),
+        ("errands", 8, "1,345"),
+        ("control", 7, "1,303"),
+        ("all", 8, "10,214"),
     ):
         loc("#pf-mix").select_option(mix)
         page.wait_for_function(

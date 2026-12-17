@@ -12,7 +12,7 @@
     conversation: ['Conversation', 'All scored turns from the first question to the final reply, excluding human pauses and scripted interruptions.']
   };
   const outcomes = ['Met both', 'Over time', 'Over cost', 'Over both', 'Failed task'];
-  const colors = {'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
+  const colors = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
     lightning:'gold', 'tinker-small':'berry', 'tinker-mini':'moss'};
   const sum = (list, field) => list.reduce((s, r) => s + r[field], 0);
   const number = n => n.toLocaleString('en-US');
@@ -21,7 +21,7 @@
   const time = ms => (ms / 1000).toFixed(3) + ' s';
   const name = m => m.key === 'lightning' ? 'Nemotron 3.5 Lightning' :
     m.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-  const label = m => `<span aria-hidden="true" class="pin ${colors[m.key]}"></span>${name(m)}`;
+  const label = m => (window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin ${colors[m.key]}"></span>`) + name(m);
   const pass = r => r.passed && !r.review?.critical && !r.turns.some(t => t.critical);
   const armFor = mix => ['errands', 'control'].includes(mix) ? mix : 'city';
   const selected = (c, mix) => armFor(mix) !== 'city' || mix === 'all' || c.suite === mix || c.suite === 'context' && mix === 'context' + c.depth;
@@ -264,13 +264,15 @@
   function accounting(study, ledger) {
     const {controls, restarted, rejected} = ledger, b = study.budget;
     if (study.arm) {
-      const partial = study.arm === 'control' ? `<p>One Claude Haiku 5.5 call returned HTTP 429. Gemini 3.5 completed 11 errands before a request with missing usage. Its $${b.held_usd} maximum is separate. The charts omit both incomplete models.</p>` : '';
+      const partial = study.arm === 'control' ? `<p>Claude Haiku 5.5 completed all 24 control tasks on the direct Anthropic API after an earlier Vertex AI probe returned HTTP 429. Gemini 3.5 completed 11 errands before a request with missing usage. Its $${b.held_usd} maximum is separate. The charts omit the incomplete Gemini 3.5 run.</p>` : '';
       return `<h2>How the requests add up</h2><div>
         <p>${mixes[study.arm]} · ${number(b.calls)} dispatches. Across ${number(b.settled)} metered requests, the estimate is $${b.spent_usd} at list prices or $${b.cache_adjusted_usd} with reported cache hits. This includes metered work on interrupted tasks.</p>
         ${partial}<a href="#data/receipts">Explore the request ledger →</a></div>`;
     }
     const primary = b.settled - controls - restarted;
     const failures = [...rejected].map(([m,n]) => {
+      if (m.key === 'haiku' && m.prior_rejections)
+        return `Claude Haiku 5.5 completed the city tasks on Anthropic’s API after ${n} rate-limited Vertex AI probes.`;
       const completed = ledger.completed.some(r => r.model === m.key);
       return `${name(m)} received ${n} HTTP 429 responses${completed ? ' before completing the suite on retry' :
         ' and completed no conversations, so it has no score'}.`;
@@ -339,8 +341,7 @@
       .filter(([m]) => !ledger.completed.some(r => r.model === m.key))
       .map(([m,n]) => `${m.name} is unscored after ${n} HTTP 429 responses.`).join(' ');
     if (study.arm) find('#pf-missing').textContent = study.arm === 'control' ?
-      'Claude Haiku 5.5 and Gemini 3.5 lack full control coverage.' :
-      'Claude Haiku 5.5 was omitted after its control probe returned HTTP 429.';
+      'Gemini 3.5 completed 11 of 24 control tasks and is excluded from this comparison.' : '';
     updateMix();
   }
 

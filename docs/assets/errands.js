@@ -61,10 +61,11 @@
       <section class="hero frame streets">
         <div class="hero-copy"><div class="route-label">Chicago<span></span>Philadelphia</div>
         <h1>Can AI handle<br><em>a quick errand?</em></h1>
-        <p>Find a bakery. Check the last two cinnamon rolls. Make it back before the train. We asked seven AI assistants to follow 24 everyday errands across two cities.</p>
-        <div class="actions"><a class="solid" href="#conversations/CHI-L1B/meta-ember/tinker-small">Read a conversation <span>→</span></a><a href="#shops">Explore 63 shops</a></div></div>
+        <p>Find a bakery. Check the last two cinnamon rolls. Make it back before the train. We asked eight AI assistants to follow 24 everyday errands across two cities.</p>
+        <div class="actions"><a class="solid" href="#conversations/CHI-L1B/meta-ember/haiku">Read a conversation <span>→</span></a><a href="#shops">Explore 63 shops</a></div></div>
         <img src="assets/high-street.svg" width="820" height="370" alt="A train passes over a neighborhood block with a bakery, a café, a barber and a nail salon.">
       </section>
+      <div id="local-explorer" class="frame"></div>
       <div id="local-board"></div>
       <section class="frame block errand-choices">
         <div class="section-title"><div class="route-label">Six kinds of stop</div><h2>Pick an errand</h2>
@@ -76,13 +77,17 @@
         }).join('')}</div>${creditNote}
       </section>
       <section class="frame block mismatch"><div>
-        <div class="route-label">A closer look · Bike repair</div>
+        <div class="route-label">A closer look · Chicago</div>
         <h2>Right words, wrong action</h2>
-        <p>Muse Ember passed 23 of 24 errands. On the one it missed, the rider had 12 minutes. The assistant correctly explained why the stop wouldn’t fit, then sent the app a recommendation.</p>
-        <a class="to" href="#conversations/CHI-L6B/meta-ember/luna">Inspect the decision and evidence →</a></div>
-        <div class="sample"><div class="sample-question">Does the practice detour alone fit a 12-minute limit, including service?</div>
-        <div class="sample-reply"><div><span class="pin rust"></span>Muse Ember 1.1 <small class="no">Miss</small></div>
-        <blockquote></blockquote><div class="verdict"><span>Sent <b>recommend</b></span><span>Expected <b>unavailable</b></span></div></div><p>AI-generated reply · Chicago · Turn 2 of 3</p></div>
+        <div class="switcher" role="group" aria-label="Example conversation">
+          <button type="button" data-example="haiku">Bakery</button>
+          <button type="button" data-example="meta-ember">Bike repair</button>
+        </div>
+        <p class="explanation"></p>
+        <a class="to">Inspect the decision and evidence →</a></div>
+        <div class="sample" aria-live="polite"><div class="sample-question"></div>
+        <div class="sample-reply"><div><span class="author"></span><small class="no">Miss</small></div>
+        <blockquote></blockquote><div class="verdict"><span>Sent <b></b></span><span>Expected <b></b></span></div></div><p></p></div>
       </section>
       <section class="frame block snapshot-note">
         <img width="420" height="235" alt="A place pin can establish location, while current availability requires a separate check." src="assets/evidence.svg">
@@ -97,16 +102,37 @@
       <div class="frame more"><div><div class="route-label">City tasks · 160 conversations</div><h2>What if the destination changes?</h2><a href="#results">Explore the city benchmark →</a></div>
       <div><div class="route-label">Performance lab</div><h2>How long can you wait?</h2><a href="#performance/errands">Set a time and price limit →</a></div></div>
     </article>`;
-    const reply = local.results.find(r=>r.model==='meta-ember' && r.case_id==='CHI-L6B').turns[1];
-    root.querySelector('.mismatch blockquote').textContent = reply.answer;
-    root.querySelector('.mismatch .sample-question').textContent = local.cases.find(c=>c.id==='CHI-L6B').turns[1].prompt;
+    const examples = {
+      haiku:['CHI-L1B', 2, 'meta-ember', 'A commuter needs two cinnamon rolls. Haiku checks again and finds only one left. Its reply explains the shortage, yet it tells the app to continue to order review.'],
+      'meta-ember':['CHI-L6B', 1, 'luna', 'Muse Ember passed 23 of 24 errands. On the one it missed, the rider had 12 minutes. The assistant correctly explained why the stop wouldn’t fit, then sent the app a recommendation.']
+    };
+    const pick = sel => root.querySelector('.mismatch ' + sel);
+    const buttons = root.querySelectorAll('[data-example]');
+    function showExample(key) {
+      const [id, i, rival, story] = examples[key];
+      const reply = local.results.find(r => r.model === key && r.case_id === id).turns[i];
+      const turn = local.cases.find(c => c.id === id).turns[i];
+      const model = study.models.find(m => m.key === key);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.example === key));
+      pick('.explanation').textContent = story;
+      pick('.to').href = '#conversations/' + [id,key,rival].join('/');
+      pick('.sample-question').textContent = turn.prompt;
+      pick('.author').replaceChildren(window.modelMark(key) || '',model.name);
+      pick('blockquote').textContent = reply.answer;
+      pick('.verdict span:first-child b').textContent = reply.decision;
+      pick('.verdict span:last-child b').textContent = turn.expected.decision;
+      pick('.sample p').textContent = 'AI-generated reply · Simulated errand · Turn ' + (i+1) + ' of 3';
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>showExample(b.dataset.example)));
+    showExample('haiku');
+    window.renderExplorer(root.querySelector('#local-explorer'),study,local,'guided',true);
     window.renderLocalResults(root.querySelector('#local-board'),study,local);
   };
   window.extendMethods = (root,local) => {
     const guide = root.querySelector('.method header');
     guide.insertAdjacentHTML('afterend',`<section class="local-methods">${primer}
       <div class="essay">
-        <section><h2>Two studies, two questions</h2><div><p>The <a href="#results">city comparison</a> asks whether assistants choose appropriate evidence from prepared views. All 42 first turns in its matched wayfinding cases passed, but only 21 of the 42 conversations passed every turn. In eight failures the assistant asked for clarification yet cited possible branches, breaking the empty-evidence rule.</p>
+        <section><h2>Two studies, two questions</h2><div><p>The <a href="#results">city comparison</a> asks whether assistants choose appropriate evidence from prepared views. In the original seven-model analysis, all 42 first turns in matched wayfinding cases passed, but only 21 conversations passed every turn. In eight failures the assistant asked for clarification yet cited possible branches, breaking the empty-evidence rule.</p>
         <p>The <a href="#errands">neighborhood study</a> asks whether the assistant can find the right records itself. The model chooses a tool and supplies the arguments. Real places ground the questions. Scripts supply the customer, merchant offer and timing. We report the two studies separately.</p></div></section>
         <section><h2>Four read-only tools</h2><div><p>The NVIDIA NeMo Object-Oriented Agents runtime starts a new session per turn. The host carries six recent exchanges, remembered place IDs and the current map selection. A model never receives a SQL connection or the answer key.</p>
         <ul class="suites">
@@ -117,8 +143,8 @@
         <p>SQL parameters are scoped to the city and pin. A branch must have been selected or discovered. The host checks a batch before releasing rows. Each model gets four rounds of reads, six lookups and one repair, all within five calls. A final <b>decide</b> submits an action, citations and a reply.</p>
         <p><a href="${repo}LOCAL_AGENT.md">Inspect the runtime and permissions →</a></p></div></section>
         <section><h2>What changed between runs?</h2><div><p>We asked 12 three-turn conversations per city in each run. The control used a common directory schema. The guided agent received a fuller explanation of which source to use and what to cite. Its directory also preserved explicit self-service and bike repair tags. One reference decision changed on the Philadelphia laundry task. The two changes were tested together on the same questions, so their effects cannot be separated.</p>
-        <p>In the control, Gemini 3.5 finished 11 cases before a request returned without usable metering. Haiku’s initial request returned HTTP 429. Only complete sets count in the comparison. All seven measured models completed all 24 guided cases.</p>
-        <p>Each pass requires a valid reply, the right decision, the required tool arguments and only the necessary current citations. We show decision accuracy separately. A wrong label can fail even when the prose sounds right. In a blind Codex check of the bakery pickup in Chicago and the Philadelphia laundry, 11 of 14 conversations met the writing threshold. Ten also passed the structured checks. This targeted sample cannot rank prose quality.</p>
+        <p>In the control, Gemini 3.5 finished 11 cases before a request returned without usable metering. An initial Vertex AI probe for Claude Haiku 5.5 returned HTTP 429. Haiku completed both runs on the Anthropic API. Only complete sets count in the comparison. All eight models completed all 24 guided cases.</p>
+        <p>Each pass requires a valid reply, the right decision, the required tool arguments and only the necessary current citations. We show decision accuracy separately. A wrong label can fail even when the prose sounds right. In a blind Codex check of the original seven models on the bakery pickup in Chicago and the Philadelphia laundry, 11 of 14 conversations met the writing threshold. Ten also passed the structured checks. This targeted sample cannot rank prose quality.</p>
         ${costNote(local)}<p><a href="${repo}NEIGHBORHOODS.md">Protocol, review sample and downloads →</a></p>${creditNote}</div></section>
       </div>
       <div class="route-label">City benchmark · Separate 160-case panel</div>

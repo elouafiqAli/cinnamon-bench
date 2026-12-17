@@ -356,7 +356,9 @@
 
   const initials = {"gemini-31":"31","gemini-35":"35","tinker-mini":"Mi","tinker-small":"Sm","luna":"L","haiku":"H"};
   function avatar(model) {
-    const mark = el("span","avatar",initials[model.key] || model.name.charAt(0));
+    const image = window.modelMark(model.key);
+    const mark = el("span","avatar",image || initials[model.key] || model.name.charAt(0));
+    if (image) mark.classList.add("with-mark");
     mark.dataset.key = model.key;
     mark.setAttribute("aria-hidden","true");
     return mark;
@@ -390,6 +392,8 @@
     stream.append(el("p","intro",local
       ? "AI-generated replies · Inspect the calls below each answer to follow the lookup."
       : "AI-generated replies · Open the evidence beneath each turn to check the answer."));
+    if (selected.some(s => s.model.key === "haiku")) stream.append(el("p","intro",
+      "Haiku replies come from Anthropic’s Claude API. Verify facts independently."));
     c.turns.forEach((task,i) => {
       const gap = isMemory(c) && i === c.turns.length-1 ? interruption(c) : null;
       const ask = el("div","question",el("p","who","Traveler · Turn "+(i+1)),el("p","bubble",task.prompt));
