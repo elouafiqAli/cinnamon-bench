@@ -1,0 +1,144 @@
+"""Rescore the public trials and build a small overview and cost planner offline."""
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from decimal import Decimal
+from pathlib import Path
+from statistics import median
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from commuter_bench.cases import panel, score
+from commuter_bench.local_agent import grade
+from scripts.analyze_experiment import passed
+from scripts.run_experiment import stages
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs/data"
+SUMMARY = ROOT / "docs/assets/overview.json"
+
+
+def read(name):
+    return json.loads((DATA / name).read_bytes())
+
+
+def verify(case, row):
+    if case["suite"] == "local":
+        checks = [grade(q, t) for q, t in zip(case["turns"], row["turns"], strict=True)]
+    else:
+        checks = score(case, row, published=True)["turns"]
+    if any(
+        t[k] != expected[k]
+        for t, expected in zip(row["turns"], checks, strict=True)
+        for k in ("passed", "critical")
+    ) or row["passed"] != all(t["passed"] for t in checks):
+        raise ValueError(f"Grade mismatch for {row['model']} {case['id']}")
+
+
+def measure(rows):
+    return {
+        "tasks": len(rows),
+        "passed": sum(passed(row) for row in rows),
+        "ms": median(t["latency_ms"] for r in rows for t in r["turns"]),
+        "calls": sum(r["calls"] for r in rows),
+        "usd": float(sum(Decimal(str(r["cost_usd"])) for r in rows)),
+        "cached": float(sum(Decimal(str(r["cache_adjusted_usd"])) for r in rows)),
+    }
+
+
+def build():
+    city = read("study.json")
+    guided = read("local/cases.json")
+    cases = {c["id"]: c for c in list(panel()) + guided}
+    groups = defaultdict(dict)
+    for r in (
+        city["results"] + read("local/results.json") + read("experiment/results.json")
+    ):
+        key, cid = r["model"], r["case_id"]
+        if cid in groups[key]:
+            raise ValueError(f"Duplicate {key} {cid}")
+        verify(cases[cid], r)
+        groups[key][cid] = r
+    configurations = read("experiment/models.json")
+    if len(cases) != 184 or len(groups) != len(configurations) or len(groups) != 18:
+        raise ValueError("Unexpected panel coverage")
+    matched = [c for c in city["cases"] if c["suite"] == "matched"]
+    subsets = {
+        "city": city["cases"],
+        "errands": guided,
+        "matched": matched,
+        **{
+            name.lower(): [c for c in matched if c["city"] == name]
+            for name in ("Chicago", "Philadelphia")
+        },
+    }
+    phases = {
+        name: [c for _, c in subset]
+        for name, subset in zip(("probe", "pilot", "full"), stages(), strict=True)
+    }
+    models = []
+    for m in configurations:
+        key = m["key"]
+        rows = groups[key]
+        if rows.keys() != cases.keys():
+            raise ValueError(f"Missing tasks for {key}")
+        metrics = {
+            k: measure([rows[c["id"]] for c in group]) for k, group in subsets.items()
+        }
+        if m["profile"] == "revised":
+            metrics["plan"] = {
+                k: measure([rows[c["id"]] for c in group])
+                for k, group in phases.items()
+            }
+        models.append(
+            {
+                **{k: m[k] for k in ("key", "name", "effort", "prompt", "provider")},
+                **metrics,
+            }
+        )
+    return {
+        "models": models,
+        "modelCount": len({m["model_id"] for m in configurations}),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="fail on a stale website summary"
+    )
+    parser.add_argument(
+        "--write", action="store_true", help="update the website summary"
+    )
+    parser.add_argument(
+        "--estimate",
+        metavar="KEY",
+        nargs="+",
+        help="list price for one or more revised model keys, or all",
+    )
+    args = parser.parse_args()
+    data = build()
+    raw = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+    if args.check and SUMMARY.read_bytes() != raw:
+        raise SystemExit("Stale website summary")
+    if args.write:
+        SUMMARY.write_bytes(raw)
+    if args.estimate:
+        plans = {m["key"]: m["plan"] for m in data["models"] if "plan" in m}
+        selected = list(plans) if args.estimate == ["all"] else args.estimate
+        if len(selected) != len(set(selected)) or set(selected) - plans.keys():
+            parser.error("Choose distinct keys from " + ", ".join(plans))
+        for stage in ("probe", "pilot", "full"):
+            rows = [plans[key][stage] for key in selected]
+            print(
+                f"{stage}  {sum(r['tasks'] for r in rows)} conversations  {sum(r['calls'] for r in rows)} calls  USD {sum(r['usd'] for r in rows):.6f}"
+            )
+    else:
+        print("Verified 18 configurations, 3312 complete conversations and 9090 turns.")
+
+
+if __name__ == "__main__":
+    main()

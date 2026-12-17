@@ -9,7 +9,7 @@
   align-items: center;
   gap: 10px;
 }
-.xp-head { justify-content: space-between; gap: 16px }
+.xp-head { justify-content: space-between; gap: 16px; flex-wrap: wrap }
 .xp .xp-head h2 { margin-right: auto; font-size: clamp(1.8rem, 2.75vw, 2.3rem) }
 .xp select {
   padding: 8px 12px;
@@ -22,6 +22,7 @@
 }
 .xp select:hover { border-color: var(--accent) }
 .xp .xp-caption { font-size: .94rem; margin: 9px 0 0 }
+.xp .xp-help { font-size: .88rem; margin-top: 14px }
 .xp-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(375px, 35%);
@@ -77,6 +78,7 @@
   text-align: right;
 }
 .xp-columns { padding-bottom: 6px; color: var(--muted); font-size: .81rem; font-weight: 540 }
+.xp-columns span:last-child { white-space: nowrap }
 .xp-columns span:first-child, .xp-name { text-align: left }
 .xp-row { min-height: 39px; flex-grow: 1; font-weight: 500; position: relative }
 .xp-row + .xp-row::before {
@@ -132,6 +134,7 @@
   .xp-body { grid-template-columns: minmax(0,1fr) minmax(340px,38%); gap: 14px 18px }
   .xp-legend > * { padding-inline: 6px; font-size: .825rem; grid-template-columns: 1fr 3.9rem 4.4rem }
   .xp .xp-name { gap: 6px }
+  .xp-columns span:last-child { font-size: .77rem }
   .xp-details { grid-template-columns: 1.8fr repeat(3,.8fr) repeat(2,1.05fr); font-size: .875rem; padding-inline: 12px }
   .xp-details .xp-name { font-size: .94rem }
   .xp-details small { font-size: .78rem }

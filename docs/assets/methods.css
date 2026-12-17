@@ -1,0 +1,114 @@
+/* Reader's guide */
+.mg-guide { max-width: 1120px; color: var(--ink); padding-bottom: 24px }
+.mg-intro { padding-top: clamp(30px, 3.65vw, 52px) }
+.mg-intro h1 { margin: 14px 0 16px; font-size: clamp(2.5rem, 5.3vw, 4.65rem); text-wrap: balance }
+.mg-intro p, .mg-summary { font-size: clamp(1.02rem, 1.48vw, 1.2rem); color: #624d40; max-width: 69ch; text-wrap: pretty }
+.mg-jumps { display: flex; flex-wrap: wrap; gap: 2px clamp(18px, 2.6vw, 40px); border-block: 1px solid var(--line); padding: 9px 0; margin: 24px 0 32px }
+.mg-jumps a, .mg-section > header a, .mg-quote a { display: inline-block; font-weight: 630; text-decoration: none; color: var(--accent); padding: 5px 0; font-size: .94rem }
+.mg-jumps a:hover, .mg-section > header a:hover, .mg-quote a:hover { text-decoration: underline }
+.mg-jumps span { margin-left: 3px; font-weight: 440 }
+.mg-example { padding: clamp(18px, 2.4vw, 32px); border-radius: 22px; background: #f9eddb }
+.mg-example figcaption, .mg-quote, .mg-section > header, .mg-shell > div { display: flex; align-items: center; justify-content: space-between; gap: 12px 26px; flex-wrap: wrap }
+.mg-example h2 { margin-top: 7px; font-size: clamp(1.55rem, 2.6vw, 2.25rem); letter-spacing: -.045em }
+.mg-example .switcher { background: #fffaf0 }
+.mg-example .switcher button { color: #543c30 }
+.mg-example .switcher button[aria-pressed=true] { color: #fffaf0 }
+.mg-turn .process { padding: 0; margin: 26px 0 22px; background: transparent; gap: clamp(20px, 3vw, 44px); grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step }
+.mg-turn .process li { counter-increment: step; padding: 0 }
+.mg-turn .process li::before { display: none }
+.mg-turn .process h3 { font: 710 clamp(1rem, 1.36vw, 1.16rem)/1.25 DM, sans-serif; letter-spacing: -.02em; margin: 16px 0 5px }
+.mg-turn .process h3::before { content: counter(step) '. '; color: var(--accent) }
+.mg-turn .process p { line-height: 1.48; color: #513b2f }
+.mg-art { width: 100%; height: 116px; display: block }
+.mg-turn li:not(:last-child)::after { content: ""; position: absolute; top: 54px; left: calc(100% + clamp(10px, 1.5vw, 22px)); transform: translateX(-50%); width: clamp(22px, 3vw, 48px); height: 14px; background: #ab603e; clip-path: polygon(0 42%, 78% 42%, 78% 0, 100% 50%, 78% 100%, 78% 58%, 0 58%) }
+.mg-turn code, .mg-prose :not(pre) > code { font-size: .9em; color: #80351f; font-weight: 560 }
+.mg-quote { border-top: 1px dashed #d6bfa6; padding-top: 18px }
+.mg-quote > div { flex: 1 1 59% }
+.mg-quote b { display: block; color: var(--green); margin-bottom: 3px; font-size: .88rem }
+.mg-quote blockquote { font-size: 1.03rem; max-width: 75ch; text-wrap: pretty }
+.mg-takeaway { max-width: 81ch; margin: 26px auto clamp(38px, 4vw, 58px); font-size: 1.1rem; line-height: 1.58; text-wrap: pretty }
+.mg-takeaway strong { color: var(--green) }
+
+/* Each chapter is also a direct destination from the home page. */
+.mg-section { border-top: 1px solid var(--line); padding: clamp(28px, 3.6vw, 52px) 0 clamp(40px, 4.6vw, 68px); scroll-margin-top: 5px }
+.mg-section:focus { outline: none }
+.mg-section > header { margin-bottom: 18px }
+.mg-section > header a { color: var(--muted); font-size: .87rem }
+.mg-columns { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: 6.5%; align-items: start }
+.mg-columns > h2, .mg-wide > h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); line-height: 1.08; letter-spacing: -.05em; text-wrap: balance }
+.mg-summary { margin: 13px 0 24px }
+.mg-prose { font-size: clamp(1rem, 1.325vw, 1.1rem); line-height: 1.62; color: #443129; overflow-wrap: anywhere }
+.mg-account { margin: 24px 0 0; max-width: 78ch }
+.mg-prose p { text-wrap: pretty }
+.mg-prose > * + *, .mg-prose details > * + * { margin-top: 1em }
+.mg-prose h3 { font-size: clamp(1.42rem, 2.1vw, 1.88rem); color: var(--ink); letter-spacing: -.036em }
+.mg-prose > * + h3 { margin-top: 1.5em }
+.mg-prose h3 + p { margin-top: .58em }
+.mg-prose strong { color: var(--ink) }
+.mg-prose a, .mg-prose summary { font-weight: 610 }
+.mg-prose details { border-block: 1px solid var(--line); font-size: .95em }
+.mg-prose details + details { margin-top: 0; border-top: 0 }
+.mg-prose summary { display: flex; justify-content: space-between; align-items: center; padding-block: 13px; gap: 12px; color: var(--green); list-style: none }
+.mg-prose summary::-webkit-details-marker { display: none }
+.mg-prose summary::after { content: '+'; font-size: 1.35rem; line-height: 1 }
+.mg-prose details[open] summary::after { content: '−' }
+.mg-prose summary:hover { color: var(--accent) }
+.mg-prose details > :last-child:not(summary) { margin-bottom: 18px }
+.mg-prose summary + * { margin-top: 0 }
+.mg-prose .mg-paid summary { color: var(--accent) }
+.mg-list { display: grid; grid-template-columns: max-content 1fr; gap: .8em 1.45em; margin-block: 1.4em }
+.mg-list dt { font-weight: 660; color: var(--green) }
+.mg-steps { list-style: none; padding: 0; margin-block: 1.4em; counter-reset: check }
+.mg-steps li { counter-increment: check; padding-left: 43px; position: relative }
+.mg-steps li + li { margin-top: 1em }
+.mg-steps li::before { content: counter(check); position: absolute; inset: 0 auto auto 0; border-radius: 50%; width: 1.95em; height: 1.95em; display: grid; place-items: center; background: var(--chip); color: var(--green); font-weight: 710; font-size: .9em }
+.mg-shell { border: 1px solid #dfd1bd; overflow: hidden; background: #fffdf9; border-radius: 12px }
+.mg-shell > div { padding: 6px 16px; background: #f4ebde; font-size: .91rem; gap: 5px 14px }
+.mg-shell button { padding: 4px 8px; margin-right: -8px; color: var(--blue); font-weight: 670; border-radius: 5px }
+.mg-shell button:hover { background: #fff9ef }
+.mg-shell button:disabled { color: var(--green) }
+.mg-shell pre { margin: 0; padding: 15px 16px; white-space: pre-wrap; overflow-wrap: anywhere; color: #224c3d; line-height: 1.65; font-size: .88rem }
+.mg-shell code { font-family: ui-monospace, Menlo, Consolas, monospace }
+
+@media (max-width: 960px) {
+  .mg-turn .process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 7% }
+  .mg-turn .process li:nth-child(2)::after { display: none }
+  .mg-turn .process li::after { left: 107.5% }
+  .mg-columns { grid-template-columns: minmax(0, 1fr); gap: 1.45rem }
+  .mg-columns .mg-prose { max-width: 76ch }
+  .mg-jumps { gap: 0 22px }
+}
+@media (max-width: 760px) {
+  .mg-jumps { padding-block: 7px; margin: 20px 0 24px }
+  .mg-jumps a { font-size: .9rem }
+  .mg-art { height: 98px }
+  .mg-turn .process li::after { top: 42px }
+  .mg-quote { display: block }
+  .mg-quote a { margin-top: 8px }
+  .mg-example .switcher { width: auto; margin: 2px 0 0; min-width: min(100%, 260px) }
+  .mg-example .switcher button { padding: 9px 10px; font-size: .86rem }
+  .mg-list { gap: .65em 1em }
+  .mg-takeaway { font-size: 1rem }
+}
+@media (max-width: 555px) {
+  .mg-intro h1 { font-size: clamp(2.3rem, 9vw, 3rem) }
+  .mg-jumps { gap: 2px 18px }
+  .mg-jumps a { font-size: .86rem }
+  .mg-jumps span { margin: 0 }
+  .mg-list { display: block }
+  .mg-list dt { margin: 1em 0 2px }
+  .mg-example { padding: 18px 15px; border-radius: 16px }
+  .mg-example .route-label { font-size: .65rem; letter-spacing: .085em }
+  .mg-example .switcher { width: 100% }
+  .mg-turn .process { grid-template-columns: 1fr; gap: 19px; margin-block: 20px }
+  .mg-turn .process li { display: grid; grid-template-columns: minmax(60px, 29%) 1fr; align-items: center; gap: 10px }
+  .mg-turn .process li::after { display: none }
+  .mg-turn .process h3 { margin: 0 0 4px; line-height: 1.18 }
+  .mg-turn .process p { font-size: .9rem }
+  .mg-quote blockquote { font-size: .98rem }
+  .mg-section > header { margin-bottom: 12px; gap: 8px }
+  .mg-section .route-label { font-size: .68rem; letter-spacing: .085em }
+  .mg-steps li { padding-left: 38px }
+  .mg-shell pre { font-size: .83rem; padding: 13px }
+  .mg-shell > div { padding: 6px 13px }
+}

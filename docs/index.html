@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commuter Bench · AI assistants in two cities</title>
-  <meta name="description" content="Explore 184 everyday conversations about storefronts, services and city life. Compare agent designs, model sizes and reasoning settings on task success, price and latency.">
-  <meta property="og:title" content="Commuter Bench · AI assistants in two cities">
+  <title>Commuter Bench · How well can AI handle everyday errands?</title>
+  <meta name="description" content="Compare 12 AI models on 184 tasks in Chicago and Philadelphia. Read the conversations, check the evidence and estimate the cost of a run.">
+  <meta property="og:title" content="Commuter Bench · How well can AI handle everyday errands?">
   <meta property="og:description" content="What happens when the destination changes halfway through a conversation? Follow the evidence from Chicago to Philadelphia.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#fffbf4">
@@ -14,57 +14,47 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans.woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/conversations.css">
-  <link rel="stylesheet" href="assets/catalog.css">
-  <script defer src="assets/conversations.js"></script>
-  <script defer src="assets/catalog.js"></script>
-  <link rel="stylesheet" href="assets/shops.css">
-  <script defer src="assets/shops.js"></script>
-  <link rel="stylesheet" href="assets/performance.css">
-  <script defer src="assets/performance.js"></script>
-  <link rel="stylesheet" href="assets/local-results.css">
-  <script defer src="assets/local-results.js"></script>
   <link rel="stylesheet" href="assets/errands.css">
-  <script defer src="assets/errands.js"></script>
-  <link rel="stylesheet" href="assets/explore.css">
+  <link rel="stylesheet" href="assets/city-scene.css">
+  <link rel="stylesheet" href="assets/guide.css">
   <script defer src="assets/marks.js"></script>
-  <script defer src="assets/explore.js"></script>
-  <link rel="stylesheet" href="assets/lab.css">
-  <script defer src="assets/lab.js"></script>
+  <script defer src="assets/city-scene.js"></script>
+  <script defer src="assets/overview.js"></script>
   <script defer src="assets/site.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast">
     <div class="frame">
-      <a href="#errands" class="logo"><img src="assets/mark.svg" width="36" height="36" alt="">Commuter Bench</a>
-      <nav aria-label="Explore">
-        <a href="#errands">Errands</a>
-        <a href="#shops">Shops</a>
+      <a href="#overview" class="logo"><img src="assets/mark.svg" width="36" height="36" alt="">Commuter Bench</a>
+      <nav aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#lab">Compare</a>
         <a href="#conversations">Conversations</a>
-        <a href="#results">City tasks</a>
-        <a href="#performance">Performance</a>
-        <a href="#lab">Lab</a>
-        <a href="#data">Data</a>
+        <a href="#shops">Cities</a>
         <a href="#methods">Methods</a>
+        <a href="#data">Data</a>
       </nav>
       <a class="repo" href="https://github.com/elouafiqAli/commuter-bench" aria-label="Commuter Bench on GitHub"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.5c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.05 1.22.82 1.22.82.72 1.22 1.88.87 2.34.66.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.01.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.7c.68 0 1.36.09 2 .27 1.52-1.04 2.19-.82 2.19-.82.43 1.11.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5v2.34c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a>
     </div>
   </header>
+  <nav class="sections" aria-label="Results" hidden><div class="frame">
+    <a href="#lab">All models</a><a href="#lab/size">Larger models</a><a href="#results">City tasks</a><a href="#errands">Errands</a><a href="#performance">Time &amp; cost</a>
+  </div></nav>
   <main id="main" tabindex="-1" aria-busy="true">
-    <div class="frame loading"><h1>Commuter Bench</h1><p>AI assistants on everyday errands in Chicago and Philadelphia.</p>
-      <p><a href="data/neighborhoods.zip">Download errands</a> · <a href="data/commuter-bench.zip">Download city tasks</a> · <a href="https://github.com/elouafiqAli/commuter-bench">Read the results on GitHub</a></p>
+    <div class="frame loading"><h1>Commuter Bench</h1><p>We tested 12 AI models on 160 city tasks and 24 neighborhood errands. Gemini 3.8 Flash passed 139 city tasks and all 24 errands. Muse Ember passed 136 city tasks with the revised instructions and took less time per turn.</p>
+      <p><a href="data/experiment.zip">Download the comparison</a> · <a href="data/neighborhoods.zip">Download errands</a> · <a href="data/commuter-bench.zip">Download city tasks</a> · <a href="https://github.com/elouafiqAli/commuter-bench">Read the results on GitHub</a></p>
       <noscript>Enable JavaScript to use the interactive charts and conversation reader.</noscript>
     </div>
   </main>
   <footer class="station"><div class="frame"><span>Commuter Bench · 17 December 2026</span>
-    <a href="#lab">Agent lab</a>
+    <a href="#lab">Compare models</a>
     <a href="#methods">How to read the scores</a>
     <a href="https://github.com/elouafiqAli/commuter-bench/blob/main/LICENSE.md">Licenses &amp; attribution</a>
-    <a href="data/neighborhoods.zip" download>Errand data ↓</a><a href="data/commuter-bench.zip" download>City data ↓</a>
+    <a href="#methods/reproduce">Run the benchmark</a><a href="#data/downloads">Downloads ↓</a>
   </div>
   <div class="frame"><small class="mark-credit">Commuter Bench is independent. No model provider sponsors or endorses this study.
-    Gemini Spark logo — Source&#58; Google. Google and Gemini are trademarks of Google LLC.
+    Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Google supplied the Gemini Spark logo. Google and Gemini are trademarks of Google LLC.
     <a href="https://github.com/elouafiqAli/commuter-bench/blob/main/MARKS.md">Artwork credits</a></small></div></footer>
 </body>
 </html>

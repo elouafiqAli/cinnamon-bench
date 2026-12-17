@@ -35,8 +35,8 @@
   border-color: #d8b59e; background: #fff6eb; color: var(--accent);
 }
 .cv-reader .cv-btn:disabled { cursor: default; opacity: .45 }
-.cv-reader .cv-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white }
-.cv-reader .cv-btn[aria-pressed="true"]:hover { background: #84361f; color: white }
+.cv-reader .cv-btn[aria-expanded="true"] { background: var(--soft); border-color: #e6c5ac; color: var(--accent) }
+.cv-reader .cv-btn[aria-expanded="true"]:hover { background: #fae0c9; color: var(--accent) }
 .cv-reader .cv-share { width: 9rem; padding: 0 10px }
 .cv-picker { min-width: 0; flex: auto; position: relative }
 .cv-reader .cv-picker select { width: 100%; appearance: none; padding: 0 31px 0 11px; text-overflow: ellipsis }
@@ -89,28 +89,41 @@
 
 /* Header and assistant selectors */
 .cv-toolbar {
-  padding: 21px var(--gap) 20px; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 17px var(--gap) 12px; background: var(--surface); border-bottom: 1px solid var(--line);
 }
+.cv-context { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 17px; margin-top: 10px; color: var(--accent); font-size: .85rem; font-weight: 600 }
+.cv-context a,.cv-jump { display: inline-flex; align-items: center; min-height: 32px }
+.cv-reader .cv-context a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #d8ae98 }
+.cv-reader .cv-context a:hover { text-decoration-color: currentColor }
+.cv-reader .cv-jump { font-weight: 650; margin-left: auto; gap: 4px }
+.cv-reader .cv-jump svg { order: 2; width: 14px }
+.cv-reader .cv-context a:hover,.cv-jump:hover,.cv-reader .cv-stream a {
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.cv-reader .cv-stream a:hover { text-decoration-thickness: 2px }
 .cv-meta { gap: 6px; color: var(--muted); font-size: .84rem; font-weight: 520; margin-right: auto }
 .cv-meta svg { width: 16px; color: var(--accent) }
 .cv-reader .cv-title { font-size: clamp(1.8rem,2.7vw,2.55rem); line-height: 1.12; margin: 3px 0 17px }
 .cv-title:focus { outline: 0 }
-.cv-switches { gap: 12px }
+.cv-switches { gap: 10px }
 .cv-switches .cv-picker {
-  max-width: 21rem; min-height: 42px; flex: 1; padding: 7px 31px 7px 9px;
+  max-width: 24rem; min-height: 46px; flex: 1; padding: 7px 31px 7px 9px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
 }
 .cv-switches .cv-picker:hover { border-color: #d8b59e; background: #fff6eb; color: var(--accent) }
 .cv-switches .cv-picker:focus-within { outline: 3px solid var(--blue); outline-offset: 2px }
-.cv-switches .cv-selected { font-size: .925rem; line-height: 1.25; font-weight: 615; text-wrap: balance }
-.cv-selected small { display: block; margin-top: 1px; font-weight: 530; color: var(--muted) }
+.cv-switches .cv-selected { font-size: .9rem; line-height: 1.32; font-weight: 615; text-wrap: pretty }
+.cv-model { display: block }
+.cv-byline .cv-model, .cv-trace .cv-model { text-wrap: pretty }
+.cv-model small, .cv-selected > small { display: block; font-size: .805rem; margin-top: 2px; font-weight: 495; color: var(--muted) }
+.cv-switches .cv-model { text-wrap: balance }
 .cv-reader .cv-switches select { position: absolute; inset: 0; opacity: 0; height: 100%; font-size: 1rem }
 .cv-reader #cv-compare { height: 42px; padding-inline: 16px }
 .cv-avatar {
   background: #76675f; color: white; width: 26px; height: 26px; border-radius: 50%;
   font: 635 .82rem/1 var(--serif);
 }
-.cv-avatar[data-key="meta-ember"] { background: #b6522c }
+.cv-avatar[data-key="meta-ember"], .cv-avatar[data-key="ember-v2"] { background: #b6522c }
 .cv-avatar[data-key="luna"] { background: #337563 }
 .cv-avatar[data-key="gemini-31"] { background: #417a9d }
 .cv-avatar[data-key="gemini-35"] { background: #776299 }
@@ -124,7 +137,7 @@
 .cv-stream { padding: 19px max(var(--gap), calc((100% - 950px)/2)) 55px }
 .cv-reader .cv-stream:focus-visible { outline-offset: -4px }
 .cv-intro, .cv-note, .cv-notice { color: var(--muted); font-size: .85rem }
-.cv-intro { text-align: center; margin-bottom: 28px }
+.cv-intro { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .82rem; margin-bottom: 21px }
 .cv-notice { background: var(--soft); padding: 13px; margin: 0 0 16px; border-radius: 12px }
 .cv-turn + .cv-turn { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line) }
 .cv-question { display: grid; justify-items: end; margin-bottom: 21px }
@@ -141,9 +154,14 @@
 }
 .cv-answer:only-child { width: fit-content; min-width: min(370px,100%); max-width: 77ch }
 .cv-byline { font-size: .89rem; flex-wrap: wrap; line-height: 1.28 }
-.cv-byline strong { font-weight: 655; margin-right: auto; letter-spacing: -.01em }
+.cv-byline strong { flex: 1 1 150px; font-weight: 655; margin-right: auto; letter-spacing: -.01em }
 .cv-text, .cv-missing { margin-top: 12px }
-.cv-issue { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .85rem; color: #932d23 }
+.cv-action { margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--line-light); font-size: .89rem; line-height: 1.45 }
+.cv-action strong { margin-right: 9px; font-weight: 620; color: var(--muted) }
+.cv-issue { display: block; margin-top: 5px; color: #932d23 }
+.cv-turn:focus { outline: none }
+.cv-turn { scroll-margin-top: 10px }
+.cv-turn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
 .cv-time, .cv-missing { color: var(--muted) }
 .cv-time { font-size: .8rem }
 .cv-grade {
@@ -154,7 +172,7 @@
 .cv-grade[data-value="Pass"] { color: #276044; background: var(--chip) }
 .cv-grade:is([data-value="Fail"],[data-value="Critical"]) { color: #932d23; background: #fbe8dc }
 .cv-recap { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px }
-.cv-recap h3 { margin-bottom: 14px }
+.cv-recap h2 { font-size: 1.65rem; margin-bottom: 14px }
 .cv-recap .cv-note { margin-top: 16px }
 .cv-totals { border-radius: 16px }
 .cv-review { justify-content: end; gap: 6px; flex-wrap: wrap }
@@ -210,7 +228,8 @@
   .cv-entry { padding-block: 15px; gap: 14px }
   .cv-entry b { font-size: 1rem }
   .cv-reader .cv-search input { font-size: 1rem }
-  .cv-toolbar { padding-block: 13px 15px }
+  .cv-toolbar { padding-block: 12px 9px }
+  .cv-context { margin-top: 6px; font-size: .825rem; gap: 0 13px }
   .cv-toolbar .cv-row { flex-wrap: wrap }
   .cv-meta { order: 5; flex-basis: 100%; margin-block: 7px 1px; font-size: .79rem }
   .cv-reader .cv-title { font-size: clamp(1.6rem,5.8vw,2.1rem); margin: 3px 0 12px }
@@ -221,10 +240,14 @@
 }
 @media(max-width:620px), (min-width:801px) and (max-width:919px) {
   .cv-switches { display: grid; grid-template-columns: minmax(0,1fr) auto }
-  .cv-switches .cv-picker:nth-child(2) { grid-row: 2 }
-  .cv-switches button { grid-column: 2; grid-row: 1 }
+  .cv-switches:has(.cv-picker:nth-child(2)) { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  .cv-switches .cv-picker:nth-child(2) { grid-column: 2; grid-row: 1 }
+  .cv-switches:has(.cv-picker:nth-child(2)) .cv-picker { align-self: stretch; padding-left: 8px; gap: 4px }
+  .cv-switches:has(.cv-picker:nth-child(2)) .cv-avatar { display: none }
   .cv-switches .cv-selected { font-size: .845rem }
-  .cv-switches .cv-picker { padding-right: 25px }
+  .cv-model small { font-size: .77rem }
+  .cv-switches .cv-picker { padding-right: 23px }
+  .cv-switches:has(.cv-picker:nth-child(2)) #cv-compare { grid-column: 1/-1; min-height: 31px; height: auto }
   .cv-switches .cv-picker > svg { right: 7px }
   .cv-reader #cv-compare { gap: 6px; font-size: .82rem }
   .cv-intro { text-align: left; font-size: .795rem; margin-bottom: 18px }
@@ -237,6 +260,8 @@
 }
 @media(max-width:375px) {
   .cv-reader #cv-compare { padding-inline: 8px }
+  .cv-context { font-size: .77rem; gap: 0 10px }
+  .cv-byline strong { flex-basis: 110px }
   .cv-reader #cv-compare svg { display: none }
   .cv-reader #cv-copy { padding-inline: 7px; font-size: .8rem }
   .cv-reader #cv-copy svg { display: none }
@@ -250,18 +275,30 @@
   .cv-meta { margin-top: 3px }
 }
 
-/* Neighborhood errands. Credits sit above the independently scrolling answers. */
+/* Give the transcript the whole pane on phones and short landscape screens. */
+@media(max-width:800px), (max-height:640px) {
+  .cv-reader { min-height: 0 }
+  .cv-pane { display: block; overflow-y: auto; overscroll-behavior: contain }
+  .cv-reader .cv-stream { overflow: visible; padding-bottom: 32px }
+  .cv-reader .cv-jump { font-weight: 610 }
+}
+@media(max-height:470px) {
+  .cv-rail { grid-template-rows: auto auto; display: block; overflow-y: auto }
+  .cv-reader .cv-list { overflow: visible }
+}
+
+/* Neighborhood credits and model calls. */
 .cv-sources, .cv-anchor, .cv-call {
   display: flex; align-items: center; flex-wrap: wrap; column-gap: 13px; row-gap: 4px;
 }
-.cv-sources { margin-top: 13px; font-size: .79rem; line-height: 1.45; color: var(--muted) }
+.cv-sources { font-size: .79rem; line-height: 1.45; color: var(--muted) }
 .cv-sources a { color: var(--accent); font-weight: 610; text-decoration: underline; text-underline-offset: 3px }
 .cv-sources a:hover { text-decoration-thickness: 2px }
 .cv-anchor { gap: 6px; font-size: .84rem; font-weight: 600; color: var(--accent); margin-bottom: 7px }
 .cv-anchor svg { width: 15px; height: 15px }
-.cv-anchor span { color: var(--muted); font-weight: 500 }
+.cv-reader .cv-anchor a { display: inline-flex; align-items: center; gap: 2px; color: var(--blue); font-weight: 570 }
 .cv-meter, .cv-guide { margin-top: 12px; color: var(--muted); font-size: .82rem; line-height: 1.5 }
-.cv-meter { border-top: 1px solid var(--line-light); padding-top: 10px; font-variant-numeric: tabular-nums }
+.cv-meter { margin-top: 6px; font-variant-numeric: tabular-nums }
 .cv-runlog { margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .83rem }
 .cv-runlog li { border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.5 }
 .cv-runlog li + li { margin-top: 12px }
@@ -270,7 +307,7 @@
 .cv-lookup { padding: 9px 12px; margin-top: 7px; border-radius: 8px; background: var(--surface) }
 .cv-lookup code { display: block; color: var(--accent); font-size: .78rem; margin-block: 3px; white-space: pre-wrap }
 @media(max-width:620px) {
-  .cv-sources { font-size: .75rem; margin-top: 10px; column-gap: 10px }
+  .cv-sources { font-size: .77rem; column-gap: 10px }
   .cv-anchor { font-size: .8rem }
   .cv-runlog, .cv-meter { font-size: .8rem }
 }

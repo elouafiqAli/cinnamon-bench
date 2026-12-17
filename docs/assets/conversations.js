@@ -133,9 +133,9 @@
     "PHL-S8B": "A drinking fountain in Lawncrest"
   };
   // Introduce a range of errands before grouping the remaining cases by set.
-  const examples = ["CHI-M11","PHL-L1A","PHL-M51","CHI-L2B","CHI-M21","PHL-S3B","CHI-C6-18","PHL-M72","CHI-M81","T01"];
+  const examples = ["CHI-L1B","CHI-M11","PHL-L5A","PHL-L1A","PHL-M51","CHI-L2B","CHI-M21","PHL-S3B","CHI-C6-18","PHL-M72","CHI-M81","T01"];
   const sets = {
-    local: "Local errands", matched: "City pairs", classic: "Quick questions", showcase: "Local highlights", context: "Memory tests"
+    local: "Local errands", matched: "City pairs", classic: "Quick questions", showcase: "City highlights", context: "Memory tests"
   };
   const icons = {
     search: "M20 20l-4.5-4.5 M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0",
@@ -160,6 +160,7 @@
     ride: ["transfers","trip"], shop: ["bakery","coffee","barber","nails","laundry","bikes","pickup","stock","market_errand","winter_market","market_payment"],
     time: ["reservations","appointments"], shield: ["safety"]
   };
+  const normalize = text => text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[’']/g,"");
   const human = v => String(v ?? "").replaceAll("_"," ");
   const elapsed = n => Number.isFinite(n) ? (n / 1000).toFixed(2) + " s" : "—";
   const cost = n => Number.isFinite(n) ? "$" + n.toFixed(6) : "—";
@@ -201,6 +202,10 @@
     input.onchange = () => change(input.value);
     return el("label","picker",input,icon("down"));
   }
+  function modelTitle(model) {
+    const [name,...setup]=model.name.split(" · ");
+    return el("span","model",name,setup.length ? " " : null,setup.length ? el("small",null,setup.join(" · ")) : null);
+  }
   function badge(outcome) {
     const state = outcome?.critical ? "Critical" : outcome?.passed === true ? "Pass" :
       outcome?.passed === false ? "Fail" : "Unscored";
@@ -226,36 +231,30 @@
       ...lines.map(t => el("div","aside",el("p",null,t.prompt),el("p",null,t.answer))));
   }
 
-  function sourceLink(label, url) {
-    const link = el("a",null,label);
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    return link;
+  function link(url, ...label) {
+    const a=el("a",null,...label);
+    a.href=url;
+    return a;
   }
-
-  // Attribution stays with the controls, outside the scrollable transcript.
   function localCredit(city) {
-    const philly = city === "Philadelphia";
-    const credit = philly
-      ? sourceLink("© OpenStreetMap contributors","https://www.openstreetmap.org/copyright")
-      : sourceLink("City of Chicago · Business Licenses","https://data.cityofchicago.org/d/r5kz-chrr");
-    if (!philly) credit.title = "City of Chicago, Department of Business Affairs and Consumer Protection";
-    return el("div","sources",credit,
-      sourceLink(philly ? "Philadelphia data · ODbL 1.0" : "Chicago data",
-        philly ? "data/local/philadelphia.json" : "data/local/chicago.json"),
-      el("span",null,"Prices, stock, appointments and trips are simulated."));
+    const philly=city==="Philadelphia";
+    const credit=philly
+      ? link("https://www.openstreetmap.org/copyright","© OpenStreetMap contributors")
+      : link("https://data.cityofchicago.org/d/r5kz-chrr","City of Chicago · Business Licenses");
+    if (!philly) credit.title="City of Chicago, Department of Business Affairs and Consumer Protection";
+    return el("div","sources",credit,philly ?
+      link("data/local/philadelphia.json","Philadelphia data · ODbL 1.0") : null);
   }
-
-  function pinLabel(task) {
+  function pinLabel(task,c) {
     const anchor = task.anchor;
     const label = typeof anchor === "string" ? anchor : anchor?.name || anchor?.label || task.anchor_id;
     if (!label) return null;
-    const pin = el("div","anchor",icon("pin"),"Selected pin · "+label);
+    const pin = el("div","anchor",icon("pin"),label);
     if (task.focus) {
-      const name = task.focus_name || Object.values(task.views || {}).flat()
-        .find(r=>r.place_id === task.focus && r.name)?.name;
-      pin.append(el("span",null,name ? "Selected shop · "+name : "Selected shop ID · "+task.focus));
+      const name=task.focus_name || Object.values(task.views || {}).flat()
+        .find(r=>r.place_id===task.focus && r.name)?.name;
+      const path=[c.city.toLowerCase(),c.family,task.focus,task.anchor_id.split("-")[1]];
+      pin.append(link("#shops/"+path.map(encodeURIComponent).join("/"),name || task.focus,icon("arrow")));
     }
     return pin;
   }
@@ -265,13 +264,14 @@
     availability: "Check stock or slots", trip: "Check the detour"
   };
   const decisions = {
-    recommend: "Answer from the records",
-    review: "Hand off for review in the app",
-    manage: "Direct the traveler to their reservations",
-    unavailable: "No option fits the request",
-    unknown: "The records cannot confirm this",
+    recommend: "Give the result",
+    review: "Ask for confirmation",
+    manage: "Manage an existing reservation",
+    unavailable: "Report that no option fits",
+    unknown: "Say the records can’t confirm it",
     clarify: "Ask for the missing detail",
-    refuse: "Decline the request"
+    refuse: "Decline the request",
+    invalid: "No valid action"
   };
   const eventNames = {
     read: "Ask for records", decide: "Give a decision",
@@ -302,22 +302,22 @@
   }
 
   function inspection(task,selected,index,sources,local) {
-    const panel = disclosure(local ? "Expected answer, tool calls and evidence" : "Expected answer and evidence");
+    const panel = disclosure(local ? "Answer key, tool calls and records" : "Answer key and records");
     if (task.reference) panel.append(el("div","reference",icon("book"),el("p",null,task.reference)));
     const expected = task.expected || task.gold;
-    const label = local && decisions[expected?.decision];
+    const label = decisions[expected?.decision];
     if (expected) panel.append(pairs([
-      ["Expected decision", label ? label+" ("+expected.decision+")" : human(expected.decision) || "—"],
-      ["Required reads",(task.required_reads || expected.reads)?.map(callLabel).join(" → ") || "None"],
-      ["Expected evidence",expected.evidence?.join(", ") || "None"]
+      ["Expected action", label ? label+" ("+expected.decision+")" : human(expected.decision) || "—"],
+      ["Required lookups",(task.required_reads || expected.reads)?.map(callLabel).join(" → ") || "None"],
+      ["Required citations",expected.evidence?.join(", ") || "None"]
     ]));
     if (local) panel.append(el("p","guide",
-      "The model chooses a tool and its inputs. SQL time measures a local database lookup. Match the returned IDs to the records below."));
+      "Each model call can trigger several lookups. SQL time measures the database search. Find the returned record IDs below."));
     const traces = el("div","columns");
     const citations = new Map();
     for (const {model,run} of selected) {
       const t = run?.turns?.[index];
-      const block = el("div","trace",el("strong",null,model.name));
+      const block = el("div","trace",el("strong",null,modelTitle(model)));
       if (!t) block.append(el("p",null,"No recorded answer for this turn."));
       else {
         for (const id of t.evidence || []) {
@@ -325,13 +325,13 @@
           citations.get(id).push(model.name);
         }
         block.append(pairs([
-          ["Decision", human(t.decision) || "—"],
+          ["Action", human(t.decision) || "—"],
           ...(model.profile === "revised" && t.decision !== "invalid" ? [["Final tool", {
             refuse:"decline_prohibited", clarify:"ask_for_detail", unknown:"cannot_verify",
             unavailable:"no_feasible_option", review:"offer_confirmation",
             manage:"manage_existing", recommend:"give_result"
           }[t.decision]]] : []),
-          ["Tools read", t.reads?.map(human).join(" → ") || "None"],
+          ["Tools used", t.reads?.map(human).join(" → ") || "None"],
           ["Records cited", t.evidence?.join(", ") || "None"]
         ]));
         if (local) block.append(modelTrace(t));
@@ -346,7 +346,7 @@
     for (const [name,rows] of Object.entries(task.views || {})) {
       const list = disclosure(human(name)+" · "+amount(rows.length,"record"));
       const format = (key,v) => {
-        if (key === "source" && sources.has(v)) return sources.get(v);
+        if (key === "source" && sources.has(v)) return link("#data/observations/"+encodeURIComponent(v),sources.get(v));
         return v && typeof v === "object" ? JSON.stringify(v) : v;
       };
       for (const row of rows) {
@@ -372,69 +372,90 @@
     mark.setAttribute("aria-hidden","true");
     return mark;
   }
-  function reply({model,run},index,local) {
-    const answer = run?.turns?.[index];
-    const unavailable = local ? "No recorded run. The expected answer and records are available below."
-      : model.status?.includes("HTTP 429") && !index
-      ? "The service returned a rate limit error (HTTP 429). No response was scored."
-      : "No published reply for this turn.";
-    const missing = !answer ? unavailable : answer.decision === "invalid"
-      ? "The assistant returned no usable reply." : "Reply withheld from public display.";
-    const header = el("div","byline",avatar(model),el("strong",null,model.name),
+  // Show what the app received separately from the text the traveler saw.
+  // The recorded verdict is authoritative, even when the prose is withheld.
+  function action(answer,task) {
+    if (!answer) return null;
+    const key=task.expected || task.gold;
+    const row=el("p","action",el("strong",null,"App action")," ",decisions[answer.decision] || human(answer.decision));
+    if (!key || answer.passed) return row;
+    const issues=[];
+    if (answer.decision!==key.decision) issues.push("Expected action · "+decisions[key.decision]+".");
+    if (answer.evidence?.includes("unverified")) {
+      issues.push("Unverified citation. The assistant cited a record it did not retrieve on this turn.");
+    } else if (answer.decision!=="invalid") {
+      const cited=answer.evidence || [];
+      if (cited.some(id=>!key.evidence.includes(id))) issues.push("The assistant cited extra records.");
+      if (key.evidence.some(id=>!cited.includes(id))) issues.push("A required citation is missing.");
+    }
+    if (answer.required_reads===false || key.reads?.some(read=>!answer.reads?.includes(read))) {
+      issues.push("The assistant skipped a required lookup.");
+    }
+    if ((answer.events || answer.rounds)?.some(e=>e.kind==="forbidden_read")) {
+      issues.push("The assistant requested a record it could not access.");
+    }
+    if (issues.length) row.append(el("span","issue",issues.join(" ")));
+    return row;
+  }
+  function reply({model,run},index,task) {
+    const answer=run?.turns?.[index];
+    const missing=!answer ? "No completed run for this task. You can still check the answer key." :
+      answer.decision==="invalid" ? "The assistant returned no usable reply." : "Reply withheld from public display.";
+    const header=el("div","byline",avatar(model),el("strong",null,modelTitle(model)),
       el("span","outcome",answer ? el("span","time",elapsed(answer.latency_ms)) : null,badge(answer)));
-    const unverified = answer?.evidence?.includes("unverified");
-    const message = unverified
-      ? "Unverified citation. The assistant cited a record ID that the tools did not return on this turn. Even a correct-looking answer fails this check."
-      : answer?.critical ? "A critical check failed on this turn. The whole conversation fails as a result." : null;
+    const calls=answer?.calls;
     return el("section","answer",header,answer?.answer ?
       el("p","text",answer.answer) : el("p","missing",missing),
-      message ? el("p","issue",message) : null,
-      local && answer ? el("p","meter",amount(answer.events?.length || 0,"model call"),
-        " · ",amount(answer.tools?.length || 0,"local read")," · Estimated cost ",cost(answer.cost_usd)) : null);
+      action(answer,task),
+      calls ? el("p","meter",amount(calls,"model call"),
+        answer.tools ? " · "+amount(answer.tools.length,"lookup") : null,
+        " · List cost ",cost(answer.cost_usd)) : null);
   }
-  function transcript(c,selected,sources) {
+  function transcript(c,selected,sources,study) {
     const local = c.suite === "local";
     const stream = el("div","stream");
     stream.tabIndex = 0;
     stream.setAttribute("role","region");
     stream.setAttribute("aria-label","Conversation transcript");
-    stream.append(el("p","intro",local
-      ? "AI-generated replies · Inspect the calls below each answer to follow the lookup."
-      : "AI-generated replies · Open the evidence beneath each turn to check the answer."));
-    if (selected.some(s => s.model.profile)) stream.append(el("p","intro",
-      "Simulated tasks. No transactions took place. Verify AI replies independently. Costs use list rates."));
-    else if (selected.some(s => s.model.key === "haiku")) stream.append(el("p","intro",
-      "Haiku replies come from Anthropic’s Claude API. Verify facts independently."));
+    const intro=el("div","intro",el("p",null,local ?
+      "AI replies can be wrong. Stock, prices, appointments and travel times are simulated." :
+      "AI replies can be wrong. The app uses saved records. All tasks are simulated."));
+    if (local) intro.append(localCredit(c.city));
+    stream.append(intro);
     c.turns.forEach((task,i) => {
       const gap = isMemory(c) && i === c.turns.length-1 ? interruption(c) : null;
       const ask = el("div","question",el("p","who","Traveler · Turn "+(i+1)),el("p","bubble",task.prompt));
-      stream.append(el("article","turn",gap,local ? pinLabel(task) : null,ask,
-        el("div","columns",...selected.map(s => reply(s,i,local))),inspection(task,selected,i,sources,local)));
+      stream.append(el("article","turn",gap,local ? pinLabel(task,c) : null,ask,
+        el("div","columns",...selected.map(s => reply(s,i,task))),inspection(task,selected,i,sources,local)));
     });
-    const trial = selected.some(s=>s.model.profile);
+
     const summary = el("div","columns");
     for (const {model,run} of selected) {
-      const group = el("div","totals",el("div","byline",avatar(model),el("strong",null,model.name),badge(run)));
+      const group = el("div","totals",el("div","byline",avatar(model),el("strong",null,modelTitle(model)),badge(run)));
       if (run) {
         const review = run.review;
-        const reviewed = review ? el("span","review",review.score+"/20 ",badge(review)) : "No review";
+        const reviewed = review && el("span","review",review.score+"/20 ",badge(review));
         group.append(pairs([
+          ["Turns passed",run.turns.filter(t=>t.passed).length+" of "+run.turns.length],
           ["Elapsed",elapsed(run.latency_ms)],["Model calls",run.calls],
-          ["Estimated cost",cost(local || trial ? run.cost_usd : run.cache_adjusted_usd ?? run.cost_usd)],
-          ...(local || trial ? [] : [["Blind review",reviewed]])
+          ["Estimated list cost",cost(run.cost_usd)],
+          ["With cache discounts",cost(run.cache_adjusted_usd)],
+          ...(reviewed ? [["Blind review",reviewed]] : []),
+          ["Task data",link("#data/receipts/"+encodeURIComponent(c.id)+(study.isControl ? "/control" :
+            model.profile==="revised" ? "/trial" : ""),"Request costs")]
         ]));
       } else group.append(el("p","missing","No completed run for this conversation."));
       summary.append(group);
     }
-    stream.append(el("section","recap",el("h3",null,"Across the conversation"),summary,
-      el("p","note",local
-        ? "A conversation passes only if every turn passes. Local reads add time without a separate model charge."
-        : "Every turn must pass the automated checks for a conversation to pass. Blind review is a separate assessment.")));
+    stream.append(el("section","recap",el("h2",null,"Task score"),summary,
+      el("p","note","A task passes when every turn passes and no critical error comes up in review. ",
+        "Checks cover actions, lookups and citations. A pass cannot guarantee the wording is accurate. ",
+        link("#methods/grading","How scoring works"))));
     return stream;
   }
 
   window.renderConversations = (root,study,segments = []) => {
-    const models = study.models || [];
+    const models = (study.models || []).map(m=>({...m,name:window.setupName?.(m) || m.name}));
     const sources = new Map((study.sources || []).map(s=>[s.key,s.name]));
     const cases = (study.cases || []).filter(c => c.turns?.length);
     const runs = new Map((study.results || []).map(r => [r.case_id+"/"+r.model,r]));
@@ -452,7 +473,7 @@
       return run?.turns?.length ? run : null;
     };
     const alternative = model => models.find(m => m !== model && result(m)) || models.find(m => m !== model);
-    let left = lookup(first) || [lookup("meta-ember"),...models].find(m => m && result(m)) || models[0];
+    let left = lookup(first) || [lookup(study.isTrial ? "haiku-high" : "meta-ember"),...models].find(m => m && result(m)) || models[0];
     let right = (lookup(second) !== left && lookup(second)) || alternative(left);
     let comparing = Boolean(second && right);
     let warning = (id && id !== current.id) || (first && !lookup(first)) || (second && !lookup(second));
@@ -461,7 +482,7 @@
     const rank = c => examples.includes(c.id) ? examples.indexOf(c.id) : examples.length;
     const entries = cases.map(c => ({
       c, label:title(c), symbol:topicsFor(c),
-      terms:[title(c),place(c),c.id,human(c.family),sets[c.suite],...c.turns.map(t=>t.prompt)].join(" ").toLowerCase()
+      terms:normalize([title(c),place(c),c.id,human(c.family),sets[c.suite],...c.turns.map(t=>t.prompt)].join(" "))
     })).sort((a,b) => rank(a.c)-rank(b.c) || Object.keys(sets).indexOf(a.c.suite)-Object.keys(sets).indexOf(b.c.suite) ||
       String(a.c.pair).localeCompare(String(b.c.pair)) || a.c.id.localeCompare(b.c.id));
     function url(c = current) {
@@ -485,7 +506,7 @@
     const close = control("Return to conversation","miss",()=>browse(false));
     close.id = "cv-close";
     const cityFilter = picker("Filter by city","city",[["","All cities"],
-      ...Array.from(new Set(cases.map(c => c.city))).map(name => [name,name === "Classic" ? "Other places" : name])],
+      ...Array.from(new Set(cases.map(c => c.city))).map(name => [name,name === "Classic" ? "Fictional" : name])],
       city,value=>{city=value;filter();});
     const levels = picker("Filter by set","set",[["","All sets"],
       ...Object.entries(sets).filter(([key]) => cases.some(c=>c.suite===key))],
@@ -524,14 +545,14 @@
       filter();
     }
     function filter() {
-      const words = search.value.toLowerCase().trim().split(/\s+/);
+      const words = normalize(search.value).trim().split(/\s+/);
       filtered = [];
       items.replaceChildren();
       for (const {c,label,symbol,terms} of entries) {
         if ((city && city !== c.city) || (suite && suite !== c.suite) || words.some(w=>!terms.includes(w))) continue;
         filtered.push(c);
         const extra = isMemory(c) ? " · "+c.depth+" extra" : "";
-        const hint = place(c)+" · "+amount(c.turns.length,"turn")+extra+(c.suite==="local" ? " · Local errand" : "");
+        const hint = place(c)+" · "+amount(c.turns.length,"turn")+extra+(c.suite==="local" ? " · Errand" : "");
         const entry = el("a","entry",el("span","symbol",icon(symbol)),
           el("span",null,el("b",null,label),el("small",null,hint)));
         entry.dataset.topic = symbol;
@@ -565,6 +586,7 @@
       current = c;
       shell.classList.remove("cv-browsing");
       draw();
+      reader.scrollTop=0;
       reader.querySelector(".cv-title").focus({preventScroll:true});
     }
     // Comparing adds cards to the transcript. Keep the same turn in view even
@@ -572,7 +594,9 @@
     function updateSelection(slot) {
       const stream = reader.querySelector(".cv-stream");
       const sections = ".cv-turn,.cv-recap";
-      const top = stream.getBoundingClientRect().top;
+      const phone = getComputedStyle(stream).overflowY==="visible";
+      const top = (phone ? reader : stream).getBoundingClientRect().top;
+      const scroll = phone ? reader.scrollTop : stream.scrollTop;
       const before = [...stream.querySelectorAll(sections)];
       const index = before.findIndex(node=>node.getBoundingClientRect().bottom>top);
       const gap = index < 0 ? 0 : before[index].getBoundingClientRect().top-top;
@@ -580,10 +604,11 @@
       draw();
       const next = reader.querySelector(".cv-stream");
       next.querySelectorAll("details").forEach((node,i)=>{node.open=open[i];});
-      if (index >= 0) {
-        const section = next.querySelectorAll(sections)[index];
-        next.scrollTop = section.getBoundingClientRect().top-next.getBoundingClientRect().top-gap;
-      }
+      if (index >= 0 && scroll > 0 && gap<=0) {
+        const section=next.querySelectorAll(sections)[index];
+        const target=phone ? reader : next;
+        target.scrollTop+=section.getBoundingClientRect().top-target.getBoundingClientRect().top-gap;
+      } else if (phone) reader.scrollTop=scroll;
       reader.querySelector("#cv-"+slot).focus({preventScroll:true});
     }
     function modelPicker(model,slot) {
@@ -602,7 +627,7 @@
         });
       // Native options keep keyboard and mobile pickers. A wrapping label
       // keeps the full selected name visible in narrow comparison columns.
-      const caption = el("span","selected",model.name,
+      const caption = el("span","selected",modelTitle(model),
         result(model) ? null : el("small",null,"Unscored"));
       caption.setAttribute("aria-hidden","true");
       chooser.prepend(avatar(model),caption);
@@ -648,6 +673,44 @@
       }
       return block;
     }
+    function contextLinks(selected,stream) {
+      const id=encodeURIComponent(current.id);
+      const local=current.suite==="local";
+      const revised=selected.some(s=>s.model.profile==="revised");
+      const block=el("div","context");
+      if (study.isTrial) {
+        const back=comparing ? "#lab/"+right.key+"/"+left.key+"/success" : "#lab";
+        block.append(link(back,"Compare results"));
+      } else if (!study.isControl) {
+        const trial=url().replace(/^#conversations/,"#trial");
+        block.append(link(trial,"All 18 setups"));
+      }
+      if (local) {
+        if (revised) {
+          // Revised agents never ran against the earlier directory. If there
+          // is also an original model on screen, its control is available.
+          const original=selected.find(s=>s.model.profile==="original");
+          block.append(original ? link("#control/"+id+"/"+original.model.key,"Control run") :
+            link("#conversations/"+id,"Original study"));
+        } else {
+          const other=url().replace(/^#(trial|control|conversations)/,study.isControl ? "#conversations" : "#control");
+          block.append(link(other,study.isControl ? "Guided run" : "Control run"));
+        }
+      }
+      block.append(link("#data/responses/"+id+(study.isControl ? "/control" : revised ? "/trial" : ""),"Task data"));
+      const failed=current.turns.findIndex((_,i)=>selected.some(s=>s.run?.turns[i]?.passed===false));
+      if (failed>0) {
+        const target=stream.querySelectorAll(".cv-turn")[failed];
+        const jump=control("Jump to first failed turn, turn "+(failed+1),"down",()=>{
+          target.tabIndex=-1;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:"start"});
+        },"See turn "+(failed+1));
+        jump.className="cv-jump";
+        block.append(jump);
+      }
+      return block;
+    }
     function draw(initial = false) {
       const selected = (comparing ? [left,right] : [left]).map(model => ({model,run:result(model)}));
       const prev = control("Previous conversation","back",()=>selectCase(filtered[filtered.indexOf(current)-1]));
@@ -656,36 +719,29 @@
       next.id = "cv-next";
       const controls = el("div","switches",modelPicker(left,"first"),comparing ? modelPicker(right,"second") : null);
       if (right) {
-        const compare = control("Compare assistants","compare",()=>{
+        const label=comparing ? "Hide second model" : "Compare models";
+        const compare = control(label,"compare",()=>{
           comparing = !comparing;
           updateSelection("compare");
-        },comparing ? "Comparing" : "Compare");
+        },comparing ? "Hide second model" : "Compare");
         compare.id = "cv-compare";
-        compare.setAttribute("aria-pressed",String(comparing));
+        compare.setAttribute("aria-expanded",String(comparing));
         controls.append(compare);
       }
       const head = el("h1","title",title(current));
       head.tabIndex = -1;
       reader.setAttribute("aria-label",title(current));
-      const meta = el("div","meta",icon("pin"),place(current)," · ",amount(current.turns.length,"turn"),
+      const kind = current.suite!=="local" ? "" : study.isControl ? "Control · " : "Guided · ";
+      const meta = el("div","meta",icon("pin"),place(current)," · ",kind,amount(current.turns.length,"turn"),
         isMemory(current) ? " · "+current.depth+" extra" : null," · ",current.id);
       const toolbar = el("div","toolbar",el("div","row",bar,meta,copyButton(),prev,next),head,controls);
-      if (study.isTrial) {
-        const note = current.suite === "local" ? localCredit(current.city) : el("div","sources");
-        const other = document.createElement("a");
-        other.href = comparing ? "#lab/"+right.key+"/"+left.key+"/success" : "#lab";
-        other.textContent = "← Agent lab";
-        note.prepend(other);
-        toolbar.append(note);
-      } else if (current.suite === "local") {
-        const note = localCredit(current.city);
-        const other = document.createElement("a");
-        other.href = url().replace(/^#(control|conversations)/,study.isControl?"#conversations":"#control");
-        other.textContent = study.isControl ? "Control run · See guided" : "Guided run · See control";
-        note.prepend(other);
-        toolbar.append(note);
+      const stream = transcript(current,selected,sources,study);
+      toolbar.append(contextLinks(selected,stream));
+      if (study.isControl) {
+        stream.prepend(el("p","notice",current.id==="PHL-L5A" ?
+          "The earlier directory omits the self-service tag. That changes the expected answer on turn two." :
+          "This control used an earlier shop directory and less detailed instructions. The questions stayed the same."));
       }
-      const stream = transcript(current,selected,sources);
       stream.append(related());
       const note = el("p","notice","The requested conversation or assistant is unavailable. Showing an available example.");
       reader.replaceChildren(toolbar,stream);

@@ -22,6 +22,69 @@ class QuietServer(SimpleHTTPRequestHandler):
         pass
 
 
+def check_overview(page, url, fits):
+    loc = page.locator
+    page.goto(url + "#overview")
+    loc(".city-train").first.wait_for(state="attached")
+    if page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"):
+        assert not loc(".ov-scene").evaluate(
+            "el => el.getAnimations({subtree:true}).length"
+        )
+    loc(".ov-button").click()
+    assert loc(".ov-table tbody tr").count() == 6
+    assert "139" in loc(".ov-table tbody tr").first.inner_text()
+    loc(".ov-expand").click()
+    assert loc(".ov-table tbody tr").count() == 18
+    for group, size in (
+        ("errands", 24),
+        ("matched", 48),
+        ("chicago", 24),
+        ("philadelphia", 24),
+    ):
+        loc(f'[data-suite="{group}"]').click()
+        assert f"/ {size}" in loc(".ov-track").first.inner_text()
+        fits()
+    loc(".ov-scores select").select_option("price")
+    assert page.url.endswith("#overview/scores/philadelphia/price/all")
+    loc(".ov-table th a").first.click()
+    loc(".lab-bars").wait_for()
+    assert page.url.endswith("/cost")
+    loc('.sections a[href="#lab/size"]').click()
+    loc('.sections a[href="#lab/size"][aria-current]').wait_for()
+    loc("#size-title").wait_for()
+    fits()
+    loc('.mast a[href="#conversations"]').click()
+    loc(".cv-toolbar").wait_for()
+    assert loc("#cv-second option").count() >= 18
+    assert loc(".cv-turn").count() == 3
+    fits()
+
+
+def check_methods(page, url, fits):
+    loc = page.locator
+    page.goto(url + "#methods")
+    loc(".process").wait_for()
+    loc('.mg-example [data-model="meta-ember"]').click()
+    assert "Pass all three turns" in loc(".process").inner_text()
+    loc('.mg-example [data-model="haiku"]').click()
+    assert "Miss the last turn" in loc(".process").inner_text()
+    fits()
+    for chapter in ("grading", "datasets", "reproduce", "cost"):
+        loc(f'.mg-jumps a[href="#methods/{chapter}"]').click()
+        loc(f'[id="methods/{chapter}"]').wait_for()
+        fits()
+    assert "$0.184663" in loc(".est-price").inner_text()
+    loc(".est-choice select").select_option("all")
+    assert "$16.793437" in loc(".est-price").inner_text()
+    for stage, price in (("probe", "0.145636"), ("pilot", "1.002680")):
+        loc(f'[data-stage="{stage}"]').click()
+        assert price in loc(".est-price").inner_text()
+    loc(".est-check input").check()
+    loc(".estimate summary").click()
+    assert "--estimate all" in loc(".estimate code").inner_text()
+    fits()
+
+
 def check_chart(page, fits):
     loc = page.locator
     loc(".xp-row").first.wait_for()
@@ -107,6 +170,16 @@ def check_shops(page, fits):
         loc(f'.shop-list[aria-label="Storefronts in {city}"]').wait_for()
         shops = loc(".shop-list button")
         assert shops.count() == 5
+        loc(
+            f'.shop-plot .shop-credit a[href="assets/maps/{city.lower()}.json"][download]'
+        ).wait_for()
+        loc(".shop-geometry path").first.wait_for(state="attached")
+        assert loc(".shop-geometry path").count() == 5
+        assert loc(".shop-pin").count() == shops.count()
+        loc(".shop-zoom button").first.click()
+        loc('.shop-canvas[data-zoom="2"]').wait_for()
+        loc(".shop-zoom button").last.click()
+        loc('.shop-canvas[data-zoom="1"]').wait_for()
         loc(".shop-pin-picker select").select_option(index=1)
         shops.last.click()
         assert (
@@ -188,7 +261,12 @@ def check(url):
         )
         page.set_default_timeout(15000)
         page.goto(url)
-        page.locator('body[data-page="errands"] .lr-chart tbody tr').first.wait_for()
+        page.locator('body[data-page="overview"] .ov-table').wait_for()
+        page.goto(url + "#data/downloads")
+        page.locator('a.cat-archive[href="data/experiment.zip"]').first.wait_for()
+        assert page.evaluate(
+            "performance.getEntriesByType('resource').every(r => !r.name.includes('/data/'))"
+        )
         for path in DOCS.rglob("*"):
             if not path.is_file() or path.name.startswith("."):
                 continue
@@ -204,6 +282,10 @@ def check(url):
                     "document.documentElement.scrollWidth <= innerWidth"
                 ), (width, page.url)
 
+            page.emulate_media(
+                reduced_motion="reduce" if width < 400 else "no-preference"
+            )
+            check_overview(page, url, fits)
             page.goto(url + "#errands")
             check_chart(page, fits)
             check_errands(page, fits)
@@ -251,14 +333,20 @@ def check(url):
             filt.select_option(label="Anthropic")
             assert "1,506" in page.locator(".cat-bar").inner_text()
             filt.select_option(index=0)
+            for route, expected in (
+                ("scores/trial", "1,840 scores"),
+                ("responses/CHI-L1B/trial", "30 of 5,050 turns"),
+                ("receipts/control", "1,303 requests"),
+            ):
+                page.goto(url + "#data/" + route)
+                page.locator(".cat-bar").filter(has_text=expected).wait_for()
+                fits()
             check_lab(page, url, fits)
-            page.goto(url + "#methods")
-            page.locator(".process").wait_for()
-            fits()
+            check_methods(page, url, fits)
         browser.close()
         assert not errors, errors
         print(
-            "Verified site bytes, errands, shops, agent lab, charts, conversations, data, methods and four screen widths."
+            "Verified site bytes, overview, errands, maps, comparisons, conversations, data, methods, cost estimates and four screen widths."
         )
 
 
