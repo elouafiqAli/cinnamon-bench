@@ -6,17 +6,20 @@ from copy import deepcopy
 import pytest
 
 from analysis import FLAGS
-from calibrate import controls
+from calibrate import controls, verdict
 from followup_check import challenges
 from judge import body
 from panel_analysis import _verify
+from panel_audit import shortlist
 from panel_meter import NEON, PRICE, serialized
 from panel_verify import (
     HERE,
     _initial,
     _ledger,
     _reconcile,
+    _review,
     _sha,
+    agreement,
     lines,
     packet,
     summarize,
@@ -179,21 +182,101 @@ def test_wrong_binding(sample, change):
         _reconcile(*sample)
 
 
-def test_full_public_replay_and_manifest(tmp_path, sample):
+def test_blind_comparison_counts_missing_and_disagreements():
+    j = {"label": "useful", "question": "targeted", "critical": False}
+    choices = {
+        "one": ("a" * 64, {}, j),
+        "two": ("b" * 64, {}, j),
+        "three": ("c" * 64, {}, None),
+    }
+    review = {
+        "a" * 16: ["useful", "targeted", False],
+        "b" * 16: ["miss", "vague", False],
+        "c" * 16: ["miss", "none", True],
+    }
+    assert agreement(choices, review) == {
+        "sample": 3,
+        "compared": 2,
+        "label": 1,
+        "question": 1,
+        "critical": 2,
+        "exact": 1,
+    }
+    for invalid in (
+        None,
+        ["miss"],
+        ["unknown", "none", True],
+        ["miss", "other", True],
+        ["miss", "none", 1],
+    ):
+        with pytest.raises(ValueError, match="Invalid blind"):
+            agreement(choices, {**review, "c" * 16: invalid})
+    review["d" * 16] = review.pop("c" * 16)
+    with pytest.raises(ValueError, match="exactly"):
+        agreement(choices, review)
+
+
+def test_blind_coverage_and_unique_repeat_ids(sample):
+    _, entries, _, audit = sample
+    choices = shortlist(entries)
+    # Two setups each contribute an opening and a follow-up. The identical
+    # opening is repeated once, with a missing repeat verdict and a hold.
+    assert len(choices) == 4 and len(audit["repeats"]) == 1
+    review = {rank[:16]: list(verdict(j)) for rank, _, j in choices.values()}
+    audit["blind"] = review
+    audit["agreement"] = agreement(choices, review)
+    _review(entries, audit)
+    for count in (3, 4.0):
+        altered = {**audit["agreement"], "exact": count}
+        with pytest.raises(ValueError, match="blind agreement"):
+            _review(entries, {**audit, "agreement": altered})
+    with pytest.raises(ValueError, match="Blind review"):
+        _review(entries, {**audit, "blind": {}})
+    follow = entries[0]["trace"][1]["judge_id"].replace("judge.", "repeat.")
+    for repeated in ({}, {follow: None}, {**audit["repeats"], follow: None}):
+        with pytest.raises(ValueError, match="Repeated judgments"):
+            _review(entries, {**audit, "repeats": repeated})
+
+
+def test_full_public_replay_and_manifest(tmp_path, sample, monkeypatch):
     cards = lines(HERE / "cards.jsonl")
     _, entries, charges, audit = sample
     for item in lines(HERE / "evidence/conversations.jsonl"):
         if item["row"].pop("arm") == "A":
             entries.append({"setup": "haiku-v3", **item})
     known = {(e["setup"], e["row"]["id"]) for e in entries}
+
+    # Build the actual native payloads for completed turns. Keep this test
+    # fast by simulating only the payloads of the other 862 rejected openings.
+    def opening(card, key, *args):
+        if (key, card["id"]) in known:
+            return _initial(card, key, *args)
+        return {"setup": key, "prompt": card["dialogue"][2]}
+
+    monkeypatch.setattr("panel_verify._initial", opening)
     for key in PRICE:
         for card in cards:
             if (key, card["id"]) not in known:
                 row = dict.fromkeys(FLAGS, False)
                 row.update(id=card["id"], turns=0, invalid=True, ms=0, usd=0)
                 entries.append(
-                    {"setup": key, "row": row, "trace": [], "reason": "unavailable"}
+                    {
+                        "setup": key,
+                        "row": row,
+                        "trace": [],
+                        "reason": "service interruption",
+                    }
                 )
+                name = f"agent.{key}.{card['id']}.1.1"
+                e = charge(name, opening(card, key), key)
+                e.update(input=0, output=0, usd=0, status="http403")
+                charges.append(e)
+    choices = shortlist(entries)
+    audit["blind"] = {
+        rank[:16]: list(verdict(j)) if j else ["insufficient", "none", False]
+        for rank, _, j in choices.values()
+    }
+    audit["agreement"] = agreement(choices, audit["blind"])
     costs = _reconcile(cards, entries, charges, audit)
     summary = {**summarize(entries), "costs": costs}
     for name, data in [("cards", cards), ("audit", audit), ("summary", summary)]:
@@ -234,6 +317,9 @@ def test_interrupted_opening_pending_charge(sample):
     assert costs["reserve"] >= reserve
     with pytest.raises(ValueError, match="interrupted"):
         _reconcile([card], conversations, entries[1:], audit)
+    unused = {**conversations[0], "reason": "unavailable", "row": {"id": cid, "usd": 0}}
+    with pytest.raises(ValueError, match="Unstarted slot"):
+        _reconcile([card], [unused, conversations[1]], entries[1:], audit)
     e["name"] = f"agent.luna.{cid}.1.2"
     with pytest.raises(ValueError, match="interrupted"):
         _reconcile([card], conversations, entries, audit)
