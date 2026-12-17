@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const colors = {'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
+  const colors = {haiku:'clay', 'meta-ember':'rust', luna:'seagreen', 'gemini-31':'lake', 'gemini-35':'iris',
     lightning:'gold', 'tinker-small':'berry', 'tinker-mini':'moss'};
   const escape = v => String(v).replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -48,7 +48,7 @@
     return `<table class="lr-table" aria-label="${title}">
       <thead><tr><th scope="col">Model</th>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(([m, ...cells]) => `<tr class="${colors[m.key] || 'lake'}">
-        <th scope="row"><span class="pin" aria-hidden="true"></span>${name(m)}</th>
+        <th scope="row">${window.modelMark(m.key)?.outerHTML || '<span class="pin" aria-hidden="true"></span>'}${name(m)}</th>
         ${cells.map((v,i) => `<td data-label="${headers[i]}">${v}</td>`).join('')}
       </tr>`).join('')}</tbody>
     </table>`;
@@ -131,7 +131,7 @@
       <div class="lr-chart" aria-live="polite"></div>
       <p class="lr-note"></p>
       <p class="lr-missing"></p>
-      <a class="lr-story" href="#conversations/CHI-L1A/meta-ember/tinker-small">Compare guided answers in Chicago →</a>`;
+      <a class="lr-story" href="#conversations/CHI-L1A/meta-ember/haiku">Compare Ember and Haiku in Chicago →</a>`;
     const find = sel => section.querySelector(sel);
     const state = {arm:'guided', view:'success', price:'list'};
     const notes = {
@@ -151,6 +151,9 @@
         compare:'The same tasks ran with both setups. Only models that finished both sets appear here.'
       }[arm];
       find('.lr-copy').textContent = `${cases.length} tasks · ${turns} turns per model. ${profile}`;
+      const story = find('.lr-story');
+      story.href = (arm === 'control' ? '#control' : '#conversations') + '/CHI-L1A/meta-ember/haiku';
+      story.textContent = arm === 'control' ? 'Read the control run with Ember and Haiku →' : 'Compare Ember and Haiku in Chicago →';
       find('.lr-controls').hidden = paired;
       find('.lr-price').hidden = view !== 'speed';
       for (const b of section.querySelectorAll('button')) {

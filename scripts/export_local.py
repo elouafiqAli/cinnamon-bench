@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 import re
@@ -37,6 +38,8 @@ COLUMNS = (
     "cache_adjusted_usd",
     "reserved_usd",
 )
+EXPORTS = ("results.json", "receipts.csv", "spend.json")
+INPUTS = ("cases.json", "records.json")
 
 
 def check(test):
@@ -46,6 +49,25 @@ def check(test):
 
 def read(path):
     return json.loads(path.read_bytes(), object_pairs_hook=unique_fields)
+
+
+def snapshot_id(files):
+    """Bind the three screened files to the exact panel and directory snapshot."""
+    hashes = [hashlib.sha256(files[k]).digest() for k in (*INPUTS, *EXPORTS)]
+    return hashlib.sha256(b"".join(hashes)).hexdigest()
+
+
+def render(results, spend, public, columns=COLUMNS):
+    files = {}
+    for name, value in [("results.json", results), ("spend.json", spend)]:
+        text = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2)
+        files[name] = (text + "\n").encode()
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(public)
+    files["receipts.csv"] = stream.getvalue().encode()
+    return files
 
 
 def ms(row):
@@ -197,10 +219,11 @@ def summary(rows, completed):
 
 
 def export(root, cases, records, output):
-    panels = read(cases)
+    inputs = {"cases.json": cases.read_bytes(), "records.json": records.read_bytes()}
+    panels = json.loads(inputs["cases.json"], object_pairs_hook=unique_fields)
     by_id = {c["id"]: c for c in panels}
     check(len(by_id) == len(panels))
-    tables = read(records)
+    tables = json.loads(inputs["records.json"], object_pairs_hook=unique_fields)
     ids = {
         city: {
             r["id"]
@@ -216,6 +239,22 @@ def export(root, cases, records, output):
         db.execute("PRAGMA trusted_schema=OFF")
         db.execute("BEGIN")
         runs = db.execute("SELECT * FROM runs ORDER BY model,case_id").fetchall()
+        keys = {r["model"] for r in runs}
+        direct = keys == {"haiku"} and MODELS["haiku"].provider == "Anthropic"
+        # Legacy ledgers predate route recording. Never infer direct access from
+        # a model key or from the exporter's current environment alone.
+        if db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='routes'"
+        ).fetchone():
+            routes = {
+                k: (p, m)
+                for k, p, m in db.execute("SELECT model,provider,model_id FROM routes")
+            }
+            for key in keys:
+                model = MODELS[key]
+                check(routes.get(key) == (model.provider, model.model_id))
+        else:
+            check("haiku" not in keys or MODELS["haiku"].provider != "Anthropic")
         rows = db.execute(
             "SELECT * FROM receipts ORDER BY model,case_id,seq"
         ).fetchall()
@@ -228,7 +267,9 @@ def export(root, cases, records, output):
     with TemporaryDirectory() as temp:
         snapshot = Path(temp) / "directory.sqlite"
         database(snapshot, tables)
-        digest = hashlib.sha256(cases.read_bytes() + snapshot.read_bytes()).hexdigest()
+        digest = hashlib.sha256(
+            inputs["cases.json"] + snapshot.read_bytes()
+        ).hexdigest()
         with closing(sqlite3.connect(snapshot)) as db:
             for run in runs:
                 model, cid, state = run["model"], run["case_id"], run["state"]
@@ -260,19 +301,20 @@ def export(root, cases, records, output):
         m: summary(
             [r for r in rows if r["model"] == m], sum(r["model"] == m for r in results)
         )
-        for m in sorted({r["model"] for r in runs})
+        for m in sorted(keys)
     }
     spend = {"models": models, "total": summary(rows, len(results))}
+    files = render(results, spend, public)
+    if direct:
+        proof = {
+            "provider": "Anthropic",
+            "model_id": MODELS["haiku"].model_id,
+            "sha256": snapshot_id(inputs | files),
+        }
+        files["provenance.json"] = (json.dumps(proof, indent=2) + "\n").encode()
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
-    for name, value in [("results", results), ("spend", spend)]:
-        (output / (name + ".json")).write_text(
-            json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-    with (output / "receipts.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS)
-        writer.writeheader()
-        writer.writerows(public)
+    for name, content in files.items():
+        (output / name).write_bytes(content)
     return spend
 
 

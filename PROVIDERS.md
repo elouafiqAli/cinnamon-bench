@@ -1,6 +1,6 @@
 # Reproducing a hosted run
 
-The study configured eight hosted routes with these settings on **17 December 2026 UTC**. The public runner executes one conversation at a time. Each live invocation can incur charges. To check the transports without credentials or paid requests, install the provider extra and run the mocked tests.
+The study compared eight models with these settings on **17 December 2026 UTC**. The single-case CLI executes one conversation at a time. The study scripts also support gated batches. Each live invocation can incur charges. To check the transports without credentials or paid requests, install the provider extra and run the mocked tests.
 
 ```sh
 uv sync --locked --extra providers
@@ -20,7 +20,7 @@ Each dispatch sends one non-streaming HTTPS POST. All requests in the study capp
 | `gemini-31` | Vertex AI · `gemini-3.1-flash-lite` | Global, `temperature=0`, `thinkingLevel=MINIMAL`, `functionCallingConfig.mode=ANY`, `maxOutputTokens=512` |
 | `gemini-35` | Vertex AI · `gemini-3.5-flash-lite` | Global, `temperature=0`, `thinkingLevel=MINIMAL`, `functionCallingConfig.mode=ANY`, `maxOutputTokens=512` |
 | `lightning` | Hugging Face Router · `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:coreweave` | CoreWeave BF16, `temperature=0.01`, `seed=42`, `tool_choice=auto`, `stream=false`, `max_tokens=512` |
-| `haiku` | Vertex AI · `claude-haiku-5-5` | `anthropic_version=vertex-2023-10-16`, `output_config.effort=low`, `tool_choice.type=any`, `max_tokens=512` |
+| `haiku` | Anthropic Messages · `claude-haiku-5-5` | `anthropic-version=2023-06-01`, `output_config.effort=low`, `tool_choice.type=any`, `max_tokens=512` |
 
 Supply only the credential for the provider you intend to test. Keep keys, credential files and run outputs outside version control.
 
@@ -29,7 +29,8 @@ Supply only the credential for the provider you intend to test. Keep keys, crede
 * **OpenAI** uses `OPENAI_API_KEY` at `https://api.openai.com/v1/responses`.
 * **Hugging Face** uses `HF_TOKEN` with inference access at `https://router.huggingface.co/v1/chat/completions`. The provider suffix fixes routing. The response may return the model ID without the suffix or the [CoreWeave provider ID](https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16?expand=inferenceProviderMapping) `nvidia/nemotron-3.5-lightning`.
 * **Google Cloud** uses [Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc) with the cloud-platform scope and an explicit `GOOGLE_CLOUD_PROJECT` project ID. Enable Vertex AI and obtain model access in your own project. The global API prefix is `https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers`. Append `/google/models/{id}:generateContent` for Gemini or `/anthropic/models/{id}:rawPredict` for Claude. Google access tokens are reused for up to 40 minutes.
-* **Haiku only** defaults to `COMMUTER_HAIKU_REGION=global`. An explicit `us` or `eu` selects `https://aiplatform.{region}.rep.googleapis.com/v1/projects/{project}/locations/{region}/publishers` at process startup. Keep the region fixed for a scored run. There is no automatic failover.
+* **Direct Haiku** requires `COMMUTER_HAIKU_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. Use `https://api.anthropic.com/v1/messages` with the `x-api-key` header. The model ID is in the request body. Leave the Vertex region unset. No automatic provider switching occurs.
+* **Legacy Vertex Haiku** remains the default for backward compatibility. Select it with `COMMUTER_HAIKU_PROVIDER=vertex`. Its body uses `anthropic_version=vertex-2023-10-16`. It defaults to `COMMUTER_HAIKU_REGION=global`. An explicit `us` or `eu` selects `https://aiplatform.{region}.rep.googleapis.com/v1/projects/{project}/locations/{region}/publishers` at process startup. Keep the region fixed for a scored run. There is no automatic failover.
 
 ## Reproduce the protocol
 
@@ -55,10 +56,10 @@ uv run --locked --extra providers commuter-bench run T02 --model gemini-31 > run
 
 1. Check both first turns for an authorized read and both final turns for an answer. Stop on a missing round trip. Continue through the next eight primary IDs. Stop if at least three of these first ten conversations contain an invalid decision.
 2. Run the remaining 150 primary IDs with bounded history. Use a fresh conversation for every ID. For the context control, run the 16 IDs from `schedule(cases, "context")` with `--full-history`. For the repeat control, run the ten IDs from `schedule(cases, "repeat")` four more times with bounded history. Include the primary run as trial one. Save each result separately.
-3. Within each model, the study finished each batch before starting the next. The first two cases were serial and the next eight used up to three concurrent conversations. Primary batches then used ten concurrent conversations, seven for Lightning. Context and repeat batches used six, seven for Lightning and three for Gemini 3.1. The single-case CLI leaves batching and recovery to the operator.
+3. Within each model, the study finished each batch before starting the next. The first two cases were serial and the next eight used up to three concurrent conversations. Primary batches then used ten concurrent conversations, seven for Lightning and nine for direct Haiku. Context and repeat batches used six, seven for Lightning, nine for direct Haiku and three for Gemini 3.1. The single-case CLI leaves batching and recovery to the operator.
 4. On an error, stop the affected route. Reconcile any uncertain usage before issuing another request. The client follows no redirects and never retries a failed request. The study restarted interrupted conversations only after explicit review of pre-inference rejections.
 
-The reference run saw seven HTTP 429 responses from Gemini 3.1. It started primary batches at ten and reduced concurrency to three, finishing the last 103 conversations at that setting. Haiku received HTTP 429 on two global admission attempts and one each in the US and EU. No Haiku inference completed. The responses do not distinguish project quota from temporary capacity.
+The reference run saw seven HTTP 429 responses from Gemini 3.1. It started primary batches at ten and reduced concurrency to three, finishing the last 103 conversations at that setting. Haiku received HTTP 429 on two global admission attempts and one each in the US and EU. All four were Vertex probes. Anthropic’s direct API supplied the complete Haiku results in a separate run. The responses do not distinguish project quota from temporary capacity.
 
 ### Separate Inkling control
 
@@ -89,7 +90,8 @@ Prices below are USD per million tokens as of 17 December 2026. Inputs include c
 | [Gemini 3.1](https://cloud.google.com/vertex-ai/generative-ai/pricing) | 0.25 | 0.025 | 1.50 |
 | [Gemini 3.5](https://cloud.google.com/vertex-ai/generative-ai/pricing) | 0.30 | 0.03 | 2.50 |
 | [CoreWeave through Hugging Face](https://router.huggingface.co/v1/models) | 0.05 | 0.01 | 0.16 |
-| [Haiku global](https://cloud.google.com/model-garden/partner-models/pricing) | 0.10 | 0.01 | 0.50 |
+| [Haiku direct, up to 100k input tokens](https://platform.claude.com/docs/en/about-claude/pricing) | 0.10 | 0.01 | 0.50 |
+| [Haiku Vertex global](https://cloud.google.com/model-garden/partner-models/pricing) | 0.10 | 0.01 | 0.50 |
 | [Haiku US or EU](https://cloud.google.com/model-garden/partner-models/pricing) | 0.11 | 0.011 | 0.55 |
 
 For each dispatch, the conservative list estimate uses `weighted_input = input_tokens + ceil(1.5 × cache_write_tokens)`. Missing write counts default to zero. Multiply weighted inputs and outputs by their respective rates, add and divide by one million. To account for reported cache reads, subtract `cached_tokens × (input_rate − cached_rate) / 1,000,000`. These estimates exclude discounts, credits, taxes and evaluation labor. Actual invoices were unavailable.
@@ -99,3 +101,23 @@ For each dispatch, the conservative list estimate uses `weighted_input = input_t
 The project owner confirmed specific permission to publish the Inkling results and customer-facing replies from this test. That permission applies only to this study and grants no sublicense. Review the [Thinking Machines Service Terms §1(b) and Exhibit A](https://thinkingmachines.ai/legal/terms/) and [Tinker Serving Addendum](https://thinkingmachines.ai/legal/tinker-serving-addendum/) before independent benchmarking or publication. Access to this code or a service key does not transfer the project's permission.
 
 The project owner also confirmed reciprocal testing and publication rights for Google. [Google Cloud Service Specific Terms §7](https://cloud.google.com/terms/service-terms) condition publication on the customer including the information needed to replicate its tests and allowing Google to benchmark the customer's public products or services and disclose those results. The section also limits third-party testing and testing on behalf of a hyperscale public cloud provider. Check your applicable agreement before testing or publishing. Keep model responses labeled as AI-generated and separate from any license for the code or source data.
+
+## Direct Haiku replication
+
+The city study measured 887 primary requests, 16 additional full-history conversations and 40 repeats. All 1,216 direct city calls cost an estimated $0.24637110. The two neighborhood arms added 290 requests costing $0.06875910. The 1,506 direct requests produced no cache writes or cache hits. The model used default sampling with low effort, required tool calls and at most 512 output tokens. All measured prompts were within the short-context price tier. The provider runs took place separately, so latency can reflect differences in service load.
+
+The following sequence is **billable**. After installing the providers extra and supplying the Anthropic credential through your secret manager, use a single private directory and the same dollar limit throughout. The $1 city limit includes the probe and control runs. Each local arm has a separate ledger.
+
+```sh
+export COMMUTER_HAIKU_PROVIDER=anthropic
+private=$(mktemp -d)
+run_city() {
+  uv run --locked --offline --extra providers python scripts/extend_city.py \
+    --root "$private/city" --max-usd 1 --phase "$1" --jobs 9
+}
+run_city probe && run_city full && run_city controls && run_city export
+```
+
+Export is offline. It reconstructs the reviewed baseline and places candidate files under the private review directory. Inspect the replies, reconcile usage and confirm rights before public release. Retain the ledger for any interrupted run. The runner stops on failed checks or unresolved usage.
+
+For both local arms use the [neighborhood runner](NEIGHBORHOODS.md#download-and-replay) with `--model haiku` and the same direct-provider setting through export. Start each arm from a fresh private root. To reproduce the merge, extract the [v0.3.0 neighborhood archive](https://raw.githubusercontent.com/elouafiqAli/commuter-bench/v0.3.0/docs/data/neighborhoods.zip) into a separate directory. Pass `scripts/extend_local.py` the extracted `docs/data/local` or `docs/data/local/control` as `--source`, that arm’s private export as `--addition` and a new private folder as `--output`. The merger checks snapshot hashes and transport identity before combining the data.

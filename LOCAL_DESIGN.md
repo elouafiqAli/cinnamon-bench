@@ -6,7 +6,7 @@ The [neighborhood study](LOCAL_PROTOCOL.md) adds **24 scripted conversations**. 
 
 ## Why follow the conversation past the first answer?
 
-In the [original study](docs/data/turns.jsonl), six library scenarios across seven measured configurations produced 42 runs. All 42 passed the opening question. Across four turns, 140 of 168 answers passed, yet only **21 of 42 conversations** passed every turn. Filter to `suite=matched` and `family=wayfinding` to check the counts.
+In the [original seven-model study](https://github.com/elouafiqAli/commuter-bench/blob/v0.3.0/docs/data/turns.jsonl), six library scenarios across seven measured configurations produced 42 runs. All 42 passed the opening question. Across four turns, 140 of 168 answers passed, yet only **21 of 42 conversations** passed every turn. Filter to `suite=matched` and `family=wayfinding` to check the counts.
 
 * [Can I get in right now?](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-M11/meta-ember/gemini-31) On the last turn of the two M11 cases, only 5 of 14 passed. Four recommended a branch without live evidence, four returned invalid actions and one chose `unknown` but attached a listing. This motivates testing stock and appointment limits separately from branch identity.
 * [Which library did they mean?](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/PHL-M13/meta-ember/gemini-31) On turn three of M13, 13 of 14 asked for clarification. Eight of those cited both candidate records and failed the original empty-evidence rule. When diagnosing failures, distinguish citing alternatives from choosing the wrong branch.

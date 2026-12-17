@@ -125,7 +125,8 @@
     show:r => r.link === false ? r.id : link(route(r.id,r.modelKey,r.control),r.id,icon("link"))
   };
   const cityCol = {title:"City", key:r=>r.city,style:"city"};
-  const modelCol = {title:"Model", key:r=>r.model,style:"model"};
+  const modelCol = {title:"Model", key:r=>r.model,style:"model",
+    show:r=>node("span","model-name",window.modelMark(r.modelKey) || "",r.model)};
   const timeCol = {title:"Latency", key:r=>r.latency,show:r=>elapsed(r.latency),style:"number"};
   const cityFilter = ["All cities","city"];
   const modelFilter = ["All models","model"];
@@ -221,12 +222,15 @@
     const completed=results=>new Set(results.filter(r=>r.turns?.length).map(r=>r.case_id+"/"+r.model));
     const primary=completed(study.results), comparison=completed(controlRuns);
     const rows = [...parseReceipts(base),...guided,...control].map(v => {
+      const m=rates.get(v.model);
+      const earlier=m?.prior_rejections;
+      v.provider ??= earlier?.receipt_ids.includes(v.id) ? earlier.provider : m?.provider;
       const isControl=v.experiment==="Local control";
       const supported=v.experiment || ["primary","canary"].includes(v.phase);
       const target=isControl ? comparison : primary;
       return {
         id:v.case_id, city:cases.get(v.case_id)?.city, model:models.get(v.model) || v.model,
-        modelKey:v.model, control:isControl, status:label(v.status),
+        modelKey:v.model, provider:v.provider, control:isControl, status:label(v.status),
         link:!!supported && v.status==="settled" && cases.has(v.case_id) && target.has(v.case_id+"/"+v.model),
         phase:(v.experiment ? v.experiment+" · " : "")+label(v.phase), latency:v.latency_ms, data:v
       };
@@ -237,7 +241,7 @@
       rows, hint:"Search request or case IDs", item:"request",
       description:"Each row is one API request. USD estimates use the recorded rates and reported cache reads. L marks guided local requests and C marks local controls."+
         (missing.length ? " Missing "+missing.join(", ")+". Totals cover loaded receipts only." : ""),
-      filters:[modelFilter,["All phases","phase"],["All statuses","status"]],
+      filters:[modelFilter,["All providers","provider"],["All phases","phase"],["All statuses","status"]],
       columns:[
         {title:"Request",key:r=>r.data.id,show:r=>node("div","","#"+r.data.id,muted(r.phase))},modelCol,caseCol,
         {title:"Status",key:r=>r.status,show:r=>badge(r.status)},
@@ -245,7 +249,7 @@
           show:r=>qty(r.data.input_tokens)+" / "+qty(r.data.output_tokens)},timeCol,
         {title:"Cost",key:r=>price(r.data),style:"number",show:r=>usd(price(r.data))}],
       detail:r=>node("div","",properties({
-        Phase:r.phase,"HTTP status":r.data.http_status,"Cached tokens":qty(r.data.cached_tokens),
+        Provider:r.data.provider,Phase:r.phase,"HTTP status":r.data.http_status,"Cached tokens":qty(r.data.cached_tokens),
         ...(r.data.experiment ? {"Call in case":r.data.seq,"Cache writes":qty(r.data.cache_write_tokens),
           "Budget reservation":usd(r.data.reserved_usd)} : {}),
         "Input per 1M tokens":usd(r.data.input_rate),"Output per 1M tokens":usd(r.data.output_rate),

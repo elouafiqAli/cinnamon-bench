@@ -66,12 +66,22 @@ MODELS = {
     ),
 }
 
+# Select a single transport before starting a run. Never retry on a different host.
+_HAIKU_PROVIDER = os.getenv("COMMUTER_HAIKU_PROVIDER", "vertex")
+if _HAIKU_PROVIDER not in {"anthropic", "vertex"}:
+    raise ValueError("Unsupported Haiku provider")
 # Vertex US and EU multi-region endpoints have a 10% premium. Set the region
 # once per process, before importing this module.
 _HAIKU_REGION = os.getenv("COMMUTER_HAIKU_REGION", "global")
 if _HAIKU_REGION not in {"us", "eu", "global"}:
     raise ValueError("Unsupported Vertex region")
-if _HAIKU_REGION != "global":
+if _HAIKU_PROVIDER == "anthropic":
+    if _HAIKU_REGION != "global":
+        raise ValueError("Vertex regions cannot be set on the direct route")
+    MODELS["haiku"] = Model(
+        "Claude Haiku 5.5", "Anthropic", "claude-haiku-5-5", 0.10, 0.50, 0.01
+    )
+elif _HAIKU_REGION != "global":
     MODELS["haiku"] = Model(
         "Claude Haiku 5.5",
         f"Vertex AI ({_HAIKU_REGION.upper()})",
@@ -276,7 +286,11 @@ def _body(key, messages, tools, limit):
         return body
     if key == "haiku":
         body = {
-            "anthropic_version": "vertex-2023-10-16",
+            **(
+                {"model": model}
+                if _HAIKU_PROVIDER == "anthropic"
+                else {"anthropic_version": "vertex-2023-10-16"}
+            ),
             "messages": _vertex_history(messages, False),
             "max_tokens": limit,
             "output_config": {"effort": "low"},
@@ -501,7 +515,10 @@ def _vertex_token(project):
 
 
 def _route(key):
-    if key in _DIRECT:
+    if key == "haiku" and _HAIKU_PROVIDER == "anthropic":
+        url = "https://api.anthropic.com/v1/messages"
+        token = os.getenv("ANTHROPIC_API_KEY")
+    elif key in _DIRECT:
         env, url = _DIRECT[key]
         token = os.environ.get(env)
     else:
@@ -617,7 +634,9 @@ def generate(key, messages, tools, max_tokens=512) -> tuple[dict, dict]:
         response = _CLIENT.post(
             url,
             json=body,
-            headers={"Authorization": f"Bearer {token}"},
+            headers={"x-api-key": token, "anthropic-version": "2023-06-01"}
+            if key == "haiku" and _HAIKU_PROVIDER == "anthropic"
+            else {"Authorization": f"Bearer {token}"},
             follow_redirects=False,
         )
     except (httpx.HTTPError, ValueError, OSError):

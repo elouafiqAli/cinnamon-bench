@@ -1,21 +1,21 @@
 {
   "name": "Commuter Bench Neighborhoods",
   "schema_version": 1,
-  "release": "0.3.0",
+  "release": "0.4.0",
   "counts": {
     "guided": {
       "cases": 24,
-      "conversations": 168,
-      "turns": 504,
-      "receipts": 1202,
-      "complete_routes": 7
+      "conversations": 192,
+      "turns": 576,
+      "receipts": 1345,
+      "complete_routes": 8
     },
     "control": {
       "cases": 24,
-      "conversations": 155,
-      "turns": 465,
-      "receipts": 1156,
-      "complete_routes": 6
+      "conversations": 179,
+      "turns": 537,
+      "receipts": 1303,
+      "complete_routes": 7
     }
   },
   "files": [
@@ -26,8 +26,8 @@
     },
     {
       "path": "LICENSE.md",
-      "bytes": 7488,
-      "sha256": "47c5ed4671f616e3ee55bb67b36f1672b60ecf46a23aa759c5a811b151daab45"
+      "bytes": 8284,
+      "sha256": "a387b7ce81ed5d156a0cba261dd6130d1c5c52c24d4d0fdeb53ca193dbfeabea"
     },
     {
       "path": "LOCAL_AGENT.md",
@@ -36,18 +36,18 @@
     },
     {
       "path": "LOCAL_DESIGN.md",
-      "bytes": 4320,
-      "sha256": "7933fa9bc063b7fad644570cf4b26c0b565ef216b2d4560dc98b00ba84239a13"
+      "bytes": 4390,
+      "sha256": "a97ad3638bbbfc157575eaeb4615736f2f94bb5acad6c3cbbafb0a6d332fea67"
     },
     {
       "path": "LOCAL_PROTOCOL.md",
-      "bytes": 3953,
-      "sha256": "8b6b4da1c0868e9c774f2558bdc3145ddbe59530873d25a72021e326bd3fed93"
+      "bytes": 4445,
+      "sha256": "4f1def1e2fece49e1e8fb7ab9e597b0e4b512b344254ce22872501d589651786"
     },
     {
       "path": "NEIGHBORHOODS.md",
-      "bytes": 10459,
-      "sha256": "8d8bda678cb080ade9f359ca39c86c7a94e46d7e4052a5a92744079b09d8b687"
+      "bytes": 11191,
+      "sha256": "d4833fd4add3bbd0bb22918f4a49bbc537daaef2f58049830e21f871a76e40c5"
     },
     {
       "path": "PHILADELPHIA.md",
@@ -71,8 +71,8 @@
     },
     {
       "path": "docs/data/local/control/receipts.csv",
-      "bytes": 104470,
-      "sha256": "ff413e29660aed00a2a9f0568863d40cc7a5458b3221a9d8aee0810b5d474a41"
+      "bytes": 128959,
+      "sha256": "d7867d9e6228c6b24734e6be635a34406a9406449f6d5c76c33bfd069b01d216"
     },
     {
       "path": "docs/data/local/control/records.json",
@@ -81,13 +81,13 @@
     },
     {
       "path": "docs/data/local/control/results.json",
-      "bytes": 782604,
-      "sha256": "e92fbdba6b0ceeebe8191b761ebbb1d284471c2cd48e16b34809f0ecabf95bcc"
+      "bytes": 902371,
+      "sha256": "69c4b57bba6928525a0f7916cfbf793843125724cfc4bcc9323ed6d3b51013ca"
     },
     {
       "path": "docs/data/local/control/spend.json",
-      "bytes": 2147,
-      "sha256": "2f4b4b08ea74393e5e72446415c783a52a78d4c36d7e4bc1b2cbfebf3a4855df"
+      "bytes": 2164,
+      "sha256": "ef3cd6d1e99bef9f2a636c31e57fc6d0880273078961dac5f62601eb79d53f00"
     },
     {
       "path": "docs/data/local/philadelphia.json",
@@ -101,8 +101,8 @@
     },
     {
       "path": "docs/data/local/receipts.csv",
-      "bytes": 109094,
-      "sha256": "949d3670b6137a94d69bd406edfcb7c9cc051a258b2adf107635967df01977f3"
+      "bytes": 133592,
+      "sha256": "ac74c7e209be8c38e3406ce66f2d7bc2967e9d346dce5096644768ae723a26c3"
     },
     {
       "path": "docs/data/local/records.json",
@@ -111,8 +111,8 @@
     },
     {
       "path": "docs/data/local/results.json",
-      "bytes": 801782,
-      "sha256": "1a66ad62de69185518d5cfbf006c48732ef4a8467d99879d8d13c73af4b83e03"
+      "bytes": 910515,
+      "sha256": "d1240822704b1c6e739cd60d678f1f4241842692d53440e8c84687899d7d4ab0"
     },
     {
       "path": "docs/data/local/review.json",
@@ -121,8 +121,8 @@
     },
     {
       "path": "docs/data/local/spend.json",
-      "bytes": 1923,
-      "sha256": "28bb5ddec66962bf65d7ccabed0b82042bc00d8de174ae3b5854d0e9bb2f1b56"
+      "bytes": 2158,
+      "sha256": "9187dc44336300cd6586a831c58cadd1c2f037000d41b305399e79ecaf7700dc"
     }
   ]
 }

@@ -148,3 +148,17 @@ def test_validation_before_calls(run):
     with pytest.raises(runner.StopRun, match="configuration"):
         runner.measure(*run, play)
     provider.generate.assert_not_called()
+
+
+def test_route_cannot_change_between_probe_and_full(run):
+    args, cases, provider = run
+    model = provider.MODELS["model"]
+    model.provider = "Direct"
+    model.model_id = "test-model"
+    runner.measure(args, cases, provider, play)
+    provider.generate.reset_mock()
+    model.provider = "Other"
+    args.phase = "full"
+    with pytest.raises(runner.StopRun, match="route_changed"):
+        runner.measure(args, cases, provider, play)
+    provider.generate.assert_not_called()

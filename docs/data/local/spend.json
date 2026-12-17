@@ -22,6 +22,17 @@
       "pending": 0,
       "held": 0
     },
+    "haiku": {
+      "calls": 143,
+      "cost_usd": 0.0354899,
+      "cache_adjusted_usd": 0.0354899,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 143,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
     "lightning": {
       "calls": 221,
       "cost_usd": 0.02403305,
@@ -79,12 +90,12 @@
     }
   },
   "total": {
-    "calls": 1202,
-    "cost_usd": 0.29565104,
-    "cache_adjusted_usd": 0.210512368,
+    "calls": 1345,
+    "cost_usd": 0.33114094,
+    "cache_adjusted_usd": 0.246002268,
     "held_usd": 0.0,
-    "completed": 168,
-    "settled": 1202,
+    "completed": 192,
+    "settled": 1345,
     "rejected": 0,
     "pending": 0,
     "held": 0

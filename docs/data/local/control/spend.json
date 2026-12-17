@@ -23,12 +23,12 @@
       "held": 1
     },
     "haiku": {
-      "calls": 1,
-      "cost_usd": 0.0,
-      "cache_adjusted_usd": 0.0,
+      "calls": 148,
+      "cost_usd": 0.0332692,
+      "cache_adjusted_usd": 0.0332692,
       "held_usd": 0.0,
-      "completed": 0,
-      "settled": 0,
+      "completed": 24,
+      "settled": 147,
       "rejected": 1,
       "pending": 0,
       "held": 0
@@ -90,12 +90,12 @@
     }
   },
   "total": {
-    "calls": 1156,
-    "cost_usd": 0.23321235,
-    "cache_adjusted_usd": 0.168009486,
+    "calls": 1303,
+    "cost_usd": 0.26648155,
+    "cache_adjusted_usd": 0.201278686,
     "held_usd": 0.07628,
-    "completed": 155,
-    "settled": 1154,
+    "completed": 179,
+    "settled": 1301,
     "rejected": 1,
     "pending": 0,
     "held": 1

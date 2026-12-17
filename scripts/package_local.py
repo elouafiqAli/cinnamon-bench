@@ -33,16 +33,16 @@ PINNED = {
     "chicago.json": "62f92d964ed55530d8305570afac117f92820dc7fd176679da5cb8f96dc55895",
     "philadelphia.json": "9bf4f21d7c51691d97c7909919a4c879353549802f7d9140aa66e6bf12ae86ec",
     "pins.json": "5bc127c09cc255b2a5badf8eb433ef94284597224de48c55ad8f6135365fb106",
-    "receipts.csv": "949d3670b6137a94d69bd406edfcb7c9cc051a258b2adf107635967df01977f3",
+    "receipts.csv": "ac74c7e209be8c38e3406ce66f2d7bc2967e9d346dce5096644768ae723a26c3",
     "records.json": "cfe8058273631a82a30ccfcbe8a55736bff358a35749b5372b1b7527adc62fae",
-    "results.json": "1a66ad62de69185518d5cfbf006c48732ef4a8467d99879d8d13c73af4b83e03",
+    "results.json": "d1240822704b1c6e739cd60d678f1f4241842692d53440e8c84687899d7d4ab0",
     "review.json": "864821e5cba6eb61a01b69ee35b264a9b390cb74d043fdfe862cb30f8fd6b67c",
-    "spend.json": "28bb5ddec66962bf65d7ccabed0b82042bc00d8de174ae3b5854d0e9bb2f1b56",
+    "spend.json": "9187dc44336300cd6586a831c58cadd1c2f037000d41b305399e79ecaf7700dc",
     "control/cases.json": "54b4286e98e46384c593492a95c68f573f07cb644949c23d8771f26bfe72b753",
-    "control/receipts.csv": "ff413e29660aed00a2a9f0568863d40cc7a5458b3221a9d8aee0810b5d474a41",
+    "control/receipts.csv": "d7867d9e6228c6b24734e6be635a34406a9406449f6d5c76c33bfd069b01d216",
     "control/records.json": "50dbf7aca78170a93f644fecc913e9a8b8309fa57046fa27628fbe61c89a94a9",
-    "control/results.json": "e92fbdba6b0ceeebe8191b761ebbb1d284471c2cd48e16b34809f0ecabf95bcc",
-    "control/spend.json": "2f4b4b08ea74393e5e72446415c783a52a78d4c36d7e4bc1b2cbfebf3a4855df",
+    "control/results.json": "69c4b57bba6928525a0f7916cfbf793843125724cfc4bcc9323ed6d3b51013ca",
+    "control/spend.json": "ef3cd6d1e99bef9f2a636c31e57fc6d0880273078961dac5f62601eb79d53f00",
 }
 
 
@@ -87,6 +87,17 @@ def coverage(files, prefix):
     counts = Counter(r["model"] for r in results)
     groups = defaultdict(list)
     for row in receipts:
+        # The preceding Vertex probe and direct route have independent sequences.
+        if row.get("provider") == "Vertex AI" and row["model"] == "haiku":
+            require(
+                row["status"] == "rejected"
+                and row["http_status"] == "429"
+                and row["seq"] == "1",
+                "Unexpected Vertex Haiku receipt",
+            )
+            continue
+        if row["model"] == "haiku":
+            require(row.get("provider") == "Anthropic", "Unknown Haiku provider")
         key = row["model"], row["case_id"]
         require(key[0] in spend["models"] and key[1] in ids, "Unknown dispatch")
         require(int(row["seq"]) == len(groups[key]) + 1, "Dispatch order mismatch")
@@ -136,7 +147,7 @@ def release(root=ROOT):
     manifest = {
         "name": "Commuter Bench Neighborhoods",
         "schema_version": 1,
-        "release": "0.3.0",
+        "release": "0.4.0",
         "counts": {
             "guided": coverage(members, ""),
             "control": coverage(members, "control/"),

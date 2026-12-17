@@ -26,3 +26,7 @@ The baseline release stays available as v0.2.0. If an input or publication check
 The common directory schema excluded an OpenStreetMap self-service tag. Also, some agents retrieved the right shop but cited unrelated details. Freeze the first arm as a control. Repeat the 24 scripts with a richer directory that preserves explicit bicycle repair and self-service tags, and a more specific explanation of when to use each tool and what to cite. Keep the same host, model profiles, question wording, constraints and scoring rule. PHL-L5A turn two has a different key because the published tag now answers the question. Show both results. This comparison measures the combined design change. It cannot isolate either change or estimate generalization to unseen questions.
 
 The control had a Gemini 3.5 request with uncertain usage. Retain the maximum reservation for it, leave the incomplete conversation unscored and never retry that dispatch. Run the guided arm separately. Do not rerun Haiku after the access rejection. Report partial coverage without extrapolation.
+
+## Direct Haiku replication
+
+A separately authorized Anthropic API run used the frozen prompts, controls, SQL queries and grading rules of the seven-model study. The Vertex route remains stopped. The direct route completed the same 24 cases in each arm after a successful probe. Keep provider identifiers in the receipts and count the earlier Vertex rejection only in the request ledger. Reader-facing Haiku text received disclosure screening. The original masked prose sample is unchanged.

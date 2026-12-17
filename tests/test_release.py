@@ -19,12 +19,12 @@ def test_downloads_match_verified_snapshot():
     )
     manifest = json.loads(generated["manifest.json"])
     counts = manifest["counts"]
-    assert manifest["release"] == "0.2.0"
-    assert counts["routes"] == 8 and counts["completed_routes"] == 7
+    assert manifest["release"] == "0.4.0"
+    assert counts["routes"] == 8 and counts["completed_routes"] == 8
     assert counts["cases"] == 160 and counts["observations"] == 6591
-    assert counts["receipts"] == 8998 and counts["reviewed"] == 39
-    assert counts["answers"] == 2852 and counts["withheld"] == 7
-    assert counts["turns"] - counts["answers"] - counts["withheld"] == 172
+    assert counts["receipts"] == 10214 and counts["reviewed"] == 39
+    assert counts["answers"] == 3278 and counts["withheld"] == 8
+    assert counts["turns"] - counts["answers"] - counts["withheld"] == 178
     assert counts["conversations"] == 160 * counts["completed_routes"]
     assert counts["turns"] == 433 * counts["completed_routes"]
     with zipfile.ZipFile(io.BytesIO(blob)) as archive:
@@ -63,11 +63,19 @@ def test_archive_does_not_depend_on_input_order():
     assert release.archive(data) == release.archive(dict(reversed(data.items())))
 
 
-def test_control_counts_and_unscored_route():
+def test_control_counts_and_direct_route():
     study = json.loads((release.DATA / "study.json").read_bytes())
     routes = {r["model"] for r in study["results"]}
-    assert set(release.APPROVED) - routes == {"haiku"}
-    assert study["metrics"]["models"]["haiku"]["overall"]["pass_rate"] is None
+    assert set(release.APPROVED) == routes
+    assert study["metrics"]["models"]["haiku"]["overall"]["pass_rate"] == 56 / 160
+    haiku = next(m for m in study["models"] if m["key"] == "haiku")
+    assert haiku["status"] == "160 / 160 complete"
+    assert haiku["provider"] == "Anthropic"
+    assert haiku["prior_rejections"] == {
+        "provider": "Vertex AI",
+        "http_status": 429,
+        "receipt_ids": [11, 27, 5619, 8374],
+    }
     assert all(study["controls"][k].keys() == routes for k in ("context", "repeat"))
     for model, pair in study["controls"]["inkling"].items():
         assert pair["observations"] == pair["comparisons"] == 48
@@ -80,4 +88,4 @@ def test_control_counts_and_unscored_route():
             == pair["wins"] - pair["losses"]
         )
     assert study["budget"]["phases"]["inkling"]["calls"] == 270
-    assert study["budget"]["settled"] == 8987 and study["budget"]["rejected"] == 11
+    assert study["budget"]["settled"] == 10203 and study["budget"]["rejected"] == 11

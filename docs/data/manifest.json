@@ -1,35 +1,35 @@
 {
   "name": "Commuter Bench",
   "schema_version": 1,
-  "release": "0.2.0",
+  "release": "0.4.0",
   "counts": {
     "routes": 8,
-    "completed_routes": 7,
+    "completed_routes": 8,
     "cases": 160,
     "case_turns": 433,
-    "conversations": 1120,
-    "turns": 3031,
-    "answers": 2852,
-    "withheld": 7,
+    "conversations": 1280,
+    "turns": 3464,
+    "answers": 3278,
+    "withheld": 8,
     "reviewed": 39,
-    "receipts": 8998,
+    "receipts": 10214,
     "observations": 6591
   },
   "files": [
     {
       "path": "DATA.md",
-      "bytes": 7366,
-      "sha256": "565d5a333ac1b313535e99894f093cc417d2c80c5273a2331bebc0837d24acc0"
+      "bytes": 7457,
+      "sha256": "b62aff4235acd4154093b1d05c3ab42c0d1db1cf9d829520997057f7ea932bbb"
     },
     {
       "path": "LICENSE.md",
-      "bytes": 7488,
-      "sha256": "47c5ed4671f616e3ee55bb67b36f1672b60ecf46a23aa759c5a811b151daab45"
+      "bytes": 8284,
+      "sha256": "a387b7ce81ed5d156a0cba261dd6130d1c5c52c24d4d0fdeb53ca193dbfeabea"
     },
     {
       "path": "SOURCES.md",
-      "bytes": 8807,
-      "sha256": "110ca8561e1f980a83da0d03404cb37d9b8c1df63e58bd74a2f232fba70f9275"
+      "bytes": 8821,
+      "sha256": "48d7bc1ec2d89b3b89089c12fdfb2c1f506451549e72e25f38276d502fec781e"
     },
     {
       "path": "docs/data/cases.jsonl",
@@ -43,23 +43,23 @@
     },
     {
       "path": "docs/data/receipts.csv",
-      "bytes": 1175939,
-      "sha256": "73268531b935677064d00a870f8f1764c2a96e48795db9dd11742b5ece49e7b8"
+      "bytes": 1328658,
+      "sha256": "e2a7efc62a0b7b20f9a6a8099408e82d0da0d9c5874662fcef93f680cd6f9d39"
     },
     {
       "path": "docs/data/scores.csv",
-      "bytes": 102071,
-      "sha256": "05aeed3d6b4f5ec8aabe90efc0b6a82d3f6db589d2c4e9119c7ff43a5a63b8cf"
+      "bytes": 115755,
+      "sha256": "b698002aa20c58412149d8d3992a1530ebfb62230bfae92a6749e36561cb8664"
     },
     {
       "path": "docs/data/study.json",
-      "bytes": 1509263,
-      "sha256": "3854d070e0a1cce8ee9af2f60ed8d01868bb86f963adfb0edc7427e11e964d5f"
+      "bytes": 1704074,
+      "sha256": "d075ff8eb27298cd02e16f29a521bad4f4dc9780f45be26b673e31d3fe218f01"
     },
     {
       "path": "docs/data/turns.jsonl",
-      "bytes": 2194837,
-      "sha256": "a71b99ad812e72ca7782d0ec3fbc84c141f4235f7b52f69252eb9e9c2ce86612"
+      "bytes": 2538701,
+      "sha256": "fbbcfe4b82b1f3e378a8916d013d14423d1bea6ab524b8865109587777a0aaa3"
     }
   ]
 }

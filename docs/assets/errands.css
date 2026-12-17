@@ -77,3 +77,13 @@ body[data-page=control] .station { display: none }
   .mast nav a { font-size:.69rem }
   .errands .hero h1 {font-size: 10.5vw}
 }
+
+.mismatch .switcher { margin: 16px 0 20px; width: fit-content }
+.mismatch .explanation { min-height: 6em }
+.mismatch .author { display:inline-flex; align-items:center }
+@media (prefers-reduced-motion: no-preference) {
+  .xp-row, .xp-row .xp-name { transition: background-color .14s ease, color .14s ease }
+  .xp figure svg g[data-index], .lr-chart .lr-table tbody, .rank tbody { animation: reveal-data .22s ease-out }
+  .xp-details > div, .mismatch .sample .author .model-mark { animation: reveal-data .16s ease-out }
+  @keyframes reveal-data { from { opacity: .4; transform: translateY(3px) } to { opacity: 1; transform: translateY(0) } }
+}

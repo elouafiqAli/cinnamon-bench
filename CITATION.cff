@@ -5,7 +5,7 @@ title: "Commuter Bench: AI assistance in Chicago and Philadelphia"
 authors:
   - family-names: "Elouafiq"
     given-names: "Ali"
-version: "0.3.0"
+version: "0.4.0"
 date-released: 2026-12-17
 repository-code: "https://github.com/elouafiqAli/commuter-bench"
 url: "https://elouafiqali.github.io/cannel-bench/commuter-bench/"
