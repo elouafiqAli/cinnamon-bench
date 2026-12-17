@@ -17,7 +17,7 @@ These are repeated tests of six scripts. They do not estimate how often real cus
 
 | What a visitor does in Cannel | What the benchmark tests |
 |---|---|
-| Choose a station or pin, then change the search area or category. | `nearby(category)` searches around the current anchor. A correction should replace the old choice while preserving constraints the user kept. An unresolved location calls for clarification. |
+| Choose a station or pin, then change the search area or category. | `nearby(category)` returns up to three closest matches within 1 km of the selected pin. A correction should replace the old choice while preserving constraints the user kept. An unresolved location calls for clarification. |
 | Open a branch card and inspect venue notes, their source and the date checked. | `directory(place_id)` verifies the exact branch and address. A similar name or a category match cannot establish an offer. A suggested address correction is a report for review, never authority to rewrite a record. |
 | Check a pickup or service window, then review it in the app. | `availability(place_id)` checks the simulated offer at that branch. Test the requested quantity and time, including the last available slot. Only the user can confirm a reservation. |
 | Decide whether a stop fits the journey. | `trip(place_id)` supplies a simulated detour. A short distance cannot establish arrival time. Keep the deadline when the user changes shops. |
@@ -26,6 +26,6 @@ Cannel separates local search from optional live lookup. With consent, the model
 
 ## Reading a run
 
-Start at the first failed turn. Check which branch the user meant, which records the assistant read, and whether the final claim follows from those records. Track the decision and evidence separately, then check the customer-facing words for unsupported promises.
+Start at the first failed turn. Did the assistant choose the right branch and say only what the records support? Decision accuracy measures the chosen action alone. A full pass also requires the right tools and arguments, exact evidence from this turn and a valid answer. On a clarification requiring no evidence, citing two alternatives still fails that check.
 
 Inspect token use, elapsed time and estimated cost per model request. Time each local read separately. It adds latency without a separate model fee. Sum request costs by turn and conversation, including repairs. Use elapsed wall time for latency to avoid counting nested work twice. Compare only completed sets of scripts, weighting the two cities equally.
