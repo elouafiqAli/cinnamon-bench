@@ -31,3 +31,24 @@ Each row belongs to milestone 0.11 and epic #27. Start at the reviewed pilot can
 Use the Cannel app delivery routines, gstack scope, engineering, design, QA and ship checks, and pstack architecture, swarm and comparison criteria. Compare one shared runner against per-provider forks on coverage, reviewability, cost and independence. One owner for each decision prevents scoring drift. Use isolated worktrees and independent Codex reviewers here. No external agent vendor review is implied.
 
 On failure halt the affected route. Retain charged and uncertain receipts. Revert the guide and published study together to the preceding verified version without rewriting the public benchmark archives. A candidate branch is auditable before it goes live. Keep the existing Pages release until integration passes.
+
+## Integration review for 0.11
+
+[PR #35](https://github.com/elouafiqAli/cinnamon-bench/pull/35) combines the pilot in #26 and planning record in #34 in a single path to main. Preserve the individual commits. The [study report](../../research/assistant-effort/PANEL.md) describes the measured results, caveats and costs.
+
+| Issue | Evidence | Review |
+| --- | --- | --- |
+| #28 | 6a2ae4d | Fixed the study grid, admission conditions and cost ceiling before expansion. |
+| #29 | 5b7f989 | Tested 912 scripted openings and 304 follow-ups through native transports without inference. |
+| #30 | fdbca81, 045d6a3, a857fc7 | Verified identities, 18 controls and interrupted receipts. Retained the cost of four agent interruptions and a timed-out control. |
+| #31 | 321a395, 037f053, 1e358b5 | Reconstructed the masked sample, checked 76 independent judgments and all 18 hidden repeats, verified each attempted slot and every pair. |
+| #32 | 2fb54e3, 4e116fd, 3903ca8, c17d8ca | Reviewed the bakery example, landing bars, model comparisons, data, methods and return paths. |
+| #33 | cbfe918, fc96709 | Checked the recorded app actions and answers in Chromium, keyboard navigation, phone layouts, filters, reduced motion and historical pilot. |
+
+The team applied the pinned [gstack](https://github.com/garrytan/gstack/tree/5f2a4f781570e3e710f6696d5a2c94780ced7e62) and [pstack](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills) review routines through Codex, isolated Git worktrees and local Playwright. Native Cursor and gstack browser commands were unavailable. Separate reviewers checked blind labels, all 116 flagged actions, disclosure and the reader.
+
+A single customer policy and ledger kept native model formats while making every pair comparable. Per-provider scoring forks would duplicate the follow-up rules and create several independent budget counters. We also weighed putting several replies into one judge request. Isolated masked calls kept the pilot rubric and prevented comparisons between answers. Reusing only identical inputs saved 98 primary grading calls.
+
+Independent review found that public files could have included unexpected private fields, that missing attempts and altered reviews needed stronger detection, and that in-page links rebuilt the entire reader. The candidate now screens fields, reconciles judgments to private receipts before export, verifies attempts and audit coverage offline, and preserves the reader through navigation. The original archives are unchanged.
+
+Run the [contributor checks](../../CONTRIBUTING.md) on the integrated revision. Keep the candidate branch reachable for the reproduction links. Human review and an observation of the deployed Pages build remain release steps. After merge check the initial example, a direct comparison URL, downloads and the old scorecard against the same evidence. Roll back the integration as a unit on a mismatch.
