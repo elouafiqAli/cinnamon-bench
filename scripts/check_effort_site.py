@@ -241,6 +241,7 @@ def check_links(page, url):
                 "summary.json",
                 "conversations.jsonl",
                 "usage.jsonl",
+                "audit.json",
                 "manifest.json",
             }
             assert set(names) == {"data/effort/" + name for name in expected}
@@ -284,8 +285,16 @@ def check_journeys(page, url, width, release, screenshots):
     page.go_back()
     loc(".ov-button").click()
     expect(page).to_have_url(url + BAKERY)
-    link = loc(".ov-budget a")
+    link = loc(".ov-budget-choice a")
     for condition in ("stated", "remembered", "missing"):
+        bar = loc(f'.ov-ask-result [data-when="{condition}"] progress')
+        values = [
+            e["row"]["primary"]
+            for (_, cid), e in results.items()
+            if cid.endswith(condition)
+        ]
+        assert int(bar.get_attribute("value")) == sum(values)
+        assert int(bar.get_attribute("max")) == len(values)
         button = loc(f'button[data-budget="{condition}"]')
         button.press("Enter")
         assert button.get_attribute("aria-pressed") == "true"

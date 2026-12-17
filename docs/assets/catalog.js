@@ -417,6 +417,7 @@
       ["cards.json","48 requests and answer keys"],
       ["conversations.jsonl","Recorded replies and actions"],
       ["usage.jsonl","Request and cost records"],
+      ["audit.json","Judge controls and independent checks"],
       ["summary.json","Results by setup"],
       ["manifest.json","File checksums"]
     ];
@@ -424,7 +425,7 @@
       node("div","",
         node("h2","","When to ask"),
         node("p","","A separate study of 19 setups. In 32 scripts the user gave the deciding detail. In 16 the assistant needed to ask."),
-        node("div","links",link("#effort/CHI-L1B-missing/haiku/meta-ember","Read the replies"),
+        node("div","links",link("#effort/CHI-L1B-missing/meta-ember/haiku","Read the replies"),
           link("#effort/results","Compare results"),link("#methods/asking","Verify offline")),
         node("p","","In the ",link("effort/index.html","earlier Haiku study"),", we tested one extra sentence on the same 48 scripts. This comparison reuses Haiku’s answers from the unchanged prompt.")),
       node("div","filelist",...items.map(([path,info])=>file("effort/"+path,

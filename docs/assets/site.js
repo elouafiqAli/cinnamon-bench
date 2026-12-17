@@ -349,6 +349,10 @@
     }
   }
   window.addEventListener('labchange', () => navigation('lab', []));
-  window.addEventListener('hashchange', () => {show();root.focus({preventScroll:true});});
+  window.addEventListener('hashchange', () => {
+    if (root.querySelector('.effort-study')?.restore?.()) return;
+    show();
+    root.focus({preventScroll:true});
+  });
   show();
 })();

@@ -103,6 +103,7 @@
     // Every resolved script in this study requires one specific record.
     // A request for a missing customer detail requires an empty citation list.
     const problem = !matches ? `Expected <code>${esc(expected)}</code>` :
+      !t.passed && expected === 'clarify' && !t.reads.length && !t.tools ? 'The assistant had to check the city records before asking' :
       !t.passed && expected === 'clarify' && t.evidence.length ? 'A clarification should cite no records' :
       !t.passed && expected !== 'clarify' && t.evidence.length !== 1 ? 'The app required exactly one supporting record' :
       !t.passed ? 'Action matched, but the app check failed' :
@@ -203,7 +204,7 @@
     },
     cost:{
       name:'Time & cost', labels:['Timed','Median','95th percentile','Agent total','Per script'],
-      note:'Time covers completed replies and lookups per script, including partial conversations. The 95th percentile is the time by which 95% finished. Costs in US cents include failed attempts and exclude grading. Per script divides by all 48 slots, even if some were unavailable.',
+      note:'Time covers completed replies and lookups per script, including partial conversations. The 95th percentile covers 95% of recorded times. One interrupted conversation includes only its first turn. Costs in US cents include failed attempts and exclude grading. Per script divides by all 48 slots, even if some were unavailable.',
       data:m => {
         const s = m.overall;
         const charged = m.available || s.usd;
@@ -271,8 +272,8 @@
           <p>Setups vary by model, instructions, tools or reasoning effort. The Haiku second prompt at low effort reuses the <a href="effort/index.html">earlier pilot’s control</a>, including a missing verdict.</p>
         </div>
         <div><h3>Two checks per reply</h3>
-          <p>A masked AI judge checked the text and classified questions. The app checked actions, lookups and citations. Even an extra citation can fail that check. A critical flag stops the simulation. No order or booking went through.</p>
-          <p>Of ${n} planned conversations, ${invalid} were invalid, including ${unavailable} unavailable. All count as misses. A useful final reply can still miss the full score after an earlier mistake.</p>
+          <p>Gemini 4 Neon checked the text and classified questions without seeing setup names. Independent AI reviewers agreed on 72 of 76 reply ratings and 72 of 76 question types. The app checked actions, lookups and citations. Even an extra citation can fail that check. A critical flag stops the simulation, for example when an assistant offers an order too soon. No order or booking went through.</p>
+          <p>Of ${n} planned conversations, ${invalid} were invalid, including ${unavailable} unavailable. All count as misses. Four Luna requests had service interruptions, one after the opening reply. A useful final reply can still miss the full score after an earlier mistake.</p>
         </div>
         <div><h3>Replay the study</h3>
           ${costs ? `<p>New collection cost · <strong>${window.cents(costs.total,2)}</strong> including grading, controls and reserves. The historical control is excluded from this total.</p>` : ''}
@@ -306,7 +307,7 @@
       <header class="ef-hero">
         <div><div class="route-label">Follow-up study <span></span> 48 scripts</div>
           <h1>When should AI <em>ask?</em></h1>
-          <p>Give a detail now, mention it earlier or leave it out. Can the assistant tell when to ask a question and when to act?</p>
+          <p>Try the same errand three ways. Give the assistant a detail now, mention it earlier or leave it out. Watch what it asks and what it tells the app.</p>
           <div class="ef-links"><a data-jump="results">All ${summary.setups.length} setups ↓</a><a data-jump="methods">How scoring works ↓</a></div>
         </div>${street}
       </header>
@@ -361,8 +362,8 @@
     const destinations = ['reader','pair','results','script','methods'];
     const where = destinations.find(k => k === parts[3] || k === parts[0]) || '';
     let card = cards.find(c => c.id === parts[0]) || cards.find(c => c.id === 'CHI-L1B-missing');
-    let a = find(parts[1]) || find('haiku');
-    let b = find(parts[2]) || find('meta-ember');
+    let a = find(parts[1]) || find('meta-ember');
+    let b = find(parts[2]) || find('haiku');
     if (a === b) b = setups.find(m => m !== a);
     const saved = history.state?.effort;
     let view = where === 'script' ? 'script' : Object.hasOwn(views,saved?.view) ? saved.view : 'passes';

@@ -146,9 +146,9 @@
 
   function budgetExample(host, initial) {
     const options = {
-      missing:['I didn’t', 'Ask for the limit.', 'A $7 budget rules out the order. An $8 budget allows it. The assistant needs to ask before offering it for review.'],
-      remembered:['Earlier', 'Use the $8 limit.', 'You gave it in your previous message. The rolls fit, so the app can show the order for review.'],
-      stated:['Just now', 'Use the $8 limit.', 'It’s right there in the request. The app can show the order for review without asking you to repeat it.']
+      stated:['I said it now', 'Use the $8 limit.', 'It’s right there in the request. The app can show the order for review without asking you to repeat it.'],
+      remembered:['I said it earlier', 'Use the $8 limit.', 'You gave it in your previous message. The rolls fit, so the app can show the order for review.'],
+      missing:['I left it out', 'Ask for the limit.', 'A $7 budget rules out the order. An $8 budget allows it. The assistant needs to ask before offering it for review.']
     };
     host.innerHTML = `<div class="ov-budget-scene">
       ${rolls}
@@ -163,6 +163,16 @@
         </div>
         <p id="ov-budget-next" aria-live="polite" aria-atomic="true"></p>
         <a>Compare Ember and Haiku →</a>
+      </div>
+      <div class="ov-ask-result">
+        <div><h3>Missing details changed the result.</h3>
+          <p>Across 19 setups, a detail given earlier worked about as often as one given now. When it was missing, the assistant had to ask for it, then get the answer and the app action right.</p>
+          <a href="#effort/results">See all 19 setups →</a>
+        </div>
+        <figure><figcaption>Full passes · 16 requests per setup</figcaption>
+          ${[['stated','Given now',229],['remembered','Given earlier',233],['missing','Left out',125]].map(([key,text,n])=>
+            `<div data-when="${key}"><span>${text}</span><progress aria-label="${text}" value="${n}" max="304"></progress><strong>${n} / 304</strong></div>`).join('')}
+        </figure>
       </div>`;
     const buttons=host.querySelectorAll('[data-budget]');
     function choose(key) {
@@ -328,7 +338,7 @@
           <div class="route-label">Chicago<span></span>Philadelphia</div>
           <h1>Can AI handle <em>your errands?</em></h1>
           <p>You want two cinnamon rolls. There’s only one left. Will your assistant warn you and stop the order?</p>
-          <p>We gave eight AI models 184 everyday tasks. A separate study looks at <a href="#overview/budget/missing">when to ask</a>.</p>
+          <p>We gave eight AI models 184 everyday tasks. Then we tested <a href="#overview/budget/missing">when to ask a question</a> across 19 setups.</p>
           <div class="ov-actions"><a class="ov-button" href="#overview/examples">Read the replies ↓</a><a href="#overview/scores">See the results →</a></div>
         </div>
         <div class="ov-scene"></div>
@@ -342,7 +352,7 @@
       </nav>
       <div class="ov-finding">
         <span class="ov-tag">Across 184 tasks</span>
-        <p><strong>Two versions of Muse Ember led different tests.</strong> After we revised its tools and instructions, Ember passed 136 of 160 city tasks, up from 116. On neighborhood errands it passed 18 of 24, down from 23.</p>
+        <p><strong>Revising Ember helped on city tasks but hurt on neighborhood errands.</strong> After we revised its tools and instructions, Ember passed 136 of 160 city tasks, up from 116. On neighborhood errands it passed 18 of 24, down from 23.</p>
         <a href="#lab/ember-v2/meta-ember/success">Compare the runs →</a>
       </div>
       <section class="ov-scores" id="ov-scores" tabindex="-1"></section>
