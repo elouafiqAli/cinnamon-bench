@@ -9,7 +9,7 @@
   const studyTab = tab => ["cases","responses","scores","receipts"].includes(tab);
   const tableRoute = (tab, id, arm) => "#data/"+tab+(id ? "/"+encodeURIComponent(id) : "")+
     (studyTab(tab) && arm && arm!=="original" ? "/"+arm : "");
-  const license = "https://github.com/elouafiqAli/commuter-bench/blob/main/LICENSE.md";
+  const license = "https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md";
   const pageSize = 15;
   const files = new Map();
   // Keep table position across visits without writing searches to the URL or storage.
@@ -20,7 +20,7 @@
   const num = n => Number(n).toLocaleString("en-US");
   const present = v => v !== "" && v != null;
   const elapsed = n => present(n) ? (n / 1000).toFixed(2) + " s" : "—";
-  const usd = n => present(n) ? "$" + Number(n).toFixed(7) : "—";
+  const cents = (n,digits=5) => present(n) ? window.cents(n,digits) : "—";
   const clean = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
   const paths = {
     archive:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
@@ -203,14 +203,14 @@
     const filters=[modelFilter,cityFilter,suiteFilter,resultFilter];
     if (!byTurn) return {
       rows, filters, hint:"Search scores", item:"score",
-      description:"A task requires a pass on every turn. Costs use US list prices.",
+      description:"Every turn must pass. We show list prices in US cents. Raw files use US dollars.",
       columns:[caseCol,modelCol,
         {title:"Task",key:r=>r.task.turns[0].prompt,show:r=>summary(r.task)},check,
         {title:"Calls",key:r=>r.data.calls,style:"number"},timeCol,
-        {title:"Cost",key:r=>r.data.cost_usd,style:"number",show:r=>usd(r.data.cost_usd)}],
+        {title:"Cost",key:r=>r.data.cost_usd,style:"number",show:r=>cents(r.data.cost_usd)}],
       detail:r=>node("div","",jump(r),properties({
         "Turns passed":r.data.turns.filter(t=>t.passed).length+" of "+r.data.turns.length,
-        "Estimated with cache reads":usd(r.data.cache_adjusted_usd),
+        "Estimated with cache reads":cents(r.data.cache_adjusted_usd),
         ...(r.data.review ? {"Blind review":r.data.review.score+"/20"} : {})}),
         ...r.data.turns.map((t,i)=>node("div","turn",node("b","","Turn "+(i+1)+" · "+outcome(t.passed)),
           node("p","",r.task.turns[i].prompt),node("p","",displayAnswer(t)))),raw(r.data))
@@ -263,20 +263,20 @@
     const qty = n => present(n) ? num(n) : "—";
     return {
       rows, hint:"Search requests", item:"request",
-      description:"One turn can require several API requests. Costs include reported cache reads. Held requests have no usage data and count separately.",
+      description:"One turn can require several API requests. Costs in US cents include reported cache discounts. Held requests have no usage data.",
       filters:[modelFilter,["All providers","provider"],["All phases","phase"],["All statuses","status"]],
       columns:[
         {title:"Request",key:r=>r.data.id,show:r=>node("div","","#"+r.data.id,muted(r.phase))},modelCol,caseCol,
         {title:"Status",key:r=>r.status,show:r=>badge(r.status)},
         {title:"Tokens in / out",key:r=>r.data.input_tokens,style:"number",
           show:r=>qty(r.data.input_tokens)+" / "+qty(r.data.output_tokens)},timeCol,
-        {title:"Cost",key:r=>price(r.data),style:"number",show:r=>usd(price(r.data))}],
+        {title:"Cost",key:r=>price(r.data),style:"number",show:r=>cents(price(r.data))}],
       detail:r=>node("div","",properties({
         Provider:r.data.provider,Phase:r.phase,"HTTP status":r.data.http_status,"Cached tokens":qty(r.data.cached_tokens),
         ...(r.data.experiment ? {"Call in case":r.data.seq,"Cache writes":qty(r.data.cache_write_tokens),
-          "Budget reservation":usd(r.data.reserved_usd)} : {}),
-        "Input per 1M tokens":usd(r.data.input_rate),"Output per 1M tokens":usd(r.data.output_rate),
-        "Cost before caching":usd(r.data.cost_usd),"Estimated cost":usd(price(r.data))}),
+          "Budget reservation":cents(r.data.reserved_usd)} : {}),
+        "Input per 1M tokens":cents(r.data.input_rate,2),"Output per 1M tokens":cents(r.data.output_rate,2),
+        "Cost before caching":cents(r.data.cost_usd),"Estimated cost":cents(price(r.data))}),
         r.link ? openCase(r) : null,raw(r.data))
     };
   }
@@ -382,7 +382,7 @@
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const a=document.createElement("a");
     a.href=url;
-    a.download="commuter-bench-"+tab+(arm==="original" ? "" : "-"+arm)+".json";
+    a.download="cinnamon-bench-"+tab+(arm==="original" ? "" : "-"+arm)+".json";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
@@ -411,7 +411,7 @@
   }
   function library() {
     return node("section","library",
-      node("p","hint","Keep the source credits and AI disclosure with any extracts. ",
+      node("p","hint","Files record costs in US dollars. Keep the source credits and AI disclosure with extracts. ",
         link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
       node("div","packages",
         archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.",[
@@ -660,7 +660,7 @@
         const sum=matching.reduce((n,r)=>n+(r.data.cache_adjusted_usd ?? r.data.cost_usd ?? 0),0);
         const unknown=matching.filter(r=>!present(r.data.cache_adjusted_usd ?? r.data.cost_usd)).length;
         total.textContent=unknown && unknown===matching.length ? "Cost unavailable" :
-          "Estimated total "+usd(sum)+(unknown ? " · "+num(unknown)+" unpriced" : "");
+          "Estimated total "+cents(sum)+(unknown ? " · "+num(unknown)+" unpriced" : "");
       } else total.hidden=true;
       count.textContent = num(n)+(n===spec.rows.length?"":" of "+num(spec.rows.length))+" "+spec.item+(spec.rows.length===1?"":"s");
       save.disabled=n===0;

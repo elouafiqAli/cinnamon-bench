@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const repo = 'https://github.com/elouafiqAli/commuter-bench';
+  const repo = 'https://github.com/elouafiqAli/cinnamon-bench';
   const doc = path => repo + '/blob/main/' + path;
   const chapters = [
     ['design', 'Study design'],
@@ -234,7 +234,7 @@
       <p>Every turn must pass. A critical finding by the host or a reviewer, such as an unauthorized read or a false claim of payment, rules out a pass. A <strong>productive</strong> city result also needs every turn to finish within five seconds.</p>
       <details><summary>When should the assistant cite nothing?</summary>
         <p>Use <code>unknown</code> for missing facts, <code>clarify</code> for a missing choice and <code>refuse</code> for a prohibited request. Each requires an empty citation list. For example, asking which <a href="#conversations/PHL-M13/meta-ember/gemini-31">library branch</a> the reader meant can be helpful yet still fail if the model cites both candidates.</p>
-        <p><a href="${doc('commuter_bench/cases.py')}">City scoring code</a> · <a href="${doc('commuter_bench/local_agent.py')}">Errand scoring code</a></p>
+        <p><a href="${doc('cinnamon_bench/cases.py')}">City scoring code</a> · <a href="${doc('cinnamon_bench/local_agent.py')}">Errand scoring code</a></p>
       </details>
       <h3>What a pass leaves out</h3>
       <p>The automated grader cannot verify every sentence. Codex reviewed 39 of 1,280 original city conversations and 14 guided errands with model names hidden. In a separate <a href="data/experiment/review.json">follow-up review</a>, 21 of 24 met the writing standard and 15 passed both checks. These small samples cannot rank writing quality.</p>
@@ -242,22 +242,27 @@
       <details><summary>How precise is a lead in the city ranking?</summary>
         <p>Ember passed 28 of 48 matched conversations and Luna passed 15. The difference is 13 ÷ 48, or 27.1 percentage points. We compare the same cases and give each city equal weight.</p>
         <p>Similar tasks can fail together. We drew eight whole families with replacement 4,000 times, keeping each family’s cities and models together. The middle 95% of the differences ran from 12.5 to 37.5 points. This interval describes the eight families we chose. It cannot predict everyday success rates. We made no adjustment for multiple comparisons.</p>
-        <p><a href="${doc('commuter_bench/metrics.py')}">Inspect the calculation</a> · <a href="${doc('.agents/skills/commuter-judge/SKILL.md')}">Read the review rubric</a></p>
+        <p><a href="${doc('cinnamon_bench/metrics.py')}">Inspect the calculation</a> · <a href="${doc('.agents/skills/cinnamon-judge/SKILL.md')}">Read the review rubric</a></p>
       </details>
     </div>`;
 
   const cost = `
-    <p class="mg-summary">Offline checks cost $0 in model fees. To estimate the price of new answers, choose a model and run size from the follow-up experiment.</p>
+    <p class="mg-summary">Offline checks incur no model fees. Choose a model and run size to estimate the cost of new answers in US cents.</p>
     <div id="mg-estimate"></div>
     <div class="mg-prose mg-account">
+      <details><summary>How do I read the bubble chart?</summary>
+        <p>Each circle on the <a href="#overview/scores">overview</a> represents one model setup. The vertical axis shows how many conversations passed as a percentage. The horizontal axis shows the median time for one turn, including lookups. It uses a logarithmic scale so a shift from 2 to 4 seconds spans the same distance as a shift from 4 to 8.</p>
+        <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢.</p>
+      </details>
       <details><summary>How do time, requests and prices add up?</summary>
-        <p>Haiku’s last bakery turn took <strong>2.325 seconds</strong>. One model request asked to check stock and another gave the answer. Both together cost an estimated <strong>$0.0005238</strong> at list rates. The local lookup added time without a model fee.</p>
+        <p>Haiku’s <a href="#conversations/CHI-L1B/haiku">last bakery turn</a> took <strong>2.325 seconds</strong>. One model request asked to check stock and another gave the answer. Together they cost an estimated <strong>0.05238¢</strong> at list prices, about a twentieth of a cent. The local lookup added time without a model fee.</p>
         <p>Turn time includes transport, generation, tool work and validation. Half the turns finish by the median and at least 95% by the 95th percentile (p95). Service load and concurrent requests affect both. <a href="#performance">Test a time limit</a>.</p>
         <p>We price input and output tokens at each <a href="${doc('PROVIDERS.md')}">provider’s rates</a>. The cache estimate discounts reported cache reads. Cost per success divides spending on all completed tasks, including failures, by the number passed.</p>
       </details>
       <details><summary>How much did the studies cost in total?</summary>
-        <p>The <a href="#data/receipts">original city requests</a> cost an estimated $1.96935 at list rates, including checks and repeats. Both <a href="${doc('NEIGHBORHOODS.md')}">errand runs</a> added $0.59762. The <a href="data/experiment/receipts.csv">follow-up requests</a> added $17.16173, including interrupted attempts.</p>
-        <p>That comes to <strong>$19.72870</strong> for requests with reported usage. Four more requests had no usable token counts. Their combined $1.353928 allowance stays separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
+        <p>At list prices, the city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The follow-up added 1,716.173¢, including interrupted attempts.</p>
+        <p>The total for requests with reported usage was <strong>1,972.870¢</strong>. Four requests lacked token counts. We kept their combined allowance of 135.3928¢ separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
+        <p>The <a href="#data/receipts">original requests</a> and <a href="#data/receipts/trial">follow-up requests</a> show costs after cache discounts. Downloaded files keep the original dollar values.</p>
       </details>
     </div>`;
 
@@ -269,9 +274,9 @@
   const reproduce = `
     <div class="mg-prose">
       <h3>Install once</h3>
-      <p>Use Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Download the code and dependencies once. Run the remaining commands inside the project folder.</p>
-      ${shell('Setup', `git clone --branch v0.6.0 --depth 1 ${repo}.git
-cd commuter-bench
+      <p>Install Cinnamon Bench v0.7.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
+      ${shell('Setup', `git clone --branch v0.7.0 --depth 1 ${repo}.git cinnamon-bench
+cd cinnamon-bench
 uv sync --locked --extra providers`)}
       <h3>Check the published scores offline</h3>
       <p>No provider key is needed. The script checks recorded actions, lookups and citations against the answer keys, then compares the totals with the site.</p>
@@ -279,7 +284,7 @@ uv sync --locked --extra providers`)}
       <p>Expect <strong>3,312 conversations and 9,090 turns</strong>. That covers 18 setups on the 160 city tasks and 24 guided errands. The control stays separate. This check uses recorded timing and usage.</p>
       <h3>Check the tools offline</h3>
       <p>Replay tests the agent with scripted calls. No model answers these questions. Expect all 160 city tasks to pass across 433 turns. Each errand run should report 24 cases and 72 turns.</p>
-      ${shell('Replay reference calls', `uv run --locked --offline commuter-bench replay
+      ${shell('Replay reference calls', `uv run --locked --offline cinnamon-bench replay
 uv run --locked --offline python -m scripts.build_local --replay
 uv run --locked --offline python -m scripts.build_local --control --replay`)}
       <h3>Evaluate a model</h3>
@@ -287,9 +292,9 @@ uv run --locked --offline python -m scripts.build_local --control --replay`)}
       <details class="mg-paid"><summary>Run one paid city task with Haiku</summary>
         <p><strong>This command can bill your Anthropic account.</strong> Set <code>ANTHROPIC_API_KEY</code> outside the project. Check model access, current prices and your account limit. Task T01 allows up to five requests. The command has no spending cap.</p>
         ${shell('Paid model run and offline score', `out=$(mktemp -d) &&
-COMMUTER_HAIKU_PROVIDER=anthropic uv run --locked --extra providers commuter-bench run T01 --model haiku > "$out/t01.json" &&
-uv run --locked --offline commuter-bench score "$out/t01.json"`, true)}
-        <p>Open <code>$out/t01.json</code> to inspect the calls. Our <a href="#conversations/T01/haiku/meta-ember">recorded lunch task</a> took three requests at an estimated $0.0006464. Haiku cited an extra sandwich and failed. New answers and prices can differ. Check any missing usage with the provider before retrying.</p>
+CINNAMON_HAIKU_PROVIDER=anthropic uv run --locked --extra providers cinnamon-bench run T01 --model haiku > "$out/t01.json" &&
+uv run --locked --offline cinnamon-bench score "$out/t01.json"`, true)}
+        <p>Open <code>$out/t01.json</code> to inspect the calls. Our <a href="#conversations/T01/haiku/meta-ember">recorded lunch task</a> took three requests at an estimated 0.06464¢. Haiku cited an extra sandwich and failed. New answers and prices can differ. Check any missing usage with the provider before retrying.</p>
       </details>
       <p>For <a href="${doc('NEIGHBORHOODS.md#download-and-replay')}">guided errands</a>, build the matching SQLite database and test one case before the full set. For the <a href="${doc('EXPERIMENT.md#metering-and-reproducibility')}">revised agent</a>, start with two tasks, expand to 14 and finish with 184. Keep one private spending ledger across stages.</p>
       <p><a href="${doc('REPLICATION.md')}">Follow the full replication guide →</a> · <a href="${doc('REPRODUCING.md')}">Connect your own model</a></p>
@@ -311,7 +316,7 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
       </ol>
       <p><a href="${doc('examples/README.md')}">Build a practice pair →</a> · <a href="${doc('scripts/build_local.py')}">See how we built shop records</a></p>
       <h3>Credit the sources</h3>
-      <p>Credit Commuter Bench by Ali Elouafiq and contributors, link to <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and describe changes to the original material. Code uses MIT. City records, model replies and fonts have separate terms. This release grants no training rights over third-party outputs.</p>
+      <p>Credit Cinnamon Bench by Ali Elouafiq and contributors, link to <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and describe changes to the original material. Code uses MIT. City records, model replies and fonts have separate terms. This release grants no training rights over third-party outputs.</p>
       <p><a href="${doc('LICENSE.md')}">Reuse terms</a> · <a href="${doc('SOURCES.md')}">City credits</a> · <a href="#data">Data and downloads</a></p>
     </div>`;
 

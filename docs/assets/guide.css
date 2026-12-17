@@ -59,7 +59,7 @@
 .ov-sets button,.est-stages button {border-radius:20px;font-size:.92rem;line-height:1.25;font-weight:600;padding:10px 18px;min-height:40px}
 :is(.ov-sets,.est-stages) button:hover {background:#e9dcca}
 :is(.ov-sets,.est-stages) button[aria-pressed=true] {color:var(--surface);background:var(--ink)}
-.ov-summary,.ov-key,.ov-note,.ov-case figcaption {font-size:.945rem;color:var(--muted);line-height:1.6}
+.ov-summary,.ov-key,.ov-note {font-size:.945rem;color:var(--muted);line-height:1.6}
 .ov-table {width:100%;margin:22px 0 10px;border-collapse:collapse;font-size:1rem}
 .ov-table thead {font-size:.84rem;color:var(--muted)}
 .ov-table th,.ov-table td {text-align:right;border-bottom:1px solid var(--line-light);padding:12px 0 12px 24px;font-weight:510}
@@ -80,17 +80,34 @@
 .ov-expand {display:block;padding:10px 20px;margin:16px auto;border:1px solid #d7c5b4;font-weight:620;border-radius:22px}
 .ov-expand:hover {background:var(--soft)}
 .ov-key {max-width:85ch;text-align:center;margin:0 auto}
-.ov-case {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:clamp(24px,4vw,60px);background:#eeefe5;border-radius:19px}
-.ov-case h2 {margin:14px 0}
-.ov-case p {margin:0 0 14px;max-width:50ch;line-height:1.6}
-.ov-case figure {display:grid;gap:15px}
-.ov-case blockquote {background:#355e50;color:white;border-radius:20px 20px 4px 20px;margin-left:8%;padding:17px 22px;font-size:1.1rem}
-.ov-receipt {color:var(--ink);padding:11px 22px;background:var(--surface);border:var(--rule);border-radius:4px 17px 17px 17px;box-shadow:0 4px #5535110a}
-.ov-receipt div {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 0;flex-wrap:wrap}
-.ov-receipt div:first-child {border-bottom:1px dashed #cab9a8}
-.ov-receipt b {color:var(--green)}
-.ov-receipt .ov-miss {color:var(--accent)}
-.ov-case figcaption {font-size:.82rem}
+.ov-help {font-size:.93rem;color:var(--muted);line-height:1.6;margin:14px 0 0}
+.ov-rank {margin-top:35px;padding-top:24px;border-top:var(--rule)}
+.ov-rank h3 {font-size:1.7rem}
+.ov-rank {scroll-margin-top:12px}
+.chart-method {font-size:.93rem}
+.ov-tour {padding:40px 0;border-block:var(--rule);outline:none}
+.ov-tour h2 {margin:16px 0 9px}
+.ov-tour>p {max-width:66ch;color:var(--muted);font-size:1.08rem}
+.ov-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:28px}
+.ov .ov-tour-card {color:var(--ink);display:block}
+.ov-tour-card h3 {font-size:clamp(1.32rem,2vw,1.75rem);margin:20px 0 8px}
+.ov-tour-card h3 span {color:var(--accent);display:inline-block;float:right}
+.ov-tour-card p {color:var(--muted);font-size:1rem;font-weight:450;max-width:55ch}
+.ov .ov-tour-card:hover {text-decoration:none}
+.ov .ov-tour-card:hover h3 {color:var(--accent)}
+.ov-screen {border-radius:15px 15px 6px 6px;padding:6% 6% 0;overflow:hidden;border:var(--rule);background:#e4eee8}
+.ov-tour-card:nth-child(2) .ov-screen {background:#f5e5d5}
+.ov-tour-card:nth-child(3) .ov-screen {background:#f4e7c8}
+.ov-tour-card:nth-child(4) .ov-screen {background:#dee9ec}
+.ov-screen img {display:block;width:100%;height:auto;box-shadow:0 7px 22px #3d281d20;border-radius:7px 7px 0 0;background:var(--surface)}
+@media(prefers-reduced-motion:no-preference) {
+ .ov-screen img {transition:transform .24s ease-out}
+ .ov-tour-card:hover img {transform:translateY(-5px)}
+}
+@media(max-width:690px) {
+ .ov-gallery {grid-template-columns:1fr;gap:28px}
+ .ov-tour-card h3 {margin-top:13px}
+}
 .ov-next {padding:48px 0 26px}
 .ov-links {display:grid;grid-template-columns:repeat(3,1fr);gap:25px 35px;margin-top:24px}
 .ov-links div {border-top:var(--rule);padding-top:16px}
@@ -134,8 +151,7 @@
   .ov-table td small {display:inline;font-size:.78rem;margin-right:6px}
   .ov-table td:nth-child(4) {text-align:right}
   .ov-table td:not(.ov-track) {font-size:.9rem}
-  .ov-case,.estimate {grid-template-columns:minmax(0,1fr);gap:20px}
-  .ov-case blockquote {font-size:1rem}
+  .estimate {grid-template-columns:minmax(0,1fr);gap:20px}
   .ov-key {text-align:left}
 }
 @media(max-width:530px) {
@@ -145,8 +161,6 @@
   .ov-finding {gap:12px}
   .ov-tag {font-size:.69rem;letter-spacing:.05em;gap:5px}
   .ov-finding a {font-size:.87rem}
-  .ov-case {padding:18px}
-  .ov-receipt {padding:8px 13px;font-size:.9rem}
   .est-price {padding:15px 8px}
   .est-choice .est-check,.est-choice select {font-size:.86rem}
 }

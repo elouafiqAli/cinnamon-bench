@@ -10,3 +10,34 @@
   font-weight: 650;
   text-anchor: middle;
 }
+
+cinnamon-street {
+  display: block;
+  position: relative;
+}
+
+.city-playback {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(34px, 3vw, 40px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #5c3c2d;
+  border-radius: 50%;
+  border: 1px solid #dcbfa5;
+  background: #fffaf0;
+}
+
+.city-playback::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.city-playback:hover { color: #9e3e1c; background: #ffedd5; border-color: #ad6c4b }
+.city-playback:focus-visible { outline: 3px solid #236587; outline-offset: 3px }
+.city-playback[data-paused="false"] .city-play,
+.city-playback[data-paused="true"] .city-pause { display: none }

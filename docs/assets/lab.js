@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  const docs = 'https://github.com/elouafiqAli/commuter-bench/blob/main/';
+  const docs = 'https://github.com/elouafiqAli/cinnamon-bench/blob/main/';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
-  const number = n => n == null ? '—' : n.toLocaleString('en-US', {maximumFractionDigits: 1});
+  const number = n => n == null ? '—' : n.toLocaleString('en-US', {maximumFractionDigits: 3});
   const percent = n => (n * 100).toFixed(1) + '%';
-  const usd = n => '$' + n.toFixed(6);
+  const {cents} = window;
   const seconds = n => (n / 1000).toFixed(3) + ' s';
   const sign = n => (n > 0 ? '+' : '') + String(n).replace('-', '−');
   const pass = r => r.passed && !r.review?.critical && r.turns.every(t => t.passed && !t.critical);
@@ -15,9 +15,9 @@
   const measures = {
     success: ['Task success', percent, 'A task passes only if the assistant gets every turn right.'],
     latency: ['Reply time', seconds, 'Median time from question to reply, including lookups. At least 95% of replies arrived by the p95 time.'],
-    cost: ['Cost per task', usd, 'Average cost per conversation at US list prices, including failed tasks.'],
-    request: ['Cost per request', usd, 'Average cost per API request at US list prices. Answering one question can take several requests.'],
-    value: ['Passes per dollar', number, 'Tasks passed divided by the total list cost in US dollars, including failed tasks.']
+    cost: ['Cost per task', cents, 'Average cost per conversation in US cents at list prices, including failed tasks.'],
+    request: ['Cost per request', cents, 'Average cost per API request in US cents at list prices. Answering one question can take several requests.'],
+    value: ['Passes per 1¢', number, 'Tasks passed divided by the total list cost in US cents, including failed tasks.']
   };
   const route = (id,a,b) => '#trial/' + [id,a,b].map(encodeURIComponent).join('/');
   const labels = {
@@ -56,7 +56,7 @@
     const count = times.length;
     const total = runs.reduce((s,r) => s + r.cost_usd, 0);
     return {
-      records, n, passed, success:passed/n, cost:total/n, request:total/runs.reduce((s,r) => s + r.calls,0), value:total ? passed/total : null,
+      records, n, passed, success:passed/n, cost:total/n, request:total/runs.reduce((s,r) => s + r.calls,0), value:total ? passed/(100*total) : null,
       latency:(times[Math.floor((count-1)/2)] + times[Math.floor(count/2)]) / 2,
       p95:times[Math.ceil(.95*count)-1]
     };
@@ -179,9 +179,9 @@
     const figures = [
       ['Tasks passed', a.passed,b.passed],
       ['Median reply time', seconds(a.latency),seconds(b.latency)],
-      ['Cost per task', usd(a.cost),usd(b.cost)],
-      ['Cost per call', usd(a.request),usd(b.request)],
-      ['Passes per dollar', number(a.value),number(b.value)]
+      ['Cost per task', cents(a.cost),cents(b.cost)],
+      ['Cost per call', cents(a.request),cents(b.request)],
+      ['Passes per 1¢', number(a.value),number(b.value)]
     ];
     host.innerHTML = `${title}
       <dl>${figures.map(([metric,x,y]) => `<div><dt>${metric}</dt><dd>${x} <span>→</span> <b>${y}</b></dd></div>`).join('')}</dl>
@@ -223,7 +223,7 @@
   }
 
   function settings(models) {
-    const rate = x => x == null ? '—' : '$' + esc(x);
+    const rate = x => x == null ? '—' : cents(x, 1);
     const field = v => v == null ? 'Not set' : esc(v);
     return `<table class="lab-settings" aria-label="Model configuration and list prices">
       <thead><tr><th>Model and provider</th><th>Effort</th><th>Temperature</th><th>Max output</th><th>Tool choice</th><th>Input / cached / output</th></tr></thead>
@@ -282,16 +282,16 @@
       </section>
       <section class="lab-size" id="lab-size" aria-labelledby="size-title">
         <h2 id="size-title" tabindex="-1">Why not larger models?</h2>
-        <p>With the same revised instructions, Claude Sonnet passed <strong>31 more city tasks</strong> than Claude Haiku. Sonnet cost about <strong>20 times as much per task</strong>. Across all 160 city tasks, that came to $5.37 for Sonnet and $0.27 for Haiku at list prices.</p>
+        <p>With the same revised instructions, Claude Sonnet passed <strong>31 more city tasks</strong> than Claude Haiku. Sonnet cost about <strong>20 times as much per task</strong>. Across all 160 city tasks, that came to 536.89¢ for Sonnet and 26.62¢ for Haiku at list prices.</p>
         <div class="lab-notes">
           <div class="lab-bigger">
             <h3>What did the extra cost buy?</h3>
             <p>At 10 am, Haiku listed a 9:30 pickup as next. <a href="#trial/T14/haiku-v2/sonnet">Sonnet found the 11 am pickup</a>. But when <a href="#trial/T15/haiku-v2/sonnet">a diner asked only for a time</a>, Sonnet sent the table for confirmation. Haiku just showed the time.</p>
             <table aria-label="City results with the revised instructions">
-              <thead><tr><th scope="col">Model</th><th scope="col">City passes</th><th scope="col">Cost per task</th><th scope="col">Passes per $1</th></tr></thead>
+              <thead><tr><th scope="col">Model</th><th scope="col">City passes</th><th scope="col">Cost per task</th><th scope="col">Passes per 1¢</th></tr></thead>
               <tbody>${[revised,pick('sonnet')].filter(m => m?.city.passed != null).map(m => `<tr>
                 <th scope="row">${m === revised ? 'Haiku 5.5' : 'Sonnet 5.5'}</th><td>${m.city.passed}</td>
-                <td>${usd(m.city.cost)}</td><td>${number(m.city.value)}</td></tr>`).join('')}</tbody>
+                <td>${cents(m.city.cost)}</td><td>${number(m.city.value)}</td></tr>`).join('')}</tbody>
             </table>
             <p>Costs include all 160 tasks, even the ones that failed.</p>
             <a class="lab-compare-large" href="#lab/sonnet/haiku-v2/cost">See Sonnet’s 43 gains and 12 losses →</a>
@@ -317,7 +317,7 @@
         <div class="lab-top"><h2>Model settings</h2>
           ${controls('profile','Configuration list',{revised:['Revised'],original:['Original']})}
         </div>
-        <p>Effort is the reasoning setting we requested. Maximum output is in tokens per request. Rates are US dollars per million input, cached input and output tokens. <a href="#methods/cost">Calculate the cost of a run →</a></p>
+        <p>Effort is the reasoning setting we requested. Maximum output is in tokens per request. Rates are US cents per million input, cached input and output tokens. <a href="#methods/cost">Calculate the cost of a run →</a></p>
         <div class="lab-table"></div>
         <p class="lab-total"></p>
         <div class="lab-download">
@@ -333,8 +333,8 @@
     const find = selector => root.querySelector(selector);
     const total = lab.spend?.total;
     if (total) {
-      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the follow-up cost an estimated ${usd(total.cost_usd)} at list prices or ${usd(total.cache_adjusted_usd)} with reported cache discounts.`
-        + (total.held_usd ? ` We kept the ${usd(total.held_usd)} maximum for three timed-out requests separate.` : '');
+      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the follow-up cost an estimated ${cents(total.cost_usd)} at list prices or ${cents(total.cache_adjusted_usd)} with reported cache discounts.`
+        + (total.held_usd ? ` We kept the ${cents(total.held_usd)} maximum for three timed-out requests separate.` : '');
     }
     const [left,right] = root.querySelectorAll('.lab-select select');
     const include = find('.lab-caption input');

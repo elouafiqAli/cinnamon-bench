@@ -7,7 +7,7 @@
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
   const name = m => m.key === 'lightning' ? 'Nemotron 3.5 Lightning' : escape(m.name);
-  const money = (cost, n) => n ? '$' + (cost / n).toFixed(7) : '—';
+  const money = (cost, n) => n ? window.cents(cost / n, 5) : '—';
   const seconds = ms => (ms / 1000).toFixed(3) + ' s';
   const count = (n, total) => `${n} / ${total}`;
   const sum = (rows, field) => rows.reduce((n, r) => n + r[field], 0);
@@ -80,7 +80,7 @@
 
   function speed(models, price) {
     const rows = [...models].sort((a,b) => a.median - b.median || byName(a,b));
-    return table('Reply times and estimated costs in US dollars',
+    return table('Reply times and estimated costs in US cents',
       ['Median reply', '95th percentile', 'Requests', 'Per request', 'Per pass'],
       rows.map(r => [r.model, `<strong>${seconds(r.median)}</strong>`, seconds(r.p95), r.calls,
         money(r[price],r.calls), money(r[price],r.total)]));
@@ -137,7 +137,7 @@
     const notes = {
       success:'Each tile represents one errand. A colored tile means the assistant passed all three turns.',
       checks:'We count each question and reply as one turn. Lookups must use the right inputs. Citations must match the records required for that turn. A pass also requires a valid reply and permission for every lookup.',
-      speed:'Reply times include lookups. The 95th percentile shows how long it took to receive 95% of replies. For cost per pass, we divide the total cost in US dollars, including failures, by errands passed. A dash means none passed.',
+      speed:'Reply times include lookups. The 95th percentile shows how long it took to receive 95% of replies. For cost per pass, we divide the total cost in US cents, including failures, by errands passed. A dash means none passed.',
       compare:'Gains are errands passed only with guidance. Losses are errands passed only in the control. Service tags and instructions changed together, so we can’t separate their effects. One tag changed the expected answer on the Philadelphia laundry question.'
     };
     function render() {

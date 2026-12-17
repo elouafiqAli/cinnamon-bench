@@ -28,7 +28,7 @@
   const sum = (list, field) => list.reduce((s, r) => s + r[field], 0);
   const number = n => n.toLocaleString('en-US');
   const fraction = (n, d) => d ? (100 * n / d).toFixed(1) + '%' : '—';
-  const usd = (n, d = 1) => d ? '$' + (n / d).toFixed(7) : '—';
+  const costPer = (n, d = 1) => d ? window.cents(n / d, 5) : '—';
   const time = ms => (ms / 1000).toFixed(3) + ' s';
   const name = m => m.key === 'lightning' ? 'Nemotron 3.5 Lightning' :
     m.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
@@ -181,7 +181,7 @@
       <p id="pf-cost-copy"></p><div id="pf-cost"></div>
       <p class="pf-note">For cost per pass, we divide the total cost, including failures, by the number of tasks passed. For cost per qualifying pass, we divide the same total by passes within both limits. A dash means there were none. <a href="#methods/cost">Estimate the cost of your own run →</a></p>
       <details class="pf-rates"><summary>Token rates and cache use</summary>
-        <p>Rates are US dollars per million tokens when we ran the tests. Providers can reuse parts of an input at a discount. The cache share tells you how much of the input they reported reusing. Only that share gets the lower rate. Output rates stay the same.</p>
+        <p>Rates are US cents per million tokens when we ran the tests. Providers can reuse parts of an input at a discount. The cache share tells you how much of the input they reported reusing. Only that share gets the lower rate. Output rates stay the same.</p>
         <div id="pf-tokens"></div>
       </details>
     </section>
@@ -222,11 +222,11 @@
       'No successful conversation met both limits. Try a longer deadline or a larger budget.';
     find('#pf-counts').innerHTML = table('Outcome counts', outcomes, rows.map(r => [r.m, ...r.counts]));
     find('#pf-cost-copy').textContent =
-      `Estimates cover ${n} conversations per model in US dollars ${basis === 'list' ? 'at list prices' : 'with reported cache discounts'}. Actual charges may differ.`;
-    find('#pf-cost').innerHTML = table('Estimated cost in US dollars',
+      `Estimates cover ${n} conversations per model in US cents ${basis === 'list' ? 'at list prices' : 'with reported cache discounts'}. Actual charges may differ.`;
+    find('#pf-cost').innerHTML = table('Estimated cost in US cents',
       ['Total', 'Per request', 'Per turn', 'Per conversation', 'Per pass', 'Per qualifying pass'],
-      rows.map(r => [r.m, usd(r[basis]), usd(r[basis],r.calls.length), usd(r[basis],r.turns.length),
-        usd(r[basis],n), usd(r[basis],r.passed), usd(r[basis],r.qualified)]));
+      rows.map(r => [r.m, costPer(r[basis]), costPer(r[basis],r.calls.length), costPer(r[basis],r.turns.length),
+        costPer(r[basis],n), costPer(r[basis],r.passed), costPer(r[basis],r.qualified)]));
   }
 
   function timings(find, group, unit) {
@@ -267,8 +267,8 @@
       count(city) + ' ' + (city === 'Classic' ? 'single questions' : city)).join(' · ');
     find('#pf-coverage').textContent = `${cases.length} conversations per model` +
       (set === 'classic' ? '' : ' · ' + mix) + (guide[set] ? '. ' + guide[set] : '');
-    const rate = n => '$' + n.toFixed(3);
-    find('#pf-tokens').innerHTML = table('US dollars per million tokens and measured usage',
+    const rate = n => window.cents(n, 1);
+    find('#pf-tokens').innerHTML = table('US cents per million tokens and measured usage',
       ['Input rate', 'Cached rate', 'Output rate', 'Input tokens', 'Cache share', 'Output tokens'],
       models.map(r => [r.m, rate(r.m.input_rate), rate(r.m.cached_rate), rate(r.m.output_rate),
         number(r.input), fraction(r.cached,r.input), number(r.output)]));
@@ -278,9 +278,9 @@
     const {controls, restarted, rejected} = ledger, b = study.budget;
     const receipts = '<a href="#data/receipts">Check the individual API requests →</a>';
     if (study.arm) {
-      const partial = study.arm === 'control' ? `<p>One Claude Haiku 5.5 request hit a rate limit on Vertex AI. Haiku later finished all 24 tasks on Anthropic’s API. Gemini 3.5 stopped after 11 errands when a request came back without usage data. We kept its $${b.held_usd} maximum separate and excluded the incomplete run from the charts.</p>` : '';
+      const partial = study.arm === 'control' ? `<p>One Claude Haiku 5.5 request hit a rate limit on Vertex AI. Haiku later finished all 24 tasks on Anthropic’s API. Gemini 3.5 stopped after 11 errands when a request came back without usage data. We kept its ${window.cents(b.held_usd, 3)} maximum separate and excluded the incomplete run from the charts.</p>` : '';
       return `<h2>Total cost of the ${study.arm === 'control' ? 'control' : 'guided'} run</h2><div>
-        <p>Providers reported usage for ${number(b.settled)} of ${number(b.calls)} requests. Including all metered attempts, we estimate $${b.spent_usd.toFixed(6)} at list prices or $${b.cache_adjusted_usd.toFixed(6)} with cache discounts.</p>
+        <p>Providers reported usage for ${number(b.settled)} of ${number(b.calls)} requests. Including all metered attempts, we estimate ${window.cents(b.spent_usd)} at list prices or ${window.cents(b.cache_adjusted_usd)} with cache discounts.</p>
         ${partial}${receipts}</div>`;
     }
     const primary = b.settled - controls - restarted;
@@ -293,7 +293,7 @@
     });
     return `<h2>Total cost of the city study</h2>
       <div><p>We sent ${number(b.calls)} API requests across all city tasks. The charts cover ${number(primary)} requests in ${number(ledger.completed.length)} completed conversations, including tasks that failed.</p>
-      <p>For the full cost, we also count ${number(controls)} requests for extra checks and ${restarted} metered requests in interrupted attempts. That brings the estimate to $${b.spent_usd.toFixed(6)} at list prices or $${b.cache_adjusted_usd.toFixed(6)} with cache discounts.</p>
+      <p>For the full cost, we also count ${number(controls)} requests for extra checks and ${restarted} metered requests in interrupted attempts. That brings the estimate to ${window.cents(b.spent_usd)} at list prices or ${window.cents(b.cache_adjusted_usd)} with cache discounts.</p>
       <p>Providers rejected the remaining ${b.rejected} requests because of rate limits (HTTP 429). We have no measured time or cost for them. ${failures.join(' ')}</p>
       ${receipts}</div>`;
   }
@@ -315,7 +315,8 @@
         limit.value, pricing.value, unit].join('/'));
     }
     function updateTargets() {
-      const duration = deadline.value + ' s', cost = '$' + (limit.value / 1e6).toFixed(5);
+      // Saved links and the slider use millionths of a US dollar. Only convert the display.
+      const duration = deadline.value + ' s', cost = window.cents(limit.value / 1e6, 3);
       find('[for="pf-time"]').value = duration;
       find('[for="pf-price"]').value = cost;
       deadline.setAttribute('aria-valuetext', duration);

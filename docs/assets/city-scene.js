@@ -5,7 +5,126 @@
   const stamp = (id, x, y, scale = 1) =>
     `<use href="#cb-${id}" transform="translate(${x} ${y}) scale(${scale})"/>`;
 
+  // SVG's own clock keeps the choreography in sync. Geometry is sampled once on
+  // mount, including the footfalls and pedal paths. No frame callbacks are needed.
+  const turn = Math.PI * 2;
+  const round = n => Math.round(n * 100) / 100;
+  const points = (...coords) => coords.map(round).join(' ');
+  const sample = (action, steps = 24) => Array.from({length: steps + 1}, (_, i) => action(i / steps));
+
+  function motion(property, duration, values, times, offset = 0) {
+    const transform = property === 'translate' || property === 'rotate';
+    const tag = transform ? 'animateTransform' : 'animate';
+    const attrs = transform ? `attributeName="transform" type="${property}"` : `attributeName="${property}"`;
+    return `<${tag} ${attrs} dur="${duration}s" begin="-${round(offset)}s" repeatCount="indefinite"
+      values="${values.join(';')}" ${times ? `keyTimes="${times.join(';')}"` : ''}/>`;
+  }
+
+  // Each ankle follows the ground or a pedal. Solve the knee as the intersection
+  // of two circles with the same radius, one centered on the hip and one on the foot.
+  function leg(hipX, hipY, x, y, length, direction) {
+    const dx = x - hipX;
+    const dy = y - hipY;
+    const bend = direction * Math.sqrt(Math.max(0, length ** 2 / (dx ** 2 + dy ** 2) - .25));
+    const knee = points(hipX + dx / 2 + dy * bend, hipY + dy / 2 - dx * bend);
+    return `M${points(hipX,hipY)}L${knee} ${points(x,y)}`;
+  }
+
+  function stride(phase, distance) {
+    // During the planted half-step the foot moves back at the speed of the street.
+    if (phase <= .5) return [distance * (.25 - phase), 0];
+    const swing = (phase - .5) * turn;
+    return [-distance * .25 * Math.cos(swing), 5 * Math.sin(swing)];
+  }
+
+  function walk(direction, duration, distance, height) {
+    const bob = t => 1.15 * Math.cos(t * turn * 2);
+    const legs = repeat(2, i => {
+      const frames = sample(t => {
+        const [along, lift] = stride((t + .5 * i) % 1, distance);
+        const x = direction * along;
+        const y = -2.6 - lift;
+        return {
+          path: leg(0, -height + bob(t), x, y, (height - 1.25) / 2, direction),
+          foot: points(x, y),
+          angle: round(direction * 6 * lift)
+        };
+      });
+      const animate = (property, name) => motion(property, duration, frames.map(f => f[name]));
+      return `
+        <path d="${frames[0].path}" stroke="${i ? '#22423c' : '#312a27'}" stroke-width="5.6">
+          ${animate('d', 'path')}
+        </path>
+        <g>${animate('translate', 'foot')}
+          <g transform="scale(${direction} 1)">
+            <path d="M-3-1h5l4 1q3 1 2 3H-3Z" fill="#34251f">${animate('rotate', 'angle')}</path>
+          </g>
+        </g>`;
+    });
+    return {legs, rise:motion('translate', duration / 2, sample(t => points(0, bob(t / 2)), 12))};
+  }
+
+  function across(x, y, speed) {
+    const start = speed > 0 ? -71 : 691;
+    const end = 620 - start;
+    return motion('translate', round((end - start) / speed),
+      [points(start,y), points(end,y)], null, (x - start) / speed);
+  }
+
+  function dogLegs(period, speed) {
+    return repeat(4, i => {
+      const x = i % 2 === 0 ? -6 : 5;
+      const frames = sample(t => {
+        const [along, lift] = stride((t + i * .25) % 1, speed * period);
+        return leg(x, -7, x - along, -1.5 - .47 * lift, 3.9, x < 0 ? 1 : -1);
+      });
+      return `<path d="${frames[0]}" stroke="${i < 2 ? '#60351f' : '#90442a'}" stroke-width="3.2">
+        ${motion('d', period, frames)}</path>`;
+    });
+  }
+
+  function spinPedal(phase, duration) {
+    const frames = sample(t => {
+      const angle = (t + phase) * turn;
+      const x = 16 + 4.7 * Math.cos(angle);
+      const y = 4.7 * Math.sin(angle);
+      return {path:leg(9, -21, x, y - .6, 13.4, 1), foot:points(x,y), crank:`M16 0L${points(x,y)}`};
+    }, 32);
+    return `
+      <path stroke="#382e25" stroke-width="2" d="${frames[0].crank}">
+        ${motion('d', duration, frames.map(f => f.crank))}
+      </path>
+      <path stroke="${phase === 0 ? '#294543' : '#19302d'}" stroke-width="5.2" d="${frames[0].path}">
+        ${motion('d', duration, frames.map(f => f.path))}
+      </path>
+      <g>${motion('translate', duration, frames.map(f => f.foot))}
+        <path d="M-3-2h5l5 2v2H-3Z" fill="#4b2e23"/>
+        <path d="M-2 2h8" stroke="#ffdda3" stroke-width="1.3"/>
+      </g>`;
+  }
+
+  function wheels(speed) {
+    const rpmPeriod = round(turn * 11.5 * 1.12 / speed);
+    return [0,34].map(x => `<g transform="translate(${x} 0)">
+      <circle r="11.5" stroke="#202e2c" stroke-width="2.4"/>
+      <circle r="9.9" stroke="#ffdd9b" stroke-width=".75"/>
+      <g>
+        ${speed ? motion('rotate', rpmPeriod, [0,360]) : ''}
+        <path d="M-11 0h22M0-11v22M-8-8 8 8M-8 8 8-8" stroke="#75543c" opacity=".56" stroke-width=".65"/>
+        <path d="M0 6v2.8" stroke="#fff0af" stroke-width="2.2"/>
+      </g>
+    </g>`).join('');
+  }
+
+
   const inks = `
+    <linearGradient id="cb-edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".09" stop-color="white"/>
+      <stop offset=".91" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="cb-sidewalk"><path d="M12 232h596v119H12Z" fill="url(#cb-edge)"/></mask>
     <linearGradient id="cb-sun" x2="0" y2="1">
       <stop stop-color="#f39152"/><stop offset=".86" stop-color="#ffcf72"/>
     </linearGradient>
@@ -56,6 +175,13 @@
         <path fill="#92a092" d="M0 68 5 5h24l5 63Z"/>
         <path d="M6 7h21L4 29h25L2 55h30L6 29 27 7M7 8l21 21" stroke="#fff0c6" stroke-width="1.5"/>
       </g>
+      <!-- The mirrored crowns of One and Two Liberty Place. -->
+      <g transform="translate(448 29)">
+        <path d="M-15 30V14M3 17V-5" stroke="#597a76" stroke-width="1.4"/>
+        <path d="M-24 77V45l9-20 6 13v-4l12-24 12 24v43Z" fill="#6b9390"/>
+        <path d="M-15 25v47h6V38Zm18-15v62h12V34Z" fill="#39615d"/>
+        <path d="M-24 46h14V34H15M-10 40h25M-4 35v35m7-59v59m6-35v35" stroke="#d2d6b1" stroke-width="1.25"/>
+      </g>
       <!-- The clock and lantern of Philadelphia City Hall. -->
       <g transform="translate(404 5)">
         <path d="M-1 18v-5l-3-1 2-5 1-1-1-3h-2l3-1 1-2 3 1v5l3 7-3-1v6Z" fill="#435b56"/>
@@ -71,7 +197,12 @@
       <path fill="#a3afa0" d="M39 149v-21h27v-16h30V99h13v29h29v-22h15V88h16v37h39v-25h13V79h23v30h30v-8h17V91h26v13h19V81h16V55l9-16 8 16v26h15v21h41V88h13V76h13v25h34v57Z"/>
       <path fill="url(#cb-tower)" d="M71 117h20v33H71zm154-33h17v22h-17zm130-27h11v39h-11zm-59 37h17v25h-17zm145-14h9v23h-9z"/>
       <path d="M365 111h20v34h-20zm25-7h29v40h-29zm37 5h21v37h-21Z" fill="url(#cb-tower)"/>
+      <!-- Three-flats behind the elevated tracks. Their rooftops emerge as the train passes. -->
+      <path d="M70 156v-26h34v-7h24v11h18v-27h14v-5h18v9h36v14h17V99h25v12h32v14h22v-18h48v8h15v-9h32v18h41v-12h23v44Z" fill="#947660"/>
+      <path d="M112 129h14v20h-14zm42-11h52v32h-52zm83-14h14v46h-14zm20 11h27v35h-27zm58 0h38v35h-38zm65-4h18v39h-18zm34 17h30v22h-30Z" fill="url(#cb-tower)"/>
+      <path d="M80 147h79v-8h23v9h26v-10h19v11h74v-14h28v4h31v-8h17v14h70v-12h18v19H80Z" fill="#537d71"/>
       <g stroke="#4c4234" stroke-width="1.7" class="city-birds">
+        ${motion('translate', 26, ['0 0','18 -3','0 -9','-18 -3','0 0'])}
         <path d="M56 65q6-1 11 5 2-7 10-8m-1-14q6 0 9 4 2-5 7-6m224-26q5 0 8 5 3-6 11-7m-2 19q4-2 8 2 1-4 5-6"/>
       </g>`;
   }
@@ -119,11 +250,20 @@
 
   function railway() {
     return `
+      <!-- Suspension cables, tower and roadway of the Ben Franklin Bridge. -->
+      <g transform="translate(548 58)" stroke="#4d7879">
+        <path d="M-27 47Q-6 45 0 0q13 49 51 48m-79 8h87" stroke-width="2"/>
+        <path d="M-2 65V0h7v65M-2 3h7m-7 9h7m-7 9h7m-7 9h7m-7 9h7" stroke-width="2.4"/>
+        <path d="M-10 33v18m22-29v30m9-17v17m9-10v10m9-8v8m9-5v5"/>
+        <path d="M-27 51h84" stroke-width="3.5"/>
+      </g>
       <g transform="translate(31 114) rotate(-2.4)">
         <clipPath id="cb-rails"><path d="M0-8h446v64H0Z"/></clipPath>
         <g clip-path="url(#cb-rails)">
           <g class="city-train">
-            ${repeat(3, i => stamp('coach',-2 + i * 142,0))}
+            ${motion('translate', 20, [-446,-14,-1,-1,20,891].map(x => points(x,0)), [0,.29,.34,.41,.47,1], 5.7)}
+            ${repeat(6, i => stamp('coach', -428 + i * 142, 0))}
+            <path fill="#cb5525" d="M-428 7h6v34h-6Z"/>
             <g transform="translate(403 0)">
               <path d="M-3 0h8q9 0 12 10l7 24q2 8-6 8H-2Z" fill="#cc5026" stroke="#243835" stroke-width="2"/>
               <path d="M-2 6h14q3 0 4 4l5 18H-2Z" fill="#203b39"/>
@@ -188,9 +328,13 @@
       <circle cy="15" r="3.2" fill="#fff7ae"/>
       <path d="M-8 15q2-6 8-6t8 6Z" fill="#313c34"/>
     </g>
-    <g id="cb-bread">
-      <path d="M0 0q-1-8 9-8t9 8Z" fill="#f8a745" stroke="#8d4026" stroke-width="1.5"/>
-      <path d="M5-3l2-3m3 3 2-3" stroke="#ffe39e" stroke-width="1.6"/>
+    <g id="cb-roll">
+      <path fill="#c15224" stroke="#79301d" stroke-width="1.5"
+        d="M-14-2q0-10 14-11T14 0v4q-2 10-14 10-14 0-14-11Z"/>
+      <ellipse cy="-1" rx="13.6" ry="11.9" fill="#f5a646" stroke="#ffe0a5" stroke-width="1.7"/>
+      <path d="M-10 5C-17-7-1-15 8-8 17 1 5 12-4 7-13 2-6-9 2-6 9-4 5 5 0 3-3 2-2-1 0-1"
+        stroke="#893418" stroke-width="2.7"/>
+      <path d="M-9-6q6-7 15-3m-10 4q4-3 8 0M-12 4v4m5 1v4m12-4v3" stroke="#fff1c1" stroke-width="1.8"/>
     </g>
     <g id="cb-door">
       <path d="M0 0h31v58H0Z" fill="currentColor" stroke="#2c3730" stroke-width="2"/>
@@ -226,6 +370,71 @@
       </g>`;
   }
 
+  // The baker sets a roll on the tray, then the customer carries it to the door.
+  // These seven poses share one timeline, so the tray always meets a hand.
+  function counter() {
+    const serve = (property, poses) =>
+      motion(property, 10.6, poses, [0,.18,.30,.44,.56,.79,1], 4.35);
+    const handoff = (poses, color) => {
+      const frames = poses.map(pose => `M${pose}`);
+      return `<path d="${frames[0]}" stroke="${color}" stroke-width="4">
+        ${serve('d', frames)}
+      </path>`;
+    };
+    return `
+      <clipPath id="cb-counter"><path d="M97 237h75v49H97Z"/></clipPath>
+      <g clip-path="url(#cb-counter)" class="city-counter">
+        <path d="M98 245h75v40H98Z" fill="#f6ae56"/>
+        <path d="M98 246h75v7H98Z" fill="#df8143"/>
+        <path d="M98 260h73m-73 6h73m-73 6h73" stroke="#ffca72" stroke-width=".9"/>
+        <path d="M101 245v7m64-7v7" stroke="#753f26" stroke-width="1.5"/>
+        <circle cx="102" cy="252" r="2.8" fill="#fff9b6"/>
+        <circle cx="165" cy="252" r="2.8" fill="#fff9b6"/>
+        <g class="city-baker">
+          ${serve('translate', ['-6 2','-6 2','0 0','3 0','1 0','-5 1','-6 2'])}
+          <path d="M104 286q-1-21 7-22h6q5 0 8 22Z" fill="#ffefd0" stroke="#74422a" stroke-width="1.4"/>
+          <path d="M108 264v9h12v-9m-13 22 1-12h13l3 12" fill="#9d482d" stroke="#9d482d" stroke-width="1.8"/>
+          <g>
+            ${serve('rotate', ['14 114 265','14 114 265','-5 114 265','4 114 265','-6 114 265','8 114 265','14 114 265'])}
+            <path d="M110 265v-10l9-1 3 5-2 1-1 4h-3v2Z" fill="#b86337" stroke="#68351e" stroke-width="1.2"/>
+            <path d="M107 256v-3h12l-2 2h-4q2 5-2 5l-1 3Z" fill="#4e2e23"/>
+            <path d="M113 260q3 3 7 0 0 5-4 5l-3-1Z" fill="#492921"/>
+            <circle cx="118" cy="257.5" r=".85" fill="#271e1b"/>
+            <path fill="#fff7dc" stroke="#843d24" stroke-width="1.2"
+              d="M107 255v-4q-6-6 1-7 4-6 8-1 10 0 4 9l-1 2Z"/>
+            <path d="M107 251h11m-7-4v4m4-4v4" stroke="#deb687" stroke-width="1.4"/>
+          </g>
+          <path d="M109 264l8 2 2 3-10-2Z" fill="#bf351d"/>
+          ${handoff(['108 268l2 7 8 5','108 268l2 7 8 5','108 268l4 7 10-2','108 268l6 6 12-1',
+            '108 268l1 8 6 4','108 268l2 7 8 5','108 268l2 7 8 5'], '#844627')}
+          <path d="M108 267l1 5" stroke="#fff6cf" stroke-width="5"/>
+        </g>
+        <g class="city-customer">
+          ${serve('translate', ['41 0','9 1','2 0','0 0','4 0','43 0','41 0'])}
+          <path d="M143 286q2-20 11-22 9 0 9 22Z" fill="#22625b" stroke="#133c3d" stroke-width="1.4"/>
+          <path d="M150 266v-3q-3 0-4-3l-1-1 3-6h10l-1 13Z" fill="#d68651" stroke="#84381f" stroke-width="1.1"/>
+          <path d="M150 256q1 4 4 4-1 7 9 11 6-15-5-18Z" fill="#41272a"/>
+          <path d="M145 255q1-10 10-8 5 0 6 10Z" fill="#d24b27"/>
+          <path d="M144 254l17 3" stroke="#fff0b1" stroke-width="2.5"/>
+          <circle cx="152" cy="260" r="1.1" fill="#fff1ae"/>
+          <circle cx="148" cy="257.5" r=".8" fill="#4d291f"/>
+          <path d="M149 265l10 2" stroke="#d74620" stroke-width="3"/>
+          ${handoff(['155 269l-1 10-8 3','155 269l-1 10-8 3','155 269l-2 9-8 1','155 269l-5 6-12-2',
+            '155 269l-2 7-10-2','155 269l-2 7-10-2','155 269l-1 10-8 3'], '#1a4846')}
+        </g>
+        <g class="city-order">
+          ${serve('translate', ['112 293','112 293','124 271','134 271','144 272','182 272','188 293'])}
+          <path d="M-9-1h18l-2 4H-7Z" fill="#fff4da" stroke="#81351c"/>
+          ${stamp('roll',0,-5,.37)}
+        </g>
+        <path d="M97 276h75v10H97Z" fill="#e28a43"/>
+        ${repeat(5, i => stamp('roll',105 + i * 14.7,281,.36))}
+        <path d="M97 276h75m-75 10h75" stroke="#712f21" stroke-width="2"/>
+        <path d="M98 242h74v45H98Z" fill="url(#cb-gleam)" opacity=".4"/>
+      </g>`;
+  }
+
+
   function bakery() {
     return `
       <path d="M84 160h141v137H84Z" fill="#c2623c" stroke="#7b3727" stroke-width="2"/>
@@ -236,23 +445,26 @@
       <path d="M80 158h149v6H80Z" fill="#ffcc91" stroke="#753524" stroke-width="2.5"/>
       <path d="M85 168h137" stroke="#d98852" stroke-width="2.7" stroke-dasharray="1 6"/>
       ${[96,122,166,192].map(x => stamp('window',x,175,.91)).join('')}
-      <path d="M153 179l5 8-5 8-5-8Z" fill="#ffd08b"/>
+      <!-- Chicago's two blue stripes and four six-pointed red stars. -->
+      <g transform="translate(153 179) scale(.89)">
+        <path d="M-17-1h34v18h-34Z" fill="#fff6db" stroke="#783522" stroke-width="1.4"/>
+        <path d="M-16 2h32m-32 12h32" stroke="#66a8c3" stroke-width="3"/>
+        ${repeat(4, i => `<path transform="translate(${-11.7 + i * 7.8} 8)" fill="#cf4024"
+          d="M0-3.8 1-1.6 3.4-2 2 0 3.4 2 1 1.6 0 3.8-1 1.6-3.4 2-2 0-3.4-2-1-1.6Z"/>`)}
+      </g>
       <path d="M83 204h142v94H83Z" fill="#a13e25" stroke="#5f3024" stroke-width="2"/>
       <path d="M92 232h124v61H92Z" fill="#713022"/>
-      <path d="M97 234h75v48H97Z" fill="url(#cb-glow)" stroke="#fed08f" stroke-width="2"/>
-      ${stamp('bulb',115,238)}${stamp('bulb',154,238)}
-      <path d="M98 268h73m-73 12h73" stroke="#6b3e2c" stroke-width="2.5"/>
-      ${[101,137].map(x => stamp('bread',x,267,.83)).join('')}
-      ${[101,118,137,154].map(x => stamp('bread',x,279,.83)).join('')}
-      <path stroke="#7f3623" stroke-width="2.2" d="M134 243v39"/>
-      <path d="M97 243h75v39H97Z" fill="url(#cb-gleam)"/>
+      <path d="M97 234h75v53H97Z" fill="url(#cb-glow)" stroke="#fed08f" stroke-width="2"/>
+      ${counter()}
       <g color="#ac4224">${stamp('door',178,236)}</g>
-      <path d="M87 230v64m133-64v64m-123-7h75v5H97Z" stroke="#f3975c" stroke-width="1.5"/>
+      <path d="M87 230v64m133-64v64m-123-4h75" stroke="#f3975c" stroke-width="1.5"/>
       <path d="M82 205h145v22H82Z" fill="#a13820" stroke="#713622" stroke-width="2"/>
       <path d="M84 205h142M86 224h137" stroke="#ffc57b" stroke-width="1.8"/>
       <text x="154" y="220" fill="#fff0cf" font-size="14.5" letter-spacing="2.1">BAKERY</text>
       <path d="M91 215h15m94 0h15m-116-3 4 3-4 3m108-6-4 3 4 3" stroke="#f6bf78" stroke-width="1.3"/>
-      ${awning(86,134,13,'#d45629','#a63b22')}`;
+      <g transform="translate(0 226) scale(1 .68) translate(0 -226)">
+        ${awning(86,134,13,'#d45629','#a63b22')}
+      </g>`;
   }
 
   function cafe() {
@@ -281,7 +493,10 @@
         <circle r="18.5" fill="#1d4238" stroke="#14362e" stroke-width="2.4"/>
         <circle r="16" stroke="#f2c97f" stroke-width="1.2"/>
         ${stamp('cup',0,1,.93)}
-        <path class="city-steam" d="M-4-5q2-2 0-4m5 4q3-2 0-6m5 6q2-2 0-4" stroke="#ffedbe" stroke-width="1.5"/>
+        <path class="city-steam" d="M-4-5q2-2 0-4m5 4q3-2 0-6m5 6q2-2 0-4" stroke="#ffedbe" stroke-width="1.5">
+          ${motion('translate', 2.3, ['0 0','0 -2','0 2','0 0'], [0,.47,.53,1])}
+          ${motion('opacity', 2.3, [1,0,0,1], [0,.47,.53,1])}
+        </path>
       </g>`;
   }
 
@@ -365,11 +580,6 @@
       <path d="M2-13h8m-8 3h5" stroke="#ffe7b7" stroke-width="1.3"/>
     </g>
     <g id="cb-bike">
-      ${[0,34].map(x => `<g transform="translate(${x} 0)">
-        <path d="M-11 0h22M0-11v22M-8-8 8 8M-8 8 8-8" stroke="#75543c" opacity=".56" stroke-width=".65"/>
-        <circle r="11.5" stroke="#202e2c" stroke-width="2.4"/>
-        <circle r="9.9" stroke="#ffdd9b" stroke-width=".75"/>
-      </g>`).join('')}
       <path d="M0 0h16l11-14H10Zm16 0L8-20m18 1L34 0" stroke="currentColor" stroke-width="2.2"/>
       <path d="M5-20h7m16 4-3-7h6l1 2" stroke="#182f2e" stroke-width="2.2"/>
       <circle cx="16" r="3.2" fill="#233b38"/>
@@ -398,7 +608,7 @@
 
   function street() {
     return `
-      ${stamp('flowers',174,203,.86)}
+      ${stamp('flowers',187,203,.78)}
       ${stamp('flowers',398,203,.81)}
       ${stamp('flowers',432,203,.81)}
       <path d="M17 302h77m-37 3h66m386-2h81" stroke="#a76a42" stroke-width="3"/>
@@ -406,7 +616,17 @@
       <g transform="translate(554 302) scale(-.92 .85)">${stamp('elm',0,0)}</g>
       ${stamp('plant',29,301,.75)}${stamp('plant',45,301,.55)}
       ${stamp('plant',573,302,.75)}${stamp('plant',592,302,.5)}
-      ${stamp('lantern',75,306,.93)}
+      <g transform="translate(93 223)">
+        <path d="M-8-27h26m-8-1q1 8 8 8" stroke="#3e3226" stroke-width="3"/>
+        <g>
+          ${motion('rotate', 6, ['0 0 -27','-3 0 -27','0 0 -27','3 0 -27','0 0 -27'])}
+          <path d="M-6-26v11m12-11v11" stroke="#3e3226" stroke-width="2.4"/>
+          <circle r="19" fill="#96381f" stroke="#563625" stroke-width="2"/>
+          <circle r="17" stroke="#ffda99" stroke-width="1.4"/>
+          ${stamp('roll',0,0,.98)}
+        </g>
+      </g>
+      ${stamp('lantern',39,306,.87)}
       ${stamp('pot',92,301,.94)}
       ${stamp('pot',228,301,.92)}
       ${stamp('pot',364,301,1.26)}
@@ -418,18 +638,23 @@
         <circle cy="-63" r="7" stroke="#fff0cf" fill="#9c3621" stroke-width="1.5"/>
         <path d="M-3.4-63h6.8" stroke="#fff2c8" stroke-width="2"/>
         <path d="M-12 1h51" stroke="#a4693c" stroke-width="3"/>
-        <g color="#ffc968">${stamp('bike',-3,-10,.81)}</g>
+        <g color="#ffc968" transform="translate(-3 -10) scale(.81)">
+          ${wheels(0)}${stamp('bike',0,0)}
+        </g>
       </g>`;
   }
 
   function pedestrians() {
+    const woman = walk(1, 1.48, 39, 25);
+    const man = walk(-1, 1.21, 43, 27);
     return `
       <!-- Heading home with bread and a phone in hand. -->
-      <g transform="translate(159 308)">
-        <ellipse cx="-3" cy=".5" rx="23" ry="1.7" fill="#835033"/>
-        <path d="M-3-25l1 11-10 9m17-19 3 11 5 10" stroke="#452f29" stroke-width="5"/>
+      <g class="city-shopper">
+        ${across(197, 306, 39 / 1.48)}
+        <ellipse cx="-3" cy=".5" rx="20" ry="1.7" fill="#835033"/>
+        ${woman.legs}
+        <g>${woman.rise}
         <path d="M-11-19h19l1-4-17-8Z" fill="#274c41"/>
-        <path d="M-11-6l-3 3 4 3h5q0-2-4-3Zm22 2v4h9q0-3-5-3Z" fill="#212d2c"/>
         <path d="M-3-45v-8l9-1 2 4 2 2-2 1v3l-5 1 1 6h-9Z" fill="#d6854d" stroke="#73351f" stroke-width=".9"/>
         <circle cx="-5" cy="-56" r="4.2" fill="#39241e"/>
         <path d="M-2-44q-10-11 1-12 7-3 9 5l-6-1-1 4-2-1 2 4Z" fill="#35231f"/>
@@ -440,18 +665,21 @@
         <path d="M17-33l3-6" stroke="#233330" stroke-width="3.1"/>
         <path d="M12-31l5-4" stroke="#d8945b" stroke-width="3.6"/>
         <path d="M1-35l6 7 7-4" stroke="#19463f" stroke-width="5.1"/>
+        <g>${motion('rotate', 1.48, ['18 -5 -35','-18 -5 -35','18 -5 -35'])}
         <path d="M-11-26l6-9 3 9" stroke="#f3ca88" stroke-width="1.3"/>
         <path d="M-13-24l-4-10m8 10-2-12" stroke="#9e4e23" stroke-width="4.2"/>
         <path d="M-13-24l-4-10m8 10-2-12" stroke="#ffc067" stroke-width="2.5"/>
         <path d="M-15-27h14l-1 12h-13Z" fill="#ffe2a2" stroke="#7c4227" stroke-width="1.2"/>
         <path d="M-6-26v10" stroke="#de8e48" stroke-width="2"/>
+        </g>
+        </g>
       </g>
       <!-- An evening dog walk. -->
-      <g transform="translate(433 312)">
-        <ellipse rx="26" ry="2" fill="#895431"/>
-        <path d="M-5-29-8-13l-7 10M2-27l-2 14 11 9" stroke="#172e2f" stroke-width="6"/>
-        <path d="M-6-28-8-15l-5 9M1-21l1 8 8 7" stroke="#567671" stroke-width="1.8"/>
-        <path d="M-13-4v4h-9q0-2 5-4Zm22 1 4-4 3 5-2 2H6Z" fill="#392820"/>
+      <g class="city-walker">
+        ${across(468, 313, -43 / 1.21)}
+        <ellipse rx="22" ry="2" fill="#895431"/>
+        ${man.legs}
+        <g>${man.rise}
         <path d="M1-43v-13l-8-1-2 3-2 3 2 1v4h4v6Z" fill="#a65836" stroke="#693717"/>
         <path d="M-7-56q8 0 7 7l2 2 3-9-4-3Z" fill="#231e17"/>
         <path d="M-12-55h16q0-10-9-8-4 1-4 6Z" fill="#244b43" stroke="#1c3933" stroke-width="1.5"/>
@@ -461,18 +689,26 @@
         <path d="M-4-40v16m-3-7h12" stroke="#ef8e47" stroke-width="1.8"/>
         <path d="M-6-43q4-2 9 0" stroke="#ffc465" stroke-width="3.2"/>
         <path d="M-6-38l-5 9-9 1" stroke="#963220" stroke-width="5"/>
-        <path d="M-19-28h-3M12-24v3" stroke="#a66336" stroke-width="4.2"/>
+        <path d="M-19-28h-3" stroke="#a66336" stroke-width="4.2"/>
+        <g>${motion('rotate', 1.21, ['-11 2 -38','24 2 -38','-11 2 -38'])}
+        <path d="M12-24v3" stroke="#a66336" stroke-width="4.2"/>
         <path d="M2-38l6 8 4 6" stroke="#df5b30" stroke-width="5.3"/>
         <path d="M8-18q4-7 8 0" stroke="#2b3c32" stroke-width="1.6"/>
         <path d="M4-18h16v11H4Z" fill="#784734" stroke="#342b23" stroke-width="1.5"/>
         <path d="M4-17h16l-2 5H6Z" fill="#af6742"/>
         <path d="M12-13v2" stroke="#ffda89" stroke-width="2"/>
-        <path d="M-22-28q-10 25-28 14" stroke="#48352d" stroke-width="1.5"/>
+        </g>
+        </g>
+        <path d="M-22-28q-10 25-28 14" stroke="#48352d" stroke-width="1.5">
+          ${motion('d', .71, ['M-22-27q-10 25-28 14','M-22-29q-10 24-28 15','M-22-27q-10 25-28 14'])}
+        </path>
         <g transform="translate(-47 -1)">
           <ellipse rx="17" ry="1.4" fill="#915f39"/>
-          <path d="M6-9q9-5 5-9" stroke="#613b24" stroke-width="3.2"/>
-          <path d="M-5-9l1 7M5-8l5 6" stroke="#533421" stroke-width="3.6"/>
-          <path d="M-14-17h11l1 5h7q6 1 1 6l-1 6H2v-5h-8l-5 4-2-2 5-5-1-4-6-1Z" fill="#b65f2d" stroke="#713621" stroke-width="1.1"/>
+          ${dogLegs(.59, 43 / 1.21)}
+          <path d="M6-9q9-5 5-9" stroke="#613b24" stroke-width="3.2">
+            ${motion('rotate', .45, ['-24 6 -9','16 6 -9','-24 6 -9'])}
+          </path>
+          <path d="M-14-17h11l1 5h7q6 1 1 6L-7-5l-2-7-6-1Z" fill="#b65f2d" stroke="#713621" stroke-width="1.1"/>
           <path d="M-5-17q7-2 5 4l-4 1Z" fill="#472d23"/>
           <circle cx="-15" cy="-16" r="1.5" fill="#302619"/>
           <path d="M-8-10l6-3" stroke="#1c5e58" stroke-width="2.4"/>
@@ -481,17 +717,21 @@
   }
 
   function cyclist() {
+    const speed = 85;
+    const period = 1.21;
     return `
-      <ellipse cx="259" cy="342" rx="54" ry="2.6" fill="#bc8151"/>
-      <g transform="translate(241 328) scale(1.12)">
-        <path d="M8-21l7 8-4 10" stroke="#303635" stroke-width="4.5"/>
-        <path d="M9-4h9" stroke="#5c3021" stroke-width="2.8"/>
+      <g class="city-cyclist">
+      ${across(232,328,speed)}
+      <ellipse cx="18" cy="14" rx="42" ry="2.6" fill="#bc8151"/>
+      <g transform="scale(1.12)">
+        ${wheels(speed)}
+        ${spinPedal(.5, period)}
         <g color="#1c6f68">${stamp('bike',0,0)}</g>
         <path d="M23-23h17l-3 8H26Z" fill="#ad723e" stroke="#81502a" stroke-width="1.3"/>
         <path d="M26-20h12m-11 3h10" stroke="#ffcc76" stroke-width="1.4"/>
-        <path d="M9-21q8 0 15 6L18 3" stroke="#1a4a49" stroke-width="5.6"/>
-        <path d="M11-23l14 7-6 15" stroke="#448278" stroke-width="1.4"/>
-        <path d="M16 2l3 1 6 1-1 2h-9Z" fill="#4a3026"/>
+        ${spinPedal(0, period)}
+        <g>
+          ${motion('rotate', period / 2, ['-.8 9 -21','1.1 9 -21','-.8 9 -21'])}
         <path d="M18-38l4-10 7 2v4l1 3-2 1-1 3-5-1-1 4Z" fill="#dc8750" stroke="#6d3d26" stroke-width=".9"/>
         <path d="M19-40q-1-5-6-2-9 4-13-4 6 3 12-2 5-3 9 2l4-2v6l-2-1-1 5Z" fill="#3b271e"/>
         <path d="M17-46q2-9 10-6 5 2 4 7l-9-1-5 2Z" fill="#bd3d22" stroke="#6e2518" stroke-width="1.2"/>
@@ -503,37 +743,65 @@
         <path d="M2-29l5-2" stroke="#d77242" stroke-width="1.2"/>
         <path d="M18-33l3 8 9 2" stroke="#8a471f" stroke-width="5.5"/>
         <path d="M18-34l3 8 9 2" stroke="#f7be58" stroke-width="4.1"/>
+        </g>
         <circle cx="31" cy="-23" r="2.2" fill="#a04a2c"/>
+      </g>
       </g>`;
   }
 
-  function arrive(container) {
-    if (!container.animate || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-    const move = (selector, from, duration) => {
-      container.querySelector(selector).animate(
-        [{transform: from}, {transform: 'translate(0,0)'}],
-        {duration, easing: 'cubic-bezier(.22,.6,.38,1)'}
-      );
-    };
-    move('.city-train', 'translateX(-148px)', 2300);
-    move('.city-birds', 'translate(-12px,5px)', 3150);
-    container.querySelector('.city-steam').animate([
-      {transform: 'translateY(0)', opacity: 1},
-      {transform: 'translateY(-2px)', opacity: 0, offset: .48},
-      {transform: 'translateY(2px)', opacity: 0, offset: .52},
-      {transform: 'translateY(0)', opacity: 1}
-    ], {duration: 980, iterations: 2, easing: 'ease-in-out'});
+  // A separate SVG ID namespace lets previews coexist with the live page.
+  let sceneCount = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused;
+
+  class CinnamonStreet extends HTMLElement {
+    connectedCallback() {
+      const svg = this.querySelector('.city-scene');
+      const control = this.querySelector('button');
+      const setPlayback = paused => {
+        if (paused) svg.pauseAnimations();
+        else svg.unpauseAnimations();
+        control.dataset.paused = String(paused);
+        control.title = paused ? 'Play street animation' : 'Pause street animation';
+        control.setAttribute('aria-label', control.title);
+      };
+      control.onclick = () => {
+        userPaused = !svg.animationsPaused();
+        setPlayback(userPaused);
+      };
+      this.onPreference = () => {
+        userPaused = undefined;
+        setPlayback(reducedMotion.matches);
+      };
+      reducedMotion.addEventListener('change', this.onPreference);
+      setPlayback(userPaused ?? reducedMotion.matches);
+      svg.setCurrentTime(0);
+    }
+
+    disconnectedCallback() {
+      reducedMotion.removeEventListener('change', this.onPreference);
+      this.querySelector('svg')?.pauseAnimations();
+    }
   }
 
+  customElements.define('cinnamon-street', CinnamonStreet);
   window.renderCityScene = container => {
-    container.innerHTML = `
+    const scene = document.createElement('cinnamon-street');
+    scene.innerHTML = `
       <svg class="city-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360"
         fill="none" stroke-linejoin="round" stroke-linecap="round" role="img"
-        aria-label="An evening train rolls above a bakery, café and barbershop under a shared Chicago and Philadelphia skyline.">
+        aria-label="Chicago and Philadelphia share a skyline. A baker serves a cinnamon roll as commuters pass by on foot, by bicycle and on an elevated train.">
         <defs>${inks}${rollingStock}${architecture}${garden}</defs>
         ${skyline()}${pavement()}${railway()}${stamp('brownstone',0,0)}
-        ${bakery()}${cafe()}${barber()}${street()}${pedestrians()}${cyclist()}
-      </svg>`;
-    arrive(container);
+        ${bakery()}${cafe()}${barber()}${street()}
+        <g mask="url(#cb-sidewalk)">${pedestrians()}${cyclist()}</g>
+      </svg>
+      <button type="button" class="city-playback">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path class="city-play" d="M5 3q0-1.3 1.4-.6l11 6.6q1 .8 0 1.8l-11 6.8Q5 18.3 5 17Z"/>
+          <path class="city-pause" d="M4 3h4v14H4Zm8 0h4v14h-4Z"/>
+        </svg>
+      </button>`.replaceAll('cb-', `cb-${++sceneCount}-`);
+    container.replaceChildren(scene);
   };
 })();
