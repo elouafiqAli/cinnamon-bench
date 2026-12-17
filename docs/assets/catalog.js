@@ -61,7 +61,7 @@
   }
   function link(href, ...content) {
     const a = node("a", "", ...content);
-    if (/^(#|https:\/\/|data\/)/.test(href)) a.href = href;
+    if (/^(#|https:\/\/|data\/)/.test(href) || href==="effort/index.html") a.href = href;
     return a;
   }
   function file(name, ...content) {
@@ -390,8 +390,9 @@
   function hero() {
     return node("div","hero",node("div","",
       node("h1","","Benchmark ",node("em","","data"))),
-      node("div","bundle",link("#conversations",icon("responses"),"Read conversations"),
-        link("#shops",icon("map"),"Explore storefronts")));
+      node("div","bundle",link("#conversations",icon("responses"),"Conversations"),
+        link("#shops",icon("map"),"Storefronts"),
+        link("#effort/results",icon("scores"),"When to ask")));
   }
   function localNotice() {
     return node("aside","local",node("span","","Stock, bookings, prices and travel times are simulated."),
@@ -411,10 +412,29 @@
         node("div","filelist",...items.map(([path,info])=>file(path,
           node("span","",path,muted(info)),icon("archive"))))));
   }
+  function effortFiles() {
+    const items=[
+      ["cards.json","48 requests and answer keys"],
+      ["conversations.jsonl","Recorded replies and actions"],
+      ["usage.jsonl","Request and cost records"],
+      ["summary.json","Results by setup"],
+      ["manifest.json","File checksums"]
+    ];
+    return node("section","effort",
+      node("div","",
+        node("h2","","When to ask"),
+        node("p","","A separate study of 19 setups. In 32 scripts the user gave the deciding detail. In 16 the assistant needed to ask."),
+        node("div","links",link("#effort/CHI-L1B-missing/haiku/meta-ember","Read the replies"),
+          link("#effort/results","Compare results"),link("#methods/asking","Verify offline")),
+        node("p","","In the ",link("effort/index.html","earlier Haiku study"),", we tested one extra sentence on the same 48 scripts. This comparison reuses Haiku’s answers from the unchanged prompt.")),
+      node("div","filelist",...items.map(([path,info])=>file("effort/"+path,
+        node("span","",path,muted(info)),icon("archive")))));
+  }
   function library() {
     return node("section","library",
       node("p","hint","Download a complete study or open individual files. Costs in files use US dollars. Keep the source credits and AI disclosure with extracts. ",
         link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
+      effortFiles(),
       node("div","packages",
         archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.","DATA",[
           ["study.json","Tasks, model answers and scores"],
