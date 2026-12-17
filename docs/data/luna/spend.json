@@ -1,0 +1,26 @@
+{
+  "models": {
+    "luna-low": {
+      "calls": 987,
+      "cost_usd": 0.130447,
+      "cache_adjusted_usd": 0.130447,
+      "completed": 184,
+      "held_usd": 0.0,
+      "settled": 987,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    }
+  },
+  "total": {
+    "calls": 987,
+    "cost_usd": 0.130447,
+    "cache_adjusted_usd": 0.130447,
+    "completed": 184,
+    "held_usd": 0.0,
+    "settled": 987,
+    "rejected": 0,
+    "pending": 0,
+    "held": 0
+  }
+}
