@@ -1,0 +1,149 @@
+{
+  "name": "Commuter Bench Experiment",
+  "schema_version": 1,
+  "release": "0.5.0",
+  "counts": {
+    "cases": 184,
+    "city_conversations": 1600,
+    "guided_conversations": 240,
+    "conversations": 1840,
+    "turns": 5050,
+    "complete_routes": 10,
+    "receipts": 9919,
+    "interrupted_receipts": 74,
+    "rejected": 3,
+    "held": 3
+  },
+  "files": [
+    {
+      "path": ".agents/skills/commuter-judge/SKILL.md",
+      "bytes": 2776,
+      "sha256": "fc3b750ec6bcdd757f439be1fdbb722bfc43c11d96b211d41161008e64cdba39"
+    },
+    {
+      "path": "CHICAGO.md",
+      "bytes": 4927,
+      "sha256": "f379d183ec8236a6d8f494b4f26c87dfac0db540353144cbd99ca2ffdd412e26"
+    },
+    {
+      "path": "DATA.md",
+      "bytes": 7457,
+      "sha256": "b62aff4235acd4154093b1d05c3ab42c0d1db1cf9d829520997057f7ea932bbb"
+    },
+    {
+      "path": "DIAGNOSIS.md",
+      "bytes": 5906,
+      "sha256": "86b3db2a15bf3990425266566603c74b0b2117d910c2b0beb12752ca05bc579f"
+    },
+    {
+      "path": "EXPERIMENT.md",
+      "bytes": 20172,
+      "sha256": "1a03f822c249edc318c36aeb43266ab08929d0f0c67a560f28bc57bba3af41d3"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 8284,
+      "sha256": "a387b7ce81ed5d156a0cba261dd6130d1c5c52c24d4d0fdeb53ca193dbfeabea"
+    },
+    {
+      "path": "LOCAL_AGENT.md",
+      "bytes": 4704,
+      "sha256": "a781f99f0530873f18adc05ceb8d0746bb66f38d090007d5c70a58f75d064809"
+    },
+    {
+      "path": "LOCAL_PROTOCOL.md",
+      "bytes": 4445,
+      "sha256": "4f1def1e2fece49e1e8fb7ab9e597b0e4b512b344254ce22872501d589651786"
+    },
+    {
+      "path": "NEIGHBORHOODS.md",
+      "bytes": 11191,
+      "sha256": "d4833fd4add3bbd0bb22918f4a49bbc537daaef2f58049830e21f871a76e40c5"
+    },
+    {
+      "path": "PHILADELPHIA.md",
+      "bytes": 3511,
+      "sha256": "9468eba948f525001f534a97df92604f03b588ebee87049d9f336fc86d56cbd3"
+    },
+    {
+      "path": "PROVIDERS.md",
+      "bytes": 15247,
+      "sha256": "479db2130990b0d9bd883d4459ec7cf6abaf669db82112235b0528eaffd03048"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 8821,
+      "sha256": "48d7bc1ec2d89b3b89089c12fdfb2c1f506451549e72e25f38276d502fec781e"
+    },
+    {
+      "path": "docs/data/cases.jsonl",
+      "bytes": 316902,
+      "sha256": "368bb2504cc6f8af48e1b52b5594cd0836db1f842e600a671a14392a6f208bba"
+    },
+    {
+      "path": "docs/data/experiment/analysis.json",
+      "bytes": 63916,
+      "sha256": "e233fc53014b782da8db26d276b60781d945d9f3f2031ce3f09d5582c44fb9ff"
+    },
+    {
+      "path": "docs/data/experiment/models.json",
+      "bytes": 6540,
+      "sha256": "6bcfd2382132d1ddf435162d99ac5dbcaf5c0e708db364ec195866024c45f905"
+    },
+    {
+      "path": "docs/data/experiment/receipts.csv",
+      "bytes": 874258,
+      "sha256": "df9ba18756962f662799363c611cf097e5aba0629817f9da1ab63f0a5112d39e"
+    },
+    {
+      "path": "docs/data/experiment/results.json",
+      "bytes": 6067382,
+      "sha256": "ffb9c3aa3899cecffd85c7bfdeab6f71b64e08c21959b20e1a88ad0777b43cc4"
+    },
+    {
+      "path": "docs/data/experiment/review.json",
+      "bytes": 1138,
+      "sha256": "b6202bf6f70789a23adca0c396d925597e1e95696ac7ddb6e3049f7062cf01f3"
+    },
+    {
+      "path": "docs/data/experiment/spend.json",
+      "bytes": 2657,
+      "sha256": "f16e180f35b5fed2ac0945fc49d6edad11c9fe3968d6427ef9cac07720878399"
+    },
+    {
+      "path": "docs/data/local/cases.json",
+      "bytes": 31354,
+      "sha256": "cb5772b8ee82751f2bfd454ae4a93dbd768a721b0a86761d13a297321078bf92"
+    },
+    {
+      "path": "docs/data/local/chicago.json",
+      "bytes": 10996,
+      "sha256": "62f92d964ed55530d8305570afac117f92820dc7fd176679da5cb8f96dc55895"
+    },
+    {
+      "path": "docs/data/local/philadelphia.json",
+      "bytes": 16032,
+      "sha256": "9bf4f21d7c51691d97c7909919a4c879353549802f7d9140aa66e6bf12ae86ec"
+    },
+    {
+      "path": "docs/data/local/pins.json",
+      "bytes": 306,
+      "sha256": "5bc127c09cc255b2a5badf8eb433ef94284597224de48c55ad8f6135365fb106"
+    },
+    {
+      "path": "docs/data/local/records.json",
+      "bytes": 79741,
+      "sha256": "cfe8058273631a82a30ccfcbe8a55736bff358a35749b5372b1b7527adc62fae"
+    },
+    {
+      "path": "docs/data/local/results.json",
+      "bytes": 910515,
+      "sha256": "d1240822704b1c6e739cd60d678f1f4241842692d53440e8c84687899d7d4ab0"
+    },
+    {
+      "path": "docs/data/study.json",
+      "bytes": 1704074,
+      "sha256": "d075ff8eb27298cd02e16f29a521bad4f4dc9780f45be26b673e31d3fe218f01"
+    }
+  ]
+}

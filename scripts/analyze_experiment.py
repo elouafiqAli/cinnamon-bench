@@ -27,6 +27,7 @@ PAIRS = (
     ("terra-off", "terra-low"),
     ("ember-v2", "terra-off"),
     ("ember-v2", "sonnet"),
+    ("ember-v2", "gemini-flash"),
     ("ember-v2", "gemini-pro"),
     ("gemini-flash", "gemini-pro"),
 )

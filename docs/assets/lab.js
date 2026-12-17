@@ -253,7 +253,7 @@
           <label><input type="checkbox"> Show all original models</label>
         </div>
         <div class="lab-chart-body"></div>
-        <p class="lab-follow-up"><strong>Both blue Haiku rows</strong> use a second prompt revision. It distinguishes checking a booking’s status from changing it and explains when to recheck a city source. We tested it at low and high effort with the same 512-token limit.</p>
+        <p class="lab-follow-up"><strong>Both blue Haiku rows</strong> use a second prompt revision. It distinguishes checking a booking’s status from changing it and explains when to recheck a city source. Raising effort with the same 512-token limit gained nine city passes but lost three errands overall.</p>
         <div class="lab-chart-note">
           <span>The vertical line marks the original Haiku result. Only complete sets receive scores.</span>
           <a href="${docs}EXPERIMENT.md">Read the full report →</a>
@@ -280,7 +280,7 @@
         <div><h2>Why not go bigger?</h2>
           <div class="lab-bigger"></div>
           <button type="button" class="lab-compare-large"></button>
-          <p><a href="#lab/gemini-flash/ember-v2/cost">Gemini 3.8 Flash passed 139 city tasks, Ember 136.</a> Flash’s small lead came with longer waits. Compare their costs and individual misses before choosing a default.</p>
+          <p><a href="#lab/gemini-flash/ember-v2/cost">Gemini 3.8 Flash passed 139 city tasks, Ember 136.</a> Flash gained 15 city tasks and lost 12. Its median city turn took 11.37 seconds against Ember’s 1.73. Flash also passed all 24 errands.</p>
           <p><a href="#lab/terra-low/terra-off/latency">Compare Terra’s reasoning settings</a>. Low effort gained 12 city tasks and lost 10 relative to off. Both passed the same 23 guided errands.</p>
           <p><a href="#trial/T13/haiku-v3/sonnet">Read the portrait appointment</a>. Both picked the 11:30 slot. Haiku first suggested 11:45, then caught its mistake in the reply. Sonnet explained the deadline directly.</p>
         </div>
@@ -312,7 +312,7 @@
     const total = lab.spend?.total;
     if (total) {
       find('.lab-total').textContent = `Across the follow-up runs, ${number(total.settled)} metered requests cost an estimated ${usd(total.cost_usd)} at list prices, or ${usd(total.cache_adjusted_usd)} with reported cache discounts.`
-        + (total.held_usd ? ` Unresolved requests have a separate maximum estimate of ${usd(total.held_usd)}.` : '');
+        + (total.held_usd ? ` The three timed-out requests have a separate combined maximum of ${usd(total.held_usd)}.` : '');
     }
     const [left,right] = root.querySelectorAll('.lab-select select');
     const include = find('.lab-caption input');
