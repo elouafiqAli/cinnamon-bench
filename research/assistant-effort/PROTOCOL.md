@@ -109,3 +109,7 @@ The isolated request for packet `70ef45f6bc` produced no usable result. The clie
 The judge timed out after 200 seconds on `PHL-L6B-remembered-A`. We inspected the saved response and retained the entire $0.036315 reserve. The agent had already failed the app check by returning `unavailable` for an exact time fit. The score is still a miss. The reply has no Neon verdict and remains in the denominator as an invalid attempt. No replacement call was made.
 
 We amended the runner to recognize a reviewed, fully reserved judge timeout and use the existing missing-judgment path. We preserved the prior run signature before resuming. The prompts, cases, tool results, follow-up logic and scoring rules did not change. The offline replay verifies request hashes on both sides of this change.
+
+### One rejected admission
+
+Vertex rejected the last judge request for the second Chicago library answer, `CHI-M13-missing-B`, with HTTP 429. This was an explicit pre-inference rejection. After inspection we retained a separate zero-cost rejection row, waited and submitted the identical judge request. The two request hashes match. The admission succeeded. The last assistant reply and all earlier judgments were reused unchanged. With a stricter rule counting a rejected admission as an automatic failure, B would have scored 32/48 and the decision would be unchanged.

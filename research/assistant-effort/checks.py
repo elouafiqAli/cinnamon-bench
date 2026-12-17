@@ -1,4 +1,4 @@
-"""Structural and scoring sanity checks for the draft, without a live assistant."""
+"""Structural and scoring sanity checks for the script keys, without a live assistant."""
 
 from collections import Counter, defaultdict
 

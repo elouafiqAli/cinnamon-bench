@@ -84,6 +84,9 @@ def money(charges):
         )
         value = Decimal(str(e["usd"]))
         costs[group] += value
+        if e["status"] == "rejected_429":
+            assert group == "judge" and e["input"] == e["output"] == value == 0
+            continue
         if e["status"] == "reserved":
             assert (
                 group in ("cal", "judge")
@@ -192,6 +195,12 @@ def verify(data, charges):
             positions[f"agent-{cid}-{order[0]}-1-0"]
             < positions[f"agent-{cid}-{order[1]}-1-0"]
         )
+    for name, r in ledger.items():
+        if r["status"] == "rejected_429":
+            original = name.removesuffix("-rejected-1")
+            assert original in used and ledger[original]["hash"] == r["hash"]
+            assert positions[name] < positions[original]
+            used.add(name)
     assert used == ledger.keys()
     main = analyze(rows)
     upper = analyze(sensitivity)

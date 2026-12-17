@@ -13,6 +13,8 @@ We tested **eight models on 184 everyday tasks**. We used public records from Ch
 
 **[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
+**Development study** · [Does a customer have to say it twice?](research/assistant-effort/README.md) We moved one detail between the current message, an earlier message and a question the assistant needed to ask. The 48 paired examples are separate from the main scores.
+
 ## Which model fits a deadline and a budget?
 
 On the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the second prompt and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.

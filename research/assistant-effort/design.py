@@ -218,6 +218,6 @@ if __name__ == "__main__":
     raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in cards)
     if args.check:
         assert raw == (HERE / "cards.jsonl").read_text()
-        print("Verified 48 draft cards from 16 source snapshots.")
+        print("Verified 48 study cards from 16 source snapshots.")
     else:
         print(raw, end="")
