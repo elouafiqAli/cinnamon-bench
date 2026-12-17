@@ -23,12 +23,17 @@ from commuter_bench.metrics import DEADLINE_MS, analyze
 # A new source, changed response or changed model requires a new public review.
 PINNED = {
     "cases.jsonl": PANEL_SHA256,
-    "study.json": "b7da283af9e7d502f21c9cd4a7617e1dc244db5d3e47c44a7b5be75ed141a800",
-    "receipts.csv": "0540a9fa51a4184493552c7f1c90c946f402c791121ae7e641805cc09fa59008",
+    "study.json": "3854d070e0a1cce8ee9af2f60ed8d01868bb86f963adfb0edc7427e11e964d5f",
+    "receipts.csv": "73268531b935677064d00a870f8f1764c2a96e48795db9dd11742b5ece49e7b8",
     "observations.json": "eba694e381babdb195f955edfc46aa91fe01dbfa6b1749b6f629a25d1c867810",
 }
 APPROVED = {
+    "tinker-mini": ("Tinker", "thinkingmachines/Inkling-2-Mini:peft:262144:serving"),
+    "tinker-small": ("Tinker", "thinkingmachines/Inkling-2-Small:peft:262144:serving"),
     "meta-ember": ("Meta", "muse-ember-1.1"),
+    "gemini-31": ("Vertex AI", "gemini-3.1-flash-lite"),
+    "gemini-35": ("Vertex AI", "gemini-3.5-flash-lite"),
+    "haiku": ("Vertex AI", "claude-haiku-5-5"),
     "luna": ("OpenAI", "gpt-6-luna"),
     "lightning": (
         "HF / CoreWeave",
@@ -89,9 +94,15 @@ def validate_roster(study):
         actual == APPROVED and len(actual) == len(study["models"]), "Unapproved route"
     )
     require(all(r["model"] in APPROVED for r in study["results"]), "Unknown result")
-    require(set(study["controls"]) == {"context", "repeat"}, "Unknown comparison")
+    require(
+        set(study["controls"]) == {"context", "repeat", "inkling"}, "Unknown comparison"
+    )
     for rows in study["controls"].values():
         require(rows.keys() <= APPROVED.keys(), "Unapproved control route")
+    require(
+        set(study["controls"]["inkling"]) == {"tinker-mini", "tinker-small"},
+        "Unexpected Inkling control",
+    )
 
 
 def check_budget(summary, rows):
@@ -130,6 +141,7 @@ def check_ledger(study, receipts, by_id):
         expected = {
             "primary": {"canary", "primary"},
             "context": {"context"},
+            "inkling": {"inkling"},
             **{f"repeat-{j}": {"repeat"} for j in range(2, 6)},
         }
         require(
@@ -191,6 +203,13 @@ def check_ledger(study, receipts, by_id):
     for scope, items in study["controls"].items():
         for route, item in items.items():
             paid = [r for r in receipts if r["phase"] == scope and r["model"] == route]
+            if scope == "inkling":
+                classic_ids = {i for i, c in by_id.items() if c["suite"] == "classic"}
+                require(
+                    {r["case_id"] for r in paid} == classic_ids
+                    and len(classic_ids) == item["comparisons"],
+                    "Incomplete Inkling control",
+                )
             require(
                 sum(Decimal(r["cost_usd"]) for r in paid)
                 == Decimal(str(item["cost_usd"])),
@@ -356,6 +375,7 @@ def release():
     manifest = {
         "name": "Commuter Bench",
         "schema_version": 1,
+        "release": "0.2.0",
         "counts": counts,
         "files": [
             {"path": k, "bytes": len(v), "sha256": sha(v)}

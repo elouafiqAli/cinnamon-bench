@@ -19,7 +19,12 @@ def test_downloads_match_verified_snapshot():
     )
     manifest = json.loads(generated["manifest.json"])
     counts = manifest["counts"]
+    assert manifest["release"] == "0.2.0"
+    assert counts["routes"] == 8 and counts["completed_routes"] == 7
     assert counts["cases"] == 160 and counts["observations"] == 6591
+    assert counts["receipts"] == 8998 and counts["reviewed"] == 39
+    assert counts["answers"] == 2852 and counts["withheld"] == 7
+    assert counts["turns"] - counts["answers"] - counts["withheld"] == 172
     assert counts["conversations"] == 160 * counts["completed_routes"]
     assert counts["turns"] == 433 * counts["completed_routes"]
     with zipfile.ZipFile(io.BytesIO(blob)) as archive:
@@ -56,3 +61,23 @@ def test_unlisted_provider_is_rejected(field):
 def test_archive_does_not_depend_on_input_order():
     data = {"b": b"two", "a": b"one"}
     assert release.archive(data) == release.archive(dict(reversed(data.items())))
+
+
+def test_control_counts_and_unscored_route():
+    study = json.loads((release.DATA / "study.json").read_bytes())
+    routes = {r["model"] for r in study["results"]}
+    assert set(release.APPROVED) - routes == {"haiku"}
+    assert study["metrics"]["models"]["haiku"]["overall"]["pass_rate"] is None
+    assert all(study["controls"][k].keys() == routes for k in ("context", "repeat"))
+    for model, pair in study["controls"]["inkling"].items():
+        assert pair["observations"] == pair["comparisons"] == 48
+        assert (
+            pair["baseline_passes"]
+            == study["metrics"]["models"][model]["classic"]["passed"]
+        )
+        assert (
+            pair["control_passes"] - pair["baseline_passes"]
+            == pair["wins"] - pair["losses"]
+        )
+    assert study["budget"]["phases"]["inkling"]["calls"] == 270
+    assert study["budget"]["settled"] == 8987 and study["budget"]["rejected"] == 11
