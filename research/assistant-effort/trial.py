@@ -174,7 +174,15 @@ def budget(meter):
     if not passes(live, json.loads((meter.root / "transfer.json").read_bytes())):
         raise RuntimeError("Context gate failed")
     items = meter.entries()
-    if any(r["status"] != "settled" for r in items):
+    if any(
+        r["status"] != "settled"
+        and not (
+            r["status"] == "reserved"
+            and r["name"]
+            in {"cal-" + k for k, j in live["judgments"].items() if j is None}
+        )
+        for r in items
+    ):
         raise RuntimeError("Unsettled request")
     calibration = [r for r in items if r["name"].startswith("cal-")]
     if len(calibration) < 74:
@@ -186,7 +194,7 @@ def budget(meter):
     print(
         "128-turn estimate in USD",
         round(forecast, 4),
-        "settled",
+        "including reserves",
         round(sum(r["usd"] for r in items), 6),
         flush=True,
     )

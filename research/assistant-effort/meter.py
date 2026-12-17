@@ -176,7 +176,7 @@ class Meter:
                 ),
                 content=data,
                 headers=headers,
-                timeout=120,
+                timeout=200,
             )
             if response.status_code != 200:
                 raise RuntimeError(f"HTTP {response.status_code}. Charge held.")
@@ -190,9 +190,15 @@ class Meter:
                     (*counts, ms, json.dumps(raw), name),
                 )
             return raw
-        except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError):
+        except (
+            httpx.HTTPError,
+            ValueError,
+            TypeError,
+            KeyError,
+            AttributeError,
+        ) as error:
             raise RuntimeError(
-                "Transport, model or usage failure. Charge held."
+                f"Transport, model or usage failure ({type(error).__name__}). Charge held."
             ) from None
         finally:
             self.active.discard(name)

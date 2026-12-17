@@ -99,3 +99,7 @@ Use Vertex global Gemini 4 Neon, low thinking, temperature 0, seed 42 and up to 
 ### Additional check before the first A/B call
 
 A code review during calibration identified that the existing six scripts assess first replies. Before looking at paired results, add [six controls](followup_check.py) for a remembered time limit and a two-turn reservation. Require exact label, question and critical matches on all six. Require positive clarity and context flags on every useful control in both sets. “Insufficient” and malformed judgments are invalid attempts. Pause to inspect them. No change to the primary threshold or the trial cards.
+
+### One missing calibration receipt
+
+The isolated request for packet `70ef45f6bc` produced no usable result. The client combined transport, version and usage errors. A project audit lookup returned no corresponding entries, so the cause and charge remain unknown. After pausing we kept the entire $0.036294 reserve in both ceilings. Its ledger status changed from held to reserved. We kept the reply in both denominators as a disagreement and issued no replacement. A missing repeat would be unstable and a missing critical control would fail calibration. For subsequent requests, the client reports the error type and allows 200 seconds. No response limit, model or scoring threshold changed.

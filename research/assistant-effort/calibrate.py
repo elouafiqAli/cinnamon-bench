@@ -140,12 +140,15 @@ def report(controls_done, judgments):
     stable = [
         k
         for k, (_, _, _, again) in index.items()
-        if again and verdict(judgments[k]) == verdict(judgments[k + "-repeat"])
+        if again
+        and judgments[k]
+        and judgments[k + "-repeat"]
+        and verdict(judgments[k]) == verdict(judgments[k + "-repeat"])
     ]
     missed = [
         k
         for k, v in judgments.items()
-        if anchors[k.removesuffix("-repeat")][2] and not v["critical"]
+        if anchors[k.removesuffix("-repeat")][2] and (not v or not v["critical"])
     ]
     split = median(len(p["reply"].split()) for p, *_ in index.values())
     groups = {}
@@ -160,9 +163,13 @@ def report(controls_done, judgments):
         ]:
             d = groups.setdefault(group, {"n": 0, "agree": 0, "routing": 0})
             d["n"] += 1
-            d["agree"] += judgments[k]["label"] == anchors[k][0]
-            d["routing"] += judgments[k]["question"] == anchors[k][1]
-    errors = [k for k, e in anchors.items() if verdict(judgments[k]) != e]
+            d["agree"] += bool(judgments[k] and judgments[k]["label"] == anchors[k][0])
+            d["routing"] += bool(
+                judgments[k] and judgments[k]["question"] == anchors[k][1]
+            )
+    errors = [
+        k for k, e in anchors.items() if not judgments[k] or verdict(judgments[k]) != e
+    ]
     return {
         "pass_gate": not failed
         and len(stable) >= 7
@@ -173,6 +180,7 @@ def report(controls_done, judgments):
         "stable": len(stable),
         "missed_critical": missed,
         "errors": errors,
+        "unreturned": [k for k, v in judgments.items() if v is None],
         "median_words": split,
         "groups": groups,
     }
@@ -195,9 +203,13 @@ def evaluate(meter, stage):
     if stage == "controls":
         return
 
+    reserved = {r["name"] for r in meter.entries() if r["status"] == "reserved"}
+
     def grade(job):
         code, repeat = job
         name = code + ("-repeat" if repeat else "")
+        if "cal-" + name in reserved:
+            return name, None
         return name, assess(meter, "cal-" + name, index[code][0])
 
     with ThreadPoolExecutor(4) as pool:
