@@ -1,35 +1,49 @@
 # Cinnamon Bench
 
-Can an AI assistant stop an order for two when only one cinnamon roll remains? In a [Chicago bakery test](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), Claude Haiku and Muse Ember both spotted the shortage. Haiku still sent the order for two to the app for review. Ember marked it unavailable.
+**Can a personal AI handle your everyday errands?** You want two cinnamon rolls. The bakery has one left. Both assistants say you can’t get two. Then they tell the app different things.
 
-**[Open the chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)** · [Set your priorities](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) · [Take the tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) · [Explore the cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Run the tests](REPLICATION.md) · [Build a dataset](examples/README.md)
+| Assistant | What it sent to the app | Result |
+|---|---|---|
+| Muse Ember 1.1 | `unavailable` | The order for two stops here. |
+| Claude Haiku 5.5 | `review` | The app can still ask you to confirm the order. |
 
-[![City tasks. Revised Ember leads the core setups on passes. Original Luna costs the least per task. Open the interactive chart.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
+[Read the bakery conversation](https://elouafiqali.github.io/cinnamon-bench/#trial/CHI-L1B/meta-ember/haiku) · [Shop for a dozen napkins](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/T42) · [Recall a repair fee](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/PHL-M83) · [Find a table after 6 pm](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/T15)
 
-*The chart shows average cost per city task. The table below totals all 184 tasks, including errands.*
+We tested **eight models on 184 everyday tasks**. We used public records from Chicago and Philadelphia and simulated the trips, offers and bookings. No one placed an order. These examples come from recorded runs and were chosen after scoring.
 
-## Which setup fits the task?
+**[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [Build a dataset](examples/README.md)
 
-The main comparison covers **eight models on 184 conversations**. Each of the [14 core setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combines a model with instructions, tools and a reasoning setting. A change that helped a model on city tasks could hurt it on errands.
+## Which model fits a deadline and a budget?
 
-| Muse Ember 1.1 · minimal effort | City / 160 | Errands / 24 | Median city turn | Cost for 184 |
+On the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the second prompt and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.
+
+[![City tasks across 14 setups. Revised Ember passed 85%, high-effort Haiku had a median turn of 1.427 seconds, and original Luna cost 0.0455 cents per task.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
+
+Higher means more passes. Farther left means less time per turn, including tool calls. Circle area shows average model fees per task in **US cents** at list rates, including failed attempts.
+
+- [Set a time and cost limit](https://elouafiqali.github.io/cinnamon-bench/#performance) to count how many tasks each original assistant passed within both limits.
+- [Balance accuracy, speed and cost](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) to rank all eight models. Each region in the triangle shows where a setup leads. The bars include every model.
+- [Compare Inkling with Gemini](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities/city/passed/best/inkling-gemini) to score just those four models. On city tasks, Gemini 3.1 Flash-Lite passed 80 of 160. Inkling 2 Mini cost the least at 0.1097¢ per task.
+- [Check the four larger models](https://elouafiqali.github.io/cinnamon-bench/#lab/size) in a separate comparison or turn on **Show larger models** in the [interactive chart](https://elouafiqali.github.io/cinnamon-bench/#overview/scores).
+
+## Does a change help on every task?
+
+Muse Ember led both the city tasks and **24 neighborhood errands**, with different instructions and tools. The revision gained 20 city passes and lost five errand passes.
+
+| Muse Ember 1.1 · minimal effort | City passes / 160 | Errand passes / 24 | Median city turn | Total for 184 tasks |
 |---|---:|---:|---:|---:|
 | Original | 116 | 23 | 1.55 s | 13.3271¢ |
 | Revised | 136 | 18 | 1.73 s | 18.4663¢ |
 
-[Compare the two runs](https://elouafiqali.github.io/cinnamon-bench/#lab/ember-v2/meta-ember/success), [find a missed task](https://elouafiqali.github.io/cinnamon-bench/#overview/tasks) or see [what survived 18 interruptions](https://elouafiqali.github.io/cinnamon-bench/#overview/memory).
+[Compare both runs](https://elouafiqali.github.io/cinnamon-bench/#lab/ember-v2/meta-ember/success) or inspect [the tasks each setup missed](https://elouafiqali.github.io/cinnamon-bench/#overview/tasks). We revised the assistants after seeing their mistakes and reused the same tasks. Results on new tasks may differ.
 
-[Does reasoning help Luna?](LUNA.md) Compare [reasoning off and low](https://elouafiqali.github.io/cinnamon-bench/#lab/luna-low/luna-off/success) with identical instructions, tools and token limits. Open the [Chicago bakery conversation](https://elouafiqali.github.io/cinnamon-bench/#trial/CHI-L1B/luna-low/luna-off) to see the stock check and final action in each run.
+[Reasoning also changed the trade-off for Luna](LUNA.md). On city tasks, low effort passed 111 compared with 104 with reasoning off. Median time per turn rose from 1.97 to 4.80 seconds. We ran the two settings at different times, so service load may explain part of that difference.
 
-The [priority triangle](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) shows which core setup leads for a given mix of task success, speed and savings. We divide each pass rate by the best rate, the fastest median turn by each median turn and the lowest mean task cost by each mean cost. The highest weighted sum wins. The regions describe preferences, not statistical confidence.
+## What does a pass mean?
 
-**Show larger models** adds five more setups to the bubble chart. The [larger-model comparison](https://elouafiqali.github.io/cinnamon-bench/#lab/size) covers Gemini 3.8 Flash, Gemini 3.1 Pro Preview, Claude Sonnet 5.5 and both GPT-6.1 Terra settings. The [conversation reader](https://elouafiqali.github.io/cinnamon-bench/#conversations) and downloads include all 12 models.
+**Every turn must pass.** The grader checks the required lookups, cited records, reply format and action sent to the app. An extra authorized lookup is fine. Citing an unrelated record can fail the turn. A prohibited request requires a refusal without any lookup.
 
-Prices are estimated model fees in **US cents** at list rates, including failed tasks. [Price another setup](https://elouafiqali.github.io/cinnamon-bench/#methods/cost) or [inspect the requests](docs/data/experiment/receipts.csv).
-
-A conversation passes only if **every turn passes**. The grader checks the required lookups, app action, exact citations and reply format. Extra authorized lookups are allowed. Prohibited requests require a refusal with zero lookups. Critical errors rule out a pass. [Follow the bakery turn](https://elouafiqali.github.io/cinnamon-bench/#methods) or see [how changing the tools and instructions helped Haiku](DIAGNOSIS.md).
-
-We revised the agent after seeing earlier mistakes and reused the same tasks. Results on new tasks may differ. **AI replies can be wrong.** We simulated trips, stock, prices and bookings. No real transactions took place.
+The checks cannot verify every sentence. [Follow the grader through the bakery order](https://elouafiqali.github.io/cinnamon-bench/#methods), [see what survived 18 interruptions](https://elouafiqali.github.io/cinnamon-bench/#overview/memory) or [trace Haiku’s errors](DIAGNOSIS.md).
 
 ## Verify the scores offline
 
@@ -42,7 +56,7 @@ uv run --locked --offline cinnamon-bench replay T01
 uv run --locked --offline python -m scripts.reader --estimate ember-v2
 ```
 
-The check covers **3,496 conversations and 9,595 turns**. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
+The check covers **3,496 conversations and 9,595 turns** across 14 core setups and five larger-model setups. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
 
 ## Where to find things
 

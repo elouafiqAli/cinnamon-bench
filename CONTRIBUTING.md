@@ -1,10 +1,12 @@
 # Contributing to Cinnamon Bench
 
-To report a correction, open an issue with the case ID, turn number and supporting public source. Keep personal information, credentials and unreviewed model replies out of the issue.
+[Report a correction](https://github.com/elouafiqAli/cinnamon-bench/issues/new) with the case ID, turn number and a link to the public evidence. Say what should change and why. For example, if a shop has one roll left and the customer still wants two, the app should mark the order unavailable.
+
+To add a task, start with the [practice pair](examples/README.md). You can write a case, replay it and score saved replies locally for **0¢ in model fees**. Keep personal information, credentials and unreviewed model replies out of public issues and commits.
 
 ## Propose a case
 
-Start with the [editable example](examples/README.md). Write a realistic request and one change of plan. For each turn, list the records the assistant can read, the required lookups, the action and the exact evidence IDs. If the facts cannot establish an answer, preserve that uncertainty. Match the case in the other city or label it as a local example.
+Write one everyday request and one change of plan. For each turn, list the records the assistant can read, the required lookups, the action and the exact evidence IDs. If the facts cannot establish an answer, preserve that uncertainty. Match the case in the other city or label it as a local example.
 
 For new public records, include the publisher, catalog URL, selected fields, retrieval and update dates, checksum and [reuse terms](SOURCES.md). Label simulations and derived values. For model results, check publication rights and screen each public reply. Keep private reasoning, secrets, review notes and service logs outside Git.
 
@@ -26,7 +28,7 @@ uv run --no-project --with playwright python -m playwright install chromium
 uv run --no-project --with playwright python scripts/check_site.py
 ```
 
-To refresh the [tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) and the README chart after a visual change, install FFmpeg with WebP support. Run the capture script in the same environment as the browser checks. It serves the local site and screenshots the actual pages in reduced-motion mode. Inspect the resulting images before committing.
+To refresh the [tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) and the README chart after a visual change, install FFmpeg with WebP support. Run the capture script in the same environment as the browser checks. The tour shows the actual pages in reduced-motion mode. The README should show just the graph, including the axis labels and cost key. Check that the image contains no navigation, selectors, buttons or hover cards before committing.
 
 ```sh
 uv run --no-project --with playwright python scripts/capture_tour.py

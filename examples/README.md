@@ -1,6 +1,12 @@
 # Build a practice pair
 
-Can a commuter return a book before the train? [Two fictional cities](cases.json) test the same change of plan. The times, places and [sample replies](responses.json) are invented. Both exercises run locally for **0¢ in model fees**.
+> Can I return a book at Elm Library and reach the station by 08:30?
+>
+> My bus is a minute behind now. Does that stop still work?
+
+The delay moves arrival from 08:30 to 08:31. The assistant gets the new time right and cites the *old* trip. Can you spot the mistake in the records?
+
+[Two fictional cities](cases.json) test the same change of plan. The times, places and [sample replies](responses.json) are invented. Replay the trip and score the replies locally for **0¢ in model fees**.
 
 ## Find the bad citation
 
@@ -15,7 +21,7 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
 1. **Replay the key.** The [city agent](../cinnamon_bench/agent.py) follows scripted reads and decisions. Both conversations and all eight turns should pass. This checks the test setup.
 2. **Score the replies.** The [scorer](../cinnamon_bench/cases.py) checks saved decisions, reads and citations. Seven turns pass, so only one conversation passes. The command lists the failed turn and exits normally.
 
-In `AST-01`, the bus delay moves the arrival from 08:30 to 08:31. Turn two gets the time and decision right but cites `a17` from turn one. The current trip record is `a63`. Citing an unseen row triggers `critical: true` and `evidence_grounded: false`.
+Look at `AST-01`, turn two. The decision is correct, but the reply cites `a17` from turn one. The current trip record is `a63`. Citing a row the assistant did not see this turn triggers `critical: true` and `evidence_grounded: false`.
 
 ```sh
 mkdir -p runs
@@ -31,7 +37,7 @@ uv run --locked --offline python -m scripts.practice --cases runs/my-cases.json 
 
 ## Write a new pair
 
-Edit `runs/my-cases.json`. Keep the published panel and its checksum intact. Each file here is a JSON array. Each case uses the same fields as one line of the [city panel](../docs/data/cases.jsonl).
+For a variation, see [what happens when a deadline moves in Philadelphia](https://elouafiqali.github.io/cinnamon-bench/#conversations/PHL-M52/haiku/meta-ember). Edit `runs/my-cases.json` to keep the published panel and its checksum intact. Each file here is a JSON array. Each case uses the same fields as one line of the [city panel](../docs/data/cases.jsonl).
 
 | Turn | What changes in Asterwick | What the key requires |
 |---|---|---|
