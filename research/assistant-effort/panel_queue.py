@@ -109,6 +109,7 @@ def run(m, phase, workers, limit):
             try:
                 status = f.result()
                 if status == "missing":
+                    errors += 1
                     print("missing", i, flush=True)
             except Exception as exc:  # noqa: BLE001 -- stop the batch without exposing response data
                 errors += 1
@@ -125,6 +126,8 @@ def run(m, phase, workers, limit):
             if i % 25 == 0:
                 print("completed", i, m.stats(), flush=True)
     print("finished", len(tasks), errors, m.stats(), flush=True)
+    if errors:
+        raise Stop("review unsuccessful calls before continuing")
 
 
 if __name__ == "__main__":

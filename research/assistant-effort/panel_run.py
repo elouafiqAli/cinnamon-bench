@@ -139,6 +139,8 @@ def collect(m, pairs, workers):
             if i % 54 == 0:
                 print(i, results, m.stats(), flush=True)
     print(results, m.stats(), flush=True)
+    if results["error"]:
+        raise Stop("inspect paused routes before continuing")
 
 
 def main():
@@ -149,7 +151,7 @@ def main():
     p.add_argument("--to", type=int, default=2)
     args = p.parse_args()
     m = Ledger(args.root)
-    for sub in ["turn", "out", "labels"]:
+    for sub in ["turn", "labels"]:
         (args.root / sub).mkdir(exist_ok=True)
     if args.phase == "controls":
         control(m)
@@ -160,8 +162,12 @@ def main():
     if not (m.root / "controls.ok").exists():
         raise Stop("controls")
     allowed = set((m.root / "admitted.txt").read_text().split())
-    if not allowed <= set(SETUPS) or any(
-        not (m.root / "turn" / f"{key}.{FIRST}.1.json").exists() for key in allowed
+    if (
+        not allowed
+        or not allowed <= set(SETUPS)
+        or any(
+            not (m.root / "turn" / f"{key}.{FIRST}.1.json").exists() for key in allowed
+        )
     ):
         raise Stop("admission without canary")
     pairs = [p for p in schedule()[: args.to * len(SETUPS)] if p[0] in allowed]
