@@ -20,3 +20,9 @@ A commuter sees a nearby shop on the map. Can an assistant find the right branch
 | #8 · Public guide and results | Reachable cases and evidence, latency and price units, paired coverage, accessible illustrations, phone and desktop checks, verified downloads |
 
 The baseline release stays available as v0.2.0. If an input or publication check fails, hold that result and restore the last verified site. Each new snapshot is versioned separately.
+
+## Follow-up after the initial run
+
+The common directory schema excluded an OpenStreetMap self-service tag. Also, some agents retrieved the right shop but cited unrelated details. Freeze the first arm as a control. Repeat the 24 scripts with a richer directory that preserves explicit bicycle repair and self-service tags, and a more specific explanation of when to use each tool and what to cite. Keep the same host, model profiles, question wording, constraints and scoring rule. PHL-L5A turn two has a different key because the published tag now answers the question. Show both results. This comparison measures the combined design change. It cannot isolate either change or estimate generalization to unseen questions.
+
+The control had a Gemini 3.5 request with uncertain usage. Retain the maximum reservation for it, leave the incomplete conversation unscored and never retry that dispatch. Run the guided arm separately. Do not rerun Haiku after the access rejection. Report partial coverage without extrapolation.

@@ -1,0 +1,351 @@
+{
+  "city": "Chicago",
+  "sources": [
+    {
+      "key": "chi_business_licenses",
+      "name": "City of Chicago · Business Licenses",
+      "url": "https://data.cityofchicago.org/d/r5kz-chrr",
+      "terms": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+      "license": "See Terms of Use",
+      "attribution": "City of Chicago, Department of Business Affairs and Consumer Protection",
+      "retrieved": "2026-12-17",
+      "updated": "2026-12-16",
+      "endpoint": "https://data.cityofchicago.org/resource/r5kz-chrr.json",
+      "notice": "Selected trade names, street addresses and approximate coordinates from issued licenses. Categories are editorial. The portal directs users to City terms. No additional license, endorsement, current opening or service availability is implied.",
+      "rows": 30,
+      "sha256": "307889262e9d32951eaae08981b00a263fb77ed8845a26f16aa161b010cde000"
+    }
+  ],
+  "places": [
+    {
+      "id": "chi-3101832",
+      "name": "Alliance Bakery",
+      "address": "1736 W Division St",
+      "lat": 41.90339,
+      "lon": -87.671522,
+      "category": "bakery",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3101832"
+    },
+    {
+      "id": "chi-3100902",
+      "name": "Ann's Bakery, Inc.",
+      "address": "2152-2158 W Chicago Ave",
+      "lat": 41.895943,
+      "lon": -87.681602,
+      "category": "bakery",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3100902"
+    },
+    {
+      "id": "chi-3077321",
+      "name": "Artemio's Bakery #2",
+      "address": "1443 N Milwaukee Ave",
+      "lat": 41.90822,
+      "lon": -87.673868,
+      "category": "bakery",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3077321"
+    },
+    {
+      "id": "chi-3089513",
+      "name": "Mindy's Bakery LLC",
+      "address": "1623 N Milwaukee Ave",
+      "lat": 41.91098,
+      "lon": -87.678171,
+      "category": "bakery",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3089513"
+    },
+    {
+      "id": "chi-3033673",
+      "name": "Pierre's Bakery",
+      "address": "1956 W Chicago Ave",
+      "lat": 41.896024,
+      "lon": -87.676911,
+      "category": "bakery",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3033673"
+    },
+    {
+      "id": "chi-3034651",
+      "name": "Black River Barbershop",
+      "address": "1845 N Western Ave",
+      "lat": 41.915421,
+      "lon": -87.687208,
+      "category": "barber",
+      "category_basis": "Trade name and hair services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3034651"
+    },
+    {
+      "id": "chi-3084626",
+      "name": "Old Town Barbershop Co.",
+      "address": "1809 W Division St",
+      "lat": 41.903151,
+      "lon": -87.672749,
+      "category": "barber",
+      "category_basis": "Trade name and hair services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3084626"
+    },
+    {
+      "id": "chi-3099669",
+      "name": "Planeta Barbershop",
+      "address": "1877 N Milwaukee Ave",
+      "lat": 41.915607,
+      "lon": -87.685317,
+      "category": "barber",
+      "category_basis": "Trade name and hair services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3099669"
+    },
+    {
+      "id": "chi-3104726",
+      "name": "West Town Barber And Supply LLC",
+      "address": "1907 W Chicago Ave",
+      "lat": 41.895836,
+      "lon": -87.674904,
+      "category": "barber",
+      "category_basis": "Trade name and hair services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3104726"
+    },
+    {
+      "id": "chi-3101860",
+      "name": "Wichi's Barber Shop",
+      "address": "1304 N Western Ave",
+      "lat": 41.905044,
+      "lon": -87.687228,
+      "category": "barber",
+      "category_basis": "Trade name and hair services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3101860"
+    },
+    {
+      "id": "chi-3043912",
+      "name": "Boulevard Bikes",
+      "address": "2769 N Milwaukee Ave",
+      "lat": 41.931579,
+      "lon": -87.711296,
+      "category": "bikes",
+      "category_basis": "Trade name only. Repair service is unverified.",
+      "source": "chi_business_licenses",
+      "source_id": "3043912"
+    },
+    {
+      "id": "chi-3048826",
+      "name": "The Bike Lane",
+      "address": "2130 N Milwaukee Ave",
+      "lat": 41.919822,
+      "lon": -87.692545,
+      "category": "bikes",
+      "category_basis": "Trade name only. Repair service is unverified.",
+      "source": "chi_business_licenses",
+      "source_id": "3048826"
+    },
+    {
+      "id": "chi-3059300",
+      "name": "Trek Bicycle Chicago Wicker Park",
+      "address": "1647 N Milwaukee Ave",
+      "lat": 41.911397,
+      "lon": -87.678815,
+      "category": "bikes",
+      "category_basis": "Trade name only. Repair service is unverified.",
+      "source": "chi_business_licenses",
+      "source_id": "3059300"
+    },
+    {
+      "id": "chi-3051122",
+      "name": "Vern & Sonny's Bike and Snow",
+      "address": "3031 W Armitage Ave",
+      "lat": 41.91732,
+      "lon": -87.703724,
+      "category": "bikes",
+      "category_basis": "Trade name only. Repair service is unverified.",
+      "source": "chi_business_licenses",
+      "source_id": "3051122"
+    },
+    {
+      "id": "chi-3048608",
+      "name": "West Town Bikes",
+      "address": "2459 W Division St",
+      "lat": 41.902883,
+      "lon": -87.689425,
+      "category": "bikes",
+      "category_basis": "Trade name only. Repair service is unverified.",
+      "source": "chi_business_licenses",
+      "source_id": "3048608"
+    },
+    {
+      "id": "chi-3073642",
+      "name": "Arwa Yemeni Coffee Bucktown",
+      "address": "1953 N Milwaukee Ave",
+      "lat": 41.917041,
+      "lon": -87.687534,
+      "category": "coffee",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3073642"
+    },
+    {
+      "id": "chi-3018619",
+      "name": "Colectivo Coffee",
+      "address": "1211 N Damen Ave",
+      "lat": 41.903589,
+      "lon": -87.677122,
+      "category": "coffee",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3018619"
+    },
+    {
+      "id": "chi-3080809",
+      "name": "Ipsento Coffee",
+      "address": "1813 N Milwaukee Ave",
+      "lat": 41.914351,
+      "lon": -87.683377,
+      "category": "coffee",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3080809"
+    },
+    {
+      "id": "chi-3050581",
+      "name": "Oro Chocolate & Coffee",
+      "address": "1553 N Milwaukee Ave",
+      "lat": 41.909817,
+      "lon": -87.676364,
+      "category": "coffee",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3050581"
+    },
+    {
+      "id": "chi-3026656",
+      "name": "Oud Coffee and Cafe",
+      "address": "2127 W Division St",
+      "lat": 41.903019,
+      "lon": -87.680803,
+      "category": "coffee",
+      "category_basis": "Trade name and retail food establishment license",
+      "source": "chi_business_licenses",
+      "source_id": "3026656"
+    },
+    {
+      "id": "chi-3023916",
+      "name": "Bucktown Laundromat",
+      "address": "1801 W North Ave",
+      "lat": 41.910451,
+      "lon": -87.672635,
+      "category": "laundry",
+      "category_basis": "Trade name and laundry service activity",
+      "source": "chi_business_licenses",
+      "source_id": "3023916"
+    },
+    {
+      "id": "chi-3052045",
+      "name": "Bucktown Wash & Fold Laundry, LLC",
+      "address": "2422 W North Ave",
+      "lat": 41.910418,
+      "lon": -87.688215,
+      "category": "laundry",
+      "category_basis": "Trade name and self-service laundromat activity",
+      "source": "chi_business_licenses",
+      "source_id": "3052045"
+    },
+    {
+      "id": "chi-3048403",
+      "name": "Silver Laundry Corporation",
+      "address": "2249 N Milwaukee Ave",
+      "lat": 41.921731,
+      "lon": -87.695209,
+      "category": "laundry",
+      "category_basis": "Trade name and laundry service activity",
+      "source": "chi_business_licenses",
+      "source_id": "3048403"
+    },
+    {
+      "id": "chi-3101933",
+      "name": "Village Laundry",
+      "address": "1055 N Western Ave",
+      "lat": 41.901032,
+      "lon": -87.686828,
+      "category": "laundry",
+      "category_basis": "Trade name and laundry service activity",
+      "source": "chi_business_licenses",
+      "source_id": "3101933"
+    },
+    {
+      "id": "chi-3034301",
+      "name": "Yo Yo Laundrymat",
+      "address": "1515 W Chicago Ave",
+      "lat": 41.895991,
+      "lon": -87.665533,
+      "category": "laundry",
+      "category_basis": "Trade name and self-service laundromat activity",
+      "source": "chi_business_licenses",
+      "source_id": "3034301"
+    },
+    {
+      "id": "chi-3103120",
+      "name": "Aria Nail Spa",
+      "address": "1739 N Milwaukee Ave",
+      "lat": 41.913097,
+      "lon": -87.681443,
+      "category": "nails",
+      "category_basis": "Trade name and nail services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3103120"
+    },
+    {
+      "id": "chi-3000256",
+      "name": "Asia Nails",
+      "address": "2051 W North Ave",
+      "lat": 41.910337,
+      "lon": -87.679499,
+      "category": "nails",
+      "category_basis": "Trade name and nail services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3000256"
+    },
+    {
+      "id": "chi-3073381",
+      "name": "Eco Nail Salon",
+      "address": "2038 W Division St",
+      "lat": 41.903272,
+      "lon": -87.678824,
+      "category": "nails",
+      "category_basis": "Trade name and nail services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3073381"
+    },
+    {
+      "id": "chi-3065476",
+      "name": "The Nail Bar On Division Inc.",
+      "address": "1939 W Division St",
+      "lat": 41.903096,
+      "lon": -87.67635,
+      "category": "nails",
+      "category_basis": "Trade name and nail services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3065476"
+    },
+    {
+      "id": "chi-3107941",
+      "name": "Wicker Park Nail Spa",
+      "address": "2105 W Division St",
+      "lat": 41.903033,
+      "lon": -87.67997,
+      "category": "nails",
+      "category_basis": "Trade name and nail services activity",
+      "source": "chi_business_licenses",
+      "source_id": "3107941"
+    }
+  ]
+}

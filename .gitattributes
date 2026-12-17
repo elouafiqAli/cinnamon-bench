@@ -1,0 +1,5 @@
+# Preserve exact bytes of the approved CSV exports across platforms.
+docs/data/local/**/receipts.csv -text whitespace=cr-at-eol
+docs/data/local/receipts.csv -text whitespace=cr-at-eol
+docs/data/**/*.json text eol=lf
+*.md text eol=lf

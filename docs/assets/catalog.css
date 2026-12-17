@@ -28,8 +28,8 @@
 .cat-hero { margin-bottom: clamp(22px, 3vw, 38px) }
 .cat-hero h1 { font-size: clamp(2.55rem, 5vw, 4.25rem); line-height: 1.05; margin-bottom: 12px }
 .cat-hero p, .cat-library p { color: var(--muted); max-width: 72ch; font-size: 1.04rem }
-.cat-bundle { text-align: center; flex-shrink: 0 }
-.cat-bundle p { margin-top: 10px; font-size: .84rem; word-spacing: .1em }
+.cat-bundle { display:grid; grid-template-columns: auto auto; gap:8px; text-align:center; flex-shrink:0 }
+.cat-bundle p { grid-column:1/-1; margin-top: 2px; font-size: .84rem; word-spacing: .1em }
 .cat-bundle p a { color: inherit }
 .cat-catalog .cat-archive {
   display: inline-flex; align-items: center; gap: 10px; color: white; background: var(--accent);
@@ -196,4 +196,27 @@
   .cat-bundle p { font-size: .78rem; word-spacing: 0 }
   .cat-catalog .cat-archive { gap: 7px; padding-inline: 11px }
   .cat-bar button svg { display: none }
+}
+
+/* Keep source attribution and simulation boundaries beside the tables. */
+.cat-local {
+  margin: 0 0 18px; padding: 14px 18px; background: var(--cat-sheet);
+  border: 1px solid var(--line-light); border-radius: 12px;
+  color: var(--muted); font-size: .88rem; line-height: 1.55;
+}
+.cat-local a { font-weight: 570 }
+.cat-local p + p { margin-top: 5px; font-size: .82rem }
+.cat-local svg { width: 15px; height: 15px }
+.cat-filelist a, .cat-filelist a > span { min-width: 0; overflow-wrap: anywhere }
+.cat-filelist { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.cat-rows-receipts .cat-muted { font-size: .76rem; line-height: 1.28 }
+@media (max-width: 1100px) {
+  .cat-filters:has(select:nth-of-type(4)) { flex-wrap: wrap; gap: 8px }
+  .cat-filters:has(select:nth-of-type(4)) .cat-search { flex-basis: 100% }
+  .cat-filters:has(select:nth-of-type(4)) select { flex: 1 1 20%; max-width: none }
+}
+@media (max-width: 650px) {
+  .cat-filelist { grid-template-columns: minmax(0,1fr) }
+  .cat-filters:has(select:nth-of-type(4)) select { flex-basis: 45% }
+  .cat-local { padding: 11px 13px; font-size: .84rem }
 }

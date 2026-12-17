@@ -1,0 +1,119 @@
+/* Neighborhood task comparison */
+.lr { --lr-base: #f2e9df }
+.lr :is(.lr-head,.lr-controls,.lr-arm,.lr-view,.lr-price,.lr-city,.lr-delta) {
+  display: flex;
+  align-items: center;
+}
+.lr-head, .lr-controls { justify-content: space-between; flex-wrap: wrap; gap: 12px }
+.lr :is(.lr-arm,.lr-price) { background: #f6eee4; border-radius: 99px; padding: 4px }
+.lr button { font-size: .9rem; font-weight: 610; color: var(--muted); white-space: nowrap; padding: 9px 17px; border-radius: 40px }
+.lr button[aria-pressed=true] { color: var(--surface); background: var(--ink) }
+.lr button[aria-pressed=false]:hover { color: var(--ink); background: #ebdcd0 }
+.lr .lr-copy { margin-top: 10px; color: var(--muted); font-size: .98rem; text-wrap: pretty }
+.lr-controls { margin: 13px 0 8px; border-bottom: 1px solid var(--line) }
+.lr .lr-view { gap: clamp(16px, 2.5vw, 30px) }
+.lr .lr-view button { border-radius: 0; padding: 13px 0; border-bottom: 3px solid transparent; margin-bottom: -1px }
+.lr .lr-view button[aria-pressed=true] { color: var(--accent); background: none; border-color: currentColor }
+.lr .lr-view button[aria-pressed=false]:hover { background: none; color: var(--accent) }
+.lr .lr-price button { padding: 6px 13px; font-size: .81rem }
+.lr .lr-table { width: 100%; border-collapse: collapse; font-size: .955rem }
+.lr .lr-table :is(td,th) {
+  padding: 13px 0 13px clamp(16px, 2vw, 30px);
+  border-bottom: 1px solid var(--line-light);
+  text-align: right;
+  white-space: nowrap;
+}
+.lr .lr-table thead th { font-size: .85rem; color: var(--muted); font-weight: 550 }
+.lr .lr-table th:first-child { padding-left: 0; width: 230px; text-align: left }
+.lr .lr-table tbody th { font-weight: 610 }
+.lr .lr-table strong { font-size: 1.04rem }
+.lr .lr-table tbody tr:hover { background: #fdf9f3 }
+.lr[data-chart=success] .lr-table :is(td,th):is(:nth-child(2),:nth-child(3)) { width: 112px }
+.lr .lr-city { justify-content: end; gap: 12px }
+.lr-city span { display: flex; gap: 3px; flex: 1; margin-right: auto }
+.lr-city i { background: var(--lr-base); border-radius: 3px; height: 16px; flex: 1 }
+.lr-city i.lr-pass { background: var(--color) }
+.lr-chart { margin-top: 8px }
+.lr-chart svg { display: block; width: 100%; height: 7px; background: var(--lr-base); fill: var(--color); border-radius: 6px; margin-top: 5px }
+.lr[data-chart=checks] .lr-table { table-layout: fixed }
+.lr[data-chart=compare] .lr-table :is(td,th):last-child { width: 30% }
+.lr[data-chart=compare] .lr-table td:nth-child(4) { color: var(--accent); font-weight: 670 }
+.lr[data-chart=compare] .lr-table td:nth-child(5) { color: var(--green); font-weight: 670 }
+.lr-delta { gap: 10px }
+.lr-delta strong { min-width: 2.4rem }
+.lr-delta svg { height: 13px; margin: 0 }
+.lr .lr-note, .lr .lr-missing { font-size: .88rem; line-height: 1.56; color: var(--muted); text-wrap: pretty }
+.lr .lr-note { margin-top: 16px }
+.lr-missing span { display: block; margin-top: 4px }
+.lr .lr-story { display: inline-block; margin-top: 13px; font-size: .93rem; color: var(--accent); font-weight: 610; text-decoration: none }
+.lr .lr-story:hover { color: var(--ink); text-decoration: underline }
+
+@media (max-width: 1060px) {
+  .lr .lr-table { font-size: .9rem }
+  .lr .lr-table th:first-child { width: 193px }
+  .lr .lr-table .pin { margin-right: 7px }
+  .lr .lr-table strong { font-size: .98rem }
+  .lr .lr-table :is(td,th) { padding-left: 14px }
+  .lr[data-chart=success] .lr-table :is(td,th):is(:nth-child(2),:nth-child(3)) { width: 80px }
+  .lr .lr-city { gap: 6px }
+  .lr-city span { gap: 2px }
+}
+
+@media (max-width: 910px) {
+  .lr .lr-table, .lr .lr-table tbody { display: block }
+  .lr .lr-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  .lr .lr-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line-light);
+    align-items: center;
+  }
+  .lr .lr-table tbody tr :is(td,th):nth-child(n) {
+    padding: 0; border: none; text-align: left; width: auto; white-space: normal;
+  }
+  .lr .lr-table tbody th { grid-column: 1 / -1; font-size: .98rem }
+  .lr .lr-table td::before { content: attr(data-label); display: block; font-size: .805rem; color: var(--muted); font-weight: 510 }
+  .lr[data-chart=success] .lr-table tbody tr { grid-template-columns: 1fr auto auto; gap: 7px 16px }
+  .lr[data-chart=success] .lr-table th:first-child { grid-column: 1 }
+  .lr[data-chart=success] .lr-table td:nth-child(n+4) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    align-items: center;
+  }
+  .lr .lr-city { gap: 16px }
+  .lr[data-chart=speed] .lr-table tbody tr { grid-template-columns: repeat(5,1fr) }
+  .lr[data-chart=compare] .lr-table td:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 95px 1fr; align-items: center }
+}
+
+@media (max-width: 680px) {
+  .lr button { flex: auto; padding: 9px 7px; font-size: .85rem }
+  .lr :is(.lr-arm,.lr-view) { width: 100%; justify-content: space-between }
+  .lr .lr-view { gap: 9px }
+  .lr .lr-view button { padding-block: 11px }
+  .lr-controls { margin-top: 6px; border-bottom: none; gap: 14px }
+  .lr .lr-view { border-bottom: 1px solid var(--line) }
+  .lr .lr-price { margin-left: auto }
+  .lr .lr-copy { font-size: .92rem }
+  .lr[data-chart=speed] .lr-table tbody tr { grid-template-columns: 1fr 1fr auto }
+  .lr[data-chart=success] .lr-table tbody tr { grid-template-columns: 1fr auto; gap: 7px 10px }
+  .lr[data-chart=success] .lr-table td:nth-child(2) { justify-self: end }
+  .lr[data-chart=success] .lr-table td:nth-child(2)::before { display: none }
+  .lr[data-chart=success] .lr-table td:nth-child(3) { display: none }
+  .lr .lr-city { gap: 8px }
+  .lr-city i { height: 13px; border-radius: 2px }
+  .lr[data-chart=checks] .lr-table tbody tr { grid-template-columns: repeat(2,1fr); gap: 10px 25px }
+  .lr :is(.lr-note,.lr-missing) { font-size: .835rem }
+}
+
+@media (max-width: 420px) {
+  .lr .lr-view button { font-size: .775rem }
+  .lr .lr-view { gap: 4px }
+  .lr .lr-table tbody th { font-size: .9rem }
+  .lr .lr-table, .lr .lr-table strong { font-size: .85rem }
+  .lr .lr-table td::before { font-size: .765rem }
+  .lr .lr-table tbody tr { gap: 8px }
+  .lr .lr-city { font-size: .8rem }
+}

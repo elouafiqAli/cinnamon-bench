@@ -1,0 +1,103 @@
+{
+  "models": {
+    "gemini-31": {
+      "calls": 183,
+      "cost_usd": 0.03949125,
+      "cache_adjusted_usd": 0.03949125,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 183,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "gemini-35": {
+      "calls": 93,
+      "cost_usd": 0.0260725,
+      "cache_adjusted_usd": 0.0260725,
+      "held_usd": 0.07628,
+      "completed": 11,
+      "settled": 92,
+      "rejected": 0,
+      "pending": 0,
+      "held": 1
+    },
+    "haiku": {
+      "calls": 1,
+      "cost_usd": 0.0,
+      "cache_adjusted_usd": 0.0,
+      "held_usd": 0.0,
+      "completed": 0,
+      "settled": 0,
+      "rejected": 1,
+      "pending": 0,
+      "held": 0
+    },
+    "lightning": {
+      "calls": 244,
+      "cost_usd": 0.02348825,
+      "cache_adjusted_usd": 0.02065817,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 244,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "luna": {
+      "calls": 148,
+      "cost_usd": 0.0123416,
+      "cache_adjusted_usd": 0.0123416,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 148,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "meta-ember": {
+      "calls": 144,
+      "cost_usd": 0.02118235,
+      "cache_adjusted_usd": 0.017388766,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 144,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "tinker-mini": {
+      "calls": 192,
+      "cost_usd": 0.0432122,
+      "cache_adjusted_usd": 0.01946948,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 192,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "tinker-small": {
+      "calls": 151,
+      "cost_usd": 0.0674242,
+      "cache_adjusted_usd": 0.03258772,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 151,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    }
+  },
+  "total": {
+    "calls": 1156,
+    "cost_usd": 0.23321235,
+    "cache_adjusted_usd": 0.168009486,
+    "held_usd": 0.07628,
+    "completed": 155,
+    "settled": 1154,
+    "rejected": 1,
+    "pending": 0,
+    "held": 1
+  }
+}

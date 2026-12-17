@@ -249,3 +249,28 @@
   .cv-reader .cv-title { font-size: 1.38rem; margin-block: 3px 8px }
   .cv-meta { margin-top: 3px }
 }
+
+/* Neighborhood errands. Credits sit above the independently scrolling answers. */
+.cv-sources, .cv-anchor, .cv-call {
+  display: flex; align-items: center; flex-wrap: wrap; column-gap: 13px; row-gap: 4px;
+}
+.cv-sources { margin-top: 13px; font-size: .79rem; line-height: 1.45; color: var(--muted) }
+.cv-sources a { color: var(--accent); font-weight: 610; text-decoration: underline; text-underline-offset: 3px }
+.cv-sources a:hover { text-decoration-thickness: 2px }
+.cv-anchor { gap: 6px; font-size: .84rem; font-weight: 600; color: var(--accent); margin-bottom: 7px }
+.cv-anchor svg { width: 15px; height: 15px }
+.cv-anchor span { color: var(--muted); font-weight: 500 }
+.cv-meter, .cv-guide { margin-top: 12px; color: var(--muted); font-size: .82rem; line-height: 1.5 }
+.cv-meter { border-top: 1px solid var(--line-light); padding-top: 10px; font-variant-numeric: tabular-nums }
+.cv-runlog { margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .83rem }
+.cv-runlog li { border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.5 }
+.cv-runlog li + li { margin-top: 12px }
+.cv-call { justify-content: space-between; font-variant-numeric: tabular-nums }
+.cv-call b { color: var(--ink) }
+.cv-lookup { padding: 9px 12px; margin-top: 7px; border-radius: 8px; background: var(--surface) }
+.cv-lookup code { display: block; color: var(--accent); font-size: .78rem; margin-block: 3px; white-space: pre-wrap }
+@media(max-width:620px) {
+  .cv-sources { font-size: .75rem; margin-top: 10px; column-gap: 10px }
+  .cv-anchor { font-size: .8rem }
+  .cv-runlog, .cv-meter { font-size: .8rem }
+}

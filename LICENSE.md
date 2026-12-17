@@ -16,6 +16,13 @@ Suggested credit for an adaptation
 
 Use [SOURCES.md](SOURCES.md) for field selections, limitations, original catalogs and publisher notices. This includes municipal fields copied into case tools and reference material. The Chicago Park District marks its two tables public domain. Chicago Public Library records are limited in the observations file to factual branch names and addresses. The City of Philadelphia retains rights in its records and supplies specific terms and disclaimers. Retain the applicable attribution, source link and notices with extracts. Check those terms for your intended use.
 
+## Neighborhood directories
+
+* [Philadelphia listings](docs/data/local/philadelphia.json) and derivative Philadelphia database layers are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) visibly and preserve attribution, license, access and share-alike obligations as applicable. [Selection and modifications](PHILADELPHIA.md) describe the separate downloadable database.
+* [Chicago listings](docs/data/local/chicago.json) are a small factual selection from City of Chicago, Department of Business Affairs and Consumer Protection, Business Licenses, collected 17 December 2026. The portal points to city terms. We could not verify an express open license. Keep the [source and notice](CHICAGO.md), review the terms for your use and avoid implying endorsement.
+
+The CC BY grant covers our original contributions. Each third-party layer keeps its own terms, including when quoted in a tool result, transcript or illustration. Merchant offers and trip estimates are invented for testing.
+
 ## Model answers
 
 **Assistant responses are AI-generated.** Ali Elouafiq and the Commuter Bench contributors take responsibility for this publication. These answers preserve mistakes for independent evaluation. They may be inaccurate, incomplete or similar to other content. Do not rely on them for travel, eligibility, opening times, payments or reservations.

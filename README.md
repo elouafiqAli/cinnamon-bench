@@ -1,18 +1,43 @@
 # Commuter Bench
 
-**Can an AI assistant keep up when plans change?** Commuter Bench follows everyday errands in Chicago and Philadelphia from the first question to the last decision. Explore 160 scripted conversations, nine municipal datasets and 2,852 public AI replies.
+**Can an AI assistant get you two cinnamon rolls before your train?** It has to find the bakery, check the offer and count the minutes. If another customer buys the last roll, can it change the plan?
 
-[**Explore the results**](https://elouafiqali.github.io/cannel-bench/commuter-bench/) · [Read conversations](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-M11/meta-ember/luna) · [Browse records](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data) · [Download the data](https://raw.githubusercontent.com/elouafiqAli/commuter-bench/main/docs/data/commuter-bench.zip)
+[**Explore Commuter Bench**](https://elouafiqali.github.io/cannel-bench/commuter-bench/) · [Find a shop](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops) · [Compare the same conversation](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L1B/meta-ember/tinker-small) · [Test a deadline and budget](https://elouafiqali.github.io/cannel-bench/commuter-bench/#performance/errands) · [Inspect the evidence](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data)
+
+![A train passes a neighborhood café, bakery, barber and nail salon](docs/assets/high-street.svg)
+
+## Pick a study
+
+The benchmark includes **184 scripted scenarios**. The two studies test different skills, so each has its own score. Seven hosted assistants completed both the city study and the guided errands.
+
+| Study | Question | Explore | Download |
+|---|---|---|---|
+| 24 neighborhood errands | Can the assistant choose the right tool, branch and evidence? | [Guided and control results](https://elouafiqali.github.io/cannel-bench/commuter-bench/#errands) · [Method](NEIGHBORHOODS.md) | [Errand data](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) |
+| 160 city tasks | Can it keep track of changing plans using prepared views? | [City results](https://elouafiqali.github.io/cannel-bench/commuter-bench/#results) · [Performance](https://elouafiqali.github.io/cannel-bench/commuter-bench/#performance) · [Method](DATA.md) | [City data](docs/data/commuter-bench.zip) · [SHA-256](docs/data/commuter-bench.zip.sha256) |
+
+## Neighborhood errands
+
+Each city gets two three-turn conversations for each type of stop. Explore [bakeries](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/chicago/bakery), [coffee shops](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/philadelphia/coffee), [barbers](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/chicago/barber), [nail salons](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/philadelphia/nails), [laundries](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/chicago/laundry) or [bike shops](https://elouafiqali.github.io/cannel-bench/commuter-bench/#shops/philadelphia/bikes).
+
+Muse Ember passed **23 of 24** guided errands. Its [one miss](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-L6B/meta-ember/luna) shows why the benchmark checks the action sent to the app alongside the words a person reads. GPT-6 Luna passed 13 and had the fastest median turn at 1.668 seconds. Inkling 2 Small passed 12 and Mini passed eight. Both did better with more explicit instructions and directory tags. We tested those changes together on the same scripts.
+
+![An assistant checks a two-latte order against a scoped SQLite database and cites the returned evidence](docs/assets/agent-map.svg)
+
+The host checks permissions before each read. Real directory records establish the place. Fictional merchant and trip records supply stock, prices and timing. The [agent guide](LOCAL_AGENT.md) follows each tool call. The [study report](NEIGHBORHOODS.md) explains the scoring rules, blinded review, limitations and costs. Across both errand runs, 2,356 metered requests cost an estimated **$0.52886** at list rates. One additional request has unresolved usage and a $0.07628 maximum estimate. One was rate limited.
+
+Directory credits include the [City of Chicago, Department of Business Affairs and Consumer Protection](CHICAGO.md) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) for the [Philadelphia selection](PHILADELPHIA.md) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## City tasks
 
 ![A cream commuter train between the Chicago and Philadelphia skylines](docs/assets/line.svg)
 
-## Start with a library mix-up
+### Start with a library mix-up
 
 Two Chicago libraries have Austin in their names. A reader asks for Austin, switches to Austin-Irving, then switches back. [Read the replies side by side](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-M11/meta-ember/luna). On turn two, both assistants give the correct address. GPT-6 Luna cites a record outside the results returned for that turn. The address alone would hide the difference.
 
 Try the [Philadelphia counterpart](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/PHL-M11/meta-ember/luna), [a transfer with a tight deadline](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/CHI-M51/meta-ember/lightning), or [a farmers’ market that takes SNAP](https://elouafiqali.github.io/cannel-bench/commuter-bench/#conversations/PHL-S3B/luna/meta-ember). Expand the evidence to see what each assistant could look up.
 
-## What we found
+### City results
 
 All seven measured configurations faced the same tasks. The main comparison counts **48 matched conversations**. Each city contributes 24 four-turn conversations across eight families. A single missed turn fails the whole conversation.
 
@@ -32,7 +57,7 @@ Muse Ember completed the most matched conversations. It still missed 20. Its lea
 
 Luna had the lowest estimated cost. The 1,120 completed conversations cost **$1.20506 at list prices** or **$0.90803 with reported cache reads**. Including repeats and other checks, the 8,998 published requests cost an estimated $1.72298 at list or $1.26550 with cache reads. These are estimates in USD on 17 December 2026. [Inspect the individual requests](https://elouafiqali.github.io/cannel-bench/commuter-bench/#data/receipts).
 
-## How it works
+### How the city study works
 
 ```mermaid
 flowchart LR
@@ -54,7 +79,7 @@ The 160 cases comprise 48 matched conversations, 48 single questions, 16 city-sp
 
 **The replies are AI-generated and can be wrong.** The benchmark combines dated city records with simulated travel, stock and booking information. No actual user conversations, live reservations or real payments are involved. Seven replies are withheld after disclosure review and 172 turns yielded no valid answer. Their scores remain visible. Only publishable model results are included. Credentials, hidden reasoning and private review notes are excluded.
 
-## Work with the data
+### City files
 
 | Question | Resource |
 |---|---|
@@ -69,7 +94,10 @@ The 160 cases comprise 48 matched conversations, 48 single questions, 16 city-sp
 Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). These checks require no inference key. Replay uses scripted responses to test the harness. Scoring independently evaluates the saved decisions and recomputes the metrics.
 
 ```sh
-uv sync --locked
+uv sync --locked --extra providers
+uv run --locked --offline python -m scripts.build_local --replay
+uv run --locked --offline python -m scripts.build_local --control --replay
+uv run --locked --offline python scripts/package_local.py --check
 uv run --locked --offline commuter-bench show CHI-M11
 uv run --locked --offline commuter-bench replay
 uv run --locked --offline commuter-bench score docs/data/study.json --metrics

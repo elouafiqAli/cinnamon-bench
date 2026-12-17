@@ -4,6 +4,8 @@ The [observation file](docs/data/observations.json) contains **6,591 records** f
 
 Use these records to check what an assistant could establish from a city directory. For example, a branch listing can settle an address mix-up. It cannot confirm that the doors are open now. The conversations are written scenarios. The cities did not supply user conversations, evaluate the assistants or endorse Commuter Bench.
 
+The [neighborhood study](NEIGHBORHOODS.md) uses separate [Chicago business license](CHICAGO.md) and [Philadelphia OpenStreetMap](PHILADELPHIA.md) selections. Their 63 listings are outside these counts.
+
 ## Who supplied the data
 
 Each dataset link opens the public catalog. Each publisher link opens the underlying metadata and rights information. **Updated** gives the last row edit reported by the service at capture, in UTC. The information itself can be older.
@@ -24,7 +26,7 @@ Each dataset link opens the public catalog. Each publisher link opens the underl
 
 The project’s software license does not grant rights to municipal records. Keep the source, date, field selection and applicable notices with any permitted reuse. Consult each publisher’s current terms before redistributing the data.
 
-**Chicago.** The City of Chicago Data Portal marks the two Chicago Park District tables **Public Domain**. Chicago Public Library’s entry says **See Terms of Use**. The [City’s disclaimer](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html) could not be independently retrieved at review. The public observation file therefore limits that directory to factual branch names and addresses. It omits the captured hours and location coordinates. No broader license is asserted. Check the library’s [current locations](https://chipublib.bibliocommons.com/locations) and [closure notices](https://www.chipublib.org/news/cpl-location-closures) before visiting.
+**Chicago.** The City of Chicago Data Portal marks the two Chicago Park District tables **Public Domain**. Chicago Public Library’s entry says **See Terms of Use**. The [City’s disclaimer](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html) could not be independently retrieved at review. The public observation file therefore limits that directory to factual branch names and addresses. It omits the captured hours and location coordinates. Separately, selected case records such as `CHI-S1A` and `CHI-S2A` use limited ordinary-hours facts for three branches and derived distances. No broader license is asserted. Check the library’s [current locations](https://chipublib.bibliocommons.com/locations) and [closure notices](https://www.chipublib.org/news/cpl-location-closures) before visiting.
 
 **Philadelphia.** All six datasets come from the City of Philadelphia. The [City’s terms](https://metadata.phila.gov/#help/help-faqs/what-are-the-terms-of-use/) and each linked ArcGIS item apply. The [OpenDataPhilly catalog terms](https://opendataphilly.org/about/) also require users to respect the creator’s rights and prohibit implying endorsement. The City’s notice, reproduced from the six catalog entries, reads as follows.
 

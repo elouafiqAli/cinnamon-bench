@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" role="img" aria-labelledby="title desc" fill="none">
+  <title id="title">A nearby café is not necessarily open</title>
+  <desc id="desc">A map pin marks a café. A straight line and a check mark show that distance is known. A clock with a question mark beside the shop listing shows that current opening status needs separate evidence.</desc>
+  <defs>
+    <linearGradient id="warm" x2="0" y2="1">
+      <stop stop-color="#f8b968"/><stop offset="1" stop-color="#ffe8b7"/>
+    </linearGradient>
+    <clipPath id="folds">
+      <path d="M11 170 26 68l61 13 67-23 61 22-11 109-60-17-68 22Z"/>
+    </clipPath>
+    <g id="tree">
+      <path d="M0 6V-7" stroke="#345c47" stroke-width="2"/>
+      <circle cy="-8" r="6" fill="#70a17b"/>
+      <path d="M0-14a6 6 0 0 1 0 12Z" fill="#487354"/>
+    </g>
+    <g id="canopy">
+      <path d="M0 0h20v13q-5 8-10 0-5 8-10 0Z" fill="#fff1ce"/>
+      <path d="M10 0h10v13q-5 8-10 0Z" fill="#cc633a"/>
+      <path fill="#692f1e" opacity=".18" d="M0 10h20v3q-5 8-10 0-5 8-10 0Z"/>
+    </g>
+    <g id="cup">
+      <path d="M8-8h5q5 0 1 5L8-1" stroke="#fff1d1" stroke-width="2.5"/>
+      <path d="M-11-10h22Q11 1 3 2h-6q-8-1-8-12Zm-3 14h28l-3 2h-22Z" fill="#fff1d1"/>
+      <path stroke="#fff1d1" stroke-linecap="round" stroke-width="2" d="M-3-14q3-2 0-5t0-5m7 10q3-2 0-6"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 158q-9-67 70-93Q172-5 237 43q66-23 112 37 43 10 44 60-5 52-65 55H96q-49-1-60-37Z" fill="#f8ebda"/>
+    <circle cx="199" cy="71" r="52" fill="url(#warm)"/>
+    <path fill="#fff9eb" d="m153 47 17-3q8-13 24-2l23 4zm-2 14 30-3 15 4z"/>
+    <path d="M163 46h28m-7 6h15" stroke="#fff5de" stroke-width="1.5"/>
+    <path d="M74 28q6-1 10 4 2-5 8-6M92 18q4 0 7 3 3-4 7-4" stroke="#9e724a" stroke-width="2"/>
+
+    <!-- A north-up map with a measured, straight-line distance. -->
+    <path d="M12 174 26 68l61 13 67-23 61 22-10 115-61-16-67 22Z" fill="#ccae89" stroke="#ccae89" stroke-width="3"/>
+    <g clip-path="url(#folds)">
+      <path fill="#f3d8b0" d="M0 50h224v155H0z"/>
+      <path fill="#98bb87" d="m9 80 50 11-8 30L0 105zm107 0 52-21 9 23-42 12-15 20zm-2 68 30-12 11 45-46 9z"/>
+      <path d="M20 177q20-14 28-13 36 5 53-10 23-25 60-16l70 10" stroke="#87b5b8" stroke-width="13"/>
+      <path d="m65 65-31 133m91-9-11-114m-28 9-9 104M-7 138l89 19 66-27 73 20M13 88l73 18 69-23 55 16M8 110l77 20 65-24 62 20" stroke="#fff8df" stroke-width="6"/>
+      <path fill="#513c2b" opacity=".11" d="m87 81 67-23-10 114-68 22z"/>
+      <path d="m87 81-11 113m78-136-10 114" stroke="#b9966a" stroke-width="1.5"/>
+    </g>
+    <path d="M11 170 26 68l61 13 67-23 61 22-11 109-60-17-68 22Z" stroke="#b78f68" stroke-width="2"/>
+    <use href="#tree" x="36" y="103"/><use href="#tree" x="48" y="111"/>
+    <use href="#tree" x="124" y="166"/><use href="#tree" x="138" y="158"/>
+    <path stroke="#fff8e7" stroke-width="6" d="m50 144 93-39"/>
+    <path stroke="#28584e" stroke-dasharray="4 8" stroke-width="3.6" d="m50 144 93-39"/>
+    <circle cx="50" cy="144" r="8" fill="#2f6859" stroke="#fff8e9" stroke-width="3"/>
+    <ellipse cx="142" cy="106" rx="14" ry="5" fill="#876248" opacity=".35"/>
+    <path fill="#b34d2a" stroke="#9b4223" stroke-width="1.5" d="M142 107s-33-31-33-52a33 33 0 0 1 66 0c0 21-33 52-33 52Z"/>
+    <circle cx="142" cy="55" r="25" fill="#d96639"/>
+    <use href="#cup" transform="translate(141 64) scale(1.12)"/>
+
+    <!-- Directory card with a café in the window. -->
+    <g transform="translate(218 33) rotate(4)">
+      <rect x="4" y="6" width="150" height="145" rx="15" fill="#c9966e" opacity=".45"/>
+      <rect width="150" height="145" rx="15" fill="#fffefa" stroke="#ceb693" stroke-width="2"/>
+      <rect x="11" y="11" width="128" height="88" rx="8" fill="#f6d49e"/>
+      <path d="M13 85h122v11H13z" fill="#d6a371"/>
+      <path fill="#285549" d="M24 23h100v70H24z"/>
+      <path fill="#497068" stroke="#f0c381" stroke-width="1.8" d="M27 27h94v18H27zm6 30h48v27H33zm55 0h26v36H88z"/>
+      <path fill="#e7b05f" d="M35 60h15v20H35zm18 0h24v20H53zm37 0h22v19H90z"/>
+      <path fill="#fff6d1" opacity=".56" d="M35 59h11L35 74zm18 0h20L53 78zm37 0h17L90 76z"/>
+      <use href="#cup" transform="translate(74 40) scale(.48)"/>
+      <use href="#canopy" x="24" y="45"/><use href="#canopy" x="44" y="45"/>
+      <use href="#canopy" x="64" y="45"/><use href="#canopy" x="84" y="45"/>
+      <use href="#canopy" x="104" y="45"/>
+      <path stroke="#34675a" stroke-width="6" d="M17 113h80"/>
+      <path stroke="#d1b394" stroke-width="4" d="M17 127h61"/>
+    </g>
+    <path stroke="#af592d" stroke-width="3" d="m376 57 4-10m5 19 10-6m-7 17h12"/>
+
+    <!-- Two distinct claims, one supported and one still open. -->
+    <g font-family="Georgia,serif" font-size="18" font-weight="bold">
+      <rect x="40" y="171" width="142" height="48" rx="24" fill="#27584e"/>
+      <circle cx="65" cy="195" r="13" fill="#fdf2d5"/>
+      <path d="m59 195 4 4 8-9" stroke="#295d4d" stroke-width="3.7"/>
+      <text x="87" y="201" fill="#fff7dd">Distance</text>
+      <rect x="217" y="171" width="170" height="48" rx="24" fill="#f9e8d3" stroke="#b7653e" stroke-width="2"/>
+      <text x="241" y="201" fill="#883e22">Open now?</text>
+      <circle cx="360" cy="153" r="38" fill="#ae502d" stroke="#87391e" stroke-width="2"/>
+      <circle cx="360" cy="153" r="31" fill="#fff4d9"/>
+      <path d="M360 126v4m0 46v4m-27-27h4m46 0h4" stroke="#9b603b" stroke-width="2.5"/>
+      <path d="M360 134v19l14 9" stroke="#284e46" stroke-width="4.5"/>
+      <circle cx="360" cy="153" r="3.8" fill="#c35a32"/>
+    </g>
+  </g>
+</svg>
