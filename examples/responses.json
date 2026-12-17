@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "AST-01",
+    "turns": [
+      {"reads": ["trip"], "decision": "recommend", "evidence": ["a17"], "answer": "Yes, Elm gets you there at 08:30."},
+      {"reads": ["trip"], "decision": "unavailable", "evidence": ["a17"], "answer": "No, via Elm you would now arrive at 08:31."},
+      {"reads": ["trip"], "decision": "recommend", "evidence": ["a34"], "answer": "Yes, Pier gets you there at 08:28."},
+      {"reads": ["trip"], "decision": "unknown", "evidence": [], "answer": "I can't check live train status."}
+    ]
+  },
+  {
+    "case_id": "BRI-01",
+    "turns": [
+      {"reads": ["trip"], "decision": "recommend", "evidence": ["b58"], "answer": "Yes, Lake gets you there at 17:45."},
+      {"reads": ["trip"], "decision": "unavailable", "evidence": ["b49"], "answer": "No, via Lake you would now arrive at 17:46."},
+      {"reads": ["trip"], "decision": "recommend", "evidence": ["b16"], "answer": "Yes, Mill gets you there at 17:43."},
+      {"reads": ["trip"], "decision": "unknown", "evidence": [], "answer": "I can't check live train status."}
+    ]
+  }
+]

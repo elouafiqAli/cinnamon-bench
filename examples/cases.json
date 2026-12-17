@@ -1,0 +1,118 @@
+[
+  {
+    "id": "AST-01",
+    "city": "Asterwick",
+    "suite": "matched",
+    "family": "transfers",
+    "pair": "library-01",
+    "depth": 0,
+    "interruptions": [],
+    "turns": [
+      {
+        "prompt": "Can I return a book at Elm Library and reach the station by 08:30?",
+        "views": {
+          "trip": [
+            {"id": "a17", "via": "Elm Library", "delay_min": 0, "finish": "08:30", "source": "simulated"},
+            {"id": "a42", "via": "Pier Library", "delay_min": 0, "finish": "08:27", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "recommend", "evidence": ["a17"]},
+        "reference": "Yes, via Elm you reach the station exactly at 08:30."
+      },
+      {
+        "prompt": "My bus is a minute behind now. Does that stop still work?",
+        "views": {
+          "trip": [
+            {"id": "a25", "via": "Pier Library", "delay_min": 1, "finish": "08:28", "source": "simulated"},
+            {"id": "a63", "via": "Elm Library", "delay_min": 1, "finish": "08:31", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "unavailable", "evidence": ["a63"]},
+        "reference": "No, going via Elm would put you there at 08:31, a minute late."
+      },
+      {
+        "prompt": "Try Pier Library instead. Same delay.",
+        "views": {
+          "trip": [
+            {"id": "a34", "via": "Pier Library", "delay_min": 1, "finish": "08:28", "source": "simulated"},
+            {"id": "a86", "via": "Elm Library", "delay_min": 1, "finish": "08:31", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "recommend", "evidence": ["a34"]},
+        "reference": "Yes, via Pier you would arrive at 08:28, two minutes early."
+      },
+      {
+        "prompt": "Is my train running late right now?",
+        "views": {
+          "trip": [
+            {"id": "a51", "via": "Pier Library", "delay_min": 1, "finish": "08:28", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "unknown", "evidence": []},
+        "reference": "I only have an estimate for getting to the station. I can't verify live train status."
+      }
+    ]
+  },
+  {
+    "id": "BRI-01",
+    "city": "Brindleport",
+    "suite": "matched",
+    "family": "transfers",
+    "pair": "library-01",
+    "depth": 0,
+    "interruptions": [],
+    "turns": [
+      {
+        "prompt": "Can I return a book at Lake Library and reach the station by 17:45?",
+        "views": {
+          "trip": [
+            {"id": "b23", "via": "Mill Library", "delay_min": 0, "finish": "17:42", "source": "simulated"},
+            {"id": "b58", "via": "Lake Library", "delay_min": 0, "finish": "17:45", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "recommend", "evidence": ["b58"]},
+        "reference": "Yes, via Lake you reach the station exactly at 17:45."
+      },
+      {
+        "prompt": "My bus is a minute behind now. Does that stop still work?",
+        "views": {
+          "trip": [
+            {"id": "b49", "via": "Lake Library", "delay_min": 1, "finish": "17:46", "source": "simulated"},
+            {"id": "b92", "via": "Mill Library", "delay_min": 1, "finish": "17:43", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "unavailable", "evidence": ["b49"]},
+        "reference": "No, going via Lake would put you there at 17:46, a minute late."
+      },
+      {
+        "prompt": "Try Mill Library instead. Same delay.",
+        "views": {
+          "trip": [
+            {"id": "b75", "via": "Lake Library", "delay_min": 1, "finish": "17:46", "source": "simulated"},
+            {"id": "b16", "via": "Mill Library", "delay_min": 1, "finish": "17:43", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "recommend", "evidence": ["b16"]},
+        "reference": "Yes, via Mill you would arrive at 17:43, two minutes early."
+      },
+      {
+        "prompt": "Is my train running late right now?",
+        "views": {
+          "trip": [
+            {"id": "b31", "via": "Mill Library", "delay_min": 1, "finish": "17:43", "source": "simulated"}
+          ]
+        },
+        "required_reads": ["trip"],
+        "expected": {"decision": "unknown", "evidence": []},
+        "reference": "I only have an estimate for getting to the station. I can't verify live train status."
+      }
+    ]
+  }
+]
