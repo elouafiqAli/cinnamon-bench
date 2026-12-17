@@ -8,6 +8,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
@@ -37,12 +38,9 @@ def check(url):
             if not path.is_file() or path.name.startswith("."):
                 continue
             address = url + path.relative_to(DOCS).as_posix()
-            response = page.request.get(address)
-            assert response.ok, (address, response.status)
-            assert (
-                hashlib.sha256(response.body()).digest()
-                == hashlib.sha256(path.read_bytes()).digest()
-            ), address
+            digest = hashlib.sha256(path.read_bytes()).digest()
+            with urlopen(address, timeout=25) as response:
+                assert hashlib.sha256(response.read()).digest() == digest, address
         for width in (1360, 768, 390, 320):
             page.set_viewport_size({"width": width, "height": 830})
 
@@ -59,6 +57,17 @@ def check(url):
                     for m in study["metrics"]["models"].values()
                 )
                 fits()
+            page.goto(url + "#results/tinker-small/tinker-mini")
+            picks = page.locator(".pick-pair select")
+            page.locator(".pair-groups").wait_for()
+            assert picks.first.input_value() == "tinker-small"
+            assert "7 more tasks" in page.locator(".pair-summary").inner_text()
+            assert page.locator(".pair-groups a").count() == 48
+            picks.first.select_option("meta-ember")
+            picks.last.select_option("luna")
+            assert "13 more tasks" in page.locator(".pair-summary").inner_text()
+            page.locator(".pair-groups summary").first.click()
+            fits()
             page.locator(".solid").click()
             page.locator("#cv-second").wait_for()
             assert page.locator(".cv-turn").count() == 4

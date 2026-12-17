@@ -29,6 +29,22 @@ class Model:
 
 # Standard on-demand USD per million tokens, short context only.
 MODELS = {
+    "tinker-mini": Model(
+        "Inkling 2 Mini",
+        "Tinker",
+        "thinkingmachines/Inkling-2-Mini:peft:262144:serving",
+        0.15,
+        0.50,
+        0.015,
+    ),
+    "tinker-small": Model(
+        "Inkling 2 Small",
+        "Tinker",
+        "thinkingmachines/Inkling-2-Small:peft:262144:serving",
+        0.30,
+        1.00,
+        0.03,
+    ),
     "meta-ember": Model("Muse Ember 1.1", "Meta", "muse-ember-1.1", 0.07, 0.35, 0.002),
     "gemini-31": Model(
         "Gemini 3.1 Flash-Lite", "Vertex AI", "gemini-3.1-flash-lite", 0.25, 1.50, 0.025
@@ -64,7 +80,13 @@ if _HAIKU_REGION != "global":
         0.55,
         0.011,
     )
+_TINKER = (
+    "TINKER_API_KEY",
+    "https://serving.thinkingmachines.dev/prod/oai/api/v1/chat/completions",
+)
 _DIRECT = {
+    "tinker-mini": _TINKER,
+    "tinker-small": _TINKER,
     "meta-ember": ("MUSE_API_KEY", "https://api.meta.ai/v1/responses"),
     "luna": ("OPENAI_API_KEY", "https://api.openai.com/v1/responses"),
     "lightning": ("HF_TOKEN", "https://router.huggingface.co/v1/chat/completions"),
@@ -273,8 +295,14 @@ def _body(key, messages, tools, limit):
             ]
         return body
     body = {"model": model, "messages": messages, "stream": False}
-    body.update(max_tokens=limit, temperature=0.01, seed=42)
+    if key == "lightning":
+        body.update(max_tokens=limit, temperature=0.01, seed=42)
+    else:
+        body.update(
+            max_completion_tokens=limit, temperature=0, reasoning_effort="minimal"
+        )
     if tools:
+        # Requiring tools can turn a missing Inkling call into HTTP 422.
         body.update(tools=tools, tool_choice="auto")
     return body
 
@@ -543,10 +571,12 @@ _ERROR_PARAMS = frozenset(
         "tools",
         "tool_choice",
         "reasoning",
+        "reasoning_effort",
         "reasoning.effort",
         "input",
         "messages",
         "max_tokens",
+        "max_completion_tokens",
         "max_output_tokens",
         "thinking",
         "output_config",
