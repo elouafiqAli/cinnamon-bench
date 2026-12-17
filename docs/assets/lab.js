@@ -13,25 +13,30 @@
   const pass = r => r.passed && !r.review?.critical && r.turns.every(t => t.passed && !t.critical);
   const suites = {city:'City tasks', guided:'Guided errands'};
   const measures = {
-    success: ['Task success', percent, 'A task passes only if every turn passes.'],
-    latency: ['Turn latency', seconds, 'Median time from each question to the final reply, including tool calls. Shorter is faster.'],
-    cost: ['Cost per task', usd, 'Average list cost in US dollars across all tasks, including failures.'],
-    request: ['Cost per call', usd, 'Average list cost per metered API call in completed conversations. A single user turn can need several calls.'],
-    value: ['Passes per dollar', number, 'Tasks passed divided by total list cost, including failures. This ratio describes the measured runs.']
+    success: ['Task success', percent, 'A task passes only if the assistant gets every turn right.'],
+    latency: ['Reply time', seconds, 'Median time from question to reply, including lookups. At least 95% of replies arrived by the p95 time.'],
+    cost: ['Cost per task', usd, 'Average cost per conversation at US list prices, including failed tasks.'],
+    request: ['Cost per request', usd, 'Average cost per API request at US list prices. Answering one question can take several requests.'],
+    value: ['Passes per dollar', number, 'Tasks passed divided by the total list cost in US dollars, including failed tasks.']
   };
   const route = (id,a,b) => '#trial/' + [id,a,b].map(encodeURIComponent).join('/');
   const labels = {
-    'haiku-v2':'Claude Haiku 5.5', 'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna',
+    'haiku-v2':'Claude Haiku 5.5', 'haiku-v3':'Claude Haiku 5.5', 'haiku-high':'Claude Haiku 5.5',
+    'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna',
     'terra-off':'GPT-6.1 Terra', 'terra-low':'GPT-6.1 Terra', sonnet:'Claude Sonnet 5.5',
     lightning:'Nemotron 3.5 Lightning'
   };
   const display = m => labels[m.key] || m.name;
   const name = m => esc(display(m));
-  const profile = m => m.prompt === 'follow-up' ? 'Tuned separately' : m.profile === 'original' ? 'Original' : 'Revised';
-  const setup = m => `${profile(m)} · ${m.effort === 'none' ? 'effort off' : m.effort.toLowerCase() + ' effort'}`;
-  const description = m => `${display(m)} · ${profile(m)}` + (m.key.startsWith('terra-') ? ' · ' + m.effort : '');
+  const profile = m => m.prompt === 'follow-up' ? 'Second prompt' : m.profile === 'original' ? 'Original' : 'Revised';
+  const setup = m => `${profile(m)} · ${m.effort === 'none' ? 'reasoning off' : m.effort.toLowerCase() + ' effort'}`;
+  const description = m => {
+    if (m.prompt === 'follow-up') return `Haiku 5.5 · Second prompt · ${m.effort}`;
+    if (m.key.startsWith('terra-')) return `${display(m)} · reasoning ${m.effort === 'none' ? 'off' : 'low'}`;
+    return `${display(m)} · ${profile(m)}`;
+  };
   const logo = m => {
-    const family = {'haiku-v2':'haiku', 'haiku-v3':'haiku', 'luna-off':'luna', sonnet:'haiku',
+    const family = {'haiku-v2':'haiku', 'haiku-v3':'haiku', 'haiku-high':'haiku', 'luna-off':'luna', sonnet:'haiku',
       'gemini-flash':'gemini-35', 'gemini-pro':'gemini-35'};
     return window.modelMark?.(m.key)?.outerHTML || window.modelMark?.(family[m.key])?.outerHTML || '';
   };
@@ -76,7 +81,7 @@
         </svg>
         <strong>Claude Haiku 5.5</strong><span>Tasks passed</span>
       </header>
-      <table><thead><tr><th scope="col">Study</th><th scope="col">Original</th><th scope="col">First revision</th><th scope="col">Change</th></tr></thead>
+      <table><thead><tr><th scope="col">Task set</th><th scope="col">Original</th><th scope="col">Revised</th><th scope="col">Change</th></tr></thead>
       <tbody>${Object.entries(suites).map(([s,label]) => {
         const a = before[s], b = after[s], delta = b.passed - a.passed;
         return `<tr><th scope="row">${label}</th><td>${count(a)}</td><td>${count(b)}</td>
@@ -89,13 +94,14 @@
   function header(before, after) {
     const bakery = 'CHI-L1B';
     const sample = after.guided.records.has(bakery) ?
-      `<a href="${route(bakery,before.key,after.key)}">Compare the bakery replies →</a>` : '';
+      `<a href="${route(bakery,before.key,after.key)}">Read both bakery conversations →</a>` : '';
     return `<header class="lab-hero">
       <div>
-        <div class="route-label"><span></span>Agent lab · Follow-up study</div>
-        <h1>Can we improve <em>Haiku?</em></h1>
-        <p>One roll left, two requested. Haiku spotted the shortage but sent the order for review. Giving each action its own tool and revising the instructions fixed that turn. The bakery task still failed on an earlier step.</p>
-        <div class="actions">${sample}<a href="${docs}DIAGNOSIS.md">Why Haiku missed tasks →</a></div>
+        <div class="route-label"><span></span>Tools and instructions</div>
+        <h1>Compare <em>AI assistants</em></h1>
+        <p>Claude Haiku told a customer the bakery had only one roll left. It still sent the two-roll order to the app for review.</p>
+        <p>Originally, one tool handled seven actions. We gave each action its own tool and revised the instructions. Haiku then flagged the shortage in the app, but it had already failed the previous turn.</p>
+        <div class="actions">${sample}<a href="#lab/size">Why not larger models?</a></div>
       </div>
       ${ticket(before,after)}
     </header>`;
@@ -113,7 +119,7 @@
     function bar(m,s) {
       const run = m[s], amount = run[metric];
       if (run.passed == null) {
-        if (!run.records.size) return '<span class="lab-absent">Unmeasured</span>';
+        if (!run.records.size) return '<span class="lab-absent">No results</span>';
         const links = [...run.records.keys()].map(id =>
           `<a href="${route(id,m.key,'haiku')}">${esc(id)}</a>`).join(' ');
         return `<details class="lab-partial">
@@ -163,7 +169,7 @@
     const label = suites[suite], a = from[suite], b = to[suite];
     const title = `<h3>${label} <small>${cases.length} tasks</small></h3>`;
     if (a.passed == null || b.passed == null) {
-      host.innerHTML = title + '<p>Both setups need a complete run for this comparison.</p>';
+      host.innerHTML = title + '<p>Choose two setups that completed every task in this set.</p>';
       return;
     }
     const groups = pairs(cases,a,b);
@@ -172,7 +178,7 @@
     const shift = `${sign(delta)} ${Math.abs(delta) === 1 ? 'task' : 'tasks'}`;
     const figures = [
       ['Tasks passed', a.passed,b.passed],
-      ['Median turn', seconds(a.latency),seconds(b.latency)],
+      ['Median reply time', seconds(a.latency),seconds(b.latency)],
       ['Cost per task', usd(a.cost),usd(b.cost)],
       ['Cost per call', usd(a.request),usd(b.request)],
       ['Passes per dollar', number(a.value),number(b.value)]
@@ -221,7 +227,7 @@
     const field = v => v == null ? 'Not set' : esc(v);
     return `<table class="lab-settings" aria-label="Model configuration and list prices">
       <thead><tr><th>Model and provider</th><th>Effort</th><th>Temperature</th><th>Max output</th><th>Tool choice</th><th>Input / cached / output</th></tr></thead>
-      <tbody>${models.map(m => `<tr><th scope="row">${logo(m)}${name(m)} · ${esc(m.provider)}<code>${esc(m.model_id)}</code></th>
+      <tbody>${models.map(m => `<tr><th scope="row">${logo(m)}${name(m)} · ${esc(m.provider)}${m.prompt === 'follow-up' ? ' · Second prompt' : ''}<code>${esc(m.model_id)}</code></th>
         <td data-label="Effort">${field(m.effort)}</td><td data-label="Temperature">${field(m.temperature)}${m.seed == null ? '' : ' · seed ' + esc(m.seed)}</td>
         <td data-label="Max output">${field(m.limit)}</td><td data-label="Tool choice">${field(m.choice)}</td>
         <td data-label="Input / cached / output">${[m.input_rate,m.cached_rate,m.output_rate].map(rate).join(' / ')}</td>
@@ -232,8 +238,6 @@
     const models = prepare(study, local, lab);
     const original = models.find(m => m.key === 'haiku');
     const revised = models.find(m => m.key === 'haiku-v2');
-    const large = ['sonnet','terra-low','terra-off'].map(k => models.find(m => m.key === k))
-      .find(m => m && Object.keys(suites).some(s => m[s].passed != null && revised[s].passed != null));
     const candidates = models.filter(m => m === revised || m.city.passed != null || m.guided.passed != null);
     const pick = key => candidates.find(m => m.key === key);
     let to = pick(parts[0]) || revised;
@@ -245,57 +249,75 @@
       ${header(original,revised)}
       <section class="board lab-chart" aria-label="Model comparison">
         <div class="lab-top">
-          <h2>How the setups compare</h2>
+          <h2>Results by model and setup</h2>
           ${controls('measure','Chart measure',measures)}
         </div>
+        <p class="lab-intro">For <a href="#results">city tasks</a>, assistants choose from prepared records. For <a href="#errands">guided errands</a>, they search for shops and check offers. We scored each set separately and only after a model finished all its tasks.</p>
         <div class="lab-caption">
           <p aria-live="polite"></p>
-          <label><input type="checkbox"> Show all original models</label>
+          <label><input type="checkbox"> Include the other seven original models</label>
+        </div>
+        <div class="lab-chart-note">
+          <span>Each vertical line marks Haiku’s original score. Choose a model to compare individual tasks.</span>
         </div>
         <div class="lab-chart-body"></div>
-        <p class="lab-follow-up"><strong>Both blue Haiku rows</strong> use a second prompt revision. It distinguishes checking a booking’s status from changing it and explains when to recheck a city source. Raising effort with the same 512-token limit gained nine city passes but lost three errands overall.</p>
-        <div class="lab-chart-note">
-          <span>The vertical line marks the original Haiku result. Only complete sets receive scores.</span>
-          <a href="${docs}EXPERIMENT.md">Read the full report →</a>
-        </div>
+        <p class="lab-follow-up"><strong>Haiku’s second prompt</strong> explains when to recheck a source and how to tell a booking inquiry from a request to change it. With that prompt and the same 512-token limit, <a href="#lab/haiku-high/haiku-v3/success">raising reasoning effort from low to high</a> meant nine more city passes and three fewer errand passes.</p>
       </section>
       <section class="lab-pair" aria-label="Compare two configurations">
         <div class="lab-top">
-          <h2>Which tasks changed?</h2>
-          <button type="button" class="lab-reset">Compare original and revised Haiku</button>
+          <h2>Which tasks did each assistant pass?</h2>
+          <button type="button" class="lab-reset">Reset to original and revised Haiku</button>
         </div>
         <div class="lab-select">
           <label>From<select></select></label>
           <span aria-hidden="true">→</span>
           <label>To<select></select></label>
         </div>
-        <p>Gains count tasks that only the second setup passed. Losses count tasks that only the first passed. Select an outcome to read the conversations.</p>
-        <p class="lab-disclaimer">AI-generated replies can be wrong. Merchant prices, stock, trip times and bookings are simulated. Verify real-world details independently.</p>
+        <p>A gain means only the second setup passed. A loss means only the first passed. Choose an outcome, then open a task to read both conversations.</p>
+        <p class="lab-disclaimer">AI replies can contain errors. Prices, stock, trip times and bookings are simulated. Check current details before making plans.</p>
         <div class="lab-studies">
           <section class="lab-city"></section>
           <section class="lab-guided"></section>
         </div>
       </section>
-      <section class="lab-notes">
-        <div><h2>Why not go bigger?</h2>
-          <div class="lab-bigger"></div>
-          <button type="button" class="lab-compare-large"></button>
-          <p><a href="#lab/gemini-flash/ember-v2/cost">Gemini 3.8 Flash passed 139 city tasks, Ember 136.</a> Flash gained 15 city tasks and lost 12. Its median city turn took 11.37 seconds against Ember’s 1.73. Flash also passed all 24 errands.</p>
-          <p><a href="#lab/terra-low/terra-off/latency">Compare Terra’s reasoning settings</a>. Low effort gained 12 city tasks and lost 10 relative to off. Both passed the same 23 guided errands.</p>
-          <p><a href="#trial/T13/haiku-v3/sonnet">Read the portrait appointment</a>. Both picked the 11:30 slot. Haiku first suggested 11:45, then caught its mistake in the reply. Sonnet explained the deadline directly.</p>
+      <section class="lab-size" id="lab-size" aria-labelledby="size-title">
+        <h2 id="size-title" tabindex="-1">Why not larger models?</h2>
+        <p>With the same revised instructions, Claude Sonnet passed <strong>31 more city tasks</strong> than Claude Haiku. Sonnet cost about <strong>20 times as much per task</strong>. Across all 160 city tasks, that came to $5.37 for Sonnet and $0.27 for Haiku at list prices.</p>
+        <div class="lab-notes">
+          <div class="lab-bigger">
+            <h3>What did the extra cost buy?</h3>
+            <p>At 10 am, Haiku listed a 9:30 pickup as next. <a href="#trial/T14/haiku-v2/sonnet">Sonnet found the 11 am pickup</a>. But when <a href="#trial/T15/haiku-v2/sonnet">a diner asked only for a time</a>, Sonnet sent the table for confirmation. Haiku just showed the time.</p>
+            <table aria-label="City results with the revised instructions">
+              <thead><tr><th scope="col">Model</th><th scope="col">City passes</th><th scope="col">Cost per task</th><th scope="col">Passes per $1</th></tr></thead>
+              <tbody>${[revised,pick('sonnet')].filter(m => m?.city.passed != null).map(m => `<tr>
+                <th scope="row">${m === revised ? 'Haiku 5.5' : 'Sonnet 5.5'}</th><td>${m.city.passed}</td>
+                <td>${usd(m.city.cost)}</td><td>${number(m.city.value)}</td></tr>`).join('')}</tbody>
+            </table>
+            <p>Costs include all 160 tasks, even the ones that failed.</p>
+            <a class="lab-compare-large" href="#lab/sonnet/haiku-v2/cost">See Sonnet’s 43 gains and 12 losses →</a>
+          </div>
+          <div>
+            <h3>How long did replies take?</h3>
+            <p>Gemini 3.8 Flash passed 139 city tasks and revised Muse Ember passed 136. The median reply took 11.37 seconds with Flash and 1.73 with Ember. <a href="#lab/gemini-flash/ember-v2/latency">Compare Flash and Ember →</a></p>
+            <p>Flash passed all 24 guided errands, with a median of 7.61 seconds per reply. Sonnet passed 21 at 2.06 seconds. Revised Haiku passed 18 at 1.52 seconds. <a href="#lab/gemini-flash/sonnet/cost">Compare Flash and Sonnet →</a></p>
+            <p>With <a href="#lab/terra-low/terra-off/latency">GPT-6.1 Terra’s reasoning set to low instead of off</a>, median city reply time rose from 4.21 to 4.57 seconds. Terra gained 12 city tasks and lost 10. Both settings passed the same 23 errands.</p>
+          </div>
         </div>
-        <div><h2>What the scores mean</h2>
-          <p>The original agent used one tool to choose among seven actions. The revision gives each action its own tool and asks the model to check every constraint and cite only the records that support its answer.</p>
-          <p>We revisited the same tasks after studying the first results. These scores cannot isolate a single change or predict performance on new questions.</p>
-          <p>Two masked Codex reviewers read 24 conversations across three scripts. Twenty-one met the writing threshold. Fifteen also passed the automated checks. This small sample illustrates the gap between helpful wording and a correct action. <a href="data/experiment/review.json">Review counts →</a></p>
-          <p>We score city tasks and guided errands separately. A pass requires the right action, lookups and evidence. See the original <a href="#results">city results</a> and <a href="#errands">errand results</a>.</p>
+        <p>We don’t have comparable parameter counts, and providers’ tool settings and output limits varied. These runs can’t isolate the effect of model size. Provider load can also affect reply times.</p>
+      </section>
+      <section class="lab-scope">
+        <h2>What does a pass tell you?</h2>
+        <div>
+          <p>Each turn needs a valid reply, the right action, the required lookups and exactly the records that support the answer. <a href="#trial/T13/haiku-v3/sonnet">Two assistants passed the portrait booking</a> by choosing 11:30. With its second prompt, Haiku suggested 11:45 first, then corrected itself. Sonnet explained the noon deadline directly.</p>
+          <p>Two Codex reviewers read 24 conversations without seeing the model names. Of the 21 that met the writing standard, 15 also passed the automated checks. This <a href="data/experiment/review.json">small review sample</a> covers just three scripts.</p>
+          <p>We designed the revisions after <a href="${docs}DIAGNOSIS.md">studying the original errors</a> and reused the same questions. A gain here may disappear on new tasks. <a href="${docs}EXPERIMENT.md">Read the experiment report →</a></p>
         </div>
       </section>
       <section class="lab-config" aria-label="Model settings">
         <div class="lab-top"><h2>Model settings</h2>
           ${controls('profile','Configuration list',{revised:['Revised'],original:['Original']})}
         </div>
-        <p>Maximum output is in tokens per request. Prices are US dollars per million tokens. The charts use uncached list prices for completed conversations, including failures. The total below also includes interrupted attempts. Provider load and backoff affect timing.</p>
+        <p>Effort is the reasoning setting we requested. Maximum output is in tokens per request. Rates are US dollars per million input, cached input and output tokens. <a href="#methods/cost">Calculate the cost of a run →</a></p>
         <div class="lab-table"></div>
         <p class="lab-total"></p>
         <div class="lab-download">
@@ -311,8 +333,8 @@
     const find = selector => root.querySelector(selector);
     const total = lab.spend?.total;
     if (total) {
-      find('.lab-total').textContent = `Across the follow-up runs, ${number(total.settled)} metered requests cost an estimated ${usd(total.cost_usd)} at list prices, or ${usd(total.cache_adjusted_usd)} with reported cache discounts.`
-        + (total.held_usd ? ` The three timed-out requests have a separate combined maximum of ${usd(total.held_usd)}.` : '');
+      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the follow-up cost an estimated ${usd(total.cost_usd)} at list prices or ${usd(total.cache_adjusted_usd)} with reported cache discounts.`
+        + (total.held_usd ? ` We kept the ${usd(total.held_usd)} maximum for three timed-out requests separate.` : '');
     }
     const [left,right] = root.querySelectorAll('.lab-select select');
     const include = find('.lab-caption input');
@@ -321,6 +343,7 @@
     function save() {
       const state = [to.key,from.key,measure].map(encodeURIComponent);
       history.replaceState(null, '', '#lab/' + state.join('/'));
+      window.dispatchEvent(new Event('labchange'));
     }
 
     function draw() {
@@ -344,6 +367,10 @@
     function choose(a,b) {
       from = a;
       to = b;
+      if (!include.checked && (showOriginal(from) || showOriginal(to))) {
+        include.checked = true;
+        draw();
+      }
       update();
       save();
     }
@@ -375,20 +402,6 @@
       select.onchange = () => choose(pick(left.value),pick(right.value));
     }
     find('.lab-reset').onclick = () => choose(original,revised);
-    const example = Object.keys(suites).find(s => large?.[s].passed != null && revised[s].passed != null);
-    const bigger = find('.lab-compare-large');
-    bigger.hidden = !example;
-    if (example) {
-      const a = revised[example], b = large[example];
-      const setupRow = (m,r) => `<tr><th scope="row">${name(m)}${m.key.startsWith('terra-') ? ' · ' + esc(m.effort) : ''}</th><td>${number(r.value)}</td><td>${seconds(r.latency)}</td></tr>`;
-      find('.lab-bigger').innerHTML = `<p>On ${a.n} ${suites[example].toLowerCase()}, ${name(large)} passed <strong>${b.passed}</strong> tasks and revised Haiku passed <strong>${a.passed}</strong>. How many passes did each dollar buy?</p>
-        <table><thead><tr><th>Revised agent</th><th>Passes / $1</th><th>Median turn</th></tr></thead>
-        <tbody>${setupRow(revised,a)}${setupRow(large,b)}</tbody></table>`;
-      bigger.textContent = `Compare Haiku and ${display(large)} →`;
-      bigger.onclick = () => go(revised,large);
-    } else {
-      find('.lab-bigger').textContent = 'Check passes per dollar alongside success and median turn time. An additional pass can come at a higher price or a longer wait.';
-    }
     function configure(profile) {
       for (const b of root.querySelectorAll('[data-profile]')) b.setAttribute('aria-pressed', b.dataset.profile === profile);
       find('.lab-table').innerHTML = settings(models.filter(m => m.profile === profile));
@@ -397,5 +410,13 @@
     configure('revised');
     draw();
     update();
+    // Wait for the table above to settle before jumping to a shared comparison.
+    const destination = parts[0] === 'size' ? find('#size-title') :
+      pick(parts[0]) && pick(parts[1]) ? find('.lab-pair') : null;
+    if (destination) document.fonts.ready.then(() => {
+      if (!destination.isConnected) return;
+      (destination.matches('#size-title') ? destination : left).focus({preventScroll:true});
+      destination.scrollIntoView();
+    });
   };
 })();

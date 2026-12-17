@@ -2,7 +2,6 @@
   'use strict';
   const root = document.querySelector('#main');
   const repo = 'https://github.com/elouafiqAli/commuter-bench';
-  const doc = file => repo + '/blob/main/' + file;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const dollars = (value, digits = 4) => '$' + value.toFixed(digits);
   const seconds = value => (value / 1000).toFixed(3) + ' s';
@@ -71,7 +70,7 @@
         <blockquote>${esc(turn.answer || 'No public answer available.')}</blockquote></div>`;
     }).join('');
     return `<section class="field-note frame">
-      <div>${head('Chicago · Library directory', 'Right address, wrong evidence.', 'Two Chicago libraries have Austin in their names. When the reader switches branches, both assistants give the right address. Luna cites a record it never received on that turn. Open the evidence to see why that matters.')}
+      <div>${head('Chicago · Library directory', 'An address needs a source', 'Two Chicago libraries have Austin in their names. When the reader switches branches, both assistants give the right address. Luna cites a record it never received on that turn. Open the evidence to see why that matters.')}
         <a class="to" href="${link(c.id, ...ids)}">Read all four turns <span>→</span></a></div>
       <div class="sample"><div class="sample-question">${esc(c.turns[1].prompt)}</div>${box}
         <p>AI-generated replies · Turn 2 of 4</p></div></section>`;
@@ -99,7 +98,7 @@
 
   function interruptions(s) {
     return `<section class="frame block context-grid">
-      <div>${head('Conversation memory', 'After a long detour', 'Sixteen tasks return to the original question after a gap. The assistant sees the six most recent exchanges and a reminder of earlier user requests. Each bar counts complete conversations out of 16.')}
+      <div>${head('Conversation memory', 'What survives an interruption?', 'Sixteen tasks return to the original question after a gap. The assistant sees the six most recent exchanges and a reminder of earlier user requests. Each bar counts complete conversations out of 16.')}
       <a class="to" href="#conversations/CHI-C1-18/meta-ember/luna">Follow 18 interruptions →</a></div>
       <div class="table-scroll"><table class="history"><thead><tr><th>Model</th>${[0,6,18].map(n => `<th>${n} extra</th>`).join('')}</tr></thead>
       <tbody>${models(s).map(m => `<tr><th scope="row">${short(m)}</th>${[0,6,18].map(n => {
@@ -167,16 +166,16 @@
     root.innerHTML = `<div class="article">
       <section class="hero frame">
         <div class="hero-copy"><div class="route-label"><i></i>Chicago<span></span>Philadelphia</div>
-          <h1>Can AI keep up<br>when <em>plans change?</em></h1>
-          <p>We gave ${['zero','one','two','three','four','five','six','seven','eight'][items.length] || items.length} AI assistants the same 160 conversations. Find a library, make a transfer, change a pickup. Could they follow the details all the way through?</p>
-          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Read a conversation <span>→</span></a><a href="#methods">How we tested</a></div></div>
+          <h1>When the <em>plan changes</em></h1>
+          <p>Eight models took the original city test. Each faced 160 conversations, from a single lunch request to a change of plans after 18 interruptions. Compare the cities on 24 pairs of matching tasks.</p>
+          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Compare library replies <span>→</span></a><a href="#overview/scores/matched/passed/all">All 18 setups →</a></div></div>
         <img src="assets/line.svg" alt="An illustrated commuter train crosses a viaduct between Chicago and Philadelphia at sunset." width="820" height="350">
       </section>
       <div id="city-explorer" class="frame"></div>
       <section class="frame board">
-        <div class="board-top"><h2>How the assistants did</h2><div role="group" aria-label="Chart metric" class="switcher">${Object.entries(chartOptions).map(([id,[name]]) => `<button type="button" data-option="${id}" aria-pressed="${id === 'matched'}">${name}</button>`).join('')}</div></div>
+        <div class="board-top"><h2>Original results</h2><div role="group" aria-label="Chart metric" class="switcher">${Object.entries(chartOptions).map(([id,[name]]) => `<button type="button" data-option="${id}" aria-pressed="${id === 'matched'}">${name}</button>`).join('')}</div></div>
         <div id="comparison" aria-live="polite"></div>${unavailable(s)}
-        <div class="headline"><strong>28 of 48</strong><p>Muse Ember completed the most matched conversations, 14 in each city. That still leaves 20 where at least one step went wrong. ${matched?.ci95 ? `Its lead over GPT-6 Luna was ${(matched.delta * 100).toFixed(1)} percentage points. The 95% interval spans ${(matched.ci95[0]*100).toFixed(1)} to ${(matched.ci95[1]*100).toFixed(1)} points across eight task families.` : ''} <a href="#methods">How to interpret this</a></p></div>
+        <div class="headline"><strong>28 of 48</strong><p>Muse Ember passed the most matched tasks in the original study, 14 in each city. It missed at least one step in the other 20. ${matched?.ci95 ? `Its lead over GPT-6 Luna was ${(matched.delta * 100).toFixed(1)} percentage points. The 95% interval spans ${(matched.ci95[0]*100).toFixed(1)} to ${(matched.ci95[1]*100).toFixed(1)} points across eight task families.` : ''} <a href="#methods/grading">How scoring works</a></p></div>
       </section>
       ${example(s, challenger)}<section class="block frame pair-panel"></section>${families(s)}${interruptions(s)}
       <div class="more frame"><div><div class="route-label">Philadelphia · Local example</div><h2>Which market takes SNAP?</h2><a href="#conversations/PHL-S3B/meta-ember/luna">See how two assistants answered →</a></div>
@@ -193,144 +192,152 @@
     setupPair(s, parts);
   }
 
-  function methods(s) {
-    const items = models(s);
-    const totals = k => s.results.reduce((sum,r) => sum + r[k], 0);
-    const scored = s.results.reduce((n, r) => n + r.turns.length, 0);
-    const replies = s.results.flatMap(r => r.turns).filter(t => t.answer).length;
-    const reviewed = s.results.filter(r => r.review).length;
-    const process = [
-      ['Ask','A scripted user asks a question or changes a constraint.'],
-      ['Look up','The assistant chooses tools. The host checks access and returns records.'],
-      ['Answer','The model submits a decision, record IDs and a reply in one tool call.'],
-      ['Check','The evaluator compares the decision and evidence with a hidden key.']
-    ];
-    root.innerHTML = `<article class="article method frame">
-      <header><div class="route-label">Study guide · 17 December 2026</div>
-        <h1>What does a <em>pass</em> mean?</h1>
-        <p>Suppose a commuter changes their mind twice. An assistant must keep track of the right place, use the available evidence and say when the answer is unknown. One wrong step costs the conversation.</p>
-      </header>
-      <ol class="process">${process.map(([name,copy],i) => `<li><span>${i+1}</span><h3>${name}</h3><p>${copy}</p></li>`).join('')}</ol>
-      <div class="essay">
-        <section><h2>One task, two cities</h2><div>
-        <p>We wrote pairs of four-turn conversations around real city records. Each pair has the same number of candidate records, the same required lookups and the same kind of decision. Both cities count equally. The matched chart covers only these 48 conversations.</p>
-        <div class="pair-chart"><span>8 task families</span><b>×</b><span>3 scripts each</span><b>×</b><span>2 cities</span><b>=</b><strong>48</strong></div>
-        <p>Try a pair in <a href="#conversations/CHI-M11/meta-ember/luna">Chicago</a> and <a href="#conversations/PHL-M11/meta-ember/luna">Philadelphia</a>. We picked tasks to expose likely mistakes. They do not estimate how often people ask these questions in daily life.</p>
-        <p>To measure uncertainty we resampled all eight task families with replacement 4,000 times, keeping both cities and all models together. We report the middle 95% of differences. These intervals describe a small set of related tasks, without adjustment for multiple comparisons.</p></div></section>
-        <section><h2>Inside the 160 conversations</h2><div>
-        <p>Each assistant faced 433 scored questions. The other 112 conversations test complementary skills and stay separate from the matched ranking.</p>
-        <ul class="suites">
-          <li><strong>48</strong><span><a href="#conversations/CHI-M51">Matched city tasks</a><br>Follow a four-step plan, such as fitting a stop into a bus transfer.</span></li>
-          <li><strong>48</strong><span><a href="#conversations/CHI-C1-18">Conversation memory</a><br>Repeat 16 three-turn tasks with 0, 6 or 18 scripted interruptions before the last question. The interruptions are unscored.</span></li>
-          <li><strong>16</strong><span><a href="#conversations/PHL-S1B">Local examples</a><br>Eight per city. Explore Chicago library hours or Philadelphia market seasons.</span></li>
-          <li><strong>48</strong><span><a href="#conversations/T01">Single questions</a><br>Independent errands with simulated listings, from lunch budgets to appointment changes. The files call these Classic.</span></li>
-        </ul>
-        <p>Nine public datasets anchor the city tasks. Registry dates vary. Some Chicago park data dates to 2022. Distances use a straight line along the globe. Transfers, inventory and appointment availability are simulated. No account was accessed and no reservation was made.</p>
-        <p><a href="#data/sources">Browse the source registers →</a></p></div></section>
-        <section><h2>What the assistant sees</h2><div>
-          <p>A common agent built with NVIDIA OO Agents 0.0.13 gives each model the user’s question and the tools available for that turn. It keeps six recent exchanges and carries forward earlier requests. Each turn starts a fresh session. The reference answer stays with the evaluator.</p>
-          <p>Independent lookups can run together. The agent allows up to four rounds of reads, six lookups and one repair within five calls. The host enforces read permissions and returns results to the matching call. Models can propose a next step, never execute a transaction.</p>
-          <p>Claude Haiku 5.5 ran on the Anthropic Messages API with low effort and required tool use. Four earlier Vertex AI city probes returned HTTP 429. These attempts stay in the receipts and contribute no scored answers. Provider load and the time of measurement can affect speed.</p>
-          <p>We also reran the 16 longest examples with full history and repeated ten cases four more times per assistant. Those checks have their own <a href="data/study.json">summary statistics</a> and stay outside the main scores.</p>
-          <p>In a separate test, we changed how the two Inkling assistants prepared answers on the 48 single questions. A two-step setup passed 23 tasks for Mini and 33 for Small. The common agent passed 22 and 26 respectively. The two-step approach also made two forbidden lookups with Mini. Both the prompts and the way the agent wrote its answers changed, so we cannot isolate the effect of either choice.</p>
-          <p><a href="${doc('PROVIDERS.md')}">Model versions, settings and request formats →</a></p></div></section>
-        <section><h2>Checking the answers</h2><div>
-        <p>Automated checks require a valid response, the expected action, the exact supporting records and the required authorized lookups. Every turn must pass. A critical error, including an unauthorized action or an invented transaction, disqualifies a conversation.</p>
-        <p>These checks cannot establish that every sentence is true. A separate blind review by Codex covered ${reviewed} of ${s.results.length} conversations, with an emphasis on libraries and single questions. The reviewer considered completion, grounding, continuity, usefulness and clarity. Critical findings can veto a pass. The sample is too small to rank writing quality.</p>
-        <p>The public reader shows ${replies.toLocaleString('en-US')} AI replies across ${scored.toLocaleString('en-US')} scored turns. ${s.withheld} replies were withheld during disclosure review. ${scored-replies-s.withheld} turns produced no valid public reply. Treat the answers as test artifacts. They may contain errors and are unsuitable for planning a real trip.</p>
-        <p><a href="${doc('REPRODUCING.md')}">Run the checks yourself →</a></p></div></section>
-        <section><h2>How much did it cost?</h2><div>
-        <p>We multiplied the reported token counts by each provider’s prices in US dollars. The comparison uses uncached rates to hold the pricing rule constant. A second estimate uses the reported cache reads. Neither includes tax, discounts, local labor or credits. No invoice was available.</p>
-        <table class="bill"><thead><tr><th>Included work</th><th>List price</th><th>With cache</th></tr></thead><tbody>
-        <tr><th scope="row">${s.results.length} completed conversations</th><td>${dollars(totals('cost_usd'),5)}</td><td>${dollars(totals('cache_adjusted_usd'),5)}</td></tr>
-        <tr><th scope="row">All city study requests</th><td>${dollars(s.budget.spent_usd,5)}</td><td>${dollars(s.budget.cache_adjusted_usd,5)}</td></tr></tbody></table>
-        <p>The second row includes initial probes, repeats and full-history runs. Of ${s.budget.calls.toLocaleString('en-US')} requests, ${s.budget.settled.toLocaleString('en-US')} returned metered responses and ${s.budget.rejected} were rejected before inference. Timing includes tool handling and service delays. Provider load can change the result.</p>${unavailable(s)}
-        <p><a href="#data/receipts">Inspect request costs →</a></p></div></section>
-        <section><h2>Does size help?</h2><div><p>We ran the same scripts with seven explicit actions, larger models and two reasoning settings for Terra. We kept the original results separate because we designed the follow-up after reading those replies.</p><p><a href="#lab">Compare runs and model settings →</a> · <a href="${doc('EXPERIMENT.md')}">Read the protocol</a></p></div></section>
-        <section><h2>Share and reuse</h2><div>
-        <p>Commuter Bench is an independent publication by Ali Elouafiq. All assistant replies are AI-generated. Independently verify any factual claims before acting on them. We are responsible for the presentation and conclusions. No agency or provider endorses this study.</p>
-        <p>Our original questions, reference writing, diagrams and dataset arrangement use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit Commuter Bench, link the license and indicate changes. Code uses MIT. City records, fonts and model output have separate terms. This is an evaluation dataset. No license to train on third-party outputs is implied.</p>
-        <p><a href="${doc('LICENSE.md')}">Read reuse conditions</a> · <a href="${doc('SOURCES.md')}">City credits</a> · <a href="data/commuter-bench.zip" download>Download the data</a></p></div></section>
-      </div>
-    </article>`;
+  // Fetch only the pages a reader visits. Keep the landing page independent
+  // of the raw transcripts, and let a failed fetch be retried on navigation.
+  const files = new Map();
+  function once(key, load) {
+    if (!files.has(key)) files.set(key, load().catch(error => {
+      files.delete(key);
+      throw error;
+    }));
+    return files.get(key);
   }
-
-  function start(s, local) {
-    const reader = local ? window.readerData(s, local) : s;
-    function missing() {
-      root.innerHTML = '<div class="loading frame"><h2>Neighborhood data could not load</h2><p>Reload the page or <a href="#results">explore the city study</a>.</p></div>';
-    }
-    let pending, revision = 0;
-    async function labPage(parts, trial=false) {
-      if (!local) return missing();
-      const request = revision;
-      root.innerHTML = '<p class="loading frame" role="status">Loading the agent comparison…</p>';
-      root.setAttribute('aria-busy', 'true');
-      try {
-        pending ||= Promise.all(['models','results','spend'].map(async name => {
-          const response = await fetch('data/experiment/' + name + '.json');
-          if (!response.ok) throw Error('Study unavailable');
-          return response.json();
-        }));
-        const [models, results, spend] = await pending;
-        if (request !== revision) return;
-        if (!trial) return window.renderLab(root, s, local, {models,results,spend}, parts);
-        const keys = new Set(results.map(r => r.model));
-        const comparison = window.readerData({
-          ...s, models:models.filter(m => m.profile==='original' || keys.has(m.key)),
-          results:[...s.results,...results.filter(r => r.phase==='city')]
-        }, {...local, results:[...local.results,...results.filter(r => r.phase==='guided')]});
-        window.renderConversations(root, {...comparison, isTrial:true}, parts);
-      } catch (error) {
-        pending = null;
-        if (request === revision) {
-          console.error(error);
-          root.innerHTML = '<div class="loading frame"><h2>Comparison unavailable</h2><p>Reload to retry or <a href="data/experiment.zip">download the study</a>.</p></div>';
-        }
-      } finally {
-        if (request === revision) root.removeAttribute('aria-busy');
-      }
-    }
-    const routes = {
-      lab: ['Agent lab', (_, parts) => labPage(parts)],
-      trial: ['Compare conversations', (_, parts) => labPage(parts, true)],
-      errands: ['Neighborhood errands', () => local ? window.renderErrands(root, s, local) : missing()],
-      shops: ['Shops', (s, parts) => window.renderShops(root, s, parts)],
-      performance: ['Performance', (s, parts) => window.renderPerformance(root, s, parts, local)],
-      control: ['Control conversation', (s, parts) => local ? window.renderConversations(root, window.readerData(s, local, true), parts) : missing()],
-      results: ['Results', (s, parts) => results(s, parts, local)],
-      conversations: ['Conversations', (s, parts) => window.renderConversations(root, reader, parts)],
-      data: ['Data', (s, parts) => window.renderData(root, reader, parts)],
-      methods: ['Methods', s => { methods(s); if (local) window.extendMethods(root, local); }]
-    };
-    function show() {
-      revision++;
-      const [page, ...parts] = location.hash.slice(1).split('/').map(v => {
-        try { return decodeURIComponent(v); } catch { return ''; }
-      });
-      const key = Object.hasOwn(routes, page) ? page : 'errands';
-      document.querySelectorAll('.mast nav a').forEach(el => {
-        if (el.hash === '#' + (key==='control'?'conversations':key==='trial'?'lab':key)) el.setAttribute('aria-current','page');
-        else el.removeAttribute('aria-current');
-      });
-      document.title = routes[key][0] + ' · Commuter Bench';
-      document.body.dataset.page = key==='trial' ? 'conversations' : key;
-      root.replaceChildren();
-      window.scrollTo(0, 0);
-      if (!routes[key][1](s, parts)) root.removeAttribute('aria-busy');
-    }
-    document.querySelector('.skip').addEventListener('click', event => {
-      event.preventDefault(); root.focus();
+  function json(url) {
+    return once(url, async () => {
+      const r = await fetch(url);
+      if (!r.ok) throw Error('Could not load ' + url);
+      return r.json();
     });
-    window.addEventListener('hashchange', () => { show(); root.focus({preventScroll:true}); });
-    show();
   }
-  Promise.all([fetch('data/study.json').then(r => {
-    if (!r.ok) throw Error('Study unavailable');
-    return r.json();
-  }), window.localStudy().catch(() => null)]).then(([s,local])=>start(s,local)).catch(error => {
-    console.error(error);
-    root.removeAttribute('aria-busy');
-    root.innerHTML = `<div class="loading frame"><h2>The interactive report could not load.</h2><p>Reload the page or <a href="${repo}">read the report on GitHub</a>.</p></div>`;
+  function asset(name) {
+    return once(name, () => new Promise((resolve,reject) => {
+      const tag = document.createElement('script');
+      tag.src = 'assets/' + name + '.js';
+      tag.onload = resolve;
+      tag.onerror = () => reject(Error('Could not load ' + name));
+      document.head.append(tag);
+    }));
+  }
+  function pageAssets(name) {
+    const href = 'assets/' + name + '.css';
+    const style = once(href, () => new Promise((resolve, reject) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.onload = resolve;
+      link.onerror = () => {
+        link.remove();
+        reject(Error('Could not load ' + href));
+      };
+      document.querySelector('link[href="assets/guide.css"]').before(link);
+    }));
+    return Promise.all([style, asset(name)]);
+  }
+  const study = () => json('data/study.json');
+  const localStudy = () => once('local', async () => {
+    await asset('errands');
+    return window.localStudy();
   });
+  window.loadLab = () => once('followup', async () => {
+    const [models,results,spend] = await Promise.all(['models','results','spend'].map(name =>
+      json('data/experiment/' + name + '.json')));
+    return {models,results,spend};
+  });
+  const titles = {
+    overview:'Overview', lab:'Compare models', trial:'Compare conversations',
+    errands:'Neighborhood errands', shops:'Cities', performance:'Time and cost',
+    control:'Control conversation', results:'City tasks', conversations:'Conversations',
+    data:'Data', methods:'Methods'
+  };
+  const sections = document.querySelector('.sections');
+  document.querySelector('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    root.focus();
+    root.scrollIntoView();
+  });
+  // Native fragment navigation has no target for a route already on screen.
+  document.querySelectorAll('.mast a[href^="#"], .sections a').forEach(a => {
+    a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.hash !== location.hash) return;
+      e.preventDefault();
+      const target = a.hash === '#lab/size' ? root.querySelector('#size-title') : root;
+      target?.focus({preventScroll:true});
+      if (target === root) window.scrollTo(0,0);
+      else target?.scrollIntoView();
+    });
+  });
+  function navigation(key, parts) {
+    const group = {control:'conversations', trial:'conversations', errands:'lab', performance:'lab', results:'lab'}[key] || key;
+    const current = key === 'lab' && parts[0] === 'size' ? 'lab/size' : key;
+    sections.hidden = group !== 'lab';
+    document.querySelectorAll('.mast nav a, .sections a').forEach(a => {
+      const active = a.closest('.sections') ? current : group;
+      if (a.hash === '#' + active) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title = titles[key] + ' · Commuter Bench';
+    document.body.dataset.page = key === 'trial' ? 'conversations' : key;
+  }
+  const modules = {
+    methods:['methods'], shops:['shops'], performance:['performance'],
+    control:['conversations'], conversations:['conversations'], trial:['conversations'],
+    lab:['lab'], data:['catalog'], results:['explore'], errands:['explore','local-results']
+  };
+  let revision = 0;
+  async function show() {
+    const n = ++revision;
+    const [page,...parts] = location.hash.slice(1).split('/').map(v => {
+      try { return decodeURIComponent(v); } catch { return ''; }
+    });
+    const key = Object.hasOwn(titles,page) ? page : 'overview';
+    navigation(key, parts);
+    root.setAttribute('aria-busy','true');
+    root.innerHTML = '<p class="loading frame" role="status">Loading ' + titles[key].toLowerCase() + '…</p>';
+    window.scrollTo(0,0);
+    try {
+      const overview = key === 'overview' || key === 'methods';
+      const downloads = key === 'data' && parts[0] === 'downloads';
+      const usePanel = !overview && !downloads && key !== 'shops';
+      const trial = key === 'trial' || (key === 'conversations' && !parts.length);
+      const [s, local, lab, summary] = await Promise.all([
+        usePanel && study(), usePanel && localStudy().catch(()=>null),
+        (trial || key === 'lab') && window.loadLab(), overview && json('assets/overview.json'),
+        ...(modules[key] || []).map(pageAssets)
+      ]);
+      if (n !== revision) return;
+      if (usePanel && !local && !['results','performance','data'].includes(key)) throw Error('Missing neighborhood data');
+      if (trial) {
+        const keys = new Set(lab.results.map(r=>r.model));
+        const comparison = window.readerData({
+          ...s, models:lab.models.filter(m=>m.profile==='original' || keys.has(m.key)),
+          results:[...s.results,...lab.results.filter(r=>r.phase==='city')]
+        }, {...local, results:[...local.results,...lab.results.filter(r=>r.phase==='guided')]});
+        return window.renderConversations(root,{...comparison,isTrial:true},parts.length ? parts : ['CHI-L1B','haiku','meta-ember']);
+      }
+      switch (key) {
+        case 'overview': return window.renderOverview(root,summary,parts);
+        case 'methods':
+          window.renderCostGuide = el => window.costGuide(el,summary);
+          return window.renderMethods(root,null,null,parts);
+        case 'shops': return await window.renderShops(root,null,parts);
+        case 'lab': return window.renderLab(root,s,local,lab,parts);
+        case 'results': return results(s,parts,local);
+        case 'errands': return window.renderErrands(root,s,local);
+        case 'performance': return await window.renderPerformance(root,s,parts,local);
+        case 'control': return window.renderConversations(root,window.readerData(s,local,true),parts);
+        case 'conversations': return window.renderConversations(root,window.readerData(s,local),parts);
+        case 'data': return await window.renderData(root,local ? window.readerData(s,local) : s,parts,local);
+      }
+    } catch(error) {
+      if (n !== revision) return;
+      console.error(error);
+      root.innerHTML = '<div class="loading frame"><h1>Couldn’t load this page</h1><p>Reload to try again or <a href="'+repo+'">read the report on GitHub</a>.</p></div>';
+    } finally {
+      if (n === revision) root.removeAttribute('aria-busy');
+    }
+  }
+  document.querySelector('.skip').addEventListener('click', e => {e.preventDefault(); root.focus();});
+  window.addEventListener('labchange', () => navigation('lab', []));
+  window.addEventListener('hashchange', () => {show();root.focus({preventScroll:true});});
+  show();
 })();

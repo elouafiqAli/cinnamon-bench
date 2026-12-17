@@ -24,10 +24,10 @@
       const n = ordered.length;
       if (!n || n !== cases.length || n !== rows.length || n !== index.size) {
         const status = spend?.models?.[model.key];
-        const reason = status?.held || status?.pending ? 'usage unresolved' :
+        const reason = status?.held || status?.pending ? 'missing usage data' :
           status?.rejected ? 'request rejected' :
           !n && !status?.calls && controlSpend?.models?.[model.key]?.rejected ? 'skipped after control rejection' :
-          !n ? 'no completed runs' : 'partial coverage';
+          !n ? 'no completed tasks' : 'incomplete run';
         missing.push(`${name(model)} ${count(n,cases.length)} (${reason})`);
         continue;
       }
@@ -62,7 +62,7 @@
         title="${escape(c.id)} · ${c.pass ? 'Passed' : 'Failed'}"></i>`).join('');
       return `<div class="lr-city"><span aria-hidden="true">${tiles}</span>${count(tasks.filter(c => c.pass).length,tasks.length)}</div>`;
     };
-    return table('Strict task success by city', ['Passed', 'Success', ...cities],
+    return table('Errands passed by city', ['Passed', 'Success', ...cities],
       models.map(r => [r.model, `<strong>${count(r.total,cases.length)}</strong>`,
         (r.total * 100 / cases.length).toFixed(1) + '%', ...cities.map(city => cityCells(r, city))]));
   }
@@ -73,15 +73,15 @@
       return `${count(n,turns.length)}<svg viewBox="0 0 ${turns.length} 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${n}" height="1"/></svg>`;
     };
     return table('Individual checks on scored turns',
-      ['Decision', 'Required reads', 'Exact evidence', 'Turn passed'],
+      ['Right action', 'Required lookups', 'Exact citations', 'Turn passed'],
       models.map(r => [r.model, ...['decision_correct','required_reads','evidence_grounded','passed']
         .map(field => score(r.turns,field))]));
   }
 
   function speed(models, price) {
     const rows = [...models].sort((a,b) => a.median - b.median || byName(a,b));
-    return table('Turn latency and estimated US dollars',
-      ['Median turn', 'p95 turn', 'Requests', 'Per request', 'Per success'],
+    return table('Reply times and estimated costs in US dollars',
+      ['Median reply', '95th percentile', 'Requests', 'Per request', 'Per pass'],
       rows.map(r => [r.model, `<strong>${seconds(r.median)}</strong>`, seconds(r.p95), r.calls,
         money(r[price],r.calls), money(r[price],r.total)]));
   }
@@ -120,25 +120,25 @@
     section.className = 'frame board lr';
     section.setAttribute('aria-label', 'Neighborhood task results');
     section.innerHTML = `
-      <div class="lr-head"><h2>Who finished the errand?</h2>
+      <div class="lr-head"><h2>Did more guidance help?</h2>
         ${hasControl ? buttons('arm','Agent setup',{guided:'Guided',control:'Control',compare:'Compare'}) : ''}
       </div>
       <p class="lr-copy"></p>
       <div class="lr-controls">
-        ${buttons('view','Measure',{success:'Task success',checks:'Turn checks',speed:'Speed & cost'})}
-        ${buttons('price','Token pricing',{list:'List price',cache:'With cache'})}
+        ${buttons('view','Measure',{success:'Task success',checks:'Turn checks',speed:'Time & cost'})}
+        ${buttons('price','Token pricing',{list:'List price',cache:'Cache discounts'})}
       </div>
       <div class="lr-chart" aria-live="polite"></div>
       <p class="lr-note"></p>
       <p class="lr-missing"></p>
-      <a class="lr-story" href="#conversations/CHI-L1A/meta-ember/haiku">Compare Ember and Haiku in Chicago →</a>`;
+      <a class="lr-story"></a>`;
     const find = sel => section.querySelector(sel);
     const state = {arm:'guided', view:'success', price:'list'};
     const notes = {
-      success:'A task passes only if all three turns pass. Each city has one tile per task in case order. Color marks a pass.',
-      checks:'Checks count turns independently. Required reads include the right arguments. Evidence must match the exact records for that turn. A pass also requires a valid reply and authorized calls.',
-      speed:'Turn times include model requests and tool calls. At least 95% of turns finished by p95. Estimates in USD include failed tasks. Per success divides total cost by tasks passed. A dash means none passed.',
-      compare:'Gains passed only in the guided run. Losses passed only in the control. Directory tags and instructions changed together, so their effects cannot be separated. The new tag changed the expected answer on PHL-L5A turn two.'
+      success:'Each tile represents one errand. A colored tile means the assistant passed all three turns.',
+      checks:'We count each question and reply as one turn. Lookups must use the right inputs. Citations must match the records required for that turn. A pass also requires a valid reply and permission for every lookup.',
+      speed:'Reply times include lookups. The 95th percentile shows how long it took to receive 95% of replies. For cost per pass, we divide the total cost in US dollars, including failures, by errands passed. A dash means none passed.',
+      compare:'Gains are errands passed only with guidance. Losses are errands passed only in the control. Service tags and instructions changed together, so we can’t separate their effects. One tag changed the expected answer on the Philadelphia laundry question.'
     };
     function render() {
       const {arm, view, price} = state;
@@ -146,14 +146,16 @@
       const selected = arm === 'control' ? baseline : guided;
       const models = selected.complete;
       const profile = {
-        guided:'The guided agent sees extra directory tags and instructions on tool use and citations.',
-        control:'The control agent uses common directory fields and general tool instructions.',
-        compare:'The same tasks ran with both setups. Only models that finished both sets appear here.'
+        guided:'The guided run added details about self-service laundry and bike repair, plus instructions on which records to check and cite.',
+        control:'The control run used a basic directory and general instructions.',
+        compare:'We ran the same errands twice. Only models that finished both sets appear here.'
       }[arm];
-      find('.lr-copy').textContent = `${cases.length} tasks · ${turns} turns per model. ${profile}`;
+      find('.lr-copy').textContent = `${cases.length} errands · ${turns} turns per model. ${profile}`;
       const story = find('.lr-story');
-      story.href = (arm === 'control' ? '#control' : '#conversations') + '/CHI-L1A/meta-ember/haiku';
-      story.textContent = arm === 'control' ? 'Read the control run with Ember and Haiku →' : 'Compare Ember and Haiku in Chicago →';
+      story.href = paired ? '#conversations/PHL-L5A/meta-ember/tinker-small' :
+        (arm === 'control' ? '#control' : '#conversations') + '/CHI-L1A/meta-ember/haiku';
+      story.textContent = paired ? 'Read the Philadelphia laundry conversation →' :
+        `See how Ember and Haiku found a bakery in the ${arm} run →`;
       find('.lr-controls').hidden = paired;
       find('.lr-price').hidden = view !== 'speed';
       for (const b of section.querySelectorAll('button')) {
@@ -165,7 +167,7 @@
         !models.length ? '<p>No model has completed this set.</p>' :
         view === 'success' ? success(cases,models) : view === 'checks' ? checks(models) : speed(models,price);
       find('.lr-note').textContent = notes[section.dataset.chart] + (view === 'speed' && !paired ?
-        (price === 'cache' ? ' Reported cache hits receive discounted rates.' : ' List estimates exclude cache discounts.') : '');
+        (price === 'cache' ? ' Discounts apply to input the provider reported reusing.' : ' List prices exclude cache discounts.') : '');
       const excluded = (group, label) => group.missing.length ?
         `<span>Unscored in the ${label.toLowerCase()} run · ${group.missing.join(' · ')}</span>` : '';
       find('.lr-missing').innerHTML = paired ?

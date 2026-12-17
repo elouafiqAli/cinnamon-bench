@@ -2,9 +2,13 @@
 (() => {
   "use strict";
   const tabs = {
-    cases: "Cases", responses: "Model responses", observations: "City records",
-    sources: "Sources", receipts: "Request receipts"
+    cases:"Tasks", responses:"Answers", scores:"Task scores", receipts:"Requests",
+    observations:"City records", sources:"Sources", downloads:"Downloads"
   };
+  const studies = {original:"Original", trial:"Follow-up", control:"Errand control"};
+  const studyTab = tab => ["cases","responses","scores","receipts"].includes(tab);
+  const tableRoute = (tab, id, arm) => "#data/"+tab+(id ? "/"+encodeURIComponent(id) : "")+
+    (studyTab(tab) && arm && arm!=="original" ? "/"+arm : "");
   const license = "https://github.com/elouafiqAli/commuter-bench/blob/main/LICENSE.md";
   const pageSize = 15;
   const files = new Map();
@@ -27,6 +31,14 @@
     observations:"M3 4h18v16H3zM3 9h18m-12 0v11m-6-6h18",
     sources:"M3 8 12 3l9 5ZM5 11v6m5-6v6m4-6v6m5-6v6M3 20h18",
     receipts:"M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6m-6 4h6m-6 4h2",
+    scores:"M3 20h18M5 16v-5h3v5m3 0V4h3v12m3 0V8h3v8",
+    shop:"M4 10v10h16V10M2 9l3-5h14l3 5a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2ZM9 20v-5h6v5",
+    books:"M3 4h4v16H3ZM7 6h4v14H7Zm6 0 4-1 4 14-4 1Z",
+    park:"M8 21v-6M3 16l3-6H4l4-8 4 8h-2l3 6ZM17 21v-8m-3-1a4 4 0 1 1 2 2M2 21h20",
+    play:"M2 20 7 4h10l5 16M5 8h14M10 8v7m4-7v7m-5 1h6",
+    court:"M2 5h20v14H2ZM2 8h20M2 16h20M12 4v16M6 8v8m12-8v8M6 12h12",
+    water:"M12 2c4 6 7 9 7 12a7 7 0 0 1-14 0c0-3 3-6 7-12ZM8 14a4 4 0 0 0 4 4",
+    map:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15",
     sort:"M8 18V6l-3 3m3-3 3 3m5-3v12l-3-3m3 3 3-3",
     down:"M12 4v16l-5-5m5 5 5-5", up:"M12 20V4l-5 5m5-5 5 5",
     file:"M5 3h9l5 5v13H5ZM14 3v5h5M9 12h6m-6 4h6"
@@ -64,10 +76,11 @@
     return b;
   }
   const muted = text => node("small","muted",text);
-  const route = (c,m,control=false) => (control ? "#control/" : "#conversations/") +
-    encodeURIComponent(c) + (m ? "/" + encodeURIComponent(m) : "");
-  const openCase = (id,m,control=false) => link(route(id,m,control),
-    control ? "Open control conversation " : "Open conversation ", icon("link"));
+  const route = (id,model,arm) => {
+    const page = arm==="control" ? "control" : arm==="trial" ? "trial" : "conversations";
+    return "#"+page+"/"+[id,model].filter(Boolean).map(encodeURIComponent).join("/");
+  };
+  const openCase = r => link(route(r.id,r.modelKey,r.arm),"Read conversation ",icon("link"));
   const role = (n,r,title) => {
     n.setAttribute("role",r);
     n.setAttribute("aria-label",title);
@@ -116,131 +129,141 @@
       }));
     });
   }
-  const outcome = v => v == null ? "Unscored" : v ? "Pass" : "Miss";
+  const outcome = v => v == null ? "Unscored" : v ? "Pass" : "Fail";
   const badge = text => node("span",["Pass","Settled"].includes(text) ? "good" : "neutral",text);
   const preview = text => node("div","preview",text);
 
   const caseCol = {
-    title:"Case", key:r=>r.id, style:"code",
-    show:r => r.link === false ? r.id : link(route(r.id,r.modelKey,r.control),r.id,icon("link"))
+    title:"Conversation", key:r=>r.id, style:"code",
+    show:r => r.link === false ? r.id : link(route(r.id,r.modelKey,r.arm),r.id,icon("link"))
   };
   const cityCol = {title:"City", key:r=>r.city,style:"city"};
-  const modelCol = {title:"Model", key:r=>r.model,style:"model",
-    show:r=>node("span","model-name",window.modelMark(r.modelKey) || "",r.model)};
+  const modelCol = {title:"Model", key:r=>r.model,style:"model",show:r=>{
+    const [name,...parts]=r.model.split(" · ");
+    return node("span","model-name",window.modelMark(r.modelKey),
+      node("span","",name,parts.length ? muted(parts.join(" · ")) : null));
+  }};
   const timeCol = {title:"Latency", key:r=>r.latency,show:r=>elapsed(r.latency),style:"number"};
   const cityFilter = ["All cities","city"];
   const modelFilter = ["All models","model"];
-  const suiteFilter = ["All suites","group"];
-  const suiteName = s => s === "matched" ? "City pairs" : s === "local" ? "Local errands" : label(s);
-  function casesTab(study) {
-    const rows = study.cases.map(c => ({
-      id:c.id,city:c.city,group:suiteName(c.suite),family:label(c.family),data:c
+  const suiteFilter = ["All sets","group"];
+  const suiteName = s => ({matched:"City pairs",local:"Errands",showcase:"City highlights",
+    classic:"Quick questions",context:"Memory tests"}[s] || label(s));
+  const location = c => c.city==="Classic" ? "Fictional" : c.city;
+  const summary = task => node("div","",preview(task.turns[0].prompt),muted(task.title || label(task.family)));
+  const resultFilter = ["All results","status"];
+  const displayAnswer = t => t.answer || (t.decision==="invalid" ? "No valid reply" : "Reply withheld");
+  function casesTab(study,arm) {
+    const rows=study.cases.map(c => ({
+      id:c.id,arm,city:location(c),group:suiteName(c.suite),family:label(c.family),data:c
     }));
-    const priority = ["local","matched","context","showcase","classic"];
+    const priority=["local","matched","showcase","context","classic"];
     rows.sort((a,b) => priority.indexOf(a.data.suite)-priority.indexOf(b.data.suite)
       || cmp(a.data.pair,b.data.pair) || a.data.depth-b.data.depth || cmp(a.city,b.city));
     return {
-      rows, hint:"Search questions or case IDs", item:"case",
-      description:"Each case is a scripted conversation. Expand a row to see every question and reference answer.",
-      filters:[cityFilter,suiteFilter,["All tasks","family"]],
+      rows, hint:"Search tasks", item:"task",
+      description:"Select a task ID to read the conversation. Expand a row for the answer key.",
+      filters:[cityFilter,suiteFilter,["All topics","family"]],
       columns:[caseCol,
-        {title:"First question",key:r=>r.data.turns[0]?.prompt,style:"wide",show:r=>preview(r.data.turns[0]?.prompt)},
-        cityCol,{title:"Task",key:r=>r.family,show:r=>node("div","",r.family,muted(r.group))},
+        {title:"First question",key:r=>r.data.turns[0].prompt,style:"wide",show:r=>summary(r.data)},
+        cityCol,{title:"Set",key:r=>r.group,show:r=>node("div","",r.group,
+          r.data.suite==="context" ? muted(r.data.depth+" interruptions") : null)},
         {title:"Turns",key:r=>r.data.turns.length,style:"number"}],
-      detail:r=>node("div","",properties({
-        Suite:r.group,Task:r.family,"Pair ID":r.data.pair,
-        ...(r.data.suite==="context" ? {"Intervening exchanges":r.data.depth} : {})}),
+      detail:r=>node("div","",
+        node("div","links",openCase(r),...["responses","scores","receipts"].map(tab=>
+          link(tableRoute(tab,r.id,arm),tabs[tab]))),
         ...r.data.turns.map((t,i) => node("div","turn",
           node("b","","Turn "+(i+1)), node("p","",t.prompt),
-          node("p","",node("strong","","Reference · "),t.reference),raw(t))),
-        node("div","links",openCase(r.id),
-          link("#data/responses/"+encodeURIComponent(r.id),"Compare model responses"),
-          link("#data/receipts/"+encodeURIComponent(r.id),"View request receipts")))
-    };
-  }
-  function responsesTab(study, models, cases) {
-    const rows = study.results.flatMap(result => {
-      const c=cases.get(result.case_id);
-      return (result.turns || []).map((t,i) => ({
-        id:result.case_id, city:c?.city, group:suiteName(c?.suite), model:models.get(result.model) || result.model,
-        modelKey:result.model, status:outcome(t.passed), latency:t.latency_ms, link:!!c,
-        data:{case_id:result.case_id,suite:c?.suite,model:result.model,turn:i+1,
-          prompt:c?.turns[i]?.prompt, reference:c?.turns[i]?.reference, ...t}
-      }));
-    });
-    return {
-      rows, hint:"Search answers or case IDs", item:"response",
-      description:"One AI-generated answer per turn. Pass and miss reflect automated checks. Answers can contain errors.",
-      filters:[modelFilter,cityFilter,suiteFilter,["All results","status"]],
-      columns:[caseCol,modelCol,
-        {title:"AI answer",key:r=>r.data.answer,style:"wide",show:r=>node("div","",
-          preview(r.data.answer || "Answer unavailable"),muted("Turn "+r.data.turn+" · "+r.group))},
-        {title:"Check",key:r=>r.status,show:r=>badge(r.status)},timeCol],
-      detail:r=>node("div","",
-        node("div","turn",node("b","","Turn "+r.data.turn),node("p","",r.data.prompt),
-          node("p","",node("strong","","AI answer · "),r.data.answer || "Answer unavailable"),
-          node("p","",node("strong","","Reference · "),r.data.reference)),
-        properties({Decision:r.data.decision,"Tools read":r.data.reads?.join(", "),
-          "Evidence IDs":r.data.evidence?.join(", "),Latency:elapsed(r.latency)}),
-        r.link ? openCase(r.id,r.modelKey) : null,raw(r.data))
+          node("p","",node("strong","","Reference · "),t.reference),raw(t))))
     };
   }
 
-  async function receiptsTab(study, models, cases) {
-    // The neighborhood files number calls within a case. Give each CSV row a
-    // distinct browser ID without overwriting its original sequence or phase.
+  function resultsTab(study,models,cases,arm,byTurn) {
+    const rows=[];
+    for (const result of study.results) {
+      const c=cases.get(result.case_id);
+      const row={id:c.id, city:location(c), group:suiteName(c.suite), arm,
+        model:models.get(result.model), modelKey:result.model, task:c};
+      if (byTurn) {
+        result.turns.forEach((t,i) => rows.push({...row,
+          status:outcome(t.passed), latency:t.latency_ms, data:{
+            case_id:c.id,suite:c.suite,model:result.model,turn:i+1,
+            prompt:c.turns[i].prompt,reference:c.turns[i].reference,...t}
+        }));
+      } else {
+        rows.push({...row, status:outcome(result.passed), latency:result.latency_ms, data:result});
+      }
+    }
+    const byTask=new Map(study.cases.map((c,i)=>[c.id,i]));
+    rows.sort((a,b)=>byTask.get(a.id)-byTask.get(b.id) || (byTurn && a.data.turn-b.data.turn) || cmp(a.model,b.model));
+    const jump = r => node("div","links",openCase(r),
+      link(tableRoute(byTurn ? "scores" : "responses",r.id,arm),byTurn ? "Task scores" : "All answers"),
+      link(tableRoute("receipts",r.id,arm),"Requests"));
+    const check = {title:"Result",key:r=>r.status,show:r=>badge(r.status)};
+    const filters=[modelFilter,cityFilter,suiteFilter,resultFilter];
+    if (!byTurn) return {
+      rows, filters, hint:"Search scores", item:"score",
+      description:"A task requires a pass on every turn. Costs use US list prices.",
+      columns:[caseCol,modelCol,
+        {title:"Task",key:r=>r.task.turns[0].prompt,show:r=>summary(r.task)},check,
+        {title:"Calls",key:r=>r.data.calls,style:"number"},timeCol,
+        {title:"Cost",key:r=>r.data.cost_usd,style:"number",show:r=>usd(r.data.cost_usd)}],
+      detail:r=>node("div","",jump(r),properties({
+        "Turns passed":r.data.turns.filter(t=>t.passed).length+" of "+r.data.turns.length,
+        "Estimated with cache reads":usd(r.data.cache_adjusted_usd),
+        ...(r.data.review ? {"Blind review":r.data.review.score+"/20"} : {})}),
+        ...r.data.turns.map((t,i)=>node("div","turn",node("b","","Turn "+(i+1)+" · "+outcome(t.passed)),
+          node("p","",r.task.turns[i].prompt),node("p","",displayAnswer(t)))),raw(r.data))
+    };
+    return {
+      rows, filters, hint:"Search answers", item:"turn",
+      description:"Scores check each turn’s action, lookups and citations. AI replies can still contain errors.",
+      columns:[caseCol,modelCol,
+        {title:"AI answer",key:r=>r.data.answer,style:"wide",show:r=>node("div","",
+          preview(displayAnswer(r.data)),muted("Turn "+r.data.turn+" · "+r.group))},check,timeCol],
+      detail:r=>node("div","",jump(r),
+        node("div","turn",node("b","","Turn "+r.data.turn),node("p","",r.data.prompt),
+          node("p","",node("strong","","AI answer · "),displayAnswer(r.data)),
+          node("p","",node("strong","","Reference · "),r.data.reference)),
+        properties({Action:r.data.decision,"Tools used":r.data.reads?.join(", "),
+          "Records cited":r.data.evidence?.join(", "),"Critical error":r.data.critical ? "Yes" : "No"}),raw(r.data))
+    };
+  }
+
+  async function receiptsTab(study,models,cases,arm,local) {
     const rates=new Map(study.models.map(m=>[m.key,m]));
-    const missing=[];
-    async function localRows(control) {
-      try {
-        const name=control ? "local/control/receipts.csv" : "local/receipts.csv";
-        const data=parseReceipts(await load(name),true);
-        return data.map((v,i)=>{
-          const model=rates.get(v.model);
-          return {...v,id:(control ? "C-" : "L-")+(i+1),experiment:control ? "Local control" : "Local guided",
-            input_rate:model?.input_rate ?? null,output_rate:model?.output_rate ?? null,cached_rate:model?.cached_rate ?? null};
-        });
-      } catch {
-        missing.push(control ? "local control receipts" : "local guided receipts");
-        return [];
-      }
-    }
-    async function controlResults() {
-      try {
-        const data=await load("local/control/results.json");
-        return Array.isArray(data) ? data : data.results || [];
-      } catch {
-        missing.push("control transcript links");
-        return [];
-      }
-    }
-    const hasLocal=study.cases.some(c=>c.suite==="local");
-    const [base,guided,control,controlRuns]=await Promise.all([
-      load("receipts.csv"),hasLocal ? localRows(false) : [],hasLocal ? localRows(true) : [],
-      hasLocal ? controlResults() : []
-    ]);
+    const ledgers=arm==="trial" ? [["experiment/receipts.csv","F","Follow-up"]] :
+      arm==="control" ? [["local/control/receipts.csv","C","Errand control"]] :
+      [["receipts.csv","","City"],...local ? [["local/receipts.csv","L","Guided errand"],
+        ["local/control/receipts.csv","C","Errand control"]] : []];
     const completed=results=>new Set(results.filter(r=>r.turns?.length).map(r=>r.case_id+"/"+r.model));
-    const primary=completed(study.results), comparison=completed(controlRuns);
-    const rows = [...parseReceipts(base),...guided,...control].map(v => {
-      const m=rates.get(v.model);
-      const earlier=m?.prior_rejections;
-      v.provider ??= earlier?.receipt_ids.includes(v.id) ? earlier.provider : m?.provider;
-      const isControl=v.experiment==="Local control";
-      const supported=v.experiment || ["primary","canary"].includes(v.phase);
-      const target=isControl ? comparison : primary;
-      return {
-        id:v.case_id, city:cases.get(v.case_id)?.city, model:models.get(v.model) || v.model,
-        modelKey:v.model, provider:v.provider, control:isControl, status:label(v.status),
-        link:!!supported && v.status==="settled" && cases.has(v.case_id) && target.has(v.case_id+"/"+v.model),
-        phase:(v.experiment ? v.experiment+" · " : "")+label(v.phase), latency:v.latency_ms, data:v
-      };
-    });
+    const primary=completed(study.results), controls=completed(local?.control || []);
+    const rows=(await Promise.all(ledgers.map(async ([path,prefix,experiment])=>{
+      const receipts=parseReceipts(await load(path),!!prefix);
+      return receipts.map((v,i)=>{
+        const m=rates.get(v.model);
+        const earlier=m?.prior_rejections;
+        v.provider ??= earlier?.receipt_ids.includes(v.id) ? earlier.provider : m?.provider;
+        // A CSV sequence restarts at each case. Prefix the row number for display.
+        if (prefix) Object.assign(v,{id:prefix+"-"+(i+1),experiment,
+          input_rate:m.input_rate,output_rate:m.output_rate,cached_rate:m.cached_rate});
+        const control=prefix==="C";
+        const supported=["primary","canary","full","probe","city","guided"].includes(v.phase);
+        const phase=label(v.phase.replace(/^interrupted(\d+)/,"interrupted $1"));
+        return {
+          id:v.case_id, city:cases.get(v.case_id)?.city, model:models.get(v.model) || v.model,
+          modelKey:v.model, provider:v.provider, arm:control ? "control" : arm, status:label(v.status),
+          link:supported && v.status==="settled" && cases.has(v.case_id) &&
+            (control ? controls : primary).has(v.case_id+"/"+v.model),
+          phase:(prefix==="F" ? "" : experiment+" · ")+phase, latency:v.latency_ms, data:v
+        };
+      });
+    }))).flat();
     const price = v => v.cache_adjusted_usd ?? v.cost_usd;
     const qty = n => present(n) ? num(n) : "—";
     return {
-      rows, hint:"Search request or case IDs", item:"request",
-      description:"Each row is one API request. USD estimates use the recorded rates and reported cache reads. L marks guided local requests and C marks local controls."+
-        (missing.length ? " Missing "+missing.join(", ")+". Totals cover loaded receipts only." : ""),
+      rows, hint:"Search requests", item:"request",
+      description:"One turn can require several API requests. Costs include reported cache reads. Held requests have no usage data and count separately.",
       filters:[modelFilter,["All providers","provider"],["All phases","phase"],["All statuses","status"]],
       columns:[
         {title:"Request",key:r=>r.data.id,show:r=>node("div","","#"+r.data.id,muted(r.phase))},modelCol,caseCol,
@@ -254,13 +277,13 @@
           "Budget reservation":usd(r.data.reserved_usd)} : {}),
         "Input per 1M tokens":usd(r.data.input_rate),"Output per 1M tokens":usd(r.data.output_rate),
         "Cost before caching":usd(r.data.cost_usd),"Estimated cost":usd(price(r.data))}),
-        r.link ? openCase(r.id,r.modelKey,r.control) : null,raw(r.data))
+        r.link ? openCase(r) : null,raw(r.data))
     };
   }
   function cityRecords(snapshot) {
     const rows = snapshot.sources.flatMap(source => (snapshot.observations[source.key] || []).map(row => {
       const name=row.branch_?.replace("Washtington","Washington") || row.asset_name || row.name || row.park_name || row.label || row.park;
-      const id=row.objectid ?? row.objectid_1 ?? row.park_no ?? row.branch_;
+      const id=row.id ?? row.objectid ?? row.objectid_1 ?? row.park_no ?? row.branch_;
       const detail=row.address || row.address_911 || row.asset_addr ||
         (typeof row.location === "string" && row.location) || row.facility_n || row.age_range ||
         row.station_type || (row.court_number && "Court "+row.court_number);
@@ -270,8 +293,8 @@
       };
     }));
     return {
-      rows, item:"record", hint:"Search names or addresses",
-      description:"Public records from city registers. Dates and field coverage vary by source. They describe past conditions. Current availability may differ.",
+      rows, item:"record", hint:"Search places",
+      description:"These snapshots show what the sources reported at the time. Check with the publisher for current conditions.",
       filters:[cityFilter,["All datasets","dataset"]],
       columns:[
         {title:"Place",key:r=>r.name,style:"wide",show:r=>node("div","",r.name, r.detail ? muted(r.detail) : null)},
@@ -279,126 +302,180 @@
       detail:r=>node("div","",
         properties(Object.fromEntries(Object.entries(r.data.record).map(([k,v])=>
           [k, v && typeof v==="object" ? JSON.stringify(v) : v]))),
-        attribution(r.source),raw(r.data))
+        attribution(r.source),r.data.record.category ? link("#shops/"+r.city.toLowerCase()+"/"+r.data.record.category+"/"+r.id,"See this storefront on the map ",icon("link")) : null,raw(r.data))
     };
+  }
+  function sourceSymbol(key) {
+    if (key.includes("library")) return "books";
+    return ({chi_business_licenses:"shop",osm_phl:"map",phl_market:"shop",
+      phl_water:"water",phl_tennis:"court",phl_play:"play"})[key] || "park";
   }
   function sourcesTab(snapshot) {
     return {
       rows:snapshot.sources.map(s=>({
         city:s.city,title:s.name,terms:s.license,count:snapshot.observations[s.key]?.length ?? 0,data:s
       })),
-      item:"source",hint:"Search datasets or fields",
-      description:"Each source has its own terms. Expand a row for attribution, field names and the publisher’s catalog.",
+      item:"source",hint:"Search sources",
+      description:"Select a dataset to browse its records. Expand a row for the publisher, fields and reuse terms.",
       filters:[cityFilter,["All licenses","terms"]],
       columns:[
-        {title:"Dataset",key:r=>r.title,style:"wide",show:r=>node("div","",r.title,
-          muted(link("#data/observations/"+encodeURIComponent(r.data.key),"Browse records ",icon("link"))))},
+        {title:"Dataset",key:r=>r.title,style:"wide",show:r=>node("div","source",
+          node("span","symbol",icon(sourceSymbol(r.data.key))),
+          link("#data/observations/"+encodeURIComponent(r.data.key),r.title," ",icon("link")))},
         cityCol,{title:"Updated",key:r=>r.data.updated},
         {title:"Records",key:r=>r.count,show:r=>num(r.count),style:"number"},
         {title:"Terms",key:r=>r.terms,show:r=>link(r.data.terms,r.terms)}],
       detail:r=>node("div","",attribution(r.data),properties({
         "Retrieved":r.data.retrieved,"Source ID":r.data.key,
-        "Published fields":(r.data.observed_fields || r.data.fields).split(",").join(", "),
-        "Published SHA-256":r.data.observed_sha256}),raw(r.data))
+        "Published fields":(r.data.observed_fields || r.data.fields)?.split(",").join(", ") ||
+          [...new Set(snapshot.observations[r.data.key].flatMap(Object.keys))].join(", "),
+        "Published SHA-256":r.data.observed_sha256 || r.data.sha256}),raw(r.data))
     };
   }
 
-  async function readTab(tab,study) {
-    if (tab === "cases") return casesTab(study);
-    if (tab === "observations" || tab === "sources") {
-      const sourceData = await load("observations.json");
-      return tab === "sources" ? sourcesTab(sourceData) : cityRecords(sourceData);
+  async function snapshots() {
+    const [city,...shops]=await Promise.all([
+      load("observations.json"),load("local/chicago.json"),load("local/philadelphia.json")
+    ]);
+    const sources=[], observations={};
+    for (const {city,sources:[source],places} of shops) {
+      sources.push({...source,city,license:source.license || "ODbL 1.0"});
+      observations[source.key]=places;
     }
-    const models=new Map(study.models.map(m=>[m.key,m.name]));
-    const cases=new Map(study.cases.map(c=>[c.id,c]));
-    if (tab === "responses") return responsesTab(study,models,cases);
-    return receiptsTab(study,models,cases);
+    return {sources:[...sources,...city.sources],observations:{...observations,...city.observations}};
   }
 
-  function saveRows(tab, rows, study) {
+  async function readTab(tab,study,arm,local) {
+    if (tab==="observations" || tab==="sources") {
+      const sourceData=await snapshots();
+      return tab==="sources" ? sourcesTab(sourceData) : cityRecords(sourceData);
+    }
+    if (!local && arm!=="original") throw Error("Neighborhood data unavailable");
+    if (arm==="control") study={...study,results:local.control};
+    else if (arm==="trial") {
+      const lab=await window.loadLab();
+      study={...study,models:lab.models.filter(m=>m.profile!=="original"),results:lab.results};
+    }
+    // Use the scripts as published, without the reader's extra lookup rows.
+    if (local) study={...study,cases:arm==="control" ? local.controlCases :
+      [...local.cases,...study.cases.filter(c=>c.suite!=="local")]};
+    if (tab==="cases") return casesTab(study,arm);
+    const models=new Map(study.models.map(m=>[m.key,window.setupName?.(m) || m.name]));
+    const cases=new Map(study.cases.map(c=>[c.id,c]));
+    if (tab==="receipts") return receiptsTab(study,models,cases,arm,local);
+    return resultsTab(study,models,cases,arm,tab==="responses");
+  }
+
+  function saveRows(tab, rows, study, arm) {
     const payload = {
-      table:tab, reuse:license, rows:rows.map(r=>r.data),
-      ...(rows.some(r=>r.data.suite==="local") ? {neighborhoods:{
+      table:tab, study:studyTab(tab) ? studies[arm] : undefined, reuse:license, rows:rows.map(r=>r.data),
+      ...(["responses","scores"].includes(tab) ? {notice:"AI-generated replies can contain errors.",
+        models:Object.fromEntries(rows.map(r=>[r.modelKey,r.model]))} : {}),
+      ...(rows.some(r=>r.data.suite==="local" || r.task?.suite==="local") ? {neighborhoods:{
         attribution:"City of Chicago, Department of Business Affairs and Consumer Protection · © OpenStreetMap contributors",
         philadelphia:"https://www.openstreetmap.org/copyright",chicago:"https://data.cityofchicago.org/d/r5kz-chrr",
         notice:"Prices, stock, appointments and trips are simulated."
       }} : {}),
       sources:tab==="observations" ? [...new Set(rows.map(r=>r.source))] :
-        (["cases","responses"].includes(tab) ? study.sources : undefined)
+        (["cases","responses","scores"].includes(tab) ? study.sources : undefined)
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const a=document.createElement("a");
     a.href=url;
-    a.download="commuter-bench-"+tab+".json";
+    a.download="commuter-bench-"+tab+(arm==="original" ? "" : "-"+arm)+".json";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
-  function localNotice() {
-    return node("aside","local",node("p","",link("#shops","Neighborhood errands ",icon("link")),
-      " · Storefronts come from public records. Prices, stock, appointments and trips are simulated."),
-      node("p","",link("https://data.cityofchicago.org/d/r5kz-chrr","City of Chicago · Business Licenses"),
-        " · ",link("data/local/chicago.json","Chicago data")," · ",
-        link("https://www.openstreetmap.org/copyright","© OpenStreetMap contributors"),
-        " · ",link("data/local/philadelphia.json","Philadelphia data · ODbL 1.0")));
-  }
-  function downloads() {
-    const packageLink = file("commuter-bench.zip",icon("archive"),"City study",node("span","","ZIP"));
-    const errandsLink = file("neighborhoods.zip",icon("archive"),"Errands",node("span","","ZIP"));
-    errandsLink.className=packageLink.className="cat-archive";
+  function hero() {
     return node("div","hero",node("div","",
-      node("h1","","Data ",node("em","","explorer")),
-      node("p","","Browse the original conversations, city records and costs. For the follow-up, ",link("#lab","open the agent lab")," or ",file("experiment.zip","download its data"),".")),
-      node("div","bundle",errandsLink,packageLink, node("p","",link("#methods","Methods")," · ",link(license,"Reuse terms"))));
+      node("h1","","Benchmark ",node("em","","data"))),
+      node("div","bundle",link("#conversations",icon("responses"),"Read conversations"),
+        link("#shops",icon("map"),"Explore storefronts")));
+  }
+  function localNotice() {
+    return node("aside","local",node("span","","Stock, bookings, prices and travel times are simulated."),
+      link("https://data.cityofchicago.org/d/r5kz-chrr","City of Chicago · Business Licenses"),
+      link("https://www.openstreetmap.org/copyright","© OpenStreetMap contributors"),
+      link("data/local/philadelphia.json","Philadelphia data · ODbL 1.0"));
+  }
+  function archive(name,title,description,items) {
+    const zip=file(name+".zip",icon("archive"),"Download ZIP");
+    zip.setAttribute("aria-label","Download ZIP for "+title);
+    zip.className="cat-archive";
+    return node("section","package",node("div","",
+      node("h2","",title),node("p","",description)),
+      node("div","links",zip,file(name+".zip.sha256","SHA-256 checksum")),
+      node("details","files",node("summary","","Individual files ("+items.length+")"),
+        node("div","filelist",...items.map(([path,info])=>file(path,
+          node("span","",path,muted(info)),icon("archive"))))));
   }
   function library() {
-    return node("section","library",node("h2","","Files and reuse"),
-      node("p","","Keep city attribution with the records you reuse. ",
-        link(license,"Read the license")," and ",link("#methods","how we ran the benchmark"),"."),
-      node("div","filelist",...[
-        ["experiment.zip","Agent lab with cases and responses"],
-        ["experiment.zip.sha256","Agent lab archive checksum"],
+    return node("section","library",
+      node("p","hint","Keep the source credits and AI disclosure with any extracts. ",
+        link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
+      node("div","packages",
+        archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.",[
+          ["study.json","Tasks, model answers and scores"],
+          ["observations.json","City records and source details"],
+          ["receipts.csv","Individual request costs"],
+          ["cases.jsonl","Tasks and expected evidence"],
+          ["turns.jsonl","AI answers by turn"],
+          ["scores.csv","Scores by task and model"],
+          ["manifest.json","File list and checksums"]
+        ]),
+        archive("neighborhoods","Neighborhood errands","24 errands with two versions of the directory and instructions.",[
+          ["local/cases.json","Guided tasks and expected evidence"],
+          ["local/results.json","Guided answers and tool calls"],
+          ["local/records.json","Lookup records and simulated offers"],
+          ["local/receipts.csv","Guided request costs"],
+          ["local/spend.json","Guided cost summary"],
+          ["local/control/cases.json","Control tasks and expected evidence"],
+          ["local/control/records.json","Control lookup records"],
+          ["local/control/spend.json","Control cost summary"],
+          ["local/control/results.json","Control answers and tool calls"],
+          ["local/control/receipts.csv","Control request costs"],
+          ["local/chicago.json","Chicago storefronts and attribution"],
+          ["local/philadelphia.json","Philadelphia storefronts under ODbL 1.0"],
+          ["local/review.json","Blind review totals"],
+          ["local/pins.json","Seven map positions"],
+          ["local/manifest.json","File list and checksums"]
+        ]),
+        archive("experiment","Follow-up","Ten new setups on the same 160 tasks and 24 guided errands.",[
         ["experiment/models.json","Model settings and rates"],
         ["experiment/results.json","Follow-up responses and tool calls"],
         ["experiment/analysis.json","Task scores and paired comparisons"],
         ["experiment/review.json","Masked qualitative review"],
         ["experiment/receipts.csv","Follow-up request costs, including interruptions"],
         ["experiment/spend.json","Follow-up cost summary"],
-        ["neighborhoods.zip","Neighborhood errands and control files"],
-        ["neighborhoods.zip.sha256","Errand archive checksum"],
-        ["local/manifest.json","Errand file list and checksums"],
-        ["local/cases.json","Neighborhood scripts and expected evidence"],
-        ["local/review.json","Blinded writing review totals"],
-        ["local/pins.json","Seven scripted map positions"],
-        ["local/spend.json","Guided metering summary"],
-        ["local/results.json","Guided local answers and tool calls"],
-        ["local/records.json","Local lookup records and simulated offers"],
-        ["local/receipts.csv","Guided local request costs"],
-        ["local/control/cases.json","Control scripts and expected evidence"],
-        ["local/control/records.json","Control lookup records"],
-        ["local/control/spend.json","Control metering summary"],
-        ["local/control/results.json","Control answers and tool calls"],
-        ["local/control/receipts.csv","Control request costs"],
-        ["local/chicago.json","Chicago storefronts and attribution"],
-        ["local/philadelphia.json","Philadelphia storefronts under ODbL 1.0"],
-        ["commuter-bench.zip","Original city study archive"],
-        ["study.json","City cases, model answers and scores"],
-        ["observations.json","City records and source details"],
-        ["receipts.csv","Individual request costs"],
-        ["cases.jsonl","Cases and expected evidence"],
-        ["turns.jsonl","AI answers by turn"],
-        ["scores.csv","Scores by case and model"],
-        ["manifest.json","File list and checksums"],
-        ["commuter-bench.zip.sha256","Archive checksum"]
-      ].map(([name,info])=>file(name,icon("file"),node("span","",name,muted(info)),icon("archive")))));
+        ["experiment/manifest.json","File list and checksums"]
+      ])));
   }
-  function navigation(tab) {
+
+  function navigation(tab,arm,id) {
     const bar=role(node("div","tabs"),"navigation","Data tables");
     for (const [key,name] of Object.entries(tabs)) {
-      const a=link("#data/"+key,icon(key),name);
+      const byCase=studyTab(key) && key!=="cases" ? id : null;
+      const a=link(tableRoute(key,byCase,arm),icon(key==="downloads" ? "archive" : key),name);
       if (tab===key) a.setAttribute("aria-current","page");
       bar.append(a);
     }
     return bar;
+  }
+
+  function switchStudy(tab,arm,byCase,partial) {
+    const nav=role(node("div","studies"),"navigation","Study");
+    for (const [key,name] of Object.entries(studies)) {
+      if (partial && key!=="original") continue;
+      if (key==="control" && byCase && byCase.suite!=="local") continue;
+      const a=link(tableRoute(tab,byCase?.id,key),name);
+      if (key===arm) a.setAttribute("aria-current","page");
+      nav.append(a);
+    }
+    const note=partial ? "Neighborhood files couldn’t load. Showing city data only." : arm==="trial" ? "Ten new setups tried the same tasks with revised tools and instructions." :
+      arm==="control" ? "These errands used an earlier directory and instructions. Gemini 3.5 completed 11 of 24." :
+      tab==="receipts" ? "Includes the city tests, guided errands, controls and repeat runs." :
+      "Eight models tried the city tasks and guided errands.";
+    return node("div","study",nav,node("p","",note));
   }
 
   function renderRows(body, spec, rows, offset) {
@@ -434,7 +511,8 @@
     body.replaceChildren(fragment);
   }
 
-  function explorer(panel, study, tab, spec, filters) {
+  function explorer(panel, study, tab, spec, filters, arm, byCase, source) {
+    const partial=!study.cases.some(c=>c.suite==="local");
     const controls=node("div","filters");
     const query=node("input","");
     query.type="search";
@@ -455,6 +533,12 @@
       controls.append(select);
       return select;
     });
+    const filterButton=button("Show or hide filters",()=>{
+      const expanded=controls.classList.toggle("cat-open");
+      filterButton.setAttribute("aria-expanded",String(expanded));
+    },"Filter");
+    filterButton.className="cat-filter-button";
+    controls.insertBefore(filterButton,selects[0]);
     const clear=button("Reset filters",()=>{
       query.value="";
       selects.forEach((s,i)=>{s.value=""; delete filters[spec.filters[i][1]];});
@@ -464,7 +548,7 @@
     clear.className="cat-reset";
     const count=node("span","");
     count.setAttribute("role","status");
-    const save=button("Download matching rows as JSON",()=>saveRows(tab,matching,study),
+    const save=button("Download matching rows as JSON",()=>saveRows(tab,matching,study,arm),
       icon("archive"),"Export JSON");
     const total=muted("");
     const toolbar=node("div","bar",node("div","",count,clear,total));
@@ -511,8 +595,11 @@
       columns.append(th);
       return th;
     });
-    panel.replaceChildren(node("p","hint",spec.description," ",link("#methods","Methods")),
-      node("div","frame",controls,toolbar,table,empty,pager));
+    const guide=tab==="receipts" ? link("#methods/cost","Cost calculator") :
+      tab==="scores" || tab==="responses" ? link("#methods/grading","Scoring rules") : null;
+    panel.replaceChildren(node("p","hint",spec.description," ",guide),
+      node("div","frame",studyTab(tab) ? switchStudy(tab,arm,byCase,partial) : null,
+        controls,toolbar,table,empty,pager));
     let matching;
     function change(index) {
       filters.page=index;
@@ -529,13 +616,24 @@
       range.textContent=num(start+1)+"–"+num(end)+" of "+num(matching.length);
     }
     function refresh(reset=true) {
+      // Clearing a named task or source must also clear its deep link. Keep
+      // free-text searches local and carry the chosen study between tables.
+      if ((byCase && query.value!==byCase.id) || (source && filters.dataset!==source.dataset)) {
+        const key=tableRoute(tab,null,arm);
+        history.replaceState(history.state,"",key);
+        state.set(key,filters);
+        panel.parentNode.querySelector(".cat-tabs").replaceWith(navigation(tab,arm));
+        panel.querySelector(".cat-study")?.replaceWith(switchStudy(tab,arm,null,partial));
+        byCase=source=null;
+      }
       filters.query=query.value;
       const terms=clean(query.value.trim()).split(/\s+/).filter(Boolean);
       const active=spec.filters.map(f=>f[1]).filter(k=>filters[k]);
       matching=spec.rows.filter(row=>{
         if (!active.every(key=>row[key]===filters[key])) return false;
         if (!terms.length) return true;
-        row.search ??= clean([row.title,row.model,row.city,row.group,row.family,row.dataset,
+        if (byCase && query.value===byCase.id) return row.id===byCase.id;
+        row.search ??= clean([row.task?.title,row.task?.turns.map(t=>t.prompt).join(" "),row.title,row.model,row.city,row.group,row.family,row.dataset,
           row.status,JSON.stringify(row.data)].join(" ").replaceAll("_"," "));
         return terms.every(term=>row.search.includes(term) || row.search.includes(term.replaceAll("_"," ")));
       });
@@ -553,6 +651,9 @@
         h.querySelector("svg").replaceWith(icon(i!==filters.sort?"sort":filters.reverse?"down":"up"));
       });
       clear.hidden=!terms.length&&!active.length;
+      filterButton.textContent=active.length ? "Filter ("+active.length+")" : "Filter";
+      if (active.length && !reset) controls.classList.add("cat-open");
+      filterButton.setAttribute("aria-expanded",String(controls.classList.contains("cat-open")));
       sortPicker.value=filters.sort==null ? "" : filters.sort+(filters.reverse ? "-desc" : "-asc");
       const n=matching.length;
       if (tab==="receipts") {
@@ -576,23 +677,32 @@
     refresh(false);
   }
 
-  window.renderData = async (root,study,segments=[])=>{
+  window.renderData = async (root,study,segments=[],local)=>{
     const tab=Object.hasOwn(tabs,segments[0]) ? segments[0] : "cases";
+    const arm=studyTab(tab) && Object.hasOwn(studies,segments.at(-1)) ? segments.at(-1) : "original";
+    const byCase=studyTab(tab) && study.cases.find(c=>c.id===segments[1]);
     const section=node("section","explorer",node("p","empty","Loading "+tabs[tab].toLowerCase()+"…"));
-    const wrapper=node("div","catalog",downloads(),localNotice(),navigation(tab),section,library());
+    section.dataset.tab=tab;
+    const wrapper=node("div","catalog",hero(),navigation(tab,arm,byCase?.id),section,localNotice());
     root.replaceChildren(wrapper);
+    if (tab==="downloads") {
+      section.replaceChildren(library());
+      return;
+    }
     try {
-      const spec=await readTab(tab,study);
+      const spec=await readTab(tab,study,arm,local);
       if (!root.contains(wrapper)) return;
-      const source=tab==="observations" ? spec.rows.find(r=>r.source.key===segments[1]) : null;
-      const byCase=["responses","receipts"].includes(tab) && study.cases.find(c=>c.id===segments[1]);
-      const key=source?.source.key || (byCase ? tab+"/"+byCase.id : tab);
-      if(!state.has(key)) state.set(key,{query:byCase?.id || "",page:0,dataset:source?.dataset});
-      explorer(section,study,tab,spec,state.get(key));
+      const source=tab==="observations" && spec.rows.find(r=>r.source.key===segments[1]);
+      const key=tableRoute(tab,null,arm);
+      // Explicit task and dataset links must always open the named selection.
+      const filters=source || byCase ? {query:byCase?.id || "",page:0,dataset:source?.dataset} :
+        state.get(key) || {query:"",page:0};
+      if (!source && !byCase) state.set(key,filters);
+      explorer(section,study,tab,spec,filters,arm,byCase,source);
     } catch {
       section.replaceChildren(node("p","empty","This table couldn’t load. ",
-        button("Retry loading the table",()=>window.renderData(root,study,segments),"Try again"),
-        " or download the files below."));
+        button("Retry loading the table",()=>window.renderData(root,study,segments,local),"Try again"),
+        " or ",link("#data/downloads","download the files"),"."));
     }
   };
 })();

@@ -12,9 +12,9 @@
     lightning: ['gold', 'Nemotron']
   };
   const axes = {
-    latency: ['Latency', 'Median time per turn', 'Median'],
+    latency: ['Reply time', 'Median time per reply', 'Median'],
     task: ['Cost / task', 'Average cost per task', 'Per task'],
-    request: ['Cost / request', 'Average cost per API request', 'Per call']
+    request: ['Cost / request', 'Average cost per API request', 'Per request']
   };
   const percent = n => n.toFixed(1) + '%';
   const seconds = s => s.toFixed(3) + ' s';
@@ -180,8 +180,8 @@
     host.className = 'xp-details ' + m.color;
     host.innerHTML = `<div><small>${m.calls.toLocaleString('en-US')} API requests</small></div>
       <div><small>Tasks passed</small><b>${m.passed} / ${m.total}<span class="xp-rate"> · ${percent(m.success)}</span></b></div>
-      <div><small>Turn p50</small><b>${seconds(m.latency)}</b></div>
-      <div><small>Turn p95</small><b>${seconds(m.p95)}</b></div>
+      <div><small>Median reply</small><b>${seconds(m.latency)}</b></div>
+      <div><small>95th percentile</small><b>${seconds(m.p95)}</b></div>
       <div><small>Cost per task</small><b>${money(m.task)}</b></div>
       <div><small>Cost per request</small><b>${money(m.request)}</b></div>`;
     host.firstElementChild.prepend(nameWithLogo(m));
@@ -189,14 +189,18 @@
 
   window.renderExplorer = (root, study, local, initial = 'guided', linkable = false) => {
     const mixes = {
-      guided: {title:'Guided errands', cases:local?.cases, results:local?.results},
-      control: {title:'Control errands', cases:local?.controlCases, results:local?.control},
-      city: {title:'All city tasks', ...study},
-      matched: {title:'Matched city tasks', ...study}
+      guided: {title:'Guided errands', cases:local?.cases, results:local?.results,
+        note:'Assistants get service tags and instructions on which records to check and cite.'},
+      control: {title:'Control errands', cases:local?.controlCases, results:local?.control,
+        note:'Assistants get a basic directory and general instructions.'},
+      city: {title:'All city tasks', ...study,
+        note:'The full set includes single questions and conversations with interruptions.'},
+      matched: {title:'Matched city tasks', ...study,
+        note:'Each task has four turns and a counterpart in the other city.'}
     };
     const section = document.createElement('section');
     section.className = 'board xp';
-    section.setAttribute('aria-label', 'Model tradeoffs');
+    section.setAttribute('aria-label', 'Task success, reply time and cost for the original models');
     section.innerHTML = `
       <div class="xp-head">
         <h2>Success vs. <em></em></h2>
@@ -218,7 +222,8 @@
         </figure>
         <div class="xp-legend" role="group" aria-label="Choose a model"></div>
         <div class="xp-details" aria-live="polite" aria-atomic="true"></div>
-      </div>`;
+      </div>
+      <p class="xp-help">Choose a dot or model name for details. The 95th percentile shows how long it took to receive 95% of replies. Costs use US list prices and include failed tasks.</p>`;
     root.replaceChildren(section);
     const find = selector => section.querySelector(selector);
     const [mix, city] = section.querySelectorAll('select');
@@ -264,13 +269,14 @@
       models = summarize(study.models, run, cases);
       selected = Math.max(0, models.findIndex(m => m.key === previous));
       active = null;
-      find('em').textContent = axis === 'latency' ? 'latency' : 'cost';
+      find('em').textContent = axis === 'latency' ? 'reply time' : 'cost';
       for (const button of section.querySelectorAll('[data-axis]')) {
         button.setAttribute('aria-pressed', button.dataset.axis === axis);
       }
       find('.xp-body').hidden = !models.length;
+      find('.xp-help').hidden = !models.length;
       find('.xp-caption').textContent = models.length ?
-        `${cases.length} tasks per model · Every turn must pass · Cost estimates use list prices and include failed tasks.` :
+        `${cases.length} tasks per model. ${run.note} Every turn must pass.` :
         'No model completed this set.';
       if (!models.length) return;
       const missing = study.models.filter(m => !models.some(row => row.key === m.key));
@@ -289,7 +295,7 @@
       const all = mix.value === 'city';
       city.replaceChildren(new Option(all ? 'All locations' : 'Both cities', ''));
       for (const place of ['Chicago', 'Philadelphia', ...(all ? ['Classic'] : [])]) {
-        city.add(new Option(place, place));
+        city.add(new Option(place === 'Classic' ? 'Single questions' : place, place));
         if (place.toLowerCase() === previous.toLowerCase()) city.value = place;
       }
       render();

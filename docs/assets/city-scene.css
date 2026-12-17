@@ -1,0 +1,12 @@
+.city-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.city-scene text {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 650;
+  text-anchor: middle;
+}

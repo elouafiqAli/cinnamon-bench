@@ -6,7 +6,7 @@ body[data-page=control] .station { display: none }
 .errands .hero img { width: 56%; bottom: 8%; right: -2% }
 .errands .hero h1 { font-size: clamp(3.3rem,5.47vw,4.6rem) }
 .errands .hero p { max-width: 485px }
-#local-board { margin-bottom: clamp(36px,5vw,70px) }
+#local-board { margin-bottom: clamp(22px,3vw,38px) }
 #local-board .lr { box-shadow: 0 6px 24px #6b461509 }
 .errands .section-title { max-width: 725px }
 .errand-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 26px 0 20px }
@@ -32,9 +32,7 @@ body[data-page=control] .station { display: none }
 .how-flow figcaption { font-size:.91rem; font-weight:600; margin-top:12px }
 .how-flow figcaption a { text-decoration:none }
 .supporting { width: min(100%,1040px); margin-inline:auto }
-.local-methods .how-flow { margin-inline:0; max-width:none }
-.local-methods > .route-label { margin-bottom: 16px }
-.local-methods .essay .aside-text { font-size: .88rem }
+.neighborhood-bill p + p { margin-top: 12px }
 .neighborhood-bill .actions, .snapshot-note .actions { flex-wrap:wrap; gap:7px 23px }
 @media(max-width:1120px) {
   .mast .frame { gap:15px; width:94% }
