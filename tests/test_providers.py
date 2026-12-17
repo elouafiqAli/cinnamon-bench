@@ -162,6 +162,8 @@ def _native(key):
 @pytest.mark.parametrize(
     ("key", "host", "auth"),
     [
+        ("tinker-mini", "serving.thinkingmachines.dev", "TINKER_API_KEY"),
+        ("tinker-small", "serving.thinkingmachines.dev", "TINKER_API_KEY"),
         ("meta-ember", "api.meta.ai", "MUSE_API_KEY"),
         ("luna", "api.openai.com", "OPENAI_API_KEY"),
         ("lightning", "router.huggingface.co", "HF_TOKEN"),
@@ -183,6 +185,8 @@ def test_roundtrip(key, host, auth, wire):
         assert request.url.path.startswith(
             "/v1/projects/offline-example/locations/global/publishers/"
         )
+    elif key.startswith("tinker-"):
+        assert request.url.path == "/prod/oai/api/v1/chat/completions"
     else:
         assert request.url.path == (
             "/v1/chat/completions" if key == "lightning" else "/v1/responses"
@@ -246,6 +250,21 @@ def test_roundtrip(key, host, auth, wire):
                 "output": result["content"],
             },
         ]
+    elif key.startswith("tinker-"):
+        name = "Mini" if key == "tinker-mini" else "Small"
+        assert (
+            expected["model"]
+            == f"thinkingmachines/Inkling-2-{name}:peft:262144:serving"
+        )
+        assert (
+            expected["temperature"] == 0 and expected["reasoning_effort"] == "minimal"
+        )
+        assert (
+            expected["max_completion_tokens"] == 512
+            and expected["tool_choice"] == "auto"
+        )
+        assert "tool_choice" not in api.payload(key, MESSAGES, [])
+        assert follow["messages"][-2:] == [msg, result]
     else:
         assert expected["model"] == api.MODELS[key].model_id
         assert expected["model"].endswith("-BF16:coreweave")

@@ -4,6 +4,23 @@ To inspect one conversation, choose a case in [cases.jsonl](docs/data/cases.json
 
 **Model replies are AI-generated.** They can contain factual mistakes and unsupported promises. The prompts, scripted exchanges, reservations, prices, inventory and trip estimates are test scenarios. The nine municipal sources supply dated observations. Nothing here confirms a live booking, opening or route.
 
+## Release 0.2.0
+
+Eight hosted routes were attempted. Seven completed all 160 cases. Claude Haiku 5.5 received four HTTP 429 rejections during verification and has no scored runs. It stays in the availability and receipt records. Missing results receive no performance score.
+
+| Measure | Count |
+| --- | ---: |
+| Completed primary conversations | 1,120 |
+| Evaluated turns | 3,031 |
+| Published AI-generated replies | 2,852 |
+| Invalid outputs without a usable answer | 172 |
+| Replies withheld during disclosure review | 7 |
+| Conversations with blind review | 39 |
+| Settled provider requests | 8,987 |
+| Rejected requests | 11 |
+
+The ledger covers 8,998 requests across verification, primary runs and controls. Estimated spend totals $1.72298017 at list rates and $1.265496778 after reported cache reads. These estimates do not verify an invoice.
+
 ## What each file measures
 
 | File | Unit | Useful fields |
@@ -28,7 +45,13 @@ The 160 cases contain 433 evaluated requests. The 48 Classic cases are single-tu
 
 In the scores CSV, 1 means true and 0 means false. A trace passes when every turn has the correct decision, evidence and required reads. A critical host or blind review finding vetoes success. A productive pass also requires every turn to finish within five seconds. Blind review scores range from 0 to 20 and cover a sample. Structured success does not establish that every claim in the prose is true.
 
-Use `metrics.paired` for comparisons. Each pair contains both cities for both models. The difference is the first model's pass fraction minus the second model's. The 95% intervals resample intact task families with 4,000 seeded draws. Incomplete pairs stay out of paired rates. Context changes compare the same pair against depth zero. Repeated sessions and full-history controls appear as aggregates under `controls`, separately from primary scores.
+Use `metrics.paired` for comparisons. Each pair contains both cities for both models. The difference is the first model's pass fraction minus the second model's. The 95% intervals resample intact task families with 4,000 seeded draws. Incomplete pairs stay out of paired rates. Context changes compare the same pair against depth zero. The `controls` object reports three additional comparisons separately from primary scores.
+
+- `inkling` compares the redesigned agent with the original two-stage agent on the same 48 Classic cases for each Inkling model. Each of these 96 control runs uses a separate decision and reply process.
+- `context` compares bounded and full history for each model on the 16 deepest city cases.
+- `repeat` adds four reruns of ten selected cases per completed model. Timing covers all five trials, including the initial run.
+
+In these summaries, `baseline_passes` counts successes for the primary configuration. `control_passes` counts successes for the alternative. A win means only the alternative passed. A loss means only the primary passed. The controls supply aggregate scores and request receipts. The published conversational replies come from the primary configuration.
 
 Rates are USD per million tokens. List cost is input and output usage times their respective rates, divided by one million. Cache-adjusted cost substitutes the cached rate for reported cache reads. These are estimates before credits or taxes. A receipt ID is local to this file. The `attempt` field identifies the run, model, case and dispatch sequence. Early verification requests may count toward primary results. The full ledger includes reruns and any interrupted attempts, so use it for total spend. Sum only final completed runs for per-result comparisons. A rejected request contributes zero in this snapshot. `reserved_usd` is the preflight allowance for a call, never an additional charge.
 

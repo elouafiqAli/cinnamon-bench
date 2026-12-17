@@ -279,3 +279,34 @@ body[data-page=conversations] .station { display: none }
   .rank td:nth-child(n+4)::before { display: block }
   .board { padding: 13px }
 }
+.berry { --color: #973b67 }
+.moss { --color: #496746 }
+.pick-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; margin: 28px 0 20px }
+.pick-pair label { font-size: .86rem; font-weight: 630; min-width: 0 }
+.pick-pair select { display: block; margin-top: 7px; width: 100%; background: var(--surface); border-radius: 12px; border: 1px solid #cbb9a8; padding: 13px; font-size: 1rem }
+.pick-pair > span { padding-bottom: 8px; font: italic 1.6rem var(--serif); color: var(--muted) }
+.pair-summary strong { color: var(--ink) }
+.pair-bar { display: flex; height: 20px; overflow: hidden; border-radius: 7px; margin: 24px 0 12px }
+.pair-0 { background: #b6522c }
+.pair-1 { background: #36705d }
+.pair-2 { background: #487798 }
+.pair-3 { background: #c7b9aa }
+.pair-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start }
+.pair-groups details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface) }
+.pair-groups summary { display: flex; align-items: center; font-weight: 580; padding: 11px 17px; list-style: none; border-radius: 11px }
+.pair-groups summary:hover { background: #faf1e8 }
+.pair-groups summary::-webkit-details-marker { display:none }
+.pair-groups summary::after { content: '+'; font-size: 1.35rem; color: var(--accent); margin-left: 18px }
+.pair-groups details[open] summary::after { content: '−' }
+.pair-groups summary .pin { flex: none }
+.pair-groups strong { margin-left: auto; padding-left: 10px; font: 540 1.56rem var(--serif) }
+.pair-groups details > div { max-height: 330px; overflow: auto; padding: 0 17px }
+.pair-groups a, .pair-groups p { display: block; font-size: .92rem; border-top: 1px solid var(--line); text-decoration: none; padding: 13px 0 }
+.pair-groups b { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px }
+@media(max-width:760px) {
+  .pick-pair { grid-template-columns: 1fr; gap: 10px }
+  .pick-pair > span { display: none }
+  .pair-groups { grid-template-columns: 1fr }
+  .pair-groups summary { padding: 10px 13px; font-size: .91rem }
+  .matrix { min-width: 884px }
+}

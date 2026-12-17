@@ -197,3 +197,37 @@ def test_release_metrics_when_study_is_present(capsys):
     assert main(["score", str(path), "--metrics"]) == 0
     expected = json.loads(path.read_text(encoding="utf-8"))["metrics"]
     assert json.loads(capsys.readouterr().out) == expected
+
+
+def test_all_provider_routes_offline(monkeypatch, capsys):
+    pytest.importorskip("google.auth")
+    from commuter_bench import providers
+
+    expected = {
+        "tinker-mini",
+        "tinker-small",
+        "gemini-31",
+        "gemini-35",
+        "meta-ember",
+        "haiku",
+        "luna",
+        "lightning",
+    }
+    assert main(["models"]) == 0
+    listed = capsys.readouterr().out.splitlines()
+    assert {line.split("\t")[0] for line in listed} == expected
+
+    def generate(key, messages, tools, max_tokens):
+        assert key in expected and max_tokens == 512
+        usage = {"input_tokens": 100, "output_tokens": 10, "cached_tokens": 10}
+        return _callback(messages, tools), usage
+
+    monkeypatch.setattr(providers, "generate", generate)
+    for key in expected:
+        assert main(["run", "T01", "--model", key]) == 0
+        result = json.loads(capsys.readouterr().out)
+        assert result["passed"] and result["calls"] == 2 and result["model"] == key
+        rates = providers.MODELS[key]
+        assert result["cost_usd"] == pytest.approx(
+            2 * (100 * rates.input_rate + 10 * rates.output_rate) / 1e6
+        )

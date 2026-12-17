@@ -25,6 +25,15 @@ def _adapter(spec):
     return callback
 
 
+def _providers():
+    try:
+        return import_module(".providers", __package__)
+    except ImportError:
+        raise ValueError(
+            "Install service adapters with uv sync --extra providers"
+        ) from None
+
+
 def _run(case, args):
     from .agent import play
 
@@ -32,20 +41,16 @@ def _run(case, args):
     if args.adapter:
         generate = _adapter(args.adapter)
     else:
-        try:
-            from .providers import MODELS
-            from .providers import generate as request
-        except ImportError:
-            raise ValueError(
-                "Install service adapters with uv sync --extra providers"
-            ) from None
-        if args.model not in MODELS:
-            raise ValueError(f"Choose a model from {', '.join(MODELS)}")
-        model = MODELS[args.model]
+        providers = _providers()
+        if args.model not in providers.MODELS:
+            raise ValueError(f"Choose a model from {', '.join(providers.MODELS)}")
+        model = providers.MODELS[args.model]
 
         def generate(messages, tools):
             start = time.monotonic()
-            message, usage = request(args.model, messages, tools, max_tokens=512)
+            message, usage = providers.generate(
+                args.model, messages, tools, max_tokens=512
+            )
             # As in the published comparison, value all prompt tokens at list
             # price. Cache writes receive an additional 1.5x premium.
             weighted = (
@@ -186,6 +191,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="commuter-bench", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser(
+        "models", help="list installed provider keys and model IDs offline"
+    )
+    commands.add_parser(
         "list", help="list cases by ID, suite, city, family, depth and turn count"
     )
     commands.add_parser(
@@ -201,7 +209,10 @@ def main(argv=None):
     run.add_argument("case_id")
     mode = run.add_mutually_exclusive_group(required=True)
     mode.add_argument("--adapter", help="trusted installed Python module:callable")
-    mode.add_argument("--model", help="provider key, requires the providers extra")
+    mode.add_argument(
+        "--model",
+        help="provider key from commuter-bench models, requires the providers extra",
+    )
     for command in (run, replay):
         command.add_argument(
             "--full-history", action="store_true", help="retain every earlier exchange"
@@ -215,6 +226,10 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     try:
+        if args.command == "models":
+            for name, model in _providers().MODELS.items():
+                print(name, model.provider, model.model_id, sep="\t")
+            return 0
         cases = {c["id"]: c for c in panel()}
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

@@ -1,6 +1,6 @@
 [project]
 name = "commuter-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read-only commuter assistant benchmark for NVIDIA NeMo Object-Oriented Agents"
 requires-python = ">=3.12,<3.14"
 dependencies = ["nooa==0.0.13"]

@@ -16,7 +16,7 @@
   const passed = r => r.passed && !reviewFailed(r);
   const unavailable = s => s.models.filter(m => !s.metrics.models[m.key]?.overall.completed).map(m =>
     `<p class="aside-text">${short(m)} on ${esc(m.provider)} returned HTTP 429 on all four probes. No conversation completed, so it has no score.</p>`).join('');
-  const palette = {'meta-ember':'rust', luna:'seagreen','gemini-31':'lake','gemini-35':'iris',lightning:'gold'};
+  const palette = {'meta-ember':'rust', luna:'seagreen','gemini-31':'lake','gemini-35':'iris',lightning:'gold','tinker-small':'berry','tinker-mini':'moss'};
   const dot = m => `<span aria-hidden="true" class="pin ${palette[m.key] || 'lake'}"></span>`;
   const link = (c, ...keys) => '#conversations/' + [c, ...keys].map(encodeURIComponent).join('/');
   const chartOptions = {
@@ -108,7 +108,59 @@
       }).join('')}</tr>`).join('')}</tbody></table></div>
     </section>`;
   }
-  function results(s) {
+  function setupPair(s, parts) {
+    const items = models(s);
+    const target = root.querySelector('.pair-panel');
+    const pick = (key, fallback) => items.find(m => m.key === key) || items.find(m => m.key === fallback);
+    let first = pick(parts[0], 'tinker-small');
+    let second = pick(parts[1], 'tinker-mini');
+    if (second === first) second = items.find(m => m !== first);
+    const options = items.map(m => `<option value="${esc(m.key)}">${short(m)}</option>`).join('');
+    target.innerHTML = head('Head to head', 'Did they solve the same tasks?', 'Pick two assistants. Split the 48 matched conversations by who passed, then open a task to compare their answers.')
+      + `<div class="pick-pair"><label>Assistant A<select>${options}</select></label><span>vs.</span><label>Assistant B<select>${options}</select></label></div>
+        <div class="pair-summary" aria-live="polite"></div><div class="pair-groups"></div>`;
+    const [left, right] = target.querySelectorAll('select');
+    const rows = new Map(s.results.map(r => [r.case_id + '/' + r.model, r]));
+    const cases = s.cases.filter(c => c.suite === 'matched');
+    function update() {
+      for (const [select,m,other] of [[left,first,second],[right,second,first]]) {
+        select.value = m.key;
+        for (const opt of select.options) opt.disabled = opt.value === other.key;
+      }
+      const groups = [[],[],[],[]];
+      for (const c of cases) {
+        const a = passed(rows.get(c.id + '/' + first.key));
+        const b = passed(rows.get(c.id + '/' + second.key));
+        groups[a ? (b ? 1 : 0) : (b ? 2 : 3)].push(c);
+      }
+      const names = [short(first) + ' only','Both passed',short(second) + ' only','Neither passed'];
+      const p = s.metrics.paired.find(p => [p.a,p.b].includes(first.key) && [p.a,p.b].includes(second.key));
+      const diff = groups[0].length - groups[2].length;
+      const interval = p.a === first.key ? p.ci95 : [-p.ci95[1],-p.ci95[0]];
+      const pp = n => (n * 100).toFixed(1).replace('-', '−');
+      const line = diff === 0 ? 'They passed the same number of tasks.' :
+        `${short(first)} passed ${Math.abs(diff)} ${diff > 0 ? 'more' : 'fewer'} ${Math.abs(diff)===1 ? 'task' : 'tasks'} than ${short(second)}.`;
+      target.querySelector('.pair-summary').innerHTML =
+        `<p><strong>${line}</strong> A minus B was ${pp(diff/48)} percentage points. The 95% interval runs from ${pp(interval[0])} to ${pp(interval[1])} points. <a href="#methods">How we estimated it</a></p>
+          <div class="pair-bar" aria-hidden="true">${groups.map((g,i) => `<span class="pair-${i}" data-count="${g.length}"></span>`).join('')}</div>`;
+      target.querySelectorAll('[data-count]').forEach(bar => bar.style.width = bar.dataset.count / 48 * 100 + '%');
+      target.querySelector('.pair-groups').innerHTML = groups.map((g,i) => {
+        const list = g.map(c => `<a href="${link(c.id,first.key,second.key)}"><b>${esc(c.city)} · ${word(c.family)}</b>${esc(c.turns[0].prompt)} <span>→</span></a>`).join('');
+        return `<details><summary><span class="pin pair-${i}"></span><span>${names[i]}</span><strong>${g.length}</strong></summary>
+          <div>${list || '<p>No conversations in this group.</p>'}</div></details>`;
+      }).join('');
+    }
+    left.onchange = right.onchange = () => {
+      first = pick(left.value, first.key);
+      second = pick(right.value, second.key);
+      history.replaceState(null, '', '#results/' + first.key + '/' + second.key);
+      update();
+    };
+    update();
+    if (parts.length >= 2) target.scrollIntoView();
+  }
+
+  function results(s, parts) {
     const items = models(s);
     const challenger = 'luna';
     const matched = s.metrics.paired.find(p => p.a === 'meta-ember' && p.b === 'luna');
@@ -125,7 +177,7 @@
         <div id="comparison" aria-live="polite"></div>${unavailable(s)}
         <div class="headline"><strong>28 of 48</strong><p>Muse Ember completed the most matched conversations, 14 in each city. That still leaves 20 where at least one step went wrong. ${matched?.ci95 ? `Its lead over GPT-6 Luna was ${(matched.delta * 100).toFixed(1)} percentage points. The 95% interval spans ${(matched.ci95[0]*100).toFixed(1)} to ${(matched.ci95[1]*100).toFixed(1)} points across eight task families.` : ''} <a href="#methods">How to interpret this</a></p></div>
       </section>
-      ${example(s, challenger)}${families(s)}${interruptions(s)}
+      ${example(s, challenger)}<section class="block frame pair-panel"></section>${families(s)}${interruptions(s)}
       <div class="more frame"><div><div class="route-label">Philadelphia · Local example</div><h2>Which market takes SNAP?</h2><a href="#conversations/PHL-S3B/meta-ember/luna">See how two assistants answered →</a></div>
       <div><div class="route-label">Public data</div><h2>Check the evidence</h2><a href="#data">Browse questions, replies and records →</a></div></div>
     </div>`;
@@ -136,6 +188,7 @@
       chart(s, button.dataset.option);
     }));
     chart(s, 'matched');
+    setupPair(s, parts);
   }
 
   function methods(s) {
@@ -176,6 +229,7 @@
           <p>A common agent built with NVIDIA OO Agents 0.0.13 gives each model the user’s question and the tools available for that turn. It keeps six recent exchanges and carries forward earlier requests. Each turn starts a fresh session. The reference answer stays with the evaluator.</p>
           <p>Independent lookups can run together. The agent allows up to four rounds of reads, six lookups and one repair within five calls. The host enforces read permissions and returns results to the matching call. Models can propose a next step, never execute a transaction.</p>
           <p>We also reran the 16 longest examples with full history and repeated ten cases four more times per assistant. Those checks have their own <a href="data/study.json">summary statistics</a> and stay outside the main scores.</p>
+          <p>In a separate test, we changed how the two Inkling assistants prepared answers on the 48 single questions. A two-step setup passed 23 tasks for Mini and 33 for Small. The common agent passed 22 and 26 respectively. The two-step approach also made two forbidden lookups with Mini. Both the prompts and the way the agent wrote its answers changed, so we cannot isolate the effect of either choice.</p>
           <p><a href="${doc('PROVIDERS.md')}">Model versions, settings and request formats →</a></p></div></section>
         <section><h2>Checking the answers</h2><div>
         <p>Automated checks require a valid response, the expected action, the exact supporting records and the required authorized lookups. Every turn must pass. A critical error, including an unauthorized action or an invented transaction, disqualifies a conversation.</p>
@@ -216,9 +270,9 @@
       document.title = routes[key][0] + ' · Commuter Bench';
       document.body.dataset.page = key;
       root.replaceChildren();
+      window.scrollTo(0, 0);
       routes[key][1](s, parts);
       root.removeAttribute('aria-busy');
-      window.scrollTo(0, 0);
     }
     document.querySelector('.skip').addEventListener('click', event => {
       event.preventDefault(); root.focus();

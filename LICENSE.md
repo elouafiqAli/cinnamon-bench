@@ -26,7 +26,11 @@ The Creative Commons and software licenses do not cover provider models, generat
 | --- | --- |
 | Muse Ember 1.1 through Meta | [Meta API terms](https://dev.meta.ai/legal/terms-of-service) §§4.1 and 10, including competitive development and promotional use of benchmarks, and [acceptable use policy](https://dev.meta.ai/legal/acceptable-use-policy) |
 | GPT-6 Luna through OpenAI | [Services agreement](https://openai.com/policies/services-agreement/) §§3–4 and [sharing and publication policy](https://openai.com/policies/sharing-publication-policy/) |
+| Gemini 3.1 and 3.5 Flash-Lite through Vertex AI | [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) §§7, 17 and 20, including reproducibility and reciprocal benchmarking conditions |
+| Inkling 2 Mini and Small through Tinker | [Thinking Machines terms](https://thinkingmachines.ai/legal/terms/), including §1(b) and the acceptable use policy, and [serving addendum](https://thinkingmachines.ai/legal/tinker-serving-addendum/) |
 | NVIDIA Nemotron 3.5 Lightning through HF and CoreWeave | [Model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16), [OpenMDW 1.1](https://openmdw.ai/license/1-1/), [Hugging Face terms](https://huggingface.co/terms-of-service), [inference terms](https://cdn-media.huggingface.co/landing/assets/Supplemental+Terms+-+Inference+Services.pdf) and [CoreWeave terms](https://docs.coreweave.com/policies/terms-of-service) |
+
+The publisher confirms permission for this benchmark and its Inkling replies. That permission does not transfer to readers. The publisher also confirms the applicable Google Cloud reciprocal testing condition or equivalent rights. The [reproduction guide](https://github.com/elouafiqAli/commuter-bench/blob/main/REPRODUCING.md) and [provider settings](https://github.com/elouafiqAli/commuter-bench/blob/main/PROVIDERS.md) describe the tests. Claude Haiku 5.5 attempts returned no generated output.
 
 The local evaluation software includes optional adapters. Availability of an adapter does not grant access to a service or rights to publish tests. See [provider settings and conditions](https://github.com/elouafiqAli/commuter-bench/blob/main/PROVIDERS.md).
 

@@ -274,18 +274,22 @@
   }
 
 
+  const initials = {"gemini-31":"31","gemini-35":"35","tinker-mini":"Mi","tinker-small":"Sm","luna":"L","haiku":"H"};
   function avatar(model) {
-    const mark = el("span","avatar",model.name.charAt(0));
+    const mark = el("span","avatar",initials[model.key] || model.name.charAt(0));
     mark.dataset.key = model.key;
     mark.setAttribute("aria-hidden","true");
     return mark;
   }
   function reply({model,run},index) {
     const answer = run?.turns[index];
-    const missing = !answer ? "No published run for this assistant." :
-      answer.decision === "invalid" ? "The assistant returned no usable reply." : "Reply withheld from public display.";
+    const unavailable = model.status?.includes("HTTP 429") && !index
+      ? "The service returned a rate limit error (HTTP 429). No response was scored."
+      : "No published reply for this turn.";
+    const missing = !answer ? unavailable : answer.decision === "invalid"
+      ? "The assistant returned no usable reply." : "Reply withheld from public display.";
     const header = el("div","byline",avatar(model),el("strong",null,model.name),
-      el("span","time",elapsed(answer?.latency_ms)),badge(answer));
+      el("span","outcome",answer ? el("span","time",elapsed(answer.latency_ms)) : null,badge(answer)));
     const unverified = answer?.evidence?.includes("unverified");
     const message = unverified
       ? "Unverified citation. The assistant cited a record ID that the tools did not return on this turn. Even a correct-looking answer fails this check."
@@ -488,7 +492,12 @@
           }
           updateSelection(slot);
         });
-      chooser.prepend(avatar(model));
+      // Native options keep keyboard and mobile pickers. A wrapping label
+      // keeps the full selected name visible in narrow comparison columns.
+      const caption = el("span","selected",model.name,
+        result(model) ? null : el("small",null,"Unscored"));
+      caption.setAttribute("aria-hidden","true");
+      chooser.prepend(avatar(model),caption);
       return chooser;
     }
     function copyButton() {
