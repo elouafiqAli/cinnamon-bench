@@ -525,3 +525,30 @@ def test_credential_failure_sanitized(monkeypatch, wire):
         api.generate("haiku", MESSAGES, TOOLS)
     assert SECRET not in str(exc.value)
     assert not requests
+
+
+def test_direct_haiku_pins_host_and_never_falls_back(monkeypatch, wire):
+    requests, responses = wire
+    monkeypatch.setattr(api, "_HAIKU_PROVIDER", "anthropic")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    with pytest.raises(api.APIError, match="Missing credential"):
+        api.generate("haiku", MESSAGES, TOOLS)
+    assert not requests
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "mock-key")
+    responses.append(_native("haiku"))
+    msg, usage = api.generate("haiku", MESSAGES, TOOLS)
+    assert msg["tool_calls"][0]["function"]["name"] == "read"
+    assert usage["input_tokens"] == 100
+    (req,) = requests
+    assert str(req.url) == "https://api.anthropic.com/v1/messages"
+    assert req.headers["anthropic-version"] == "2023-06-01"
+    assert req.headers["x-api-key"] == "mock-key"
+    assert "authorization" not in req.headers
+    body = json.loads(req.content)
+    assert body["model"] == "claude-haiku-5-5"
+    assert "anthropic_version" not in body
+    assert body["tool_choice"] == {"type": "any"}
+    responses.append(httpx.Response(429))
+    with pytest.raises(api.APIError, match="429"):
+        api.generate("haiku", MESSAGES, TOOLS)
+    assert len(requests) == 2

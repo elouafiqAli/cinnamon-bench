@@ -27,6 +27,8 @@ from commuter_bench.cases import DECISIONS
 CAP = 8_000_000_000
 OUTPUT = 512
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS routes(
+ model TEXT PRIMARY KEY, provider TEXT NOT NULL, model_id TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS runs(
  model TEXT, case_id TEXT, phase TEXT, fingerprint TEXT,
  state TEXT DEFAULT 'started', PRIMARY KEY(model,case_id));
@@ -204,6 +206,26 @@ def measure(args, cases, provider, play):
     ).hexdigest()
     with closing(sqlite3.connect(ledger, timeout=30)) as db:
         db.executescript(SCHEMA)
+        model = provider.MODELS[args.model]
+        route = (getattr(model, "provider", ""), getattr(model, "model_id", ""))
+        with db:
+            if (
+                db.execute("SELECT 1 FROM runs WHERE model=?", (args.model,)).fetchone()
+                and not db.execute(
+                    "SELECT 1 FROM routes WHERE model=?", (args.model,)
+                ).fetchone()
+            ):
+                raise StopRun("missing_route")
+            db.execute(
+                "INSERT OR IGNORE INTO routes VALUES (?,?,?)", (args.model, *route)
+            )
+            if (
+                db.execute(
+                    "SELECT provider,model_id FROM routes WHERE model=?", (args.model,)
+                ).fetchone()
+                != route
+            ):
+                raise StopRun("route_changed")
         prior = dict(
             db.execute(
                 "SELECT case_id,state FROM runs WHERE model=? AND fingerprint=?",
