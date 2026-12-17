@@ -1,6 +1,6 @@
 # Reproduce the original city study
 
-[Cinnamon Bench](README.md) · [All 18 setups](REPLICATION.md) · [Score your responses](#score-your-own-responses) · [Run a model](#run-one-model)
+[Cinnamon Bench](README.md) · [All 19 setups](REPLICATION.md) · [Score your responses](#score-your-own-responses) · [Run a model](#run-one-model)
 
 There are three separate checks. Replay verifies the agent and answer keys. Rescoring verifies the recorded decisions and statistics. A new inference run measures a model today and can incur charges.
 

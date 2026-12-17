@@ -10,7 +10,7 @@ Can an AI assistant stop an order for two when only one cinnamon roll remains? I
 
 ## Which setup fits the task?
 
-The main comparison covers **eight models on 184 conversations**. Each of the [13 core setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combines a model with instructions, tools and a reasoning setting. A change that helped a model on city tasks could hurt it on errands.
+The main comparison covers **eight models on 184 conversations**. Each of the [14 core setups](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/city/passed/all) combines a model with instructions, tools and a reasoning setting. A change that helped a model on city tasks could hurt it on errands.
 
 | Muse Ember 1.1 · minimal effort | City / 160 | Errands / 24 | Median city turn | Cost for 184 |
 |---|---:|---:|---:|---:|
@@ -18,6 +18,8 @@ The main comparison covers **eight models on 184 conversations**. Each of the [1
 | Revised | 136 | 18 | 1.73 s | 18.4663¢ |
 
 [Compare the two runs](https://elouafiqali.github.io/cinnamon-bench/#lab/ember-v2/meta-ember/success), [find a missed task](https://elouafiqali.github.io/cinnamon-bench/#overview/tasks) or see [what survived 18 interruptions](https://elouafiqali.github.io/cinnamon-bench/#overview/memory).
+
+[Does reasoning help Luna?](LUNA.md) Compare [reasoning off and low](https://elouafiqali.github.io/cinnamon-bench/#lab/luna-low/luna-off/success) with identical instructions, tools and token limits. Open the [Chicago bakery conversation](https://elouafiqali.github.io/cinnamon-bench/#trial/CHI-L1B/luna-low/luna-off) to see the stock check and final action in each run.
 
 The [priority triangle](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) shows which core setup leads for a given mix of task success, speed and savings. We divide each pass rate by the best rate, the fastest median turn by each median turn and the lowest mean task cost by each mean cost. The highest weighted sum wins. The regions describe preferences, not statistical confidence.
 
@@ -40,7 +42,7 @@ uv run --locked --offline cinnamon-bench replay T01
 uv run --locked --offline python -m scripts.reader --estimate ember-v2
 ```
 
-The check covers **3,312 conversations and 9,090 turns**. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
+The check covers **3,496 conversations and 9,595 turns**. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
 
 ## Where to find things
 
@@ -54,13 +56,14 @@ The check covers **3,312 conversations and 9,090 turns**. The replay follows a s
 
 ### Download the data
 
-The [archived study notes](archive/README.md) and downloads retain the original name, Commuter Bench, so their checksums stay valid.
+The [archived study notes](archive/README.md) and the first three downloads retain the original name, Commuter Bench, so their checksums stay valid.
 
 | Study | Files | Archive |
 |---|---|---|
 | [Original city tasks](DATA.md) | [Cases](docs/data/cases.jsonl) · [Replies](docs/data/turns.jsonl) | [ZIP](docs/data/commuter-bench.zip) · [SHA-256](docs/data/commuter-bench.zip.sha256) |
 | [Guided and control errands](NEIGHBORHOODS.md) | [Directories and results](docs/data/local/) | [ZIP](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) |
 | [Follow-up experiment](EXPERIMENT.md) | [Models and results](docs/data/experiment/) | [ZIP](docs/data/experiment.zip) · [SHA-256](docs/data/experiment.zip.sha256) |
+| [Luna reasoning](LUNA.md) | [Settings](docs/data/luna/models.json) · [Replies](docs/data/luna/results.json) · [Requests](docs/data/luna/receipts.csv) | [ZIP](docs/data/luna.zip) · [SHA-256](docs/data/luna.zip.sha256) |
 
 ## Credit and reuse
 
