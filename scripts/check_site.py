@@ -3,10 +3,12 @@
 import argparse
 import hashlib
 import json
+import math
 import shutil
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from statistics import median
 from threading import Thread
 from urllib.request import urlopen
 
@@ -18,6 +20,75 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 class QuietServer(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def check_errands(page, fits):
+    loc = page.locator
+    loc(".lr-chart tbody tr").first.wait_for()
+    assert loc(".lr-chart tbody tr").count() == 7
+    assert loc(".lr-chart tbody tr").first.locator("td").first.inner_text() == "23 / 24"
+    diagram = loc('.how-flow img[src="assets/agent-map.svg"]')
+    diagram.evaluate("img => img.decode()")
+    assert diagram.evaluate("img => img.naturalWidth > 0 && img.clientWidth >= 700")
+    fits()
+    loc('.lr [data-view="checks"]').click()
+    assert "/ 72" in loc(".lr-chart").inner_text()
+    loc('.lr [data-view="speed"]').click()
+    data = json.loads((DOCS / "data/local/results.json").read_bytes())
+    ember = [r for r in data if r["model"] == "meta-ember"]
+    times = sorted(t["latency_ms"] for r in ember for t in r["turns"])
+    cells = loc(".lr-chart tr").filter(has_text="Muse Ember").locator("td")
+    for button, key in (("list", "cost_usd"), ("cache", "cache_adjusted_usd")):
+        loc(f'.lr [data-price="{button}"]').click()
+        p50, p95, calls, request, success = cells.all_text_contents()
+        assert abs(float(p50.split()[0]) * 1000 - median(times)) <= 0.501
+        assert (
+            abs(float(p95.split()[0]) * 1000 - times[math.ceil(0.95 * len(times)) - 1])
+            <= 0.501
+        )
+        assert int(calls) == sum(r["calls"] for r in ember)
+        cost = sum(r[key] for r in ember)
+        assert abs(float(request[1:]) - cost / int(calls)) < 5.01e-8
+        assert abs(float(success[1:]) - cost / 23) < 5.01e-8
+        fits()
+    loc('.lr [data-arm="control"]').click()
+    assert "11 / 24" in loc(".lr-missing").inner_text()
+    loc('.lr [data-arm="compare"]').click()
+    assert loc(".lr-chart tbody tr").count() == 6
+    assert cells.last.text_content().strip() == "+5"
+    fits()
+
+
+def check_shops(page, fits):
+    loc = page.locator
+    loc('.mast a[href="#shops"]').click()
+    loc('.shop-choices button[data-store="laundry"]').click()
+    for city, code in (("Chicago", "CHI"), ("Philadelphia", "PHL")):
+        loc(".shop-switch button").filter(has_text=city).click()
+        loc(f'.shop-list[aria-label="Storefronts in {city}"]').wait_for()
+        shops = loc(".shop-list button")
+        assert shops.count() == 5
+        loc(".shop-pin-picker select").select_option(index=1)
+        shops.last.click()
+        assert (
+            shops.last.locator("strong").inner_text()
+            == loc(".shop-detail h3").inner_text()
+        )
+        loc(".shop-evidence summary").click()
+        assert loc(f'.shop-questions a[href^="#conversations/{code}-L5"]').count() == 2
+        fits()
+    loc('.shop-questions a[href*="PHL-L5A"]').click()
+    for other, expected in (("control", "recommend"), ("conversations", "unknown")):
+        switch = loc(f'.cv-toolbar a[href="#{other}/PHL-L5A/meta-ember/tinker-small"]')
+        switch.wait_for()
+        assert loc(".cv-turn").count() == 3 and loc(".cv-answer").count() == 6
+        turn = loc(".cv-turn").nth(1)
+        turn.locator(".cv-details summary").first.click()
+        assert f"({expected})" in turn.inner_text()
+        assert "SQL" in turn.locator(".cv-lookup").first.inner_text()
+        fits()
+        switch.click()
+    loc('body[data-page="conversations"] .cv-toolbar').wait_for()
 
 
 def check(url):
@@ -33,7 +104,7 @@ def check(url):
         )
         page.set_default_timeout(15000)
         page.goto(url)
-        page.locator(".rank tbody tr").first.wait_for()
+        page.locator('body[data-page="errands"] .lr-chart tbody tr').first.wait_for()
         for path in DOCS.rglob("*"):
             if not path.is_file() or path.name.startswith("."):
                 continue
@@ -49,6 +120,9 @@ def check(url):
                     "document.documentElement.scrollWidth <= innerWidth"
                 ), (width, page.url)
 
+            page.goto(url + "#errands")
+            check_errands(page, fits)
+            check_shops(page, fits)
             page.goto(url + "#results")
             for metric in ("matched", "overall", "speed", "cost"):
                 page.locator(f'[data-option="{metric}"]').click()
@@ -89,7 +163,7 @@ def check(url):
         browser.close()
         assert not errors, errors
         print(
-            "Verified site bytes, charts, conversations, data, methods and four screen widths."
+            "Verified site bytes, errands, shops, charts, conversations, data, methods and four screen widths."
         )
 
 

@@ -37,21 +37,6 @@ def serve(route, *, broken=False):
         return route.abort()
     if broken and path.name == "receipts.csv":
         return route.fulfill(body="id,model\n1,invalid", content_type="text/csv")
-    if path.name == "index.html" and "assets/performance.js" not in path.read_text():
-        # The isolated route can be tested before adding the link to site navigation.
-        body = path.read_text().replace(
-            '<script defer src="assets/site.js">',
-            '<link rel="stylesheet" href="assets/performance.css">'
-            '<script defer src="assets/performance.js"></script>'
-            '<script defer src="assets/site.js">',
-        )
-        return route.fulfill(body=body, content_type="text/html")
-    if path.name == "site.js" and "renderPerformance" not in path.read_text():
-        body = path.read_text().replace(
-            "const routes = {",
-            "const routes = { performance: ['Performance', (s, p) => window.renderPerformance(root, s, p)],",
-        )
-        return route.fulfill(body=body, content_type="text/javascript")
     return route.fulfill(path=path)
 
 
@@ -170,6 +155,20 @@ def check(page):
         menu.click()
     for width in (1440, 1024, 945, 820, 691, 640, 390, 320):
         page.set_viewport_size({"width": width, "height": 880})
+        no_overflow()
+    for mix, expected, calls in (
+        ("errands", 7, "1,202"),
+        ("control", 6, "1,156"),
+        ("all", 7, "8,998"),
+    ):
+        loc("#pf-mix").select_option(mix)
+        page.wait_for_function(
+            "text => document.querySelector('#pf-accounting')?.innerText.includes(text)",
+            arg=calls,
+            timeout=4000,
+        )
+        assert loc("#pf-joint tbody tr").count() == expected
+        assert loc("#pf-time").input_value() == "7.5"
         no_overflow()
     page.route("**/receipts.csv", lambda route: serve(route, broken=True))
     page.reload()

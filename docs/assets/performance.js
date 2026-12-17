@@ -2,7 +2,7 @@
   'use strict';
 
   const mixes = {
-    all: 'All conversations', matched: 'Matched city tasks', classic: 'Single questions',
+    all: 'All 160 city tasks', errands: 'Errands · Guided', control: 'Errands · Control', matched: 'Matched city tasks', classic: 'Single questions',
     showcase: 'City showcases', context: 'All context lengths', context0: 'Context · 0 interruptions',
     context6: 'Context · 6 interruptions', context18: 'Context · 18 interruptions'
   };
@@ -23,7 +23,8 @@
     m.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   const label = m => `<span aria-hidden="true" class="pin ${colors[m.key]}"></span>${name(m)}`;
   const pass = r => r.passed && !r.review?.critical && !r.turns.some(t => t.critical);
-  const selected = (c, mix) => mix === 'all' || c.suite === mix || c.suite === 'context' && mix === 'context' + c.depth;
+  const armFor = mix => ['errands', 'control'].includes(mix) ? mix : 'city';
+  const selected = (c, mix) => armFor(mix) !== 'city' || mix === 'all' || c.suite === mix || c.suite === 'context' && mix === 'context' + c.depth;
   const choose = (s, min, max, step, fallback) =>
     s !== '' && +s >= min && +s <= max && +s % step === 0 ? +s : fallback;
 
@@ -44,6 +45,8 @@
     const models = new Map(study.models.map(m => [m.key, m]));
     const groups = new Map(), rejected = new Map();
     let restarted = 0, controls = 0, list = 0, adjusted = 0;
+    const local = !!study.arm;
+    let held = 0, denials = 0;
     check(lines.length === study.budget.calls);
     for (const line of lines) {
       const cells = line.split(',');
@@ -51,10 +54,19 @@
       const item = Object.fromEntries(fields.map((k, i) => [k, cells[i]]));
       const m = models.get(item.model);
       const key = item.model + '/' + item.case_id;
-      check(m && item.attempt && ['settled', 'rejected'].includes(item.status));
-      const primary = item.attempt.startsWith('primary/');
+      check(m && (local ? ['probe','full'].includes(item.phase) : item.attempt));
+      if (local && item.status === 'held') {
+        check(!item.cost_usd && +item.reserved_usd > 0);
+        held += +item.reserved_usd;
+        restarted += groups.get(key)?.length || 0;
+        groups.delete(key);
+        continue;
+      }
+      check(['settled', 'rejected'].includes(item.status));
+      const primary = local || item.attempt.startsWith('primary/');
       if (item.status === 'rejected') {
         check(item.http_status === '429');
+        denials++;
         rejected.set(m, (rejected.get(m) || 0) + 1);
         if (primary) {
           // A retry starts the entire case over. Keep earlier spend in campaign totals.
@@ -78,6 +90,7 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(item);
     }
+    check(denials === study.budget.rejected && Math.abs(held - (study.budget.held_usd || 0)) < 1e-9);
     check(Math.abs(list - study.budget.spent_usd) < 1e-8 &&
       Math.abs(adjusted - study.budget.cache_adjusted_usd) < 1e-8);
     const completed = study.results.map(result => {
@@ -96,7 +109,7 @@
     const ids = new Set(cases.map(c => c.id));
     const models = study.models.map(m => {
       const results = ledger.completed.filter(r => r.model === m.key && ids.has(r.case_id));
-      if (!results.length) return null;
+      if (!results.length || (study.arm && results.length < ids.size)) return null;
       if (results.length !== ids.size) throw Error('Incomplete case coverage');
       const calls = results.flatMap(r => r.calls), turns = results.flatMap(r => r.turns);
       return {m, results, calls, turns, passed:results.filter(r => r.success).length,
@@ -110,7 +123,7 @@
     <header class="pf-hero">
       <div><div class="route-label"><span></span>Model performance</div>
       <h1>How fast, <em>at what cost?</em></h1>
-      <p>Set a deadline and a price limit for one complete conversation. See how often each assistant gets the task right within both.</p></div>
+      <p>Set a deadline and a price limit for one complete conversation. Choose a set of city tasks or neighborhood errands to see how often each assistant succeeds within both limits.</p></div>
       <svg class="pf-clock" viewBox="0 0 286 132" aria-hidden="true" fill="none" stroke-linecap="round">
         <path stroke="#e7b47f" stroke-width="9" d="M8 47h43q16 0 25 16l17 31q10 18 28 18h75"/>
         <path stroke="#467b66" stroke-width="9" d="M30 90h24q18 0 28-16l22-37q10-15 25-15h65"/>
@@ -250,6 +263,12 @@
 
   function accounting(study, ledger) {
     const {controls, restarted, rejected} = ledger, b = study.budget;
+    if (study.arm) {
+      const partial = study.arm === 'control' ? `<p>One Claude Haiku 5.5 call returned HTTP 429. Gemini 3.5 completed 11 errands before a request with missing usage. Its $${b.held_usd} maximum is separate. The charts omit both incomplete models.</p>` : '';
+      return `<h2>How the requests add up</h2><div>
+        <p>${mixes[study.arm]} · ${number(b.calls)} dispatches. Across ${number(b.settled)} metered requests, the estimate is $${b.spent_usd} at list prices or $${b.cache_adjusted_usd} with reported cache hits. This includes metered work on interrupted tasks.</p>
+        ${partial}<a href="#data/receipts">Explore the request ledger →</a></div>`;
+    }
     const primary = b.settled - controls - restarted;
     const failures = [...rejected].map(([m,n]) => {
       const completed = ledger.completed.some(r => r.model === m.key);
@@ -257,7 +276,7 @@
         ' and completed no conversations, so it has no score'}.`;
     });
     return `<h2>How the requests add up</h2>
-      <div><p>Across all suites, the charts cover ${number(primary)} metered requests in ${number(ledger.completed.length)} completed primary runs. They measure the cases as run, including repeated tasks at different context lengths.</p>
+      <div><p>Across all city suites, the charts cover ${number(primary)} metered requests in ${number(ledger.completed.length)} completed primary runs. They measure the cases as run, including repeated tasks at different context lengths.</p>
       <p>Of ${number(b.calls)} dispatches, ${number(controls)} were controls and ${restarted} were metered calls in interrupted attempts. Both count toward the full study cost of $${b.spent_usd} at list prices or $${b.cache_adjusted_usd} with cache discounts.</p>
       <p>The other ${b.rejected} requests were rate limited. They have no measured inference time or cost. ${failures.join(' ')}</p>
       <a href="#data/receipts">Explore the request ledger →</a></div>`;
@@ -292,6 +311,10 @@
       timings(find, group, unit);
     }
     function updateMix() {
+      if (armFor(cases.value) !== (study.arm || 'city')) {
+        location.hash = ['performance', cases.value, deadline.value, limit.value, pricing.value, unit].join('/');
+        return;
+      }
       group = cohort(study, ledger, cases.value);
       describe(find, group);
       updateTargets();
@@ -315,26 +338,38 @@
     find('#pf-missing').textContent = [...ledger.rejected]
       .filter(([m]) => !ledger.completed.some(r => r.model === m.key))
       .map(([m,n]) => `${m.name} is unscored after ${n} HTTP 429 responses.`).join(' ');
+    if (study.arm) find('#pf-missing').textContent = study.arm === 'control' ?
+      'Claude Haiku 5.5 and Gemini 3.5 lack full control coverage.' :
+      'Claude Haiku 5.5 was omitted after its control probe returned HTTP 429.';
     updateMix();
   }
 
-  let receipts;
-  window.renderPerformance = async (root, study, segments = []) => {
+  const receipts = new Map();
+  window.renderPerformance = async (root, study, segments = [], local) => {
     const host = document.createElement('article');
     host.className = 'pf frame';
     host.innerHTML = '<p class="loading" role="status">Checking request times and costs…</p>';
     root.replaceChildren(host);
+    const arm = armFor(segments[0]);
+    const path = arm === 'city' ? 'data/receipts.csv' :
+      arm === 'errands' ? 'data/local/receipts.csv' : 'data/local/control/receipts.csv';
     try {
-      receipts ??= fetch('data/receipts.csv').then(response => {
+      if (arm !== 'city') {
+        const first = arm === 'control';
+        const total = (first ? local.controlSpend : local.spend).total;
+        study = {arm, models:study.models, budget:{...total,spent_usd:total.cost_usd},
+          cases:first ? local.controlCases : local.cases, results:first ? local.control : local.results};
+      }
+      if (!receipts.has(path)) receipts.set(path, fetch(path).then(response => {
         if (!response.ok) throw Error('Receipt ledger unavailable');
         return response.text();
-      });
-      const csv = await receipts;
+      }));
+      const csv = await receipts.get(path);
       if (host.isConnected) mount(host, study, reconcile(study, csv), segments);
     } catch {
-      receipts = null;
+      receipts.delete(path);
       host.innerHTML = `<div class="loading" role="alert"><h2>Couldn’t verify request data</h2>
-        <p>Reload this page or <a href="data/receipts.csv">download the request ledger</a>.</p></div>`;
+        <p>Reload this page or <a href="${path}">download the request ledger</a>.</p></div>`;
     }
   };
 })();

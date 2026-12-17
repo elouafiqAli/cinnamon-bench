@@ -451,7 +451,7 @@
     function url(c = current) {
       const parts = [c.id,left.key];
       if (comparing) parts.push(right.key);
-      return "#conversations/"+parts.map(encodeURIComponent).join("/");
+      return (study.isControl ? "#control/" : "#conversations/")+parts.map(encodeURIComponent).join("/");
     }
     const rail = el("aside","rail");
     const reader = el("section","pane");
@@ -654,7 +654,14 @@
       const meta = el("div","meta",icon("pin"),place(current)," · ",amount(current.turns.length,"turn"),
         isMemory(current) ? " · "+current.depth+" extra" : null," · ",current.id);
       const toolbar = el("div","toolbar",el("div","row",bar,meta,copyButton(),prev,next),head,controls);
-      if (current.suite === "local") toolbar.append(localCredit(current.city));
+      if (current.suite === "local") {
+        const note = localCredit(current.city);
+        const other = document.createElement("a");
+        other.href = url().replace(/^#(control|conversations)/,study.isControl?"#conversations":"#control");
+        other.textContent = study.isControl ? "Control run · See guided" : "Guided run · See control";
+        note.prepend(other);
+        toolbar.append(note);
+      }
       const stream = transcript(current,selected,sources);
       stream.append(related());
       const note = el("p","notice","The requested conversation or assistant is unavailable. Showing an available example.");

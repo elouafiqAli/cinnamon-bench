@@ -240,7 +240,7 @@
         <p>We multiplied the reported token counts by each provider’s prices in US dollars. The comparison uses uncached rates to hold the pricing rule constant. A second estimate uses the reported cache reads. Neither includes tax, discounts, local labor or credits. No invoice was available.</p>
         <table class="bill"><thead><tr><th>Included work</th><th>List price</th><th>With cache</th></tr></thead><tbody>
         <tr><th scope="row">${s.results.length} completed conversations</th><td>${dollars(totals('cost_usd'),5)}</td><td>${dollars(totals('cache_adjusted_usd'),5)}</td></tr>
-        <tr><th scope="row">All published requests</th><td>${dollars(s.budget.spent_usd,5)}</td><td>${dollars(s.budget.cache_adjusted_usd,5)}</td></tr></tbody></table>
+        <tr><th scope="row">All city study requests</th><td>${dollars(s.budget.spent_usd,5)}</td><td>${dollars(s.budget.cache_adjusted_usd,5)}</td></tr></tbody></table>
         <p>The second row includes initial probes, repeats and full-history runs. Of ${s.budget.calls.toLocaleString('en-US')} requests, ${s.budget.settled.toLocaleString('en-US')} returned metered responses and ${s.budget.rejected} were rejected before inference. Timing includes tool handling and service delays. Provider load can change the result.</p>${unavailable(s)}
         <p><a href="#data/receipts">Inspect request costs →</a></p></div></section>
         <section><h2>Share and reuse</h2><div>
@@ -251,20 +251,28 @@
     </article>`;
   }
 
-  function start(s) {
+  function start(s, local) {
+    const reader = local ? window.readerData(s, local) : s;
+    function missing() {
+      root.innerHTML = '<div class="loading frame"><h2>Neighborhood data could not load</h2><p>Reload the page or <a href="#results">explore the city study</a>.</p></div>';
+    }
     const routes = {
+      errands: ['Neighborhood errands', () => local ? window.renderErrands(root, s, local) : missing()],
+      shops: ['Shops', (s, parts) => window.renderShops(root, s, parts)],
+      performance: ['Performance', (s, parts) => window.renderPerformance(root, s, parts, local)],
+      control: ['Control conversation', (s, parts) => local ? window.renderConversations(root, window.readerData(s, local, true), parts) : missing()],
       results: ['Results', results],
-      conversations: ['Conversations', (s, parts) => window.renderConversations(root, s, parts)],
-      data: ['Data', (s, parts) => window.renderData(root, s, parts)],
-      methods: ['Methods', methods]
+      conversations: ['Conversations', (s, parts) => window.renderConversations(root, reader, parts)],
+      data: ['Data', (s, parts) => window.renderData(root, reader, parts)],
+      methods: ['Methods', s => { methods(s); if (local) window.extendMethods(root, local); }]
     };
     function show() {
       const [page, ...parts] = location.hash.slice(1).split('/').map(v => {
         try { return decodeURIComponent(v); } catch { return ''; }
       });
-      const key = Object.hasOwn(routes, page) ? page : 'results';
+      const key = Object.hasOwn(routes, page) ? page : 'errands';
       document.querySelectorAll('.mast nav a').forEach(el => {
-        if (el.hash === '#' + key) el.setAttribute('aria-current','page');
+        if (el.hash === '#' + (key==='control'?'conversations':key)) el.setAttribute('aria-current','page');
         else el.removeAttribute('aria-current');
       });
       document.title = routes[key][0] + ' · Commuter Bench';
@@ -280,10 +288,10 @@
     window.addEventListener('hashchange', () => { show(); root.focus({preventScroll:true}); });
     show();
   }
-  fetch('data/study.json').then(r => {
+  Promise.all([fetch('data/study.json').then(r => {
     if (!r.ok) throw Error('Study unavailable');
     return r.json();
-  }).then(start).catch(error => {
+  }), window.localStudy().catch(() => null)]).then(([s,local])=>start(s,local)).catch(error => {
     console.error(error);
     root.removeAttribute('aria-busy');
     root.innerHTML = `<div class="loading frame"><h2>The interactive report could not load.</h2><p>Reload the page or <a href="${repo}">read the report on GitHub</a>.</p></div>`;

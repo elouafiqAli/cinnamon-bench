@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commuter Bench · AI assistants in two cities</title>
-  <meta name="description" content="Explore 160 everyday conversations. Compare AI assistants on city errands, check their evidence, and download the benchmark.">
+  <meta name="description" content="Explore 184 everyday conversations about storefronts, services and city life. Compare AI assistants on city errands, check their evidence, and download the benchmark.">
   <meta property="og:title" content="Commuter Bench · AI assistants in two cities">
   <meta property="og:description" content="What happens when the destination changes halfway through a conversation? Follow the evidence from Chicago to Philadelphia.">
   <meta property="og:type" content="website">
@@ -18,16 +18,27 @@
   <link rel="stylesheet" href="assets/catalog.css">
   <script defer src="assets/conversations.js"></script>
   <script defer src="assets/catalog.js"></script>
+  <link rel="stylesheet" href="assets/shops.css">
+  <script defer src="assets/shops.js"></script>
+  <link rel="stylesheet" href="assets/performance.css">
+  <script defer src="assets/performance.js"></script>
+  <link rel="stylesheet" href="assets/local-results.css">
+  <script defer src="assets/local-results.js"></script>
+  <link rel="stylesheet" href="assets/errands.css">
+  <script defer src="assets/errands.js"></script>
   <script defer src="assets/site.js"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="mast">
     <div class="frame">
-      <a href="#results" class="logo"><img src="assets/mark.svg" width="36" height="36" alt="">Commuter Bench</a>
+      <a href="#errands" class="logo"><img src="assets/mark.svg" width="36" height="36" alt="">Commuter Bench</a>
       <nav aria-label="Explore">
-        <a href="#results">Results</a>
+        <a href="#errands">Errands</a>
+        <a href="#shops">Shops</a>
         <a href="#conversations">Conversations</a>
+        <a href="#results">City tasks</a>
+        <a href="#performance">Performance</a>
         <a href="#data">Data</a>
         <a href="#methods">Methods</a>
       </nav>
@@ -36,14 +47,14 @@
   </header>
   <main id="main" tabindex="-1" aria-busy="true">
     <div class="frame loading"><h1>Commuter Bench</h1><p>AI assistants on everyday errands in Chicago and Philadelphia.</p>
-      <p><a href="data/commuter-bench.zip">Download the data</a> · <a href="https://github.com/elouafiqAli/commuter-bench">Read the results on GitHub</a></p>
+      <p><a href="data/neighborhoods.zip">Download errands</a> · <a href="data/commuter-bench.zip">Download city tasks</a> · <a href="https://github.com/elouafiqAli/commuter-bench">Read the results on GitHub</a></p>
       <noscript>Enable JavaScript to use the interactive charts and conversation reader.</noscript>
     </div>
   </main>
   <footer class="station"><div class="frame"><span>Commuter Bench · 17 December 2026</span>
     <a href="#methods">How to read the scores</a>
     <a href="https://github.com/elouafiqAli/commuter-bench/blob/main/LICENSE.md">Licenses &amp; attribution</a>
-    <a href="data/commuter-bench.zip" download>Download data ↓</a>
+    <a href="data/neighborhoods.zip" download>Errand data ↓</a><a href="data/commuter-bench.zip" download>City data ↓</a>
   </div></footer>
 </body>
 </html>

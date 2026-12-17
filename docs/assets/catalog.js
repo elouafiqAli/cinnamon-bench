@@ -339,11 +339,12 @@
   }
   function downloads() {
     const packageLink = file("commuter-bench.zip",icon("archive"),"City study",node("span","","ZIP"));
-    packageLink.className="cat-archive";
+    const errandsLink = file("neighborhoods.zip",icon("archive"),"Errands",node("span","","ZIP"));
+    errandsLink.className=packageLink.className="cat-archive";
     return node("div","hero",node("div","",
       node("h1","","Data ",node("em","","explorer")),
       node("p","","Browse the conversations, city records and costs behind Commuter Bench.")),
-      node("div","bundle",packageLink, node("p","",link("#methods","Methods")," · ",link(license,"Reuse terms"))));
+      node("div","bundle",errandsLink,packageLink, node("p","",link("#methods","Methods")," · ",link(license,"Reuse terms"))));
   }
   function library() {
     return node("section","library",node("h2","","Files and reuse"),
@@ -351,10 +352,18 @@
         link(license,"Read the license")," and ",link("#methods","how we ran the benchmark"),"."),
       node("div","filelist",...[
         ["neighborhoods.zip","Neighborhood errands and control files"],
+        ["neighborhoods.zip.sha256","Errand archive checksum"],
+        ["local/manifest.json","Errand file list and checksums"],
         ["local/cases.json","Neighborhood scripts and expected evidence"],
+        ["local/review.json","Blinded writing review totals"],
+        ["local/pins.json","Seven scripted map positions"],
+        ["local/spend.json","Guided metering summary"],
         ["local/results.json","Guided local answers and tool calls"],
         ["local/records.json","Local lookup records and simulated offers"],
         ["local/receipts.csv","Guided local request costs"],
+        ["local/control/cases.json","Control scripts and expected evidence"],
+        ["local/control/records.json","Control lookup records"],
+        ["local/control/spend.json","Control metering summary"],
         ["local/control/results.json","Control answers and tool calls"],
         ["local/control/receipts.csv","Control request costs"],
         ["local/chicago.json","Chicago storefronts and attribution"],
