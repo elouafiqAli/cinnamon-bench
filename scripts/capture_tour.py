@@ -110,10 +110,28 @@ def capture(url, chart_only=False):
                 check=True,
             )
 
+        visit("compare/ember-v2/haiku-v2/finish")
+        radar = page.locator(".rd-chart > svg")
+        radar.wait_for()
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                "pipe:0",
+                "-quality",
+                "95",
+                str(TOUR / "radar.webp"),
+            ],
+            input=radar.screenshot(animations="disabled"),
+            check=True,
+        )
         visit("lab")
-        page.locator(".lab-links a").first.wait_for()
+        page.locator(".lab-pair").first.wait_for()
         page.locator(".lab-pair").evaluate("el => el.scrollIntoView()")
-        photo("compare", top(".lab-pair") - 34)
+        photo("compare", top(".lab-pair") - 14)
         visit("performance")
         page.locator("#pf-joint tbody tr").first.wait_for()
         page.locator(".pf-target").evaluate("el => el.scrollIntoView()")
@@ -147,6 +165,6 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
-            capture(f"http://127.0.0.1:{server.server_port}/benchmark.html", args.chart_only)
+            capture(f"http://127.0.0.1:{server.server_port}/", args.chart_only)
         finally:
             server.shutdown()

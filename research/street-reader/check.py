@@ -1,9 +1,10 @@
-"""Verify the editorial prototype with a local Chromium and public data only."""
+"""Check the public reader, recorded metrics and older shared links."""
 
 import argparse
 import csv
+import json
+import math
 import os
-import re
 import shutil
 from contextlib import contextmanager, nullcontext
 from functools import partial
@@ -11,8 +12,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from build import HERE, OPT_IN, build, digest
 from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+DOCS = HERE.parents[1] / "docs"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,172 +24,160 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 @contextmanager
-def local(public=False):
-    folder = HERE.parents[1] / "docs" if public else HERE / "build"
-    if not public:
-        folder.mkdir(exist_ok=True)
-        (folder / "Reader.html").write_text(build())
-    entry = "" if public else "Reader.html"
-    server = ThreadingHTTPServer(
-        ("127.0.0.1", 0), partial(Quiet, directory=str(folder))
-    )
-    thread = Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield f"http://127.0.0.1:{server.server_port}/{entry}"
-    finally:
-        server.shutdown()
-        server.server_close()
+def local():
+    handler = partial(Quiet, directory=str(DOCS))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+
+
+def check_radar(page):
+    """Check numerators against every script, including interrupted attempts."""
+    records = [
+        json.loads(line)
+        for line in (DOCS / "data/effort/conversations.jsonl").read_text().splitlines()
+    ]
+    picker = page.locator('.rd-body select[data-side="0"]')
+    keys = picker.locator("option").evaluate_all("rows => rows.map(row => row.value)")
+    assert len(keys) == 19
+    for key in keys:
+        picker.select_option(key)
+        subset = [record for record in records if record["setup"] == key]
+        assert len(subset) == 48
+        opening = [next(iter(r["trace"]), {}) for r in subset]
+        counts = [
+            sum((t.get("judge") or {}).get("label") == "useful" for t in opening),
+            sum(bool(t.get("passed")) for t in opening),
+            *(
+                sum(
+                    r["row"]["primary"]
+                    for r in subset
+                    if r["row"]["id"].endswith(condition)
+                )
+                for condition in ("stated", "remembered")
+            ),
+            sum(
+                r["row"]["targeted"]
+                for r in subset
+                if r["row"]["id"].endswith("missing")
+            ),
+            sum(
+                r["row"]["primary"]
+                for r in subset
+                if r["row"]["id"].endswith("missing")
+            ),
+        ]
+        values = page.locator(
+            ".rd-values tbody tr td:first-of-type"
+        ).all_text_contents()
+        assert values == [
+            f"{count} / {total}"
+            for count, total in zip(counts, [48, 48, 16, 16, 16, 16], strict=True)
+        ], (key, values, counts)
 
 
 def inspect(browser, width, height, url):
-    p = browser.new_page(
+    page = browser.new_page(
         viewport={"width": width, "height": height},
         reduced_motion="reduce",
         has_touch=width < 500,
     )
-    p.set_default_timeout(4800)
+    page.set_default_timeout(12000)
     errors = []
-    p.on("pageerror", lambda error: errors.append(str(error)))
-    p.goto(url)
-    p.evaluate("document.fonts.ready")
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
 
-    def check(active, large=False):
-        p.wait_for_selector("#" + active + ":visible")
-        assert p.evaluate("document.documentElement.scrollWidth") == width
-        if not large:
-            seen = p.locator("body").inner_text()
-            assert not re.search("3.8 Flash|3.1 Pro|Sonnet|Terra", seen)
+    def visit(route, selector):
+        page.goto(url + route)
+        page.locator(selector).first.wait_for(state="attached")
+        page.locator("main:not([aria-busy])").wait_for()
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.documentElement.scrollWidth") == width, route
         assert not errors, errors
 
-    check("home")
-    assert "160 / 224" in p.inner_text("#finding") and "83 / 224" in p.inner_text(
-        "#finding"
-    )
-    assert "7 minutes" in p.inner_text("#demo")
-    p.click('a[href="#try"]')
-    for mode in ("stated", "remembered", "missing"):
-        p.click("[data-cond=" + mode + "]")
-        assert mode in p.get_attribute("#demo a", "href")
-    p.click("#demo a")
-    check("read")
-    assert not p.locator("#inputs").is_visible()
-    assert "How much time" in p.inner_text(".transcript")
-    p.go_back()
-    check("home")
-    assert p.get_attribute("[data-cond=missing]", "aria-pressed") == "true"
-    p.focus("#large")
-    p.keyboard.press("Space")
-    assert "125 / 304" in p.inner_text("#finding")
-    assert "Gemini 3.8 Flash" in p.inner_text("#snapshot")
-    p.click("#large")
-    check("home")
-    p.click('nav a[href="#compare"]')
-    check("results")
-    for count in (14, 19):
-        large = count == 19
-        if large:
-            p.click("#large")
-        for panel in ("tasks", "speed", "rates"):
-            p.click("[data-view=" + panel + "]")
-            p.wait_for_selector("#compare ." + panel)
-            check("results", large)
-            assert p.locator("#compare tbody tr").count() == count
-        p.select_option("#sorter", "input")
-        with p.expect_download() as response:
-            p.click("#csv")
-        with Path(response.value.path()).open() as f:
-            rows = list(csv.DictReader(f))
-        assert len(rows) == count
-        assert ({r["key"] for r in rows} & OPT_IN) == (OPT_IN if large else set())
-        assert sum(int(r["scripts_48"]) for r in rows) == (587 if large else 403)
-        assert float(rows[0]["input_cents_per_M"]) == 5
-    p.click("#large")
-    check("results")
-    p.goto(url + "#read/CHI-L1B-missing/gemini-flash/haiku")
-    p.wait_for_selector("#status:not(:empty)")
-    check("read")
-    assert p.input_value("#first") == "meta-ember"
-    p.click("#large")
-    assert p.input_value("#first") == "gemini-flash"
-    p.click("#large")
-    check("read")
-    p.click("#change summary")
-    assert p.locator("#first option").count() == 14
-    for sel, val in [
-        ("city", "PHL"),
-        ("case", "M71"),
-        ("detail", "remembered"),
-        ("second", "luna"),
-    ]:
-        p.select_option("#" + sel, val)
-        check("read")
-    assert "PHL-M71-remembered/meta-ember/luna" in p.url
-    p.go_back()
-    p.wait_for_url("**/PHL-M71-remembered/meta-ember/haiku")
-    p.go_forward()
-    p.wait_for_url("**/PHL-M71-remembered/meta-ember/luna")
-    p.click('nav a[href="#method"]')
-    check("method")
-    assert "130 of 550" in p.inner_text("#explain")
-    p.click("#large")
-    check("method", True)
-    assert "912" in p.inner_text("#explain")
-    p.click("#large")
-    check("method")
-    if width == 1360:
-        assert (
-            p.evaluate("""() => {
-          expanded=true;
-          let count=0;
-          for(const id of Object.keys(cases)){
-            for(const m of models){
-              comparison=[id,m.key,m.key==='meta-ember'?'haiku':'meta-ember'];
-              conversation();
-              const r=cases[id].records[m.key];
-              const card=document.querySelector('.transcript article');
-              if (card.querySelectorAll('.reply').length!==r.turns.length)throw Error(id);
-              for(const [j,t] of r.turns.entries()){
-                if(t.reply && card.querySelectorAll('.reply')[j].textContent!==t.reply)throw Error(m.key+id);
-              }
-              count++;
-            }
-          }
-          return count;
-        }""")
-            == 912
+    visit("", ".lead-metrics a")
+    assert not page.is_checked("#include-large")
+    assert page.locator("[data-story]").count() == 6
+    visit("#overview/scores/scripts/passed/all", ".cp-dot")
+    assert "seconds per script" in page.locator(".cp-unit").inner_text()
+    assert "Median script" in page.locator(".priority-pick").inner_text()
+    assert "0.0340¢" in page.locator(".cp-stats").inner_text()
+    assert page.locator(".cp-stats a").get_attribute("href").startswith("#compare/")
+    for expanded, n in ((False, 14), (True, 19)):
+        page.locator("#include-large").set_checked(expanded)
+        page.wait_for_function(
+            "n=>document.querySelectorAll('.cp-dot').length===n", arg=n
         )
-    assert not errors, errors
-    print(width, "OK")
-    p.close()
+        with page.expect_download() as download:
+            page.locator(".ov-download").click()
+        with download.value.path().open() as f:
+            rows = list(csv.DictReader(f))
+        assert len(rows) == n
+        assert {r["setup"] for r in rows} == set(
+            page.locator(".cp-dot").evaluate_all("dots=>dots.map(d=>d.dataset.dot)")
+        )
+        study = json.loads((DOCS / "data/effort/summary.json").read_text())
+        runs = {m["key"]: m for m in study["setups"]}
+        for row in rows:
+            setup = runs[row["setup"]]
+            totals = setup["overall"]
+            assert int(row["scripts_passed"]) == totals["primary"]
+            assert float(row["scripts_median_script_ms"]) == totals["all_ms"]["median"]
+            assert math.isclose(
+                float(row["scripts_mean_cents"]),
+                totals["cents_per_attempt"],
+                abs_tol=1e-8,
+            )
+            assert math.isclose(
+                float(row["input_cents_per_million"]), setup["input_rate"] * 100
+            )
+    page.locator("#include-large").uncheck()
+    visit("#compare", ".rd-axis")
+    assert page.locator(".rd-axis").count() == 6
+    assert page.locator(".rd-model").first.locator("option").count() == 14
+    page.locator('.rd-values button[data-axis="earlier"]').click()
+    page.locator(".rd-script a").click()
+    page.locator(".ef-question").wait_for()
+    assert "-remembered/" in page.url
+    visit("#compare/speed", ".pf-runs")
+    for expanded, n in ((False, 14), (True, 19)):
+        page.locator("#include-large").set_checked(expanded)
+        page.wait_for_function(
+            "n=>document.querySelectorAll('.pf-runs tbody tr').length===n", arg=n
+        )
+        assert (
+            "0.0340¢" in page.locator('.pf-runs tr[data-brand="ember-v2"]').inner_text()
+        )
+    visit("#compare/ember-v2/haiku-v2", ".rd-values")
+    if width == 1360:
+        check_radar(page)
+    page.locator("#include-large").uncheck()
+    visit("#compare/sonnet/terra-low", "#scope-gate")
+    page.locator("#scope-gate a").click()
+    page.locator(".rd-axis").first.wait_for()
+    assert page.url.endswith("#compare/ember-v2/haiku-v2")
+    visit("#read/PHL-L4B-missing/meta-ember/haiku", ".ef-question")
+    visit("#compare/rates", ".pf-runs")
+    visit("#method", ".mg-example")
+    visit("benchmark.html#trial/CHI-L1B/meta-ember/haiku", ".cv-turn")
+    assert page.url == url + "#trial/CHI-L1B/meta-ember/haiku"
+    visit("#data/scripts/PHL-L4B-missing", ".cat-rows-scripts tbody tr")
+    page.close()
+    print(f"Verified {width}px")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    server = parser.add_mutually_exclusive_group()
-    server.add_argument(
-        "--public", action="store_true", help="Serve the GitHub Pages build"
-    )
-    server.add_argument("--url", help="Test an already deployed site")
+    parser.add_argument("--url", help="Deployed site directory, ending in a slash")
     args = parser.parse_args()
-    assert len(digest()["models"]) == 19
-    site = nullcontext(args.url) if args.url else local(args.public)
+    site = nullcontext(args.url) if args.url else local()
     with site as url, sync_playwright() as x:
         browser = x.chromium.launch(
             executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium")
         )
-        for w, h in [(390, 844), (320, 700), (768, 970), (1360, 820)]:
-            inspect(browser, w, h, url)
-        if args.public or args.url:
-            page = browser.new_page()
-            page.goto(url + "#results/tinker-small/tinker-mini")
-            page.wait_for_url("**/benchmark.html#results/tinker-small/tinker-mini")
-            page.locator('body[data-page="results"]').wait_for()
-            page.locator('a[href="./#home"]').first.click()
-            page.locator("#demo a").wait_for()
-            page.goto(url + "#method")
-            for name in ("Companion.pdf", "walkthroughs.html", "benchmark.html"):
-                response = page.request.get(url + name)
-                assert response.ok, (name, response.status)
-            print("Public links and legacy redirect OK")
+        for width, height in ((390, 844), (320, 700), (768, 970), (1360, 820)):
+            inspect(browser, width, height, url)
         browser.close()

@@ -1,66 +1,39 @@
-# A reader for street-smart personal intelligence
+# Explore Cinnamon Bench
 
-**Seven minutes. One more stop?** A simulated nail salon visit takes eight minutes. Two assistants say the visit won’t fit. One still recommends the stop to the app. Try taking away the time limit. Now the assistant has to ask.
+The [website](https://elouafiqali.github.io/cinnamon-bench/) combines the 184 everyday tasks and 48 clarification scripts. Pick a task set to see its leaders for passes, speed and cost. Open a model pair to compare actual turns, app decisions and fees.
 
-The public reader uses the records from [Cinnamon Bench 0.11.0](https://github.com/elouafiqAli/cinnamon-bench/tree/e790e188b1559fdaef3a562f6323c7a89f80be9a). It helps someone choosing an assistant see how a local fact, a personal constraint and an app action fit together. No provider calls, live offers or real bookings are involved.
+| Question | Evidence |
+| --- | --- |
+| Which setups are fast, affordable and accurate? | [Bubble plot](https://elouafiqali.github.io/cinnamon-bench/#overview/scores) and [priority triangle](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) |
+| When did the assistant ask for a missing detail? | [Behavior radar](https://elouafiqali.github.io/cinnamon-bench/#compare) and [48 scripts](https://elouafiqali.github.io/cinnamon-bench/#effort) |
+| Did the app act on the reply? | [Conversations](https://elouafiqali.github.io/cinnamon-bench/#conversations) and [app checks](https://elouafiqali.github.io/cinnamon-bench/#methods/grading) |
+| What does a script cost? | [Timing and fees](https://elouafiqali.github.io/cinnamon-bench/#performance/scripts), [token rates](https://elouafiqali.github.io/cinnamon-bench/#performance/rates) and [attempts](https://elouafiqali.github.io/cinnamon-bench/#data/scripts) |
 
-## Follow the evidence
+The header starts with eight compact models and 14 setups. The switch adds four models across five more setups where those runs exist. The original experiments on eight models keep their original coverage. Model prices use the rates recorded for the study. The site makes no model requests.
 
-1. **Story** lets you supply the limit now, one message earlier or never. The salon illustrates a failure. The Chicago bakery gives a counterexample where omitting a detail barely changed the pass count.
-2. **Results** keeps the 160 city tasks and 24 guided errands separate from the 48 scripts about when to ask. Each setup ran 16 missing-detail scripts within the 48. Time and cost belong to the script study. Token rates are historical US cents per million tokens.
-3. **Conversations** shows the request, actual replies, app actions, lookups and checks. Open the comparison controls to change the city, errand, condition or either assistant.
-4. **Method** explains invalid attempts, timing and price denominators. The five-page paper stays compact-only. Its source links lead to the complete release.
+## Verify the site
 
-Eight compact models account for 14 setups. One setup combines instructions, tools, reasoning and a model. Each setup has the same weight. The story asks whether a supplied constraint helps. In the compact group, 320 of 448 attempts passed with the detail supplied and 83 of 224 passed without it. Thirty of 224 matched pairs switched outcomes between the two supplied conditions.
-
-The switch adds five optional setups to the active comparison. It changes counts, selectors, commentary and CSV exports together. Fresh visits start with the compact group. The page embeds the full script archive so it can work locally. This is a presentation choice. The underlying release remains public.
-
-## Rebuild the reader
-
-Use a checkout that includes the release commit above and the unchanged 0.11.0 data and assets. Run from this directory. Python 3.12 was used to build the reader. The reader uses the standard library. The print and browser checks use separate development tools.
+From the repository root, follow [the replication guide](../../REPLICATION.md) to install dependencies and verify the public records. Serve the static files with `python -m http.server 8122 --bind 127.0.0.1 --directory docs`. With Playwright and Chromium installed, run these checks from the root.
 
 ```sh
-python build.py
-python -m pip install reportlab==4.4.9 'fonttools[woff]==4.61.1' brotli playwright==1.62.0
-python -m playwright install chromium
-python paper.py
-python check.py
-python -m http.server 8122 --bind 127.0.0.1 --directory build
+python scripts/check_site.py
+python scripts/check_effort_site.py
+python scripts/check_performance.py
+python research/street-reader/check.py
 ```
 
-Open [Reader.html](http://127.0.0.1:8122/Reader.html) and [Companion.pdf](http://127.0.0.1:8122/Companion.pdf). Keep both files in the same directory. The PDF builder reads the pinned Git objects and checks the script manifest. The HTML builder uses the checkout’s public files and reconciles setup totals, costs and timed attempts against the script records. The examples and captions describe this edition only. Re-review them for any new data.
+The reader check verifies the six radar measurements against every recorded attempt, both model groups, the result links and redirects from old shared URLs. Pass `--url https://elouafiqali.github.io/cinnamon-bench/` to check the deployed site.
 
-The checks start an ephemeral local server and exercise 320, 390, 768 and 1360 pixel widths. They test both scopes, deep links, CSV totals, keyboard switching, navigation and every recorded script reply. Set `CHROMIUM` to a local binary if needed. To record new walkthroughs, install FFmpeg with H.264 support and run the following commands.
+## Review the recorded navigation
+
+Use the [editorial checklist](../../.agents/skills/seth-godin/SKILL.md) to review desktop and phone visits. The videos use scripted input in Chromium. Their pacing describes the walkthrough. The study’s timing comes from the recorded model and tool calls.
+
+With FFmpeg installed, run these commands from the repository root.
 
 ```sh
-python record.py phone
-python record.py desktop
+python scripts/capture_tour.py
+python research/street-reader/record.py phone
+python research/street-reader/record.py desktop
 ```
 
-Recordings go into `build/`. The phone recording uses a simulated touch viewport. Both are scripted and silent. The colored circle marks a scripted input. Review before and after changes using the [editorial checklist](../../.agents/skills/seth-godin/SKILL.md). Do not infer reading time or preference from playback.
-
-## Update the public edition
-
-GitHub Pages serves `docs/index.html`. Build it and copy the companion paper after running the checks above.
-
-```sh
-python build.py --public
-python paper.py
-cp build/Companion.pdf ../../docs/Companion.pdf
-python check.py --public
-python record.py --public phone
-python record.py --public desktop
-cp build/Reader-*.mp4 ../../docs/videos/
-```
-
-Use `python check.py --url https://elouafiqali.github.io/cinnamon-bench/` to verify the deployment. The existing study app stays at `benchmark.html`. Older fragment URLs still open the same views there. The reader uses `#compare` so the archived `#results` links keep their meaning. Revert the site publication commit to restore the previous homepage.
-
-## Future editorial checks
-
-- **Test comprehension.** Ask five unfamiliar readers to find a reply, explain its fee and return unaided. Aim for four successes. Rework the explanation if anyone adds the two studies. Include one case where an extra citation broke a check despite a correct action.
-- **Test naturalness separately.** Preselect two setups, hide their names and costs, and compare all 48 script pairs with two independent readers in reversed orders. Ask what to do next and which detail mattered before asking for a preference. Allow ties and neither. Report every app failure and give the eligible denominator for preferences where both actions passed.
-- **Integrate shared scope.** Derive filtered views before building tables, plots, both axes of comparisons, receipts, maps, conversations, examples or cost estimates. Preserve record IDs. Keep original-only pages at eight models. Explicitly select the six compact revisions for estimates. Keep source downloads and hashes whole and label those archives separately from filtered exports.
-- **Retain old links.** Offer opt-in for excluded peers and the size discussion. Keep the city, task and included peer. Test Back, Forward, reload, copied URLs, keyboard operation, reduced motion and saved filters across routes.
-- **Release one edition.** Compare all paper tables to scoped exports. Review document accessibility, links, licenses and narrow screens. Re-record on the final site. Ship the reader and PDF under the same version only after those checks.
-
-See [credits](../../SOURCES.md) and [reuse terms](../../LICENSE.md). The source data, third-party marks, generated replies and bundled fonts retain their respective terms.
+Review the MP4s in `research/street-reader/build/` before copying them to `docs/videos/`. Check that each tour follows the current navigation and that the site never displays a private browser surface. See [credits](../../SOURCES.md) and [reuse terms](../../LICENSE.md).

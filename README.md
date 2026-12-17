@@ -11,7 +11,7 @@
 
 We tested **eight models on 184 everyday tasks**. We used public records from Chicago and Philadelphia and simulated the trips, offers and bookings. No one placed an order. These examples come from recorded runs and were chosen after scoring.
 
-**[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
+**[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Search conversations](https://elouafiqali.github.io/cinnamon-bench/#conversations) · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
 ## When should an assistant ask?
 
@@ -19,17 +19,27 @@ You have seven minutes. A nail salon visit takes eight. See what two assistants 
 
 Across 14 compact setups, **320 of 448** attempts passed with the essential detail supplied. **83 of 224** passed when it was missing. Giving the detail now and one message earlier each produced 160 passes, but 30 paired outcomes changed. These results come from 48 scripts per setup, in a separate study from the 184 everyday tasks.
 
-[Try the salon](https://elouafiqali.github.io/cinnamon-bench/#try) · [Compare passes, time and cost](https://elouafiqali.github.io/cinnamon-bench/#compare) · [Read the companion paper](https://elouafiqali.github.io/cinnamon-bench/Companion.pdf) · [Review the methods](https://elouafiqali.github.io/cinnamon-bench/#method)
+[Try the salon](https://elouafiqali.github.io/cinnamon-bench/#try) · [Compare six conversation checks](https://elouafiqali.github.io/cinnamon-bench/#compare) · [Read all 48 scripts](https://elouafiqali.github.io/cinnamon-bench/#data/scripts) · [Review the methods](https://elouafiqali.github.io/cinnamon-bench/#methods)
+
+| Setup | Full scripts passed | Median script | Mean model fee per script |
+| --- | ---: | ---: | ---: |
+| Muse Ember 1.1 · revised | 47/48 | 2.13 s | 0.0340¢ |
+| Claude Haiku 5.5 · revised | 30/48 | 1.70 s | 0.0781¢ |
+| GPT-6 Luna · original | 38/48 | 2.44 s | 0.0241¢ |
+
+Revised Haiku replied fastest. Revised Ember took 0.43 seconds longer at the median, passed 17 more scripts and cost less. These times add up model and tool time across the conversation. The mean fee includes failed attempts and excludes grading. [Compare every setup](https://elouafiqali.github.io/cinnamon-bench/#performance/scripts) · [Inspect token rates](https://elouafiqali.github.io/cinnamon-bench/#performance/rates)
 
 The reader starts with compact models. Their regular input rates ranged from **5 to 30 US cents per million tokens**. The switch adds larger setups to the tables, conversations and exports.
 
 ## Which model fits a deadline and a budget?
 
-On the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the second prompt and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.
+Among compact setups on the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the second prompt and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.
 
 [![City tasks across 14 setups. Revised Ember passed 85%, high-effort Haiku had a median turn of 1.427 seconds, and original Luna cost 0.0455 cents per task.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
 
-Higher means more passes. Farther left means less time per turn, including tool calls. Circle area shows average model fees per task in **US cents** at list rates, including failed attempts.
+Switch to [48 scripts](https://elouafiqali.github.io/cinnamon-bench/#overview/scores/scripts/passed/all) to measure time and cost across a full exchange. The CSV under the rankings includes both studies and the token rates for every setup in view.
+
+On the city chart, higher means more passes. Farther left means less time per turn, including tool calls. Circle area shows average model fees per task in **US cents** at list rates, including failed attempts.
 
 - [Set a time and cost limit](https://elouafiqali.github.io/cinnamon-bench/#performance) to count how many tasks each original assistant passed within both limits.
 - [Balance accuracy, speed and cost](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) to rank all eight models. Each region in the triangle shows where a setup leads. The bars include every model.
