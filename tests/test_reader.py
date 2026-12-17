@@ -72,3 +72,25 @@ def test_breakdowns_link_to_real_cases_and_count_only_full_passes():
                 )
         assert set(model["interruptions"]) == {"0", "6", "18"}
         assert len(model["families"]) == 8
+
+
+def test_examples_quote_published_prompts_actions_and_replies_verbatim():
+    study = reader.read("study.json")
+    cases = {c["id"]: c for c in study["cases"] + reader.read("local/cases.json")}
+    results = {
+        (r["model"], r["case_id"]): r
+        for r in study["results"]
+        + reader.read("local/results.json")
+        + reader.read("experiment/results.json")
+        + reader.read("luna/results.json")
+    }
+    examples = json.loads(reader.SUMMARY.read_bytes())["examples"]
+    assert set(examples) == {"CHI-L1B", "T42", "PHL-M83", "T15"}
+    for cid, example in examples.items():
+        index = example["turn"] - 1
+        assert example["prompt"] == cases[cid]["turns"][index]["prompt"]
+        assert [r["passed"] for r in example["replies"]] == [True, False]
+        for reply in example["replies"]:
+            turn = results[reply["key"], cid]["turns"][index]
+            for field in ("answer", "passed", "decision"):
+                assert reply[field] == turn[field]

@@ -71,6 +71,31 @@ def breakdown(cases, rows):
     return {"families": examples(families), "interruptions": examples(depths)}
 
 
+def examples(cases, groups):
+    """Project the four opening exchanges directly from released turns."""
+    sample = {}
+    for cid, number, pair in (
+        ("CHI-L1B", 3, ("meta-ember", "haiku")),
+        ("T42", 1, ("tinker-mini", "gemini-35")),
+        ("PHL-M83", 4, ("gemini-35", "ember-v2")),
+        ("T15", 1, ("luna-low", "luna-off")),
+    ):
+        replies = []
+        for key in pair:
+            turn = groups[key][cid]["turns"][number - 1]
+            if not turn["answer"] or turn["passed"] != (key == pair[0]):
+                raise ValueError(f"Review example {cid} for {key}")
+            replies.append(
+                {"key": key, **{k: turn[k] for k in ("answer", "passed", "decision")}}
+            )
+        sample[cid] = {
+            "turn": number,
+            "prompt": cases[cid]["turns"][number - 1]["prompt"],
+            "replies": replies,
+        }
+    return sample
+
+
 def build():
     city = read("study.json")
     guided = read("local/cases.json")
@@ -132,6 +157,7 @@ def build():
         )
     return {
         "models": models,
+        "examples": examples(cases, groups),
         "modelCount": len({m["model_id"] for m in configurations}),
     }
 
