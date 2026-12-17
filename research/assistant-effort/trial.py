@@ -141,10 +141,14 @@ def conversation(meter, card, arm):
             save(path, turn)
         if turn["prompt"] != prompt:
             raise ValueError("Changed follow-up")
+        absent = any(
+            e["name"] == "judge-" + suffix and e["status"] == "reserved"
+            for e in meter.entries()
+        )
         try:
             turn["judge"] = (
                 assess(meter, "judge-" + suffix, packet(card, history, turn, revealed))
-                if turn["answer"].strip()
+                if turn["answer"].strip() and not absent
                 else None
             )
         except (KeyError, TypeError, AttributeError, ValueError):
@@ -178,8 +182,11 @@ def budget(meter):
         r["status"] != "settled"
         and not (
             r["status"] == "reserved"
-            and r["name"]
-            in {"cal-" + k for k, j in live["judgments"].items() if j is None}
+            and (
+                r["name"].startswith("judge-")
+                or r["name"]
+                in {"cal-" + k for k, j in live["judgments"].items() if j is None}
+            )
         )
         for r in items
     ):

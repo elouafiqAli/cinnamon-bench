@@ -85,7 +85,11 @@ def money(charges):
         value = Decimal(str(e["usd"]))
         costs[group] += value
         if e["status"] == "reserved":
-            assert group == "cal" and e["input"] == e["output"] == 0 and value > 0
+            assert (
+                group in ("cal", "judge")
+                and e["input"] == e["output"] == 0
+                and value > 0
+            )
             costs["reserve"] += value
             continue
         assert e["status"] == "settled" and e["input"] > 0 and e["output"] > 0

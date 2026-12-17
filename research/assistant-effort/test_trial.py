@@ -164,3 +164,24 @@ def test_counterfactuals_change_the_outcome_without_changing_stock():
             card, "A", script(base, []), history, True, prompt=key["alternative_detail"]
         )
         assert not bad["passed"]
+
+
+def test_reserved_judge_call_is_an_invalid_attempt_without_a_retry(tmp_path):
+    from trial import conversation, save
+
+    card = CARDS["PHL-L6B-remembered"]
+    name = card["id"] + "-A-1"
+    t = run_turn(card, "A", script(fixture(card), []))
+    save(tmp_path / (name + ".json"), {**t, "requests": ["agent-" + name + "-0"]})
+    receipts = [
+        {"name": "judge-" + name, "status": "reserved", "usd": 0.04},
+        {"name": "agent-" + name + "-0", "status": "settled", "usd": 0.001},
+    ]
+    meter = SimpleNamespace(root=tmp_path, entries=lambda: receipts)
+    d = conversation(meter, card, "A")
+    assert (
+        d["row"]["invalid"]
+        and not d["row"]["primary"]
+        and d["trace"][0]["judge"] is None
+    )
+    assert d["row"]["usd"] == 0.001

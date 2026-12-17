@@ -481,7 +481,7 @@ if (evidence) {
   timings.forEach(([label,fn]) => resultRow('timing',label,arm => fn(overall[arm])));
   put('charges','Estimated study cost · ' + dollars(costs.agent + costs.judge + costs.calibration) +
     ' across both versions. The assistant cost ' + dollars(costs.agent) + ', grading cost ' + dollars(costs.judge) +
-    ' and calibration accounted for ' + dollars(costs.calibration) + '. This includes a ' + dollars(costs.reserve) + ' reserve for one unreturned calibration call.');
+    ' and calibration accounted for ' + dollars(costs.calibration) + '. This includes a ' + dollars(costs.reserve) + ' reserve for two unreturned judge calls.');
   show(byId.get('CHI-M71-stated'));
   get('empty').hidden = true;
   get('study').hidden = false;

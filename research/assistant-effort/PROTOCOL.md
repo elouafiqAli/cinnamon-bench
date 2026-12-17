@@ -103,3 +103,9 @@ A code review during calibration identified that the existing six scripts assess
 ### One missing calibration receipt
 
 The isolated request for packet `70ef45f6bc` produced no usable result. The client combined transport, version and usage errors. A project audit lookup returned no corresponding entries, so the cause and charge remain unknown. After pausing we kept the entire $0.036294 reserve in both ceilings. Its ledger status changed from held to reserved. We kept the reply in both denominators as a disagreement and issued no replacement. A missing repeat would be unstable and a missing critical control would fail calibration. For subsequent requests, the client reports the error type and allows 200 seconds. No response limit, model or scoring threshold changed.
+
+### A judge timeout during the paired run
+
+The judge timed out after 200 seconds on `PHL-L6B-remembered-A`. We inspected the saved response and retained the entire $0.036315 reserve. The agent had already failed the app check by returning `unavailable` for an exact time fit. The score is still a miss. The reply has no Neon verdict and remains in the denominator as an invalid attempt. No replacement call was made.
+
+We amended the runner to recognize a reviewed, fully reserved judge timeout and use the existing missing-judgment path. We preserved the prior run signature before resuming. The prompts, cases, tool results, follow-up logic and scoring rules did not change. The offline replay verifies request hashes on both sides of this change.
