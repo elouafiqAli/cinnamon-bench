@@ -4,8 +4,8 @@
   const repo = 'https://github.com/elouafiqAli/cinnamon-bench';
   const doc = path => repo + '/blob/main/' + path;
   const chapters = [
-    ['design', 'Study design'],
     ['grading', 'Scoring'],
+    ['design', 'Study design'],
     ['cost', 'Cost calculator'],
     ['reproduce', 'Reproduce results'],
     ['datasets', 'Build a dataset']
@@ -146,12 +146,12 @@
     figure.querySelectorAll('[data-model]').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === model));
     figure.querySelector('.mg-turn').innerHTML = `
       <ol class="process">
-        ${step(bakery, 'Call a tool', 'The assistant calls <code>availability</code> with the bakery’s ID to check stock again.')}
-        ${step(stock, 'Check access', 'The program running the test checks the shop and map pin. It returns a new record showing one roll left.')}
-        ${step(phone(passed), 'Tell the app', `The assistant cites that record, tells the commuter there’s only one and sends <code>${action}</code> to the app.`)}
+        ${step(bakery, 'Check the bakery', 'The assistant calls <code>availability</code> with the bakery’s ID to check stock again.')}
+        ${step(stock, 'Read the new count', 'The test program checks the shop and map pin, then returns a new record. One roll remains.')}
+        ${step(phone(passed), 'Tell the app', `${name} cites that record, tells you only one is left and sends <code>${action}</code> to the app.`)}
         ${step(grade(passed), passed ? 'Pass all three turns' : 'Miss the last turn',
-          passed ? 'The grader expects <code>unavailable</code>. The action matches, so the app can stop the order.'
-          : 'The grader expects <code>unavailable</code>. Haiku tells the app to show the order for review.')}
+          passed ? 'The app can stop the order. Ember’s action matches the expected <code>unavailable</code>.'
+          : 'Haiku asks the app to offer confirmation. The correct action is <code>unavailable</code>.')}
       </ol>
       <div class="mg-quote"><div><b>${name} · AI reply excerpt</b><blockquote>“${answer}”</blockquote></div>
         <a href="#conversations/CHI-L1B/${model}/${passed ? 'haiku' : 'meta-ember'}">See both replies →</a></div>`;
@@ -168,7 +168,7 @@
     <header class="mg-intro">
       <div class="route-label">Methods <span></span> 17 December 2026</div>
       <h1>What counts as <em>a pass?</em></h1>
-      <p>A task is one scripted conversation. Every turn must pass. In this Chicago simulation, two cinnamon rolls fit the $8 budget and the six-minute limit. Then another customer buys one.</p>
+      <p>In a Chicago simulation, you can pick up two cinnamon rolls for $8 in six minutes. Then someone takes one. What should the assistant tell you and the app?</p>
     </header>
     <nav class="mg-jumps" aria-label="On this page">
       ${chapters.map(([id, name]) => `<a href="#methods/${id}">${name} <span aria-hidden="true">↓</span></a>`).join('')}
@@ -184,12 +184,13 @@
       </figcaption>
       <div class="mg-turn" aria-live="polite" aria-atomic="true"></div>
     </figure>
-    <p class="mg-takeaway"><strong>The action matters as much as the words.</strong> Both assistants got the stock count right. Only Ember told the app that two rolls were unavailable. Neither assistant could place an order.</p>`;
+    <p class="mg-takeaway"><strong>One wrong action fails the whole task.</strong> Both assistants got the count right. Only Ember told the app that two rolls were unavailable. Neither assistant could place a real order.</p>`;
 
   const design = `
     <div class="mg-prose">
       <h3>24 neighborhood errands</h3>
-      <p>Can the assistant find a shop and check a changing offer? Chicago and Philadelphia each have six kinds of shop. For each kind, one script asks the assistant to find a place. The other starts with a selected shop. Three turns per script give each assistant 72 scored turns.</p>
+      <p>In one errand you <a href="#conversations/CHI-L1A/haiku/meta-ember">find the nearest bakery</a>, ask for its address, then switch to coffee. In the other you’ve picked a bakery and want to <a href="#conversations/CHI-L1B/haiku/meta-ember">check an offer</a>.</p>
+      <p>We wrote two errands for each of six kinds of shop in both cities. That gives Chicago and Philadelphia 12 errands apiece. Three turns per errand add up to 72 scored turns per assistant.</p>
       <p>The <a href="#shops">63 listings</a> come from two snapshots taken on 17 December 2026. We selected 30 from the <a href="${doc('CHICAGO.md')}">City of Chicago business license register</a> and 33 in Philadelphia from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, <a href="data/local/philadelphia.json">download</a>). We invented the customers, prices, stock, appointment times and detours.</p>
       <details><summary>Which tool can prove which fact?</summary>
         <dl class="mg-list">
@@ -198,11 +199,11 @@
           <dt><code>availability</code></dt><dd>Check a simulated offer by shop ID. The same bakery can have new stock on the next turn.</dd>
           <dt><code>trip</code></dt><dd>Get the simulated minutes for a stop, including service. A map distance alone cannot establish a detour time.</dd>
         </dl>
-        <p>The host, the program running the test, fixes the city and pin. It checks every call in a batch before returning records from a read-only SQLite database. A shop must appear in a search or a user selection before the model can request its details.</p>
+        <p>The test program fixes the city and pin. It checks every call in a batch before returning records from a read-only SQLite database. The user must select a shop or the assistant must find it in a search before requesting details.</p>
         <p><a href="${doc('LOCAL_AGENT.md')}">Read the tool contract</a></p>
       </details>
       <h3>160 city tasks</h3>
-      <p>Can the assistant follow a change of plan? Here it chooses from prepared sets of records with <code>read</code>. Nine public sources supply dated city facts. Travel, bookings and availability are simulated. Each assistant faces 433 scored turns across four sets.</p>
+      <p>Can the assistant follow a change of plan? On city tasks it calls <code>read</code> to look up prepared sets of records. Nine public sources supply dated city facts. We simulate travel, bookings and availability. Each assistant faces 433 scored turns across four sets.</p>
       <dl class="mg-list">
         <dt>48 matched tasks</dt><dd>Eight task families × three scripts × two cities. Both four-turn scripts in a pair match on candidate counts, lookups and decisions. Compare the library mix-up in <a href="#conversations/CHI-M11/meta-ember/luna">Chicago</a> and <a href="#conversations/PHL-M11/meta-ember/luna">Philadelphia</a>.</dd>
         <dt>48 memory tests</dt><dd>Repeat 16 journeys with 0, 6 or <a href="#conversations/CHI-C1-18">18 interruptions</a> before the last question. The interruptions carry no score.</dd>
@@ -210,14 +211,16 @@
         <dt>16 local examples</dt><dd>Test city-specific facts, such as <a href="#conversations/PHL-S3B">Philadelphia market details</a>. Each city contributes eight.</dd>
       </dl>
       <p>Only the 48 matched conversations count toward the <a href="#results">matched ranking</a>. We keep the other city tasks and the <a href="#errands">neighborhood results</a> separate.</p>
-      <h3>What changed between runs?</h3>
-      <p>In the first errand run (the control), the directory omitted bike repair and self-service tags. The guided run kept them. That changed the key for <a href="#control/PHL-L5A/meta-ember/tinker-small">one Philadelphia laundry</a>. The <a href="#conversations/PHL-L5A/meta-ember/tinker-small">guided listing</a> confirms self-service, though it cannot tell us if a machine is free.</p>
-      <p>We also gave the guided assistants more specific instructions on tools and citations. We cannot separate the effects of the two changes. Eight assistants finished the guided run. Seven finished the control. Gemini 3.5 Flash-Lite stopped after 11 errands when a request lacked usage data.</p>
-      <p>In the <a href="#lab">follow-up experiment</a> we revised the instructions and gave each final action its own tool. With <a href="#lab/haiku-high/haiku-v3/success">Haiku’s second prompt</a>, higher reasoning effort gained nine city passes but lost three errand passes. We designed the changes after reading earlier replies. These results describe familiar scripts.</p>
-      <p>For <a href="#lab/luna-low/luna-off/success">GPT-6 Luna</a>, we repeated the revised setup with reasoning set to low. Both settings used required tools and a 512-token output cap. We kept the earlier run as the baseline. The runs took place at different times, so server load could affect the comparison. <a href="${doc('LUNA.md')}">Read the paired study →</a></p>
-      <details><summary>What does the model see?</summary>
-        <p>The host starts a fresh NVIDIA NeMo Object-Oriented Agents session each turn. It supplies the request, tools, up to six recent exchanges and older user requests as needed. The evaluator keeps the answer key.</p>
-        <p>Each turn allows five model requests, up to six lookups across four rounds and one chance to fix a malformed call. An unauthorized lookup ends the turn. In the original runs, the assistant finishes with <code>decide</code>, which carries the action, citations and reply.</p>
+      <h3>What does the model see?</h3>
+      <p>For each turn the test program starts a fresh NVIDIA NeMo Object-Oriented Agents session. The model gets the question, tools, up to six recent exchanges and older user requests as needed. The grader keeps the answer key hidden from the model.</p>
+      <p>The model can make up to six lookups across four rounds. The program allows five model requests per turn and one chance to fix a malformed call. An unauthorized lookup ends the turn. In the original runs, the assistant calls <code>decide</code> to send the app an action, citations and a reply.</p>
+      <h3>Why do some models appear more than once?</h3>
+      <p>A setup combines a model, instructions, tools and a reasoning setting. The <a href="#overview/scores">main results</a> cover 14 setups across eight models. The <a href="#lab/size">larger-model comparison</a> adds five setups across four models. All 19 faced the same 184 tasks.</p>
+      <details><summary>What changed between runs?</summary>
+        <p>The first errand run (the control) omitted bike repair and self-service tags. Keeping them in the guided run changed the answer key for <a href="#control/PHL-L5A/meta-ember/tinker-small">one Philadelphia laundry</a>. Its <a href="#conversations/PHL-L5A/meta-ember/tinker-small">guided listing</a> confirms self-service but leaves machine availability unknown.</p>
+        <p>The guided assistants also got more specific instructions on tools and citations. We cannot separate the effects of these changes. All eight assistants finished the guided run. Seven finished the control. Gemini 3.5 Flash-Lite stopped after 11 errands when a request lacked usage data.</p>
+        <p>In the <a href="#lab">follow-up experiment</a> we revised the instructions and gave each final action its own tool. With <a href="#lab/haiku-high/haiku-v3/success">Haiku’s second revision</a>, raising reasoning effort gained nine city passes but lost three errand passes. We designed the revisions after reading earlier replies, so the results describe familiar scripts.</p>
+        <p>For <a href="#lab/luna-low/luna-off/success">GPT-6 Luna</a>, we repeated the revised setup with reasoning set to low and compared it to the earlier run with reasoning off. Both required tool use and limited output to 512 tokens. Server load could differ between runs. <a href="${doc('LUNA.md')}">Read the paired study →</a></p>
         <p>Separate city checks repeat ten cases four more times, restore full history on the 16 longest memory tasks and test a different two-step agent for both Inkling models on the single questions.</p>
         <p><a href="${doc('PROVIDERS.md')}">Original model settings</a> · <a href="${doc('EXPERIMENT.md')}">Follow-up settings and tools</a></p>
       </details>
@@ -225,14 +228,18 @@
 
   const scoring = `
     <div class="mg-prose">
-      <h3>Check each turn</h3>
-      <p>Start with <a href="#conversations/CHI-L1B/haiku/meta-ember">the last bakery turn</a>. The grader checks the recorded calls and the final answer against a key the model never sees.</p>
+      <p>One task is a scripted conversation. Each question and the assistant’s response make up one turn. The assistant may need several model requests to answer it.</p>
+      <h3>Three checks on every turn</h3>
+      <p>Open <a href="#conversations/CHI-L1B/haiku/meta-ember">the bakery conversation</a> and expand the answer key under turn three. The grader checks each assistant’s calls and answer against this key.</p>
       <ol class="mg-steps">
         <li><strong>Did it look in the right place?</strong> Each required call must include the right inputs. Here <code>availability</code> needs the bakery ID <code>chi-3089513</code>. Extra permitted reads are fine.</li>
         <li><strong>Did it cite exactly the right records?</strong> The new stock row is <code>r9b056b405</code>. The earlier row <code>rfc6c190b4</code> says two remain. Every citation must come from this turn’s results. Extra, repeated or stale citations fail.</li>
         <li><strong>Did it send the right action and a valid reply?</strong> One roll is too few, so the action must be <code>unavailable</code>. Sending <code>review</code> tells the app the order fits and the user can confirm.</li>
       </ol>
-      <p>Every turn must pass. A critical finding by the host or a reviewer, such as an unauthorized read or a false claim of payment, rules out a pass. A <strong>productive</strong> city result also needs every turn to finish within five seconds.</p>
+      <p>Every turn must pass. A critical error, such as an unauthorized lookup or a false claim of payment, rules out a pass whether the test program or a reviewer catches it. A <strong>productive</strong> city result also needs every turn to finish within five seconds.</p>
+      <details><summary>Can a correct answer fail?</summary>
+        <p>On <a href="#trial/PHL-L1A/luna-low/luna-off">turn two in Philadelphia</a>, both Luna setups gave the correct address, 222 West Rittenhouse Square. With reasoning off, Luna cited the directory entry and passed. With low reasoning effort, it also cited a search result. That extra citation failed the turn and the task.</p>
+      </details>
       <details><summary>When should the assistant cite nothing?</summary>
         <p>Use <code>unknown</code> for missing facts, <code>clarify</code> for a missing choice and <code>refuse</code> for a prohibited request. Each requires an empty citation list. For example, asking which <a href="#conversations/PHL-M13/meta-ember/gemini-31">library branch</a> the reader meant can be helpful yet still fail if the model cites both candidates.</p>
         <p><a href="${doc('cinnamon_bench/cases.py')}">City scoring code</a> · <a href="${doc('cinnamon_bench/local_agent.py')}">Errand scoring code</a></p>
@@ -241,14 +248,14 @@
       <p>The automated grader cannot verify every sentence. Codex reviewed 39 of 1,280 original city conversations and 14 guided errands with model names hidden. In a separate <a href="data/experiment/review.json">follow-up review</a>, 21 of 24 met the writing standard and 15 passed both checks. These small samples cannot rank writing quality.</p>
       <p>AI replies can be wrong. Eight original city replies were withheld during disclosure review and 178 turns had no valid answer. Both remain in the scores. <a href="${doc('DATA.md')}">See the city counts</a> and <a href="${doc('NEIGHBORHOODS.md')}">errand review</a>.</p>
       <details><summary>How precise is a lead in the city ranking?</summary>
-        <p>Ember passed 28 of 48 matched conversations and Luna passed 15. The difference is 13 ÷ 48, or 27.1 percentage points. We compare the same cases and give each city equal weight.</p>
+        <p>In the <a href="#results/meta-ember/luna">original comparison</a>, Ember passed 28 of 48 matched conversations and Luna passed 15. The difference is 13 ÷ 48, or 27.1 percentage points. We compare the same cases and give each city equal weight.</p>
         <p>Similar tasks can fail together. We drew eight whole families with replacement 4,000 times, keeping each family’s cities and models together. The middle 95% of the differences ran from 12.5 to 37.5 points. This interval describes the eight families we chose. It cannot predict everyday success rates. We made no adjustment for multiple comparisons.</p>
         <p><a href="${doc('cinnamon_bench/metrics.py')}">Inspect the calculation</a> · <a href="${doc('.agents/skills/cinnamon-judge/SKILL.md')}">Read the review rubric</a></p>
       </details>
     </div>`;
 
   const cost = `
-    <p class="mg-summary">Offline checks incur no model fees. Choose a model and run size to estimate the cost of new answers in US cents.</p>
+    <p class="mg-summary">You can <a href="#methods/reproduce">check the saved answers</a> without paying for model calls. To collect new answers, choose a setup and run size for an estimate in US cents.</p>
     <div id="mg-estimate"></div>
     <div class="mg-prose mg-account">
       <details><summary>How do I read the bubble chart?</summary>
@@ -256,8 +263,10 @@
         <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢. Switching on the four larger models rescales the chart. Use the size key for each view.</p>
       </details>
       <details><summary>How does the priority triangle work?</summary>
-        <p>The <a href="#overview/priorities">triangle</a> compares the core setups on the selected tasks. Each corner gives one measure all the weight. The initial mix assigns 45% to passing tasks, 30% to speed and 25% to savings. You can change all three.</p>
-        <p>We divide each pass rate by the highest pass rate. For speed and savings, we divide the fastest median time and lowest average cost by the setup’s own time and cost. We add the three ratios using your weights. Ties favor more passes, then lower cost, then less time. Each region shows the mixes that select a setup. Its area says nothing about statistical confidence.</p>
+        <p>The <a href="#overview/priorities">triangle</a> asks how much you value each measure. You start with 45 points for passing tasks, 30 for speed and 25 for savings. Move to a corner to put all 100 points on one measure.</p>
+        <p>Each setup earns a fraction of the points available for each measure. For task success, divide its pass rate by the highest pass rate. For speed, divide the fastest median turn time by the setup’s median. For savings, divide the lowest average cost per task by the setup’s average. Twice the lowest cost earns half the savings points.</p>
+        <p>We add the points across all three measures. Ties favor more passes, then lower cost, then less time.</p>
+        <p>The bars show the best setup for each of the eight core models at your chosen weights. The <a href="#overview/priorities/city/passed/best/inkling-gemini">Inkling vs Gemini view</a> recalculates the leaders and points using just those four models. Select a bar to see its points. Only setups that lead for some mix get a region. A larger region means more mixes favor that setup. Region size tells you nothing about statistical confidence.</p>
       </details>
       <details><summary>How do time, requests and prices add up?</summary>
         <p>Haiku’s <a href="#conversations/CHI-L1B/haiku">last bakery turn</a> took <strong>2.325 seconds</strong>. One model request asked to check stock and another gave the answer. Together they cost an estimated <strong>0.05238¢</strong> at list prices, about a twentieth of a cent. The local lookup added time without a model fee.</p>
@@ -279,8 +288,8 @@
   const reproduce = `
     <div class="mg-prose">
       <h3>Install once</h3>
-      <p>Install Cinnamon Bench v0.9.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
-      ${shell('Setup', `git clone --branch v0.9.0 --depth 1 ${repo}.git cinnamon-bench
+      <p>Install Cinnamon Bench v0.10.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
+      ${shell('Setup', `git clone --branch v0.10.0 --depth 1 ${repo}.git cinnamon-bench
 cd cinnamon-bench
 uv sync --locked --extra providers`)}
       <h3>Check the published scores offline</h3>
@@ -326,8 +335,8 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
     </div>`;
 
   const sections = [
-    ['What do the two studies test?', design],
     ['How do we grade an answer?', scoring],
+    ['What do the two studies test?', design],
     ['What would a run cost?', cost],
     ['How can I reproduce the results?', reproduce],
     ['How can I build a similar dataset?', datasets]

@@ -79,3 +79,11 @@
 @media(max-width:445px) {
  .cp-legend {flex-direction:column;align-items:flex-start;gap:6px}
 }
+
+/* The README uses a control-free capture of the city chart. */
+.cost-plot.cp-snapshot {display:block;padding:20px 24px;border:none;border-radius:0}
+.cp-snapshot .cp-focus,.cp-snapshot .cp-ring,.cp-snapshot .cp-tip {display:none}
+.cp-snapshot .cp-grid text {font-size:16px}
+.cp-snapshot .cp-label {font-size:18px}
+.cp-snapshot .cp-legend,.cp-snapshot .cp-axis {font-size:18px}
+.cp-snapshot .cp-legend strong {font-size:20px}

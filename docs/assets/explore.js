@@ -218,13 +218,13 @@
   window.renderExplorer = (root, study, local, initial = 'guided', linkable = false) => {
     const mixes = {
       guided: {title:'Guided errands', cases:local?.cases, results:local?.results,
-        note:'Assistants get service tags and instructions on which records to check and cite.'},
+        note:'Guided errands give assistants more detail about shop services and tell them which records to check and cite.'},
       control: {title:'Control errands', cases:local?.controlCases, results:local?.control,
-        note:'Assistants get a basic directory and general instructions.'},
+        note:'Control errands use a basic directory and general instructions.'},
       city: {title:'All city tasks', ...study,
-        note:'The full set includes single questions and conversations with interruptions.'},
+        note:'The full city study ranges from single questions to conversations with 18 interruptions.'},
       matched: {title:'Matched city tasks', ...study,
-        note:'Each task has four turns and a counterpart in the other city.'}
+        note:'Each four-turn conversation has a counterpart in the other city.'}
     };
     const section = document.createElement('section');
     section.className = 'board xp';
@@ -252,7 +252,7 @@
         <div class="xp-legend" role="group" aria-label="Choose a model"></div>
         <div class="xp-details" aria-live="polite" aria-atomic="true"></div>
       </div>
-      <p class="xp-help">Select a circle or model name for details. Use ↑ and ↓ in the list to preview models. Costs in US cents use list prices and include failed tasks.</p>`;
+      <p class="xp-help">Select a circle or model name for details. Use ↑ and ↓ to preview models. One reply can take several API requests. Costs in US cents include failed tasks at list prices.</p>`;
     root.replaceChildren(section);
     const find = selector => section.querySelector(selector);
     const [mix, city] = section.querySelectorAll('select');
@@ -307,8 +307,9 @@
       }
       find('.xp-body').hidden = !models.length;
       find('.xp-help').hidden = !models.length;
+      const left = axis === 'latency' ? 'faster replies' : axis === 'task' ? 'lower cost per task' : 'lower cost per request';
       find('.xp-caption').textContent = models.length ?
-        `${cases.length} tasks per model. ${run.note} Every turn must pass.` :
+        `${cases.length} tasks per model. ${run.note} Every turn must pass. Higher means more passes. Farther left means ${left}.` :
         'No model completed this set.';
       if (!models.length) return;
       const missing = study.models.filter(m => !models.some(row => row.key === m.key));

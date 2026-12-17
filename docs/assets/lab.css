@@ -1,6 +1,6 @@
-/* Follow-up study */
+/* Compare assistants */
 .lab { padding-bottom: 58px }
-.lab :is(.lab-top,.lab-caption,.lab-chart-note,.lab-ticket header,.lab-shift,.lab-download) {
+.lab :is(.lab-top,.lab-caption,.lab-chart-note,.lab-ticket header,.lab-download) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,7 +14,10 @@
   align-items: center;
   padding-block: clamp(36px,4.4vw,66px);
 }
-.lab-hero h1 { font-size: clamp(3.25rem, 4.3vw, 4.2rem); margin: 15px 0; text-wrap: balance }
+.lab-hero h2 { text-wrap: balance; margin-bottom: 14px }
+.lab-intro { padding-block: clamp(30px,3vw,44px) }
+.lab-intro h1 { font-size: clamp(2.35rem,5.1vw,4.5rem); margin: 14px 0; text-wrap: balance }
+.lab-intro p { max-width: 64ch; font-size: clamp(1rem,1.5vw,1.18rem) }
 .lab-hero p { max-width: 59ch; font-size: 1.08rem }
 .lab-hero p + p { margin-top: .6rem }
 .lab-hero .actions { flex-wrap: wrap; gap: 6px 20px; margin-top: 18px }
@@ -45,7 +48,7 @@
 .lab .lab-chart { padding: var(--pad) }
 .lab .lab-top h2 { font-size: clamp(1.8rem, 2.8vw, 2.23rem) }
 .lab-top .switcher button { padding-inline: clamp(12px,1.2vw,18px) }
-.lab-intro { margin-top: 14px; max-width: 91ch }
+.lab-chart > p { margin-top: 14px; max-width: 91ch }
 .lab-caption { margin: 12px 0; font-size: .94rem }
 .lab-caption label { display: flex; align-items: center; gap: 8px; font-weight: 590; cursor: pointer }
 .lab-caption input { width: 17px; height: 17px; margin: 0; accent-color: var(--green) }
@@ -65,9 +68,7 @@
 .lab-bars .model-mark,.lab-settings .model-mark { width: 18px; height: 18px; margin-right: 7px }
 .lab-result { display: flex; gap: 12px; justify-content: end; align-items: center; color: var(--ink); font-size: .98rem }
 .lab-result svg { display: block; flex: 1; height: 18px; min-width: 0 }
-.lab-follow-up strong { color: var(--blue) }
-.lab .lab-follow-up { padding: 12px 16px; margin: 10px 0 16px; border-radius: 10px; background: #edf2f4; color: #40505b; font-size: .91rem }
-.lab-pair .lab-disclaimer { font-size: .86rem; margin-top: 6px }
+.lab-pair .lab-disclaimer { font-size: .88rem; margin-top: 12px }
 .lab-result strong { width: 3.8rem; text-align: right }
 .lab-result small { width: 5.25rem; text-align: right; font-size: .87rem; color: var(--muted) }
 .lab-bars[data-chart=request] strong,.lab-bars[data-chart=cost] strong,.lab-bars[data-chart=value] strong { width: 5.75rem }
@@ -82,31 +83,38 @@
 .lab-chart-note span::before { content: ""; display: inline-block; height: .9rem; border-left: 2px solid var(--ink); vertical-align: -2px; margin-right: 8px }
 .lab-chart-note a,.lab-reset,.lab-download a { color: var(--accent); font-weight: 620; text-decoration: none }
 .lab-chart-note a:hover,.lab-reset:hover,.lab-download a:hover { color: var(--ink); text-decoration: underline }
-.lab-pair,.lab-size,.lab-config { padding-top: clamp(36px, 4.3vw, 62px) }
+.lab-pair { scroll-margin-top: 36px; margin-bottom: clamp(28px, 3.5vw, 52px) }
+.lab-pair .lab-top + p { margin-top: 6px }
+.lab-size,.lab-config { padding-top: clamp(36px, 4.3vw, 62px) }
 .lab-size h2 { width: fit-content; scroll-margin-top: 1.5rem; text-wrap: balance }
 .lab-reset { font-size: .94rem }
 .lab-select {
   display: grid;
-  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
-  gap: 20px;
-  margin: 20px 0 12px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+  margin: 14px 0 12px;
   align-items: end;
 }
-.lab-select label { font-size: .84rem; font-weight: 640; color: var(--muted) }
+.lab-select label { min-width: 0; font-size: .84rem; font-weight: 640; color: var(--muted) }
 .lab-select select { display:block; margin-top: 5px; width: 100%; padding: 11px 13px; border: 1px solid #cbb9a8; border-radius: 10px; color: var(--ink); background: var(--surface); font-size: 1rem; font-weight: 590 }
-.lab-select > span { font-size: 1.5rem; color: var(--muted); padding-bottom: 6px }
 .lab-pair > p,.lab-config > p { font-size: .955rem }
 .lab-studies,.lab-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
-.lab-studies { margin-top: 22px }
+.lab-studies { margin-top: 16px }
 .lab-studies section { min-width: 0; border: 1px solid var(--line); border-radius: 18px; padding: var(--pad); background: var(--surface) }
-.lab-studies h3 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: clamp(1.55rem,2vw,1.95rem) }
+.lab-studies h3 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: clamp(1.55rem,2vw,1.95rem) }
 .lab-studies h3 small { color: var(--muted); font: 540 .9rem DM,sans-serif; letter-spacing: 0 }
-.lab-studies dl div,.lab-shift { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; padding: 7px 0; font-size: .98rem }
-.lab-studies dt,.lab-studies dd span { color: var(--muted) }
-.lab-studies dd span { margin-inline: 8px }
-.lab-studies dl div:first-child dd { font-size: 1.42rem; line-height: 1.1 }
-.lab-studies dl div:first-child dd b { color: var(--green) }
-.lab-shift { margin: 8px 0 9px; border-top: 1px dashed var(--line); padding-top: 14px }
+.lab-studies h3 + p { font-size: .93rem }
+.lab-metrics { margin-block: 10px 12px; table-layout: fixed; font-size: .98rem; border-bottom: 1px dashed var(--line) }
+.lab-metrics th,.lab-metrics td { text-align: right; padding-block: 4px }
+.lab-metrics thead th { vertical-align: bottom; font-size: .84rem; line-height: 1.25; color: var(--ink); letter-spacing: normal; text-transform: none }
+.lab-metrics thead th:first-child { width: 34%; color: var(--muted) }
+.lab-metrics th:first-child { text-align: left }
+.lab-metrics .model-mark { width: 16px; height: 16px; margin-right: 5px }
+.lab-metrics tbody th { color: var(--muted); font-weight: 480 }
+.lab-metrics tbody tr:first-child { border-top: 1px solid var(--line-light) }
+.lab-metrics tbody tr:first-child td { font-size: 1.35rem; font-weight: 650; color: var(--green) }
+.lab-metrics tbody tr:last-child > * { padding-bottom: 12px }
+.lab-studies h4 { font-size: 1rem; margin-bottom: 8px }
 .lab-outcomes { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px }
 .lab-outcomes button {
   display: grid;
@@ -148,7 +156,7 @@
 .lab-large-table th[scope=colgroup] { text-align: center; color: var(--ink); border-bottom: 1px solid var(--line); font-size: .99rem }
 .lab-large-table th[scope=colgroup],.lab-large-table thead tr + tr th:nth-child(3n+1),.lab-large-table td:nth-child(3n+2) { border-left: 1px solid var(--line) }
 .lab-large-table th div { display: flex; align-items: center; gap: 10px }
-.lab-large-table img.model-mark { width: 22px; height: 22px; margin: 0; flex: none }
+.lab-large-table .model-mark { width: 22px; height: 22px; margin: 0; flex: none }
 .lab-large-table a { color: var(--ink); text-decoration: none }
 .lab-large-table a:hover { text-decoration: underline }
 .lab-large-table a span { color: var(--accent) }
@@ -176,7 +184,6 @@
   .lab-large-table th[scope=row],.lab-large-table td { font-size: .89rem }
   .lab-large-table th[rowspan],.lab-large-table th[scope=row] { width: 25% }
   .lab-hero { grid-template-columns: minmax(0,1fr) minmax(370px,.95fr) }
-  .lab-hero h1 { font-size: clamp(2.8rem,5.2vw,3.3rem) }
   .lab-hero p { font-size: 1rem }
   .lab-ticket :is(th,td):first-child { padding-left: 14px }
   .lab-ticket tbody th { font-size: .85rem }
@@ -187,23 +194,20 @@
   .lab-bars[data-chart] :is(strong,small) { width: auto; text-align: left }
   .lab-bars tbody th { font-size: .89rem }
   .lab-bars tr > :first-child { width: 30% }
+  .lab-metrics thead th { text-wrap: balance }
   .lab-outcomes { gap: 4px }
+  .lab-metrics { font-size: .91rem }
   .lab-outcomes button { font-size: .74rem }
-  .lab-studies dl div,.lab-shift { font-size: .9rem }
-  .lab-studies dd span { margin-inline: 2px }
   .lab-settings { font-size: .83rem }
   .lab-settings th:first-child { width: 30% }
 }
 @media (max-width: 870px) {
   .lab-hero { grid-template-columns: 1fr; gap: 24px; padding-block: 32px }
-  .lab-hero h1 { font-size: clamp(2.4rem,7vw,3.6rem) }
   .lab-hero p { max-width: none }
   .lab-hero .actions { margin-top: 12px }
   .lab-ticket tbody th { font-size: .95rem }
   .lab-ticket td { font-size: 1.8rem }
   .lab-studies,.lab-notes { gap: 14px }
-  .lab-studies dl div { flex-wrap: wrap; gap: 3px 7px; align-items: center }
-  .lab-studies dd { margin-left: auto }
   .lab-settings,.lab-settings tbody,.lab-settings td,.lab-settings th { display: block }
   .lab-settings thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
   .lab-settings tr { display: grid; grid-template-columns: repeat(4,1fr) 1.7fr; gap: 10px; border-bottom: 1px solid var(--line); padding: 14px 0 }
@@ -222,14 +226,11 @@
   .lab-large-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .79rem }
   .lab-studies,.lab-notes,.lab-scope { grid-template-columns: 1fr }
   .lab-scope { gap: 14px }
-  .lab-studies h3 { margin-bottom: 10px }
-  .lab-studies dl div,.lab-shift { font-size: .97rem }
   .lab .switcher { margin-top: 2px }
   .lab .switcher button { padding-inline: 6px; font-size: .84rem }
   .lab-bars tr > :first-child { width: 35% }
   .lab-caption { margin-bottom: 14px }
-  .lab-select { grid-template-columns: 1fr; gap: 10px; margin-top: 12px }
-  .lab-select > span { display: none }
+  .lab-select { grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 12px }
   .lab-select select { padding: 10px 7px }
   .lab-outcomes button { font-size: .82rem }
   .lab-size > h2 + p { font-size: 1.04rem }
@@ -265,7 +266,6 @@
 }
 @media (max-width: 410px) {
   .lab .lab-top h2 { font-size: 1.62rem }
-  .lab-hero h1 { font-size: 2.25rem }
   .lab .lab-ticket header { padding: 11px }
   .lab-ticket header svg { width: 24px; height: 24px }
   .lab-ticket header strong { font-size: .85rem }
@@ -281,7 +281,8 @@
   .lab-result { gap: 2px 5px }
   .lab-result small { font-size: .72rem }
   .lab-outcomes button { font-size: .75rem }
-  .lab-studies dl div,.lab-shift { font-size: .86rem }
+  .lab-metrics { font-size: .86rem }
+  .lab-metrics thead th { font-size: .77rem }
   .lab-cases a { font-size: .83rem; grid-template-columns: 5.3rem minmax(0,1fr) auto }
   .lab-cases a span:nth-child(2) { -webkit-line-clamp: 3; line-clamp: 3 }
 }
@@ -291,5 +292,3 @@
   .lab-chart .switcher { display:grid; grid-template-columns:1fr 1fr; border-radius:16px }
   .lab-chart .switcher button:last-child { grid-column:1 / -1 }
 }
-
-.lab-luna {max-width:77ch;line-height:1.6;margin:26px 0;padding-left:18px;border-left:3px solid var(--ink)}

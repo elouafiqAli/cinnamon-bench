@@ -18,10 +18,10 @@
   const dot = m => window.modelMark(m.key)?.outerHTML || `<span aria-hidden="true" class="pin"></span>`;
   const link = (c, ...keys) => '#conversations/' + [c, ...keys].map(encodeURIComponent).join('/');
   const chartOptions = {
-    matched: ['Matched tasks', 'A pass takes four correct turns. Each model faces the same 24 tasks in each city.', 'Passed', 'Share passed', 'Chicago', 'Philadelphia'],
-    overall: ['All tasks', 'All 160 conversations, including single questions, local examples and repeated tasks with interruptions.', 'Passed', 'Share passed', 'Turns passed', 'Within 5 s¹'],
-    speed: ['Speed', 'Time from receiving a question to returning an answer, including tool calls. Shorter bars mean less waiting.', 'Median', 'Time per turn', '95th percentile', 'Turns'],
-    cost: ['Cost', 'Estimated US cents at uncached list prices for all 160 conversations. Each conversation can take several API requests.', 'Total', 'Total cost', 'Per request', 'Per success']
+    matched: ['Matched tasks', 'Each city contributes 24 conversations. A model must pass all four turns to get credit for one conversation.', 'Passed', 'Share passed', 'Chicago', 'Philadelphia'],
+    overall: ['All tasks', 'This set combines the 48 matched tasks with single questions, local examples and tests with interruptions.', 'Passed', 'Share passed', 'Turns passed', 'Within 5 s¹'],
+    speed: ['Speed', 'Across all 160 tasks, how long did a reply take? The clock runs from the question to the final answer, including lookups.', 'Median', 'Time per turn', '95th percentile', 'Turns'],
+    cost: ['Cost', 'Estimated cost of all 160 conversations in US cents at list prices. One reply can take several API requests.', 'Total', 'Total cost', 'Per request', 'Per success']
   };
   function chart(s, key) {
     const items = models(s);
@@ -48,14 +48,15 @@
         <td><strong>${value}</strong></td><td><div class="track" aria-hidden="true"><div data-width="${100*measure(m)/top}"></div></div>${extra ? `<span>${extra}</span>` : ''}</td>
         <td data-label="${a}">${left}</td><td data-label="${b}">${right}</td></tr>`;
     }).join('');
-    const details = {matched:'Both cities carry equal weight. Each bar spans 0 to 100%.',
-      overall:'¹ Passed conversations with every turn completed within five seconds.',
+    const details = {matched:'Both cities count equally. The bars run from 0 to 100%.',
+      overall:'¹ The last column counts passes where each reply took at most five seconds. <a href="#performance">Set a time limit for the whole conversation →</a>',
       speed:'The 95th percentile is the time by which 95% of turns finished. Server load affects these results.',
       cost:'Per success divides the full cost, including failed conversations, by the number passed. Prices exclude cache savings.'};
     const target = document.querySelector('#comparison');
     target.innerHTML = `<p class="intro-copy">${copy}</p>
       <table class="rank"><thead><tr><th scope="col">Model</th><th scope="col">${label}</th><th scope="col">${barLabel}</th><th scope="col">${a}</th><th scope="col">${b}</th></tr></thead><tbody>${html}</tbody></table>
       <p class="aside-text">${details[key]}</p>`;
+    root.querySelector('.headline').hidden = key !== 'matched';
     window.applyBrandColors(target);
     target.querySelectorAll('[data-width]').forEach(el => el.style.width = el.dataset.width + '%');
   }
@@ -70,8 +71,8 @@
         <blockquote>${esc(turn.answer || 'No public answer available.')}</blockquote></div>`;
     }).join('');
     return `<section class="field-note frame">
-      <div>${head('Chicago · Library directory', 'An address needs a source', 'Two Chicago libraries have Austin in their names. When the reader switches branches, both assistants give the right address. Luna cites a record it never received on that turn. Open the evidence to see why that matters.')}
-        <a class="to" href="${link(c.id, ...ids)}">Read all four turns <span>→</span></a></div>
+      <div>${head('Chicago · Turn 2 of 4', 'Same address. One pass.', 'Both assistants gave the right address for Austin-Irving. Ember cited the branch record it had just looked up. Luna cited a record its search didn’t return. The app couldn’t verify Luna’s citation.')}
+        <a class="to" href="${link(c.id, ...ids)}">See the searches in turn 2 <span>→</span></a></div>
       <div class="sample"><div class="sample-question">${esc(c.turns[1].prompt)}</div>${box}
         <p>AI-generated replies · Turn 2 of 4</p></div></section>`;
   }
@@ -90,15 +91,15 @@
       });
       return `<tr><th scope="row">${word(family)}</th>${cells.join('')}</tr>`;
     }).join('');
-    return `<section class="block frame">${head('Task breakdown', 'Where did the assistants struggle?', 'Each cell counts six conversations, three per city. Darker cells mean more passes. Choose a cell to read a missed case, or a successful one if all six passed.')}
+    return `<section class="block frame">${head('Task breakdown', 'Where did the assistants struggle?', 'Each topic has six matched tasks, three per city. Darker cells mean more passes. Choose a cell to read a miss, or a success if the model passed all six.')}
       <div class="table-scroll" tabindex="0" role="region" aria-label="Passes by task and model"><table class="matrix"><thead><tr><th scope="col">Task</th>${items.map(m => `<th scope="col">${short(m)}</th>`).join('')}</tr></thead><tbody>${familyRows}</tbody></table></div>
-      <p class="aside-text">Distance questions require more than picking a nearby place. A short straight-line distance cannot establish a step-free path. <a href="#conversations/CHI-M41/meta-ember/luna">See the Chinatown example →</a></p>
+      <p class="aside-text">A library can be close on the map. Does the record show a step-free route? <a href="#conversations/CHI-M41/meta-ember/luna">See the Chinatown example →</a></p>
     </section>`;
   }
 
   function interruptions(s) {
     return `<section class="frame block context-grid">
-      <div>${head('Conversation memory', 'What survives an interruption?', 'Sixteen tasks return to the original question after a gap. The assistant sees the six most recent exchanges and a reminder of earlier user requests. Each bar counts complete conversations out of 16.')}
+      <div>${head('Conversation memory', 'What survives an interruption?', 'We repeated 16 tasks with 0, 6 or 18 unrelated exchanges before the last question. Ember passed 13 of 16 at every length. Each assistant saw the last six exchanges and a reminder of earlier requests. Each bar counts full passes out of 16.')}
       <a class="to" href="#conversations/CHI-C1-18/meta-ember/luna">Follow 18 interruptions →</a></div>
       <div class="table-scroll"><table class="history"><thead><tr><th>Model</th>${[0,6,18].map(n => `<th>${n} extra</th>`).join('')}</tr></thead>
       <tbody>${models(s).map(m => `<tr data-brand="${esc(m.key)}"><th scope="row"><span class="history-name">${dot(m)}${short(m)}</span></th>${[0,6,18].map(n => {
@@ -115,7 +116,7 @@
     let second = pick(parts[1], 'tinker-mini');
     if (second === first) second = items.find(m => m !== first);
     const options = items.map(m => `<option value="${esc(m.key)}">${short(m)}</option>`).join('');
-    target.innerHTML = head('Head to head', 'Did they solve the same tasks?', 'Pick two assistants. Split the 48 matched conversations by who passed, then open a task to compare their answers.')
+    target.innerHTML = head('Head to head', 'Did they solve the same tasks?', 'Pick two assistants. Open a group to see which of the 48 matched tasks they passed, then select a task to compare replies.')
       + `<div class="pick-pair"><label>Assistant A<select>${options}</select></label><span>vs.</span><label>Assistant B<select>${options}</select></label></div>
         <div class="pair-summary" aria-live="polite"></div><div class="pair-groups"></div>`;
     const [left, right] = target.querySelectorAll('select');
@@ -140,7 +141,7 @@
       const line = diff === 0 ? 'They passed the same number of tasks.' :
         `${short(first)} passed ${Math.abs(diff)} ${diff > 0 ? 'more' : 'fewer'} ${Math.abs(diff)===1 ? 'task' : 'tasks'} than ${short(second)}.`;
       target.querySelector('.pair-summary').innerHTML =
-        `<p><strong>${line}</strong> A minus B was ${pp(diff/48)} percentage points. The 95% interval runs from ${pp(interval[0])} to ${pp(interval[1])} points. <a href="#methods">How we estimated it</a></p>
+        `<p><strong>${line}</strong> The difference in pass rates (A minus B) was ${pp(diff/48)} percentage points. When we resampled the eight groups of related tasks, the middle 95% of gaps ran from ${pp(interval[0])} to ${pp(interval[1])} points. <a href="#methods/grading">How we estimated the gap</a></p>
           <div class="pair-bar" aria-hidden="true">${groups.map((g,i) => `<span class="pair-${i}" data-count="${g.length}"></span>`).join('')}</div>`;
       target.querySelectorAll('[data-count]').forEach(bar => bar.style.width = bar.dataset.count / 48 * 100 + '%');
       target.querySelector('.pair-groups').innerHTML = groups.map((g,i) => {
@@ -160,24 +161,25 @@
   }
 
   function results(s, parts, local) {
-    const items = models(s);
     const challenger = 'luna';
     const matched = s.metrics.paired.find(p => p.a === 'meta-ember' && p.b === 'luna');
     root.innerHTML = `<div class="article">
       <section class="hero frame">
         <div class="hero-copy"><div class="route-label"><i></i>Chicago<span></span>Philadelphia</div>
-          <h1>When the <em>plan changes</em></h1>
-          <p>Eight models took the original city test. Each faced 160 conversations, from a single lunch request to a change of plans after 18 interruptions. Compare the cities on 24 pairs of matching tasks.</p>
-          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Compare library replies <span>→</span></a><a href="#overview/scores/matched/passed/all">Compare setups →</a></div></div>
+          <h1>Which <em>Austin</em><br>library?</h1>
+          <p>You ask for the address of Chicago’s Austin library. Your friend meant Austin-Irving. Can the assistant switch branches and show where the new address came from?</p>
+          <div class="actions"><a class="solid" href="${link('CHI-M11','meta-ember',challenger)}">Read both replies <span>→</span></a><a href="#overview/scores/matched/passed/all">All setups →</a></div></div>
         <img src="assets/line.svg" alt="An illustrated commuter train crosses a viaduct between Chicago and Philadelphia at sunset." width="820" height="350">
       </section>
+      ${example(s, challenger)}
       <div id="city-explorer" class="frame"></div>
       <section class="frame board">
-        <div class="board-top"><h2>Original results</h2><div role="group" aria-label="Chart metric" class="switcher">${Object.entries(chartOptions).map(([id,[name]]) => `<button type="button" data-option="${id}" aria-pressed="${id === 'matched'}">${name}</button>`).join('')}</div></div>
+        <div class="board-top"><h2>City results</h2><div role="group" aria-label="Chart metric" class="switcher">${Object.entries(chartOptions).map(([id,[name]]) => `<button type="button" data-option="${id}" aria-pressed="${id === 'matched'}">${name}</button>`).join('')}</div></div>
+        <p class="aside-text">Each of the eight original models faced 160 tasks. To compare Chicago and Philadelphia, start with the 24 pairs of tasks that ask the same thing in both cities.</p>
         <div id="comparison" aria-live="polite"></div>${unavailable(s)}
-        <div class="headline"><strong>28 of 48</strong><p>Muse Ember passed the most matched tasks in the original study, 14 in each city. It missed at least one step in the other 20. ${matched?.ci95 ? `Its lead over GPT-6 Luna was ${(matched.delta * 100).toFixed(1)} percentage points. The 95% interval spans ${(matched.ci95[0]*100).toFixed(1)} to ${(matched.ci95[1]*100).toFixed(1)} points across eight task families.` : ''} <a href="#methods/grading">How scoring works</a></p></div>
+        <div class="headline"><strong>28 of 48</strong><p>Muse Ember led the original models with 14 passes in each city. It missed at least one step in the other 20 tasks. ${matched?.ci95 ? `Its lead over GPT-6 Luna was ${(matched.delta * 100).toFixed(1)} percentage points. The 95% interval spans ${(matched.ci95[0]*100).toFixed(1)} to ${(matched.ci95[1]*100).toFixed(1)} points across eight task families.` : ''} <a href="#methods/grading">How scoring works</a></p></div>
       </section>
-      ${example(s, challenger)}<section class="block frame pair-panel"></section>${families(s)}${interruptions(s)}
+      <section class="block frame pair-panel"></section>${families(s)}${interruptions(s)}
       <div class="more frame"><div><div class="route-label">Philadelphia · Local example</div><h2>Which market takes SNAP?</h2><a href="#conversations/PHL-S3B/meta-ember/luna">See how two assistants answered →</a></div>
       <div><div class="route-label">Public data</div><h2>Check the evidence</h2><a href="#data">Browse questions, replies and records →</a></div></div>
     </div>`;

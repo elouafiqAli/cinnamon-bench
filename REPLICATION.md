@@ -2,14 +2,16 @@
 
 [Check published scores](#check-the-results) · [Replay the tools](#replay-the-tools) · [Build a dataset](#build-a-dataset) · [Estimate costs](#estimate-costs) · [Run a model](#run-a-model) · [Preview the site](#check-the-website)
 
-Everything through the cost estimate runs locally for **0¢ in model fees**. The optional model run sends new requests to a provider.
+How can two assistants agree that the bakery has one roll left and get different scores? [Read the Chicago exchange](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), then check the decision each assistant sent to the app.
+
+You can verify all the scores, replay the tools, build a practice dataset and estimate a run locally for **0¢ in model fees**. Only [running a model](#run-a-model) sends paid requests.
 
 ## Install once
 
 Use Git, [uv](https://docs.astral.sh/uv/), Python 3.12 or 3.13 and a POSIX shell. The first sync may download dependencies. Run the rest of the commands from the repository root.
 
 ```sh
-git clone --branch v0.9.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
+git clone --branch v0.10.0 --depth 1 https://github.com/elouafiqAli/cinnamon-bench.git
 cd cinnamon-bench
 uv sync --locked --extra providers
 ```
@@ -22,11 +24,13 @@ The checkout includes [city data](docs/data/), [neighborhood records](docs/data/
 uv run --locked --offline python -m scripts.reader --check
 ```
 
-Expect **19 setups, 3,496 conversations and 9,595 turns**. Each setup faced 160 city tasks and 24 guided errands. Together they contain 433 city turns and 72 errand turns. The totals exclude the control and repeat runs.
+Expect **19 setups, 3,496 conversations and 9,595 turns**. The main comparison has 14 setups across eight models. [Four larger models](https://elouafiqali.github.io/cinnamon-bench/#lab/size) add five setups because Terra ran at two reasoning levels.
+
+Each setup faced the same 160 city tasks (433 turns) and 24 guided errands (72 turns). The totals exclude control and repeat runs.
 
 The [reader](scripts/reader.py) rescores each saved turn and compares the regenerated [chart data](docs/assets/overview.json) byte for byte. It uses recorded timings and usage. It cannot verify every sentence.
 
-In the [bakery conversation](https://elouafiqali.github.io/cinnamon-bench/#conversations/CHI-L1B/haiku/meta-ember), both replies say one roll remains. On turn three Haiku sends `review` for a two-roll order. The key requires `unavailable`. A single missed turn fails the conversation. [See the grading rules](https://elouafiqali.github.io/cinnamon-bench/#methods/grading).
+On turn three at the bakery, Haiku sends `review` for a two-roll order. Ember sends `unavailable`, which matches the key. A single missed turn fails the conversation. [Inspect the saved tool calls](DIAGNOSIS.md#reproduce-the-counts) or [see the grading rules](https://elouafiqali.github.io/cinnamon-bench/#methods/grading).
 
 <details>
 <summary>Check the published archives and comparison tables</summary>
@@ -39,7 +43,7 @@ uv run --locked --offline python scripts/package_experiment.py --check
 uv run --locked --offline python -m scripts.package_luna --check
 ```
 
-The original archives preserve their study names, files and instructions. The Luna results ship separately. Use the commands on this page with v0.9.0.
+The original archives preserve their study names, files and instructions. The Luna results ship separately. Use the commands on this page with v0.10.0.
 
 </details>
 
@@ -73,7 +77,7 @@ uv run --locked --offline python -m scripts.reader --estimate ember-v2
 uv run --locked --offline python -m scripts.reader --estimate all
 ```
 
-The first command prints list prices in US cents for revised Ember. The second covers all eleven revised setups, including [Luna with low reasoning](LUNA.md). Pick another revised key from [models.json](docs/data/experiment/models.json) or [use the calculator](https://elouafiqali.github.io/cinnamon-bench/#methods/cost).
+The first command estimates a run of revised Ember. The second covers the [ten revised setups](docs/data/experiment/models.json) plus [Luna with low reasoning](docs/data/luna/models.json). For a different selection, pass one or more revised setup keys or [use the calculator](https://elouafiqali.github.io/cinnamon-bench/#methods/cost).
 
 | Stage per setup | Revised Ember | All eleven setups | Calls for all eleven |
 |---|---:|---:|---:|
@@ -83,7 +87,9 @@ The first command prints list prices in US cents for revised Ember. The second c
 
 **Use one row.** Later stages include the earlier tasks. These amounts are US cents at list prices for completed conversations, including failures. Each turn can require several model calls. The estimates exclude local computing costs. New answers, discounts and service prices can change the bill.
 
-The separate [Luna spending record](docs/data/luna/spend.json) covers low reasoning. The [earlier spending record](docs/data/experiment/spend.json) uses US dollars. Multiply `cost_usd` by 100 for cents. Including interrupted attempts, 9,913 metered calls cost an estimated **1,716.1726¢**. The runner held up to **127.7648¢** separately for three timeouts with unknown charges. Check provider records for actual charges. See the [experiment log](EXPERIMENT.md#metering-and-reproducibility).
+**What did the eleven runs cost including interrupted attempts?** The [first ten setups](docs/data/experiment/spend.json) used 9,913 metered calls at 1,716.1726¢. [Luna with low reasoning](docs/data/luna/spend.json) added 987 calls at 13.0447¢. Together that is **1,729.2173¢ for 10,900 metered calls** at list prices. To check the math, multiply each ledger’s `total.cost_usd` by 100.
+
+The runner held up to **127.7648¢** separately for three timeouts with unknown charges. Check provider records for actual charges. See the [experiment log](EXPERIMENT.md#metering-and-reproducibility).
 
 ## Run a model
 
@@ -132,3 +138,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
 Open <http://127.0.0.1:8080/>. The chart loads the verified summary. Opening a conversation loads the study files. The [street maps](docs/assets/maps/README.md) use simplified data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. The agent calculates distances from the frozen listings and pins.
+
+To check the website at four screen widths, run `python scripts/check_site.py` in an environment with Playwright for Python and Chromium. The script starts its own local server. It also checks the four opening exchanges against the summary and tests the all-model and Inkling vs Gemini views.
+
+To refresh just the static README graph, run `python scripts/capture_tour.py --chart-only`. It plots the same 14 city setups as the interactive chart, labels every point and checks that the labels fit. Omit the flag to regenerate the six tour screenshots too. Those captures also require ffmpeg.

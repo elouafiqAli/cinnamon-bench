@@ -130,6 +130,7 @@
 .cv-reader .cv-stream:focus-visible { outline-offset: -4px }
 .cv-intro, .cv-note, .cv-notice { color: var(--muted); font-size: .85rem }
 .cv-intro { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .82rem; margin-bottom: 21px }
+.cv-intro .cv-guide { flex-basis: 100%; margin: 0; color: var(--ink); font-size: .92rem; font-weight: 560; text-wrap: pretty }
 .cv-notice { background: var(--soft); padding: 13px; margin: 0 0 16px; border-radius: 12px }
 .cv-turn + .cv-turn { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line) }
 .cv-question { display: grid; justify-items: end; margin-bottom: 21px }

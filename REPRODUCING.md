@@ -2,7 +2,11 @@
 
 [Cinnamon Bench](README.md) · [All 19 setups](REPLICATION.md) · [Score your responses](#score-your-own-responses) · [Run a model](#run-one-model)
 
-There are three separate checks. Replay verifies the agent and answer keys. Rescoring verifies the recorded decisions and statistics. A new inference run measures a model today and can incur charges.
+> I have $12 for lunch. Which vegetarian sandwich in Ardmore is cheapest?
+
+In [the lunch conversation](https://elouafiqali.github.io/cinnamon-bench/#conversations/T01/haiku/meta-ember), Haiku and Ember both find the $11 bean pita. Haiku also cites the $12 mushroom roll. Only Ember passes because the question asks for the cheapest sandwich and the key accepts just that record.
+
+This guide covers the original eight setups on 160 city tasks. [Replay the tools](#verify-the-release-offline) to see how the answer key works, or [rescore the saved decisions](#recompute-the-published-numbers) to verify the results. Both checks cost **0¢ in model fees**. A [fresh model run](#run-one-model) can incur charges.
 
 ## Verify the release offline
 
@@ -23,7 +27,7 @@ The full replay should report
 {"completed": 160, "passed": 160, "turns": 433, "failed": []}
 ```
 
-This is a self-test. A scripted callback sends reference tool calls through the actual [NVIDIA NeMo Object-Oriented Agents](https://github.com/NVIDIA-NeMo/labs-OO-Agents) strategy. It measures no model capability. An individual replay prints the delivered answers, actions, evidence, events and local timing. The full command exits with status 1 if a case fails.
+The replay checks the tools and answer key. A script sends the expected tool calls through [NVIDIA NeMo Object-Oriented Agents](https://github.com/NVIDIA-NeMo/labs-OO-Agents). No model answers these questions. Look at the `T01` replay to see the action and evidence for lunch, along with the reply, events and local timing. The full replay exits with status 1 if a case fails.
 
 [The scenario file](docs/data/cases.jsonl) is shared by the website and runtime. Its SHA-256 digest is checked after newline normalization. The wheel bundles that file, so installed users can run `cinnamon-bench replay` from any directory. The study and website assets stay in the checkout.
 
@@ -56,11 +60,15 @@ PY
 
 All eight configurations completed 160 primary conversations each. That gives 1,280 scored conversations and 3,464 turns. The 28 comparisons between models use the same 24 city pairs. For direct Claude Haiku 5.5 runs and the route-specific receipt history, see [provider settings](PROVIDERS.md#direct-haiku-replication).
 
-The scorer recalculates structured pass and critical flags from decisions, reads, citations and denied attempts. It uses recorded timings, prices, call counts and qualitative reviews. A small number of published replies may have withheld text. A recorded final decision still counts for structural scoring in the matching study snapshot. New traces require nonempty answers. The scorer cannot assess prose quality or establish that a submitted read really happened. Retain the host's execution records for audit.
+The scorer rechecks decisions, reads, citations and denied attempts to decide which turns passed and which had critical errors. It uses the stored timings, prices, call counts and qualitative reviews.
+
+Some public replies have withheld text. The scorer accepts their recorded decisions only in the matching study snapshot. New traces require nonempty answers. Keep the host’s execution records for audit. The scorer cannot judge the writing or verify that a submitted read actually happened.
 
 A conversation passes when **every turn** passes. Required reads must be present. Extra authorized reads are counted separately. Evidence must match the exact set of required row IDs and appear in the current turn's reads. A denied read fails the turn before rows are released. The productive rate additionally requires every turn to finish within 5,000 ms. A critical review vetoes success in aggregate reports.
 
-The [analysis code](cinnamon_bench/metrics.py) uses complete city pairs for matched comparisons, the intersection of those pairs for model contrasts and intact task families for 4,000 seeded bootstrap draws. Unobserved results and unknown prices stay missing. Context deltas compare each depth to the same journey at depth zero. Keep repeat and full-history runs separate from the primary observations.
+The [analysis code](cinnamon_bench/metrics.py) compares models only on city pairs both completed. It keeps task families together across 4,000 seeded bootstrap draws. Unobserved results and unknown prices stay missing.
+
+To measure the effect of interruptions, compare each journey with six or 18 interruptions to the same journey with none. Keep repeat and full-history runs separate from the primary observations.
 
 ## Score your own responses
 
@@ -102,7 +110,11 @@ uv run --locked --extra providers cinnamon-bench run T01 --model tinker-small > 
 cat runs/mini.json runs/small.json | uv run --locked --offline --extra providers cinnamon-bench score - --metrics
 ```
 
-For a different model, supply a trusted Python module with a synchronous `generate(messages, tools)` function. It receives Chat Completions style messages and native function schemas. Return one assistant message with a `tool_calls` array. Each entry needs a unique `id` within the response, `type` set to `function`, and a `function` object with a `name` and JSON string `arguments`. An installed module works with the console command. For a local `my_adapter.py` use the module invocation below.
+### Connect a different model
+
+Supply a trusted Python module with a synchronous `generate(messages, tools)` function. It receives Chat Completions style messages and native function schemas. Return one assistant message with a `tool_calls` array. Each entry needs a unique `id` within the response, `type` set to `function`, and a `function` object with a `name` and JSON string `arguments`.
+
+Your adapter handles credentials, spending limits and metering. Its reported cost defaults to `null`. An installed module works with the console command. For a local `my_adapter.py` use the module invocation below.
 
 ```sh
 mkdir -p runs
@@ -110,4 +122,6 @@ uv run --locked python -m cinnamon_bench run T01 --adapter my_adapter:generate >
 uv run --locked cinnamon-bench score runs/t01.json
 ```
 
-The [agent](cinnamon_bench/agent.py) accepts independent `read` calls together, pairs each result to its call ID and expects a single `decide` call carrying decision, evidence and answer. It permits one repair for malformed actions. The callback receives no answer key or grading feedback. The agent starts fresh tools each turn and keeps up to six earlier exchanges, carrying older user requests into the current prompt. The final turn of a context case includes its scripted interruptions. Add `--full-history` to retain all exchanges. Generic callbacks handle their own credentials, spend limits and metering. Their reported cost defaults to `null`.
+The [agent](cinnamon_bench/agent.py) accepts independent `read` calls together, pairs each result to its call ID and expects a single `decide` call carrying decision, evidence and answer. It permits one repair for malformed actions. The callback receives no answer key or grading feedback.
+
+The agent starts fresh tools each turn and keeps up to six earlier exchanges, carrying older user requests into the current prompt. The final turn of a context case includes its scripted interruptions. Add `--full-history` to retain all exchanges.
