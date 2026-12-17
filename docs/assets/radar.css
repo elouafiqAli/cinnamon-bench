@@ -1,0 +1,132 @@
+/* Scoped to the paired reader. Both series also have a distinct marker and stroke. */
+.rd { padding-block: clamp(26px, 3.1vw, 45px) 55px }
+.rd-intro, .rd-board, .rd-pair, #rd-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.rd-intro { align-items: end; grid-template-columns: 1.3fr 1fr; margin-bottom: 23px }
+.rd-intro h1 { font-size: clamp(2.15rem, 4vw, 3.65rem); margin-top: 9px; line-height: 1.06 }
+.rd-intro p { max-width: 49ch; font-size: 1.04rem }
+.rd p { color: var(--muted); text-wrap: pretty }
+.rd-A { --rd-color: var(--rd-first) }
+.rd-B { --rd-color: var(--rd-second) }
+.rd-model, .rd-board { background: var(--surface); border: 1px solid var(--line); border-radius: 20px }
+.rd-model { padding: 15px clamp(16px,2vw,28px) 18px }
+.rd-pick, .rd-key, .rd-pages, .rd-links { display: flex; align-items: center; gap: 10px }
+.rd-pick select {
+  width: 100%; min-width: 0; min-height: 42px; padding: 6px 8px; font-weight: 640;
+  border: 1px solid #cebdac; background: var(--surface); border-radius: 10px;
+}
+.rd-key { display: inline-flex; gap: 6px; line-height: 1; color: var(--rd-color); font-weight: 750; flex: none }
+.rd-setting { margin-top: 7px; font-size: .85rem }
+.rd dl { display: grid; grid-template-columns: .94fr 1fr 1fr; gap: 6px; margin-top: 13px }
+.rd dt { font-size: .87rem; color: var(--muted); font-weight: 540 }
+.rd dd { font: 545 clamp(1.36rem, 2.1vw, 1.9rem)/1.23 var(--serif); letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.rd dd small { font-size: .72em; color: var(--muted) }
+.rd-summary { display: flex; align-items: baseline; gap: 1px 24px; flex-wrap: wrap; margin-block: 12px 16px }
+.rd .rd-verdict { font-size: .96rem; color: var(--ink); font-weight: 530 }
+.rd-billing { margin-left: auto; font-size: .91rem }
+.rd-billing[open] { width: 100% }
+.rd-billing summary { width: fit-content; font-weight: 620; color: var(--accent); padding-block: 6px }
+.rd-billing p { margin-top: 6px }
+.rd-billing .rd-pair { margin-block: 10px 14px }
+.rd-billing > p { max-width: 105ch }
+.rd-board { padding: clamp(18px,2.1vw,32px); column-gap: clamp(24px,3vw,55px); align-items: center }
+.rd-chart { text-align: center }
+.rd-chart > svg { display: block; width: 100%; max-width: 535px; margin-inline: auto; overflow: visible }
+.rd-chart text { font: 620 15px DM, sans-serif; text-anchor: middle; fill: var(--ink) }
+.rd-chart p { font-size: .86rem; margin: 8px auto 0 }
+.rd-chart .rd-preview { color: var(--accent); font-weight: 650 }
+.rd-grid polygon { stroke: #d2bfae; fill: #fdf6eb }
+.rd-grid polygon:nth-child(even) { fill: #fffdfa }
+.rd-grid line { stroke: #d2bfae }
+.rd-grid .rd-chosen { stroke: var(--accent); stroke-width: 2.3 }
+.rd-series { stroke: var(--rd-color); fill: var(--rd-color) }
+.rd-series polygon { stroke-width: 2.6; stroke-linejoin: round; fill-opacity: .105 }
+.rd-series.rd-B polygon { stroke-dasharray: 7 4 }
+.rd-series.rd-B rect { fill: white; stroke-width: 2.3 }
+.rd-series.rd-A circle { stroke: white; stroke-width: 1.3 }
+.rd-ticks text { font-size: 11px; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4; stroke-linejoin: round }
+.rd-axis { cursor: pointer }
+.rd-axis path, .rd-axis rect { stroke: transparent; fill: none; pointer-events: all }
+.rd-axis:hover text, .rd-axis.rd-chosen text { fill: var(--accent); font-weight: 760 }
+@media (prefers-reduced-motion: no-preference) {
+  .rd-series { animation: rd-spread .38s ease-out; transform-origin: 230px 185px }
+  @keyframes rd-spread { from { opacity: .35; transform: scale(.91) } }
+}
+.rd-values h2 { font-size: clamp(1.55rem, 2.38vw, 2.2rem) }
+.rd-values p { font-size: .94rem; margin: 8px 0 12px }
+.rd-values table { width: 100%; border-collapse: separate; border-spacing: 0 2px }
+.rd-values th, .rd-values td { text-align: right; padding: 0 13px; line-height: 1.3 }
+.rd-values thead th { padding-block: 6px; font-size: .92rem; color: var(--muted); font-weight: 540 }
+.rd-values th:first-child { text-align: left }
+.rd-values tbody tr { cursor: pointer }
+.rd-values tbody :is(th,td) { border-top: 1px solid var(--line-light) }
+.rd-values tbody th { border-radius: 10px 0 0 10px }
+.rd-values tbody td:last-child { border-radius: 0 10px 10px 0 }
+.rd-values button { display: block; min-height: 43px; width: 100%; font-size: .96rem; font-weight: 575; text-align: left }
+.rd-values td { font-weight: 685; white-space: nowrap }
+.rd-values td span { color: var(--muted); font-weight: 480; font-size: .88em }
+.rd-values tbody tr:hover { background: #f6f0e6 }
+.rd-values tbody tr.rd-chosen { background: var(--soft) }
+.rd-values button.rd-chosen { color: var(--accent); font-weight: 720 }
+#rd-example { grid-column: 1/-1; gap: 28px; align-items: start; border-top: 1px solid var(--line); padding-top: 22px }
+#rd-example h3 { margin: 10px 0; font-variant-numeric: tabular-nums; font-size: 1.8rem }
+#rd-example section { padding: 8px 0 }
+#rd-example p { font-size: .95rem }
+#rd-example .rd-matches { margin-top: .85rem; font-weight: 620; color: var(--ink) }
+#rd-example aside { padding: 13px 20px 18px; border-radius: 14px; background: #eef5ec }
+.rd-pages { gap: 7px; min-height: 40px; margin-bottom: 4px }
+.rd-pages span { margin-right: auto; font-size: .87rem; color: #365b47 }
+.rd-pages button { border: 1px solid #a5b9a7; border-radius: 50%; color: #284d3b; width: 38px; height: 38px; font-size: 1.17rem; flex: none }
+.rd-pages button:hover { background: var(--surface) }
+.rd-script b { font-size: .88rem }
+.rd-script blockquote { margin-block: 5px; line-height: 1.45 }
+.rd-script a { display: inline-block; margin-top: 11px; font-weight: 650; color: #235640 }
+.rd-footnote { font-size: .91rem; max-width: 95ch; margin-top: 20px }
+.rd-links { flex-wrap: wrap; gap: 13px 32px; margin-top: 20px; font-weight: 620 }
+@media (max-width: 970px) {
+  .rd-intro { grid-template-columns: 1.16fr 1fr }
+  .rd-intro h1 { font-size: 3.7vw }
+  .rd-intro p { font-size: .94rem }
+  .rd-board { grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 14px; padding: 16px }
+  .rd-values th, .rd-values td { padding-inline: 7px }
+  .rd-values button { font-size: .9rem }
+  .rd-pick .model-mark { display: none }
+  .rd-values .rd-key svg { width: 26px }
+  .rd-chart text { font-size: 17px }
+  .rd-ticks text { font-size: 13px }
+}
+@media (max-width: 800px) {
+  .rd .rd-pair { gap: 10px }
+  .rd-board, .rd-intro { grid-template-columns: minmax(0,1fr) }
+  .rd-intro { gap: 12px }
+  .rd-intro h1 { font-size: clamp(2.1rem,6vw,3rem) }
+  .rd-intro p { max-width: 66ch }
+  .rd-chart svg { max-height: 370px }
+  .rd-values { max-width: 560px; width: 100%; margin: auto }
+  .rd-values button { font-size: 1rem }
+  #rd-example { gap: 14px }
+}
+@media (max-width: 695px) {
+  .rd-pair, #rd-example { grid-template-columns: minmax(0,1fr) }
+  .rd-intro { margin-bottom: 17px }
+  .rd-model { padding: 11px 14px 14px; border-radius: 16px }
+  .rd-pick .model-mark { display: block }
+  .rd-setting { font-size: .8rem; margin-top: 4px }
+  .rd dl { margin-top: 9px }
+  .rd-billing { margin-left: 0 }
+  .rd .rd-verdict { font-size: .88rem }
+  .rd-board { border-radius: 16px; gap: 18px }
+  .rd-chart { margin-inline: -10px }
+  .rd-chart p { max-width: 32ch; min-height: 3em; margin-top: 7px }
+  #rd-example aside { padding: 11px 14px 17px }
+  #rd-example section { padding-block: 0 }
+}
+@media (max-width: 420px) {
+  .rd-pick .model-mark { display: none }
+  .rd dd { font-size: clamp(1.1rem, 5.5vw, 1.36rem) }
+  .rd dt { font-size: .77rem }
+  .rd-values th, .rd-values td { padding-inline: 5px }
+  .rd-values button, .rd-values td { font-size: .9rem }
+  .rd-chart text { font-size: 18px }
+  .rd-ticks text { font-size: 14px }
+  .rd-pick select { font-size: .94rem; padding-inline: 5px }
+}

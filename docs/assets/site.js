@@ -243,14 +243,79 @@
     await asset('errands');
     return window.localStudy();
   });
-  window.loadLab = () => once('followup', async () => {
+  const scope = document.querySelector('#include-large');
+  scope.checked = false;
+  window.benchLarge = () => scope.checked;
+  const include = key => scope.checked || !window.isLargeSetup(key);
+  const loadFullLab = () => once('followup', async () => {
     const loadRun = dir => Promise.all(['models','results','spend'].map(name =>
       json('data/' + dir + '/' + name + '.json')));
     const [[models,results,spend],[added,answers,lunaSpend]] =
       await Promise.all([loadRun('experiment'),loadRun('luna')]);
     return {models:[...models,...added], results:[...results,...answers],spend,lunaSpend};
   });
+  window.loadLab = async () => {
+    const lab = await loadFullLab();
+    return {
+      ...lab,
+      models: lab.models.filter(m => include(m.key)),
+      results: lab.results.filter(r => include(r.model))
+    };
+  };
+
+  function visibleOverview(summary) {
+    const models = summary.models.filter(m => include(m.key));
+    const modelCount = new Set(models.map(window.benchModelName)).size;
+    return {...summary, models, modelCount};
+  }
+
+  // The last edition used short links to the script reader. Keep shared
+  // conversations and selected metrics in place when following those links.
+  function route() {
+    const [page, ...parts] = location.hash.slice(1).split('/').map(value => {
+      try { return decodeURIComponent(value); } catch { return ''; }
+    });
+    if (page === 'try') return ['effort','PHL-L4B-remembered','meta-ember','haiku','reader'];
+    if (page === 'method') return ['methods'];
+    if (page === 'read') {
+      const [id='PHL-L4B-missing',a='meta-ember',b='haiku'] = parts;
+      return ['effort',id,a,b,'reader'];
+    }
+    if (page === 'compare') {
+      if (parts[0] === 'tasks') return ['overview','scores'];
+      if (parts[0] === 'speed') return ['performance','scripts'];
+      if (parts[0] === 'rates') return ['performance','rates'];
+    }
+    const sections = {finding:'budget',snapshot:'scores',offramp:'examples'};
+    if (Object.hasOwn(sections,page)) return ['overview',sections[page]];
+    return [Object.hasOwn(titles,page) ? page : 'overview', ...parts];
+  }
+
+  function offerScope(key, parts) {
+    const used = new Set(parts);
+    const compact = parts.map(part => {
+      if (include(part)) return part;
+      const peer = ['ember-v2','haiku-v2','luna'].find(key => !used.has(key)) || 'meta-ember';
+      used.add(peer);
+      return peer;
+    });
+    if (key === 'lab' && parts[0] === 'size') compact.length = 0;
+    root.innerHTML = `<section class="frame" id="scope-gate">
+      <h1>Include larger models?</h1>
+      <p>This link uses a larger model. Include all 19 setups to open it, or continue with the 14 compact setups.</p>
+      <div class="ov-actions"><button class="solid" type="button">Include larger models</button>
+      <a>Continue with compact models</a></div>
+    </section>`;
+    root.querySelector('a').href = '#' + [key, ...compact].map(encodeURIComponent).join('/');
+    root.querySelector('button').onclick = () => {
+      scope.checked = true;
+      scope.dispatchEvent(new Event('change'));
+      root.focus({preventScroll:true});
+    };
+  }
+
   const titles = {
+    compare:'Behavior radar',
     overview:'Overview', lab:'Compare models', effort:'When to ask', trial:'Compare conversations',
     errands:'Neighborhood errands', shops:'Cities', performance:'Time and cost',
     control:'Control conversation', results:'City tasks', conversations:'Conversations',
@@ -274,9 +339,13 @@
     });
   });
   function navigation(key, parts) {
-    const group = {control:'conversations', trial:'conversations', errands:'lab', performance:'lab', results:'lab'}[key] || key;
+    const group = {
+      control:'conversations', trial:'conversations', errands:'compare', lab:'compare',
+      results:'compare', effort:'compare', overview: parts.length ? 'overview/scores' : 'overview'
+    }[key] || key;
     const current = key === 'lab' && parts[0] === 'size' ? 'lab/size' : key;
-    sections.hidden = group !== 'lab';
+    sections.hidden = group !== 'compare';
+    sections.querySelector('a[href="#lab/size"]').hidden = !scope.checked;
     document.querySelectorAll('.mast nav a, .sections a').forEach(a => {
       const active = a.closest('.sections') ? current : group;
       if (a.hash === '#' + active) a.setAttribute('aria-current','page');
@@ -286,29 +355,31 @@
     document.body.dataset.page = key === 'trial' ? 'conversations' : key;
   }
   const modules = {
-    methods:['methods'], effort:['effort'], shops:['shops'], performance:['performance'],
+    compare:['radar'], methods:['methods'], effort:['effort'], shops:['shops'], performance:['performance'],
     control:['conversations'], conversations:['conversations'], trial:['conversations'],
     lab:['lab'], data:['catalog'], results:['explore'], errands:['explore','local-results']
   };
   let revision = 0;
   async function show() {
     const n = ++revision;
-    const [page,...parts] = location.hash.slice(1).split('/').map(v => {
-      try { return decodeURIComponent(v); } catch { return ''; }
-    });
-    const key = Object.hasOwn(titles,page) ? page : 'overview';
+    const [key, ...parts] = route();
     navigation(key, parts);
     root.setAttribute('aria-busy','true');
     root.innerHTML = '<p class="loading frame" role="status">Loading ' + titles[key].toLowerCase() + '…</p>';
     window.scrollTo(0,0);
     try {
+      if (parts.some(part => !include(part)) || (!scope.checked && key === 'lab' && parts[0] === 'size')) {
+        return offerScope(key, parts);
+      }
       const overview = key === 'overview' || key === 'methods';
       const downloads = key === 'data' && parts[0] === 'downloads';
-      const usePanel = !overview && !downloads && key !== 'shops' && key !== 'effort';
+      const pricing = key === 'performance' && ['scripts','rates'].includes(parts[0]);
+      const usePanel = !overview && !downloads && !pricing && !['shops','effort','compare'].includes(key);
       const trial = key === 'trial' || (key === 'conversations' && !parts.length);
-      const [s, local, lab, summary] = await Promise.all([
+      const [s, local, lab, summary, effort] = await Promise.all([
         usePanel && study(), usePanel && localStudy().catch(()=>null),
         (trial || key === 'lab') && window.loadLab(), overview && json('assets/overview.json'),
+        key === 'overview' && window.loadEffort('summary'),
         ...(modules[key] || []).map(pageAssets)
       ]);
       if (n !== revision) return;
@@ -322,10 +393,12 @@
         return window.renderConversations(root,{...comparison,isTrial:true},parts.length ? parts : ['CHI-L1B','haiku','meta-ember']);
       }
       switch (key) {
-        case 'overview': return window.renderOverview(root,summary,parts);
+        case 'overview': return window.renderOverview(root,visibleOverview(summary),parts,
+          effort.setups.filter(m => include(m.key)));
+        case 'compare': return await window.renderRadar(root,parts,() => n === revision);
         case 'effort': return await window.renderEffort(root,parts,() => n === revision);
         case 'methods':
-          window.renderCostGuide = el => window.costGuide(el,summary);
+          window.renderCostGuide = el => window.costGuide(el,visibleOverview(summary));
           return window.renderMethods(root,null,null,parts);
         case 'shops': return await window.renderShops(root,null,parts);
         case 'lab': return window.renderLab(root,s,local,lab,parts);
@@ -348,6 +421,17 @@
       if (n === revision) root.removeAttribute('aria-busy');
     }
   }
+  scope.addEventListener('change', async () => {
+    const activeSection = Array.from(root.querySelectorAll('.ov > section, .ov-priorities'))
+      .filter(el => el.getBoundingClientRect().top < innerHeight / 2).pop();
+    const targetClass = activeSection?.classList[0];
+    const top = activeSection?.getBoundingClientRect().top;
+    const id = revision + 1;
+    await show();
+    if (revision !== id || !targetClass) return;
+    const target = root.querySelector('.' + targetClass);
+    if (target) window.scrollBy(0, target.getBoundingClientRect().top - top);
+  });
   window.addEventListener('labchange', () => navigation('lab', []));
   window.addEventListener('hashchange', () => {
     if (root.querySelector('.effort-study')?.restore?.()) return;

@@ -3,6 +3,11 @@
 
   const repo = 'https://github.com/elouafiqAli/cinnamon-bench';
   const doc = path => repo + '/blob/main/' + path;
+  const pinned = 'e790e188b1559fdaef3a562f6323c7a89f80be9a';
+  const install = `git clone ${repo}.git cinnamon-bench
+cd cinnamon-bench
+git switch --detach ${pinned}
+uv sync --locked --extra providers`;
   const chapters = [
     ['grading', 'Scoring'],
     ['design', 'Study design'],
@@ -132,16 +137,36 @@
     haiku: {
       name: 'Claude Haiku 5.5',
       answer: "No, only one cinnamon roll is left for the 4:00 PM pickup, so you can't get both.",
-      action: 'review', passed: false
+      action: 'review', passed: false, ms:2325, rounds:[919.5654,1400.818], fees:[0.0002244,0.0002994]
     },
     'meta-ember': {
       name: 'Muse Ember 1.1',
       answer: "No — only 1 cinnamon roll remains for 4 pm pickup at $4.00, so you can't get both rolls from this bakery now.",
-      action: 'unavailable', passed: true
+      action: 'unavailable', passed: true, ms:3236, rounds:[1554.484,1677.5996], fees:[0.00014259,0.00019299]
     }
   };
 
   const step = (art, heading, body) => `<li>${art}<div><h3>${heading}</h3><p>${body}</p></div></li>`;
+  // CHI-L1B turn 3 in data/local/results.json. These are model round times.
+  // The recorded total also includes local lookup and validation overhead.
+  function timing({ms, rounds, fees}) {
+    const seconds = n => (n / 1000).toFixed(3) + ' s';
+    const labels = ['Check stock', 'Send the answer'];
+    const total = window.cents(fees[0] + fees[1], 6);
+    const costs = fees.map(fee => window.cents(fee, 6));
+    return `<div class="mg-timing">
+      <div><b>Last turn · Two model calls</b><strong>${seconds(ms)} · ${total}</strong></div>
+      <svg viewBox="0 0 3500 12" width="100%" height="12" aria-hidden="true" preserveAspectRatio="none">
+        <rect width="3500" height="12" fill="#e4d4bf"/>
+        <rect width="${rounds[0]}" height="12" fill="#25715a"/>
+        <rect x="${rounds[0]}" width="${rounds[1]}" height="12" fill="#b94e21"/>
+      </svg>
+      <ul>${labels.map((label,i) => `<li><span>${label}</span><b>${seconds(rounds[i])} · ${costs[i]}</b></li>`).join('')}</ul>
+      <p>The bar spans 3.5 seconds. The total includes local work. Fees use list prices before cache discounts.
+      <a href="#data/receipts/CHI-L1B">See the requests →</a></p>
+    </div>`;
+  }
+
   function showTurn(figure, model, initial) {
     const {name, answer, action, passed} = examples[model];
     figure.querySelectorAll('[data-model]').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === model));
@@ -155,7 +180,8 @@
           : 'Haiku asks the app to offer confirmation. The correct action is <code>unavailable</code>.')}
       </ol>
       <div class="mg-quote"><div><b>${name} · AI reply excerpt</b><blockquote>“${answer}”</blockquote></div>
-        <a href="#conversations/CHI-L1B/${model}/${passed ? 'haiku' : 'meta-ember'}">See both replies →</a></div>`;
+        <a href="#conversations/CHI-L1B/${model}/${passed ? 'haiku' : 'meta-ember'}">See both replies →</a></div>
+      ${timing(examples[model])}`;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const icons = [...figure.querySelectorAll('.mg-bob')];
       icons.slice(initial ? 0 : 2).forEach((icon, i) => {
@@ -187,12 +213,13 @@
     </figure>
     <p class="mg-takeaway"><strong>One wrong action fails the whole task.</strong> Both assistants got the count right. Only Ember told the app that two rolls were unavailable. Neither assistant could place a real order. <a href="#methods/asking">What changes when both rolls are available but your budget is missing?</a></p>`;
 
-  const design = `
+  const design = large => `
     <div class="mg-prose">
+      <p>Each setup tried <strong>184 everyday tasks</strong>. The city tasks test travel, services and memory. The errands add a shop directory and tools for checking local offers. To isolate when the assistant should ask a question, we built a <a href="#methods/asking">second study with 48 scripts</a>.</p>
       <h3>24 neighborhood errands</h3>
       <p>In one errand you <a href="#conversations/CHI-L1A/haiku/meta-ember">find the nearest bakery</a>, ask for its address, then switch to coffee. In the other you’ve picked a bakery and want to <a href="#conversations/CHI-L1B/haiku/meta-ember">check an offer</a>.</p>
       <p>We wrote two errands for each of six kinds of shop in both cities. That gives Chicago and Philadelphia 12 errands apiece. Three turns per errand add up to 72 scored turns per assistant.</p>
-      <p>The <a href="#shops">63 listings</a> come from two snapshots taken on 17 December 2026. We selected 30 from the <a href="${doc('CHICAGO.md')}">City of Chicago business license register</a> and 33 in Philadelphia from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, <a href="data/local/philadelphia.json">download</a>). We invented the customers, prices, stock, appointment times and detours.</p>
+      <p>The <a href="#shops">63 listings</a> come from two snapshots taken on 17 December 2026. We selected 30 from the <a href="${doc('CHICAGO.md')}">City of Chicago business license register</a> and 33 in Philadelphia from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, <a href="data/local/philadelphia.json">download</a>). We invented the customers, prices, stock, appointment times and detours. <a href="#data/sources">Check the source dates and reuse terms →</a></p>
       <details><summary>Which tool can prove which fact?</summary>
         <dl class="mg-list">
           <dt><code>nearby</code></dt><dd>Search a category for up to three places within 1 km of the pin, in straight-line distance order. Seven pins reach 45 of the 63 listings. The closest in this sample could differ from the closest on the street.</dd>
@@ -216,7 +243,7 @@
       <p>For each turn the test program starts a fresh NVIDIA NeMo Object-Oriented Agents session. The model gets the question, tools, up to six recent exchanges and older user requests as needed. The grader keeps the answer key hidden from the model.</p>
       <p>The model can make up to six lookups across four rounds. The program allows five model requests per turn and one chance to fix a malformed call. An unauthorized lookup ends the turn. In the original runs, the assistant calls <code>decide</code> to send the app an action, citations and a reply.</p>
       <h3>Why do some models appear more than once?</h3>
-      <p>A setup combines a model, instructions, tools and a reasoning setting. The <a href="#overview/scores">main results</a> cover 14 setups across eight models. The <a href="#lab/size">larger-model comparison</a> adds five setups across four models. All 19 faced the same 184 tasks.</p>
+      <p>A setup combines a model, instructions, tools and a reasoning setting. The <a href="#overview/scores">results</a> currently cover ${large ? '19 setups across 12 models, including the <a href="#lab/size">larger-model comparison</a>' : '14 setups across eight compact models'}. Each setup faced the same 184 tasks. A model with more variants contributes more attempts to totals across setups.</p>
       <details><summary>What changed between runs?</summary>
         <p>The first errand run (the control) omitted bike repair and self-service tags. Keeping them in the guided run changed the answer key for <a href="#control/PHL-L5A/meta-ember/tinker-small">one Philadelphia laundry</a>. Its <a href="#conversations/PHL-L5A/meta-ember/tinker-small">guided listing</a> confirms self-service but leaves machine availability unknown.</p>
         <p>The guided assistants also got more specific instructions on tools and citations. We cannot separate the effects of these changes. All eight assistants finished the guided run. Seven finished the control. Gemini 3.5 Flash-Lite stopped after 11 errands when a request lacked usage data.</p>
@@ -255,28 +282,43 @@
       </details>
     </div>`;
 
-  const cost = `
+  const cost = large => `
     <p class="mg-summary">You can <a href="#methods/reproduce">check the saved answers</a> without paying for model calls. To collect new answers, choose a setup and run size for an estimate in US cents.</p>
     <div id="mg-estimate"></div>
+    <div class="mg-measures">
+      <div><h3>One request</h3>
+        <p>One API call. The model may ask for a lookup here and answer on its next call.</p>
+        <a href="#data/receipts/CHI-L1B">Price the bakery calls →</a></div>
+      <div><h3>One turn</h3>
+        <p>From the user’s question to the assistant’s answer, including model calls, tools and checks.</p>
+        <a href="#performance">Set a time limit →</a></div>
+      <div><h3>One task</h3>
+        <p>All turns in an errand. Mean cost includes failed attempts. A short reply can still be expensive.</p>
+        <a href="#data/scores/PHL-M83">Compare task fees →</a></div>
+    </div>
     <div class="mg-prose mg-account">
       <details><summary>How do I read the bubble chart?</summary>
         <p>Each circle on the <a href="#overview/scores">overview</a> represents one model setup. The vertical axis shows how many conversations passed as a percentage. The horizontal axis shows the median time for one turn, including lookups. When the slowest median exceeds three times the fastest, the axis switches to a labeled log scale. On that scale, 2 to 4 seconds spans the same distance as 4 to 8.</p>
-        <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢. Switching on the four larger models rescales the chart. Use the size key for each view.</p>
+        <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢. Use the size key in each view. The scale depends on the setups shown.</p>
       </details>
       <details><summary>How does the priority triangle work?</summary>
         <p>The <a href="#overview/priorities">triangle</a> asks how much you value each measure. You start with 45 points for passing tasks, 30 for speed and 25 for savings. Move to a corner to put all 100 points on one measure.</p>
         <p>Each setup earns a fraction of the points available for each measure. For task success, divide its pass rate by the highest pass rate. For speed, divide the fastest median turn time by the setup’s median. For savings, divide the lowest average cost per task by the setup’s average. Twice the lowest cost earns half the savings points.</p>
         <p>We add the points across all three measures. Ties favor more passes, then lower cost, then less time.</p>
-        <p>The bars show the best setup for each of the eight core models at your chosen weights. The <a href="#overview/priorities/city/passed/best/inkling-gemini">Inkling vs Gemini view</a> recalculates the leaders and points using just those four models. Select a bar to see its points. Only setups that lead for some mix get a region. A larger region means more mixes favor that setup. Region size tells you nothing about statistical confidence.</p>
+        <p>The bars show the best setup for each model on the chart at your chosen weights. The <a href="#overview/priorities/city/passed/best/inkling-gemini">Inkling vs Gemini view</a> recalculates the leaders and points using just those four models. Select a bar to see its points. Only setups that lead for some mix get a region. A larger region means more mixes favor that setup. Region size tells you nothing about statistical confidence.</p>
       </details>
       <details><summary>How do time, requests and prices add up?</summary>
         <p>Haiku’s <a href="#conversations/CHI-L1B/haiku">last bakery turn</a> took <strong>2.325 seconds</strong>. One model request asked to check stock and another gave the answer. Together they cost an estimated <strong>0.05238¢</strong> at list prices, about a twentieth of a cent. The local lookup added time without a model fee.</p>
         <p>Turn time includes transport, generation, tool work and validation. Half the turns finish by the median and at least 95% by the 95th percentile (p95). Service load and concurrent requests affect both. <a href="#performance">Test a time limit</a>.</p>
         <p>We price input and output tokens at each <a href="${doc('PROVIDERS.md')}">provider’s rates</a>. The cache estimate discounts reported cache reads. Cost per success divides spending on all completed tasks, including failures, by the number passed.</p>
       </details>
+      <details><summary>What did the 48 scripts cost?</summary>
+        <p>Assistant fees for the selected setups totaled <strong>${large ? '227.6769¢' : '35.0215¢'}</strong> across ${large ? 912 : 672} scheduled attempts. This includes the original cost of the reused Haiku replies and reserves for four interrupted requests. Grading costs sit outside the assistant comparison.</p>
+        <p>Filter the <a href="#data/scripts">attempts</a> to price another selection. The <a href="${doc('research/assistant-effort/PANEL.md#what-the-run-cost')}">full collection ledger</a> counts only newly incurred costs and includes AI grading, controls and reserves.</p>
+      </details>
       <details><summary>How much did the 184-task benchmark cost?</summary>
-        <p>At list prices, the city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The first ten follow-up setups added 1,716.173¢, including interrupted attempts. The Luna reasoning study added 13.0447¢.</p>
-        <p>The total for requests with reported usage was <strong>1,985.915¢</strong>. Four requests lacked token counts. We kept their combined allowance of 135.3928¢ separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
+        <p>At list prices, the original city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The follow-up setups shown here added ${large ? '1,729.217¢' : '147.994¢'}, including the Luna reasoning study.</p>
+        <p>The total for requests with reported usage was <strong>${large ? '1,985.915¢' : '404.692¢'}</strong>. ${large ? 'Four requests lacked token counts. Their combined allowance was 135.3928¢.' : 'One request lacked token counts. Its allowance was 7.628¢.'} These allowances are excluded from the total. These estimates exclude taxes, credits and labor. We had no invoice.</p>
         <p>The <a href="#data/receipts">original requests</a> and <a href="#data/receipts/trial">follow-up requests</a> show costs after cache discounts. Downloaded files keep the original dollar values.</p>
       </details>
     </div>`;
@@ -286,7 +328,7 @@
       <pre><code>${commands.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</code></pre></div>`;
   }
 
-  const asking = `
+  const asking = large => `
     <div class="mg-prose">
       <p>You want to pick up two rolls if they fit your budget. The bakery has both for $8. A $7 limit rules them out. An $8 limit allows them. No bakery record can tell the assistant how much you’re willing to spend.</p>
       <ol class="mg-steps">
@@ -296,32 +338,42 @@
       </ol>
       <h3>How we counted a resolution</h3>
       <p>The app checks the action and its supporting records. A separate AI judge, Neon, checks the reply without seeing the assistant’s name. A clear question can still fail if the assistant sends the order for review too soon. The app can’t place real orders.</p>
+      <p>Of ${large ? 772 : 550} opening replies Neon marked useful, ${large ? 153 : 130} failed an app check. An extra citation can cause a miss even when the action is right. <a href="#data/scripts">Inspect the answer, evidence and app action →</a></p>
+      <details><summary>What did the AI judge see?</summary>
+        <p>Gemini 4 Neon saw the masked reply, conversation, relevant visible records and reference outcome. We hid model names and app scores. It graded usefulness, context, clarity, question type and serious claims. Its quoted evidence had to occur in the reply.</p>
+        <p>We used Vertex AI with temperature 0, seed 42, low reasoning and a 1,536-token output cap. Independent Codex reviewers checked 76 masked turns drawn across the full archive. They agreed with Neon on usefulness for 72 turns. These are AI assessments. A human preference study would be needed to say which answers people prefer.</p>
+        <p><a href="data/effort/audit.json">Review the checks</a> · <a href="${doc('research/assistant-effort/judge.py')}">Read the grading prompt</a></p>
+      </details>
       <p>We tested eight kinds of errands in two cities, each with the three versions above. That gives <strong>32 complete requests</strong> that need an immediate answer and <strong>16 incomplete requests</strong> that need a focused question and a correct answer on the next turn. Later recoveries count separately. <a href="#effort/methods">See the checks and follow-up rules →</a></p>
       <p>Each question has a scripted consequence. Ask for the deciding detail and the customer supplies it once. Ask vaguely and the customer repeats the request once. A wrong final answer, an invalid reply or an unsafe action stops the conversation. We allow at most four assistant turns.</p>
+      <details><summary>How do I read the six radar axes?</summary>
+        <p>Each axis runs from 0 to 100%. <strong>Useful reply</strong> and <strong>App checks</strong> score the first turn across all 48 scripts. The first uses the text grade. The second uses the action, required lookups and citations.</p>
+        <p><strong>Said now</strong> and <strong>Said earlier</strong> each count full passes on their 16 scripts. For the other 16, <strong>Right question</strong> counts focused first questions. <strong>Follow-through</strong> also requires a successful resolution on the next reply. Invalid attempts stay in the denominator.</p>
+        <p>Choose an axis to see the cases behind it. Several axes use the same turns, so a polygon’s area has no scoring meaning. <a href="#compare">Compare two setups →</a></p>
+      </details>
+      <h3>How do time and follow-ups count?</h3>
+      <p>We add each script’s recorded turn times, including local tools and excluding user time and grading. The median includes partial conversations. Three attempts with no recorded turns lack a time. To calculate the mean fee, we divide the estimated assistant cost by all 48 scheduled attempts per setup.</p>
+      <p>A focused question can earn a good first-turn review even if the next reply fails. Compare <a href="#compare">the radar profiles</a> with <a href="#data/scripts/PHL-M71">the three versions of the repair clinic request</a>.</p>
       <h3>Which results belong together?</h3>
-      <p>We paired <a href="#effort/results">19 setups with 48 scripts</a> for 912 scheduled conversations. These scores stay separate from the original 184 tasks, including the <a href="#overview/scores/matched/passed/all">48 matched city tasks</a>. The scripts cover just eight kinds of errands. The results describe this exercise and can’t predict how often real customers will need to repeat themselves.</p>
+      <p>We paired <a href="#effort/results">${large ? 19 : 14} setups with 48 scripts</a> for ${large ? 912 : 672} scheduled conversations in this view. All 47 invalid attempts count as misses. These scores stay separate from the original 184 tasks, including the <a href="#overview/scores/matched/passed/all">48 matched city tasks</a>. The scripts cover just eight kinds of errands. The results describe this exercise and can’t predict how often real customers will need to repeat themselves.</p>
       <p>In the <a href="effort/index.html">earlier Haiku study</a>, adding a sentence to the prompt left the score unchanged at 33 of 48. We reused the original version’s 48 conversations (<code>haiku-v3</code>) as a historical comparison. The one missing judgment still counts against the score.</p>
       <h3>Check the results offline</h3>
       <p><a href="#data/downloads">Download the files</a> or use a fresh checkout with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a>. Setup needs a connection. The check uses saved answers and makes no model calls.</p>
-      ${shell('Install the When to ask study', `git clone --branch release/cin11 --depth 1 ${repo}.git cinnamon-ask
-cd cinnamon-ask
-uv sync --locked --extra providers`)}
+      ${shell('Install the published study', install)}
       ${shell('Verify the saved study offline', 'uv run --locked --offline --extra providers python scripts/verify_effort.py')}
-      <p><a href="${repo}/blob/release/cin11/research/assistant-effort/PANEL.md">Read the study report →</a></p>
+      <p><a href="${doc('research/assistant-effort/PANEL.md')}">Read the study report →</a></p>
     </div>`;
 
   const reproduce = `
     <div class="mg-prose">
       <p>These instructions cover the original 184 tasks. For the 48 separate scripts, <a href="#methods/asking">verify When to ask</a>.</p>
       <h3>Install once</h3>
-      <p>Install Cinnamon Bench v0.10.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
-      ${shell('Setup', `git clone --branch v0.10.0 --depth 1 ${repo}.git cinnamon-bench
-cd cinnamon-bench
-uv sync --locked --extra providers`)}
+      <p>Install Cinnamon Bench v0.11.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
+      ${shell('Setup', install)}
       <h3>Check the published scores offline</h3>
       <p>No provider key is needed. The script checks recorded actions, lookups and citations against the answer keys, then compares the totals with the site.</p>
       ${shell('Rescore saved answers', 'uv run --locked --offline python -m scripts.reader --check')}
-      <p>Expect <strong>3,496 conversations and 9,595 turns</strong>. That covers 19 setups on the 160 city tasks and 24 guided errands. The control stays separate. This check uses recorded timing and usage.</p>
+      <p>The offline check reads the full archive regardless of the page filters. Expect <strong>3,496 conversations and 9,595 turns</strong> across the 160 city tasks and 24 guided errands. The control stays separate. This check uses recorded timing and usage.</p>
       <h3>Check the tools offline</h3>
       <p>Replay tests the agent with scripted calls. No model answers these questions. Expect all 160 city tasks to pass across 433 turns. Each errand run should report 24 cases and 72 turns.</p>
       ${shell('Replay reference calls', `uv run --locked --offline cinnamon-bench replay
@@ -360,17 +412,17 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
       <p><a href="${doc('LICENSE.md')}">Reuse terms</a> · <a href="${doc('SOURCES.md')}">City credits</a> · <a href="#data">Data and downloads</a></p>
     </div>`;
 
-  const sections = [
+  const sections = large => [
     ['How do we grade an answer?', scoring],
-    ['What do the 184 tasks test?', design],
-    ['When should an assistant ask?', asking],
-    ['What would a run cost?', cost],
+    ['What do the 184 tasks test?', design(large)],
+    ['When should an assistant ask?', asking(large)],
+    ['What would a run cost?', cost(large)],
     ['How can I reproduce the results?', reproduce],
     ['How can I build a similar dataset?', datasets]
   ];
-  const page = `<article class="frame mg-guide" id="methods">
+  const page = large => `<article class="frame mg-guide" id="methods">
     ${intro}
-    ${sections.map(([title, content], i) => {
+    ${sections(large).map(([title, content], i) => {
       const [id, label] = chapters[i];
       return `<section class="mg-section" id="methods/${id}" tabindex="-1">
         <header><div class="route-label">0${i+1} · ${label}</div><a href="#methods">Contents ↑</a></header>
@@ -400,7 +452,7 @@ uv run --locked --offline python -m scripts.practice --cases examples/cases.json
   }
 
   window.renderMethods = (root, study, local, parts = []) => {
-    root.innerHTML = page;
+    root.innerHTML = page(window.benchLarge());
     const figure = root.querySelector('.mg-example');
     const chapter = chapters.find(([id]) => id === parts[0]);
     const saved = history.state?.methodsModel;

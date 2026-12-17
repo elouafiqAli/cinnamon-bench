@@ -20,7 +20,7 @@
 .mg-turn .process h3::before { content: counter(step) '. '; color: var(--accent) }
 .mg-turn .process p { line-height: 1.48; color: #513b2f }
 .mg-art { width: 100%; height: 116px; display: block }
-.mg-turn li:not(:last-child)::after { content: ""; position: absolute; top: 54px; left: calc(100% + clamp(10px, 1.5vw, 22px)); transform: translateX(-50%); width: clamp(22px, 3vw, 48px); height: 14px; background: #ab603e; clip-path: polygon(0 42%, 78% 42%, 78% 0, 100% 50%, 78% 100%, 78% 58%, 0 58%) }
+.mg-turn .process li:where(:not(:last-child))::after { content: ""; position: absolute; top: 54px; left: calc(100% + clamp(10px, 1.5vw, 22px)); transform: translateX(-50%); width: clamp(22px, 3vw, 48px); height: 14px; background: #ab603e; clip-path: polygon(0 42%, 78% 42%, 78% 0, 100% 50%, 78% 100%, 78% 58%, 0 58%) }
 .mg-turn code, .mg-prose :not(pre) > code { font-size: .9em; color: #80351f; font-weight: 560 }
 .mg-quote { border-top: 1px dashed #d6bfa6; padding-top: 18px }
 .mg-quote > div { flex: 1 1 59% }
@@ -111,4 +111,27 @@
   .mg-steps li { padding-left: 38px }
   .mg-shell pre { font-size: .83rem; padding: 13px }
   .mg-shell > div { padding: 6px 13px }
+}
+
+/* Same 3.5 second scale for both bakery replies. */
+.mg-timing { border-top: 1px dashed #d6bfa6; margin-top: 20px; padding-top: 16px; font-variant-numeric: tabular-nums }
+.mg-timing > div, .mg-timing ul, .mg-timing li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 15px }
+.mg-timing > div { justify-content: space-between }
+.mg-timing > div b { font-size: .94rem }
+.mg-timing svg { display: block; margin: 14px 0 12px; border-radius: 5px }
+.mg-timing ul { list-style: none; padding: 0; gap: 10px 34px }
+.mg-timing li { font-size: .94rem; gap: 4px 12px }
+.mg-timing li span::before { content: ""; display: inline-block; width: .72em; height: .72em; border-radius: 50%; margin-right: .42em; background: #25715a }
+.mg-timing li + li span::before { background: #b94e21 }
+.mg-timing p { margin-top: 14px; font-size: .87rem; color: #654935 }
+.mg-timing a, .mg-measures a { color: var(--accent); font-weight: 610 }
+.mg-measures { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 28px; gap: 18px 32px }
+.mg-measures div { border-top: 2px solid var(--line); padding-top: 14px }
+.mg-measures h3 { font: 600 1.42rem/1.2 Fraunces,serif }
+.mg-measures p { margin: 7px 0 9px; color: #624d40 }
+.mg-measures a { font-size: .95rem }
+@media(max-width: 740px) {
+  .mg-measures { grid-template-columns: 1fr }
+  .mg-timing li { width: 100%; justify-content: space-between; gap: 3px 10px; font-size: .85rem }
+  .mg-timing li b { padding-left: 1.15em }
 }

@@ -1,4 +1,4 @@
-"""Film the first visit, the evidence and the two scopes in a local browser."""
+"""Film the first visit, the evidence and the two studies in a local browser."""
 
 import argparse
 import os
@@ -8,21 +8,17 @@ import time
 from contextlib import nullcontext
 from tempfile import TemporaryDirectory
 
-from build import HERE
-from check import local
+from check import HERE, local
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("viewport", choices=["phone", "desktop"])
-server = parser.add_mutually_exclusive_group()
-server.add_argument(
-    "--public", action="store_true", help="Record the GitHub Pages build"
-)
-server.add_argument("--url", help="Record an already deployed site")
+parser.add_argument("--url", help="Record an already deployed site")
 args = parser.parse_args()
 mobile = args.viewport == "phone"
 w, h = (390, 844) if mobile else (1360, 820)
-site = nullcontext(args.url) if args.url else local(args.public)
+site = nullcontext(args.url) if args.url else local()
+(HERE / "build").mkdir(exist_ok=True)
 with site as url, TemporaryDirectory() as raw, sync_playwright() as x:
     b = x.chromium.launch(
         executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium")
@@ -47,8 +43,8 @@ with site as url, TemporaryDirectory() as raw, sync_playwright() as x:
         p.wait_for_timeout(round(sec * 1000))
 
     def scroll(to, d=1.2, hold=1.7, gap=None):
-        pad = (139 if mobile else 88) if gap == None else gap
-        if type(to) == str:
+        pad = (139 if mobile else 88) if gap is None else gap
+        if isinstance(to, str):
             y = p.locator(to).first.evaluate(
                 "(e,pad)=>e.getBoundingClientRect().top+scrollY-pad", pad
             )
@@ -68,7 +64,10 @@ with site as url, TemporaryDirectory() as raw, sync_playwright() as x:
         q = p.locator(sel).first
         q.wait_for(state="visible")
         box = q.bounding_box()
-        if box["y"] < 0 or box["y"] + box["height"] > h:
+        if (
+            box["y"] < (130 if mobile else 72)
+            and not q.evaluate("e=>!!e.closest('.mast')")
+        ) or box["y"] + box["height"] > h:
             scroll(sel, 1, 0.55, 180)
         q.hover()
         q.evaluate(
@@ -84,28 +83,35 @@ with site as url, TemporaryDirectory() as raw, sync_playwright() as x:
         p.goto(url)
         p.evaluate("document.fonts.ready")
         log("start")
-        pause(2.7)
-        click('a[href="#try"]', 2.7)
-        click("[data-cond=missing]", 2.5)
+        pause(3.9)
+        scroll(".lead-study", 1.2, 1.5)
+        click('[data-pick="scripts"]', 1.6)
+        scroll(".ov-examples", 1.1, 1.9)
+        click('[data-story="CHI-M11"]', 1.2)
+        scroll(".ov-ask", 1, 1.6)
         if mobile:
-            scroll("#demo .end", 1.1, 1.4, 410)
-        click("#demo a", 2.5)
-        scroll(".transcript", 1.3, 2.1, 128)
+            scroll(".ov-answer:nth-child(2)", 1.1, 1.5)
+        click(".ov-source a", 2.7)
+        click('nav a[href="#overview/scores"]', 1.6)
+        scroll(".cost-plot", 1, 2.4)
+        if not mobile:
+            click('[data-dot="luna"]', 1.5)
+        click('[data-suite="scripts"]', 1.8)
         if mobile:
-            scroll(".transcript article:nth-child(2)", 1.1, 2.1, 150)
-        p.go_back()
-        pause(1.5)
-        log("back")
-        scroll("#finding", 1.35, 2.6, 124)
-        scroll("#snapshot", 1.6, 2, 117)
-        click("#snapshot .btn", 1.85)
-        click('[data-view="speed"]', 2.1)
-        click('[data-view="rates"]', 2.2)
-        click(".switch input", 1.4)
-        scroll("#compare .scale", 2.2, 3.3, 155)
-        click(".switch input", 1.25)
-        click('nav a[href="#method"]', 2.1)
-        scroll("#explain section:last-child", 1.7, 2.2, 132)
+            scroll(".cost-plot", 1, 1.5)
+        click('.mast a[href="#compare"]', 2.4)
+        scroll(".rd-chart", 1, 2.2)
+        scroll(".rd-values", 1.1, 1.7)
+        click('button[data-axis="ask"]', 1.1)
+        scroll("#rd-example", 1, 2.5)
+        click(".rd-script a", 2.4)
+        click('.mast a[href="#performance"]', 1.6)
+        click('.pf-studies a[href="#performance/scripts"]', 2.2)
+        scroll(".pf-script-chart", 1, 2.2)
+        click('.mast a[href="#shops"]', 2.2)
+        scroll(".shop-filters", 1, 2.6)
+        click('.mast a[href="#methods"]', 1.8)
+        scroll(".mg-example", 1, 2.2)
 
     finally:
         p.close()

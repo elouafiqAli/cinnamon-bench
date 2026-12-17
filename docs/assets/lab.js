@@ -9,12 +9,19 @@
   const percent = n => (n * 100).toFixed(1) + '%';
   const {cents, brandColor, isLargeSetup} = window;
   const seconds = n => (n / 1000).toFixed(3) + ' s';
+  const comparisonPresets = [
+    ['haiku','meta-ember','Haiku vs Ember'],
+    ['meta-ember','ember-v2','Ember’s revision'],
+    ['luna-off','luna-low','Luna’s reasoning'],
+    ['tinker-mini','tinker-small','Inkling Mini vs Small'],
+    ['haiku-high','luna','Fastest vs cheapest city setup']
+  ];
   const sign = n => (n > 0 ? '+' : '') + String(n).replace('-', '−');
   const pass = r => r.passed && !r.review?.critical && r.turns.every(t => t.passed && !t.critical);
   const suites = {city:'City tasks', guided:'Guided errands'};
   const measures = {
-    success: ['Task success', percent, 'A task passes only if the assistant gets every turn right.'],
-    latency: ['Reply time', seconds, 'Median time from question to reply, including lookups. At least 95% of replies arrived by the p95 time.'],
+    success: ['Tasks passed', percent, 'Higher is better. Every turn must pass the checks for actions, lookups and evidence.'],
+    latency: ['Reply time', seconds, 'Shorter is faster. The bar shows the median including lookups. At least 95% of replies arrived by the p95 time.'],
     cost: ['Cost per task', cents, 'Average cost per conversation in US cents at list prices, including failed tasks.'],
     request: ['Cost per request', cents, 'Average cost per API request in US cents at list prices. Answering one question can take several requests.'],
     value: ['Passes per 1¢', number, 'Tasks passed divided by the total list cost in US cents, including failed tasks.']
@@ -180,7 +187,7 @@
 
   function compare(host, suite, cases, from, to) {
     const label = suites[suite], a = from[suite], b = to[suite];
-    const title = `<h3>${label} <small>${cases.length} tasks</small></h3>`;
+    const title = `<h3>${label}<small>${cases.length} tasks</small></h3>`;
     if (a.passed == null || b.passed == null) {
       host.innerHTML = title + '<p>Choose two setups that completed every task in this set.</p>';
       return;
@@ -188,12 +195,45 @@
     const groups = pairs(cases,a,b);
     const outcomes = ['Only B', 'Only A', 'Both', 'Neither'];
     const figures = [
-      ['Tasks passed', a.passed,b.passed],
-      ['Median reply', seconds(a.latency),seconds(b.latency)],
-      ['Cost per task', cents(a.cost),cents(b.cost)],
-      ['Cost per request', cents(a.request),cents(b.request)],
-      ['Passes per 1¢', number(a.value),number(b.value)]
+      ['Tasks passed', 'passed', number],
+      ['Median reply', 'latency', seconds],
+      ['Cost per task', 'cost', cents]
     ];
+    const extras = [
+      ['Slow replies (p95)', 'p95', seconds],
+      ['Cost per request', 'request', cents],
+      ['Passes per 1¢', 'value', number],
+    ];
+
+    function metricRow([title, key, format], withBars = false) {
+      const max = key === 'passed' ? cases.length : Math.max(a[key], b[key]);
+      function cell(m) {
+        const value = m[suite][key];
+        if (value == null) return '<td>—</td>';
+        const ratio = max > 0 ? 100 * value / max : 0;
+        const percentLabel = key === 'passed' ? `<small>${percent(m[suite].success)}</small>` : '';
+        const bar = withBars ? `<svg aria-hidden="true" viewBox="0 0 100 5" preserveAspectRatio="none">
+          <rect width="100" height="5" rx="2.5" fill="var(--line-light)"/>
+          <rect width="${ratio}" height="5" rx="2.5" fill="${brandColor(m.key)}"/>
+        </svg>` : '';
+        return `<td>${percentLabel}<strong>${format(value)}</strong>${bar}</td>`;
+      }
+      return `<tr><th scope="row">${title}</th>${cell(from)}${cell(to)}</tr>`;
+    }
+
+    function difference() {
+      const passed = b.passed-a.passed;
+      const wins = passed === 0 ? 'Both passed the same number of tasks' :
+        `B passed ${Math.abs(passed)} ${passed > 0 ? 'more' : 'fewer'} ${Math.abs(passed) === 1 ? 'task' : 'tasks'}`;
+      const delta = key => {
+        if (b[key] === a[key]) return 'the same';
+        if (a[key] === 0) return 'more';
+        const pct = 100 * Math.abs(b[key] / a[key] - 1);
+        const amount = pct < 1 ? 'under 1%' : Math.round(pct) + '%';
+        return `${amount} ${b[key] > a[key] ? 'more' : 'less'}`;
+      };
+      return `${wins}. B’s median reply took ${delta('latency')} time. Each task cost ${delta('cost')} on average.`;
+    }
     // Lead with the two examples from this page when they belong to the selected group.
     const example = suite === 'city' ? 'T14' : 'CHI-L1B';
     for (const list of groups) {
@@ -207,12 +247,20 @@
       return `<th scope="col" title="${esc(description(m))}">${logo(m)}${letter} · ${esc(label)}</th>`;
     }
     host.innerHTML = `${title}
-      <p>${suite === 'city' ? 'Check an address, a pickup time or a booking.' : 'Find a nearby shop and check what it can offer.'}</p>
       <table class="lab-metrics" aria-label="${label} for setups A and B">
         <thead><tr><th scope="col">Measure</th>${column('A',from)}${column('B',to)}</tr></thead>
-        <tbody>${figures.map(([metric,x,y]) => `<tr><th scope="row">${metric}</th><td>${x}</td><td>${y}</td></tr>`).join('')}</tbody>
+        <tbody>${figures.map(row => metricRow(row,true)).join('')}</tbody>
       </table>
-      <h4>Who passed?</h4>
+      <p class="lab-verdict" aria-live="polite">${difference()}</p>
+      <details class="lab-extra" ${host.querySelector('.lab-extra')?.open ? 'open' : ''}>
+        <summary>Slow replies, request fees and passes per 1¢</summary>
+        <table class="lab-metrics" aria-label="${label} request details">
+          <thead><tr><th scope="col">Measure</th>${column('A',from)}${column('B',to)}</tr></thead>
+          <tbody>${extras.map(row => metricRow(row)).join('')}</tbody>
+        </table>
+        <p>95% of replies arrived within the p95 time. A task can take several API requests.</p>
+      </details>
+      <h4>Read the conversations</h4>
       <div class="lab-outcomes" role="group" aria-label="${label} outcomes">
         ${[1,0,2,3].map(i => `<button type="button" data-outcome="${i}" ${groups[i].length ? '' : 'disabled'}>
           <strong>${groups[i].length}</strong>${outcomes[i]}</button>`).join('')}
@@ -227,7 +275,11 @@
       </div>`;
     const buttons = host.querySelectorAll('[data-outcome]');
     const [previous,next] = host.querySelectorAll('.lab-pages button');
+    const stateKey = [from.key,to.key].join('/');
     function select(i,start = 0) {
+      const saved = history.state?.lab;
+      const lab = saved?.key === stateKey ? saved : {key:stateKey};
+      history.replaceState({...history.state,lab:{...lab,[suite]:{i,start}}},'');
       buttons.forEach(b => b.setAttribute('aria-pressed', i===Number(b.dataset.outcome)));
       const list = groups[i], end = Math.min(start + 3, list.length);
       previous.disabled = start === 0;
@@ -247,7 +299,13 @@
       }).join('');
     }
     buttons.forEach(b => b.onclick = () => select(Number(b.dataset.outcome)));
-    select(groups.findIndex(list => list.length));
+    const saved = history.state?.lab;
+    const previousSelection = saved?.key === stateKey && saved[suite];
+    if (previousSelection && groups[previousSelection.i]?.[previousSelection.start]) {
+      select(previousSelection.i, previousSelection.start);
+    } else {
+      select(groups.findIndex(list => list.length));
+    }
   }
 
   function largeTable(models, reference) {
@@ -291,7 +349,8 @@
   }
 
   window.renderLab = (root, study, local, lab, parts = []) => {
-    const models = prepare(study, local, lab);
+    const expanded = window.benchLarge?.() === true;
+    const models = prepare(study, local, lab).filter(m => expanded || !isLargeSetup(m.key));
     const original = models.find(m => m.key === 'haiku');
     const revised = models.find(m => m.key === 'haiku-v2');
     const candidates = models.filter(m => m === revised || m.city.passed != null || m.guided.passed != null);
@@ -301,49 +360,64 @@
     let from = pick(parts[1]) || original;
     if (from === to) from = to === original ? revised : original;
     let measure = Object.hasOwn(measures, parts[2]) ? parts[2] : 'success';
-    const compact = models.filter(m => !isLargeSetup(m.key));
+    const scope = expanded ? 'all setups' : 'compact setups';
+    const presets = comparisonPresets.filter(([a,b]) => pick(a) && pick(b));
     root.innerHTML = `<article class="lab frame article">
       <header class="lab-intro">
-        <div class="route-label"><span></span>Compare assistants · 184 tasks</div>
-        <h1>Who gets the <em>errand right?</em></h1>
-        <p>“When is my next confirmed pickup? It is 10:00 today.” Haiku starts with 9:30, then corrects itself. Ember goes straight to 11:00. <a href="#trial/T14/haiku/meta-ember">Read both replies →</a></p>
+        <div class="route-label"><span></span>Head to head · 184 tasks</div>
+        <h1>How much does a <em>better answer</em> cost?</h1>
+        <p>Pick two setups. Check how fast they replied, what each task cost and which answers passed.</p>
       </header>
       <section class="lab-pair" aria-label="Compare two configurations">
-        <div class="lab-top">
-          <h2>Compare two setups</h2>
-          <button type="button" class="lab-reset">Reset to Haiku and Ember</button>
-        </div>
-        <p>Choose any two models, or try the same model with different tools, instructions or reasoning settings. <a href="#lab/size">Would a larger model help?</a></p>
         <div class="lab-select">
-          <label>Setup A<select></select></label>
-          <label>Setup B<select></select></label>
+          <label><span class="lab-avatar"></span><span><span class="lab-prefix">Setup </span>A</span><select aria-label="Setup A"></select></label>
+          <button type="button" class="lab-swap" aria-label="Swap setups" title="Swap setups">⇄</button>
+          <label><span class="lab-avatar"></span><span><span class="lab-prefix">Setup </span>B</span><select aria-label="Setup B"></select></label>
         </div>
-        <p>Every turn must pass. Choose an outcome, then a question to see both replies and the records behind them.</p>
-        <p class="lab-ask">What if you leave out your budget? <a>Compare this pair in the separate When to ask study →</a></p>
+        <div class="lab-presets" role="group" aria-label="Examples to compare">
+          ${presets.map(([a,b,label]) => `<button type="button" data-a="${a}" data-b="${b}">${label}</button>`).join('')}
+          <label>Examples
+            <select>
+              <option value="">Choose a pairing</option>
+              ${presets.map(([, ,label],i) => `<option value="${i}">${label}</option>`).join('')}
+            </select>
+          </label>
+        </div>
         <div class="lab-studies">
           <section class="lab-city"></section>
           <section class="lab-guided"></section>
         </div>
-        <p class="lab-disclaimer">Reply times include lookups. Costs are estimates in US cents at list prices, including failed tasks. Shop prices, stock, trip times and bookings are simulated.</p>
+        <p class="lab-disclaimer">Pass bars run to 100%. For time and cost, the longer bar marks the higher value in each pair. Reply times include lookups. Task costs average all attempts in US cents at list prices, including failures. Shops and bookings use simulated offers.</p>
+        <div class="lab-next">
+          <h2>How does this pair handle <em>missing details?</em></h2>
+          <p>In a separate study we moved one detail across 48 scripts, such as the budget for two cinnamon rolls.</p>
+          <div class="actions">
+            <a class="solid lab-radar">Compare on the radar →</a>
+            <span class="lab-ask"><a>Read both bakery replies →</a></span>
+          </div>
+        </div>
       </section>
       <section class="board lab-chart" aria-label="Model comparison">
         <div class="lab-top">
-          <h2>How do the compact models rank?</h2>
+          <h2>Rank ${scope}</h2>
           ${controls('measure','Chart measure',measures)}
         </div>
-        <p>We sort by the <a href="#results">city results</a>. Check <a href="#errands">guided errands</a> too. With revised tools and instructions, Ember passed 20 more city tasks but five fewer errands. <a href="#lab/ember-v2/meta-ember/success">Compare the two versions →</a></p>
+        <p>Revised Ember passed 20 more city tasks and five fewer errands. <a href="#lab/ember-v2/meta-ember/success">Compare the two versions →</a></p>
         <div class="lab-caption">
           <p aria-live="polite"></p>
-          <label><input type="checkbox" checked> Include original setups</label>
+          <div class="lab-sort">
+            <label>Rank by <select>${Object.entries(suites).map(([key,text]) => `<option value="${key}">${text}</option>`).join('')}</select></label>
+            <label><input type="checkbox" checked> Include original setups</label>
+          </div>
         </div>
         <div class="lab-chart-note">
           <span></span>
-          <a href="#lab/size">Explore larger models →</a>
+          ${expanded ? '<a href="#lab/size">Explore larger models →</a>' : '<a href="#performance">Set a deadline and a budget →</a>'}
         </div>
         <div class="lab-chart-body"></div>
       </section>
       ${revisions(original,revised)}
-      <section class="lab-size" id="lab-size" aria-labelledby="size-title">
+      ${expanded ? `<section class="lab-size" id="lab-size" aria-labelledby="size-title">
         <h2 id="size-title" tabindex="-1">Why not larger models?</h2>
         <p>Gemini 3.8 Flash passed <strong>three more city tasks</strong> than revised Muse Ember. The median turn took <strong>11.37 seconds</strong> with Flash and <strong>1.73</strong> with Ember. Flash cost about <strong>11.5 times as much</strong> per city task. On errands, Flash passed all 24 and Ember passed 18.</p>
         ${largeTable(models,models.find(m => m.key === 'ember-v2'))}
@@ -360,13 +434,14 @@
           </div>
         </div>
         <p>“Larger” describes the comparison group we chose. We don’t have comparable parameter counts. Tool settings, output limits and service load also varied, so these runs can’t isolate the effect of size.</p>
-      </section>
+      </section>` : ''}
       <section class="lab-scope">
         <h2>What does a pass tell you?</h2>
         <div>
           <p>Each turn needs a valid reply, the right action, the required lookups and just the records that support the answer. In the <a href="#trial/T14/haiku/meta-ember">pickup example</a>, both assistants mentioned 11:00. Haiku also cited the past pickup, a cancellation and an eye exam. Only Ember passed.</p>
-          <p>A pass can still leave a reader confused. For a <a href="#trial/T13/haiku-v3/sonnet">portrait session before noon</a>, both assistants chose 11:30. Haiku suggested 11:45 first, then corrected itself. Sonnet explained the deadline directly.</p>
-          <p>Two Codex reviewers read 24 conversations without seeing the model names. Of the 21 that met the writing standard, 15 also passed the automated checks. This <a href="data/experiment/review.json">small review sample</a> covers just three scripts.</p>
+          ${expanded ? `<p>A pass can still leave a reader confused. For a <a href="#trial/T13/haiku-v3/sonnet">portrait session before noon</a>, both assistants chose 11:30. Haiku suggested 11:45 first, then corrected itself. Sonnet explained the deadline directly.</p>` : ''}
+          ${expanded ? `<p>Two Codex reviewers read 24 conversations without seeing the model names. Of the 21 that met the writing standard, 15 also passed the automated checks. This <a href="data/experiment/review.json">small review sample</a> covers just three scripts.</p>` :
+            `<p>At a <a href="#trial/CHI-L5B/haiku-v2/ember-v2">Chicago laundry</a>, both revised assistants noticed when only one spot remained. Haiku still missed the task. One message earlier it had recommended the drop-off when it should have asked the customer to review it.</p>`}
           <p>We designed the revisions after <a href="${docs}DIAGNOSIS.md">studying the original errors</a> and reused the same questions. A gain here may disappear on new tasks. <a href="${docs}EXPERIMENT.md">Read the experiment report →</a></p>
         </div>
       </section>
@@ -377,6 +452,8 @@
         <p>Effort is the reasoning setting we requested. Maximum output is in tokens per request. Rates are US cents per million input, cached input and output tokens. <a href="#methods/cost">Calculate the cost of a run →</a></p>
         <div class="lab-table"></div>
         <p class="lab-total"></p>
+        <h3>Source files</h3>
+        <p>These research archives include the complete published runs across both model groups.</p>
         <div class="lab-download">
           <a href="data/luna.zip" download>Luna reasoning study (ZIP)</a>
           <a href="data/experiment.zip" download>Earlier ten setups (ZIP)</a>
@@ -389,27 +466,34 @@
       </section>
     </article>`;
     const find = selector => root.querySelector(selector);
-    const total = lab.spend?.total;
-    if (total) {
-      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the first ten follow-up setups cost an estimated ${cents(total.cost_usd)} at list prices or ${cents(total.cache_adjusted_usd)} with reported cache discounts.`
-        + (total.held_usd ? ` We kept the ${cents(total.held_usd)} maximum for three timed-out requests separate.` : '');
+    const spending = {...lab.spend?.models,...lab.lunaSpend?.models};
+    const runs = models.map(m => spending[m.key]).filter(Boolean);
+    if (runs.length) {
+      const sum = key => runs.reduce((total,run) => total + run[key],0);
+      const held = sum('held_usd');
+      find('.lab-total').textContent = `The ${runs.length} revised setups made ${number(sum('settled'))} metered requests. We estimate ${cents(sum('cost_usd'))} at list prices or ${cents(sum('cache_adjusted_usd'))} with reported cache discounts.`
+        + (held ? ` Timed-out requests carry a further ${cents(held)} maximum reserve.` : '');
     }
-    const extra = lab.lunaSpend.total;
-    find('.lab-total').append(` The separate Luna run added ${number(extra.settled)} metered requests at ${cents(extra.cost_usd)} list price.`);
+    const revisedTotal = find('.lab-total').textContent;
+    const originals = models.filter(m => m.profile === 'original');
+    const originalRuns = originals.flatMap(m => [...m.city.records.values(),...m.guided.records.values()]);
+    const originalFees = originalRuns.reduce((sum,run) => sum + run.cost_usd,0);
+    const originalTotal = `The ${originals.length} original setups completed ${number(originalRuns.length)} conversations at an estimated ${cents(originalFees)} in list fees. This total covers the scored conversations, including failed tasks.`;
     const [left,right] = root.querySelectorAll('.lab-select select');
     const include = find('.lab-caption input');
+    const sortBy = find('.lab-sort select');
 
     function save() {
       const state = [to.key,from.key,measure].map(encodeURIComponent);
-      history.replaceState(null, '', '#lab/' + state.join('/'));
+      history.replaceState(history.state, '', '#lab/' + state.join('/'));
       window.dispatchEvent(new Event('labchange'));
     }
 
     function draw() {
-      const rows = compact.filter(m => include.checked || m.profile === 'revised');
+      const rows = models.filter(m => include.checked || m.profile === 'revised');
       const direction = ['success','value'].includes(measure) ? -1 : 1;
       rows.sort((a,b) => {
-        const x = a.city[measure], y = b.city[measure];
+        const x = a[sortBy.value][measure], y = b[sortBy.value][measure];
         if (x == null || y == null) return Number(x == null) - Number(y == null);
         return direction * (x-y);
       });
@@ -424,11 +508,18 @@
     function update() {
       for (const [select,current,other] of [[left,from,to],[right,to,from]]) {
         select.value = current.key;
+        select.parentElement.querySelector('.lab-avatar').innerHTML = logo(current);
         for (const item of select.options) item.disabled = item.value === other.key;
       }
       compare(find('.lab-city'), 'city', study.cases, from, to);
       compare(find('.lab-guided'), 'guided', local.cases, from, to);
-      find('.lab-ask a').href = window.effortLink('CHI-L1B-missing',from.key,to.key);
+      const selected = presets.findIndex(([a,b]) => a === from.key && b === to.key);
+      find('.lab-presets select').selectedIndex = selected+1;
+      root.querySelectorAll('.lab-presets button').forEach((button,index) => {
+        button.setAttribute('aria-pressed',index === selected);
+      });
+      find('.lab-radar').href = '#compare/' + from.key + '/' + to.key;
+      find('.lab-ask a').href = window.effortLink('CHI-L1B-missing',from.key,to.key,'reader');
       draw();
     }
 
@@ -446,6 +537,7 @@
     }
 
     include.onchange = draw;
+    sortBy.onchange = draw;
     for (const button of root.querySelectorAll('[data-measure]')) {
       button.onclick = () => {
         measure = button.dataset.measure;
@@ -466,14 +558,22 @@
         for (const m of candidates.filter(m => isLargeSetup(m.key) === large)) {
           group.append(new Option(description(m), m.key));
         }
-        select.append(group);
+        if (group.children.length) select.append(group);
       }
       select.onchange = () => choose(pick(left.value),pick(right.value));
     }
-    find('.lab-reset').onclick = () => choose(original,ember);
+    find('.lab-swap').onclick = () => choose(to,from);
+    for (const button of root.querySelectorAll('.lab-presets button')) {
+      button.onclick = () => choose(pick(button.dataset.a),pick(button.dataset.b));
+    }
+    find('.lab-presets select').onchange = event => {
+      const pair = presets[event.target.value];
+      if (pair) choose(pick(pair[0]),pick(pair[1]));
+    };
     function configure(profile) {
       for (const b of root.querySelectorAll('[data-profile]')) b.setAttribute('aria-pressed', b.dataset.profile === profile);
       find('.lab-table').innerHTML = settings(models.filter(m => m.profile === profile));
+      find('.lab-total').textContent = profile === 'original' ? originalTotal : revisedTotal;
       window.applyBrandColors(find('.lab-table'));
     }
     for (const b of root.querySelectorAll('[data-profile]')) b.onclick = () => configure(b.dataset.profile);

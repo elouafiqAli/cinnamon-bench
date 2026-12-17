@@ -12,14 +12,84 @@ from statistics import median
 from threading import Thread
 from urllib.request import urlopen
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+LARGE = {"sonnet", "terra-off", "terra-low", "gemini-flash", "gemini-pro"}
 
 
 class QuietServer(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def change_scope(page, include_large):
+    switch = page.locator("#include-large")
+    switch.set_checked(include_large)
+    expect(page.locator("main")).not_to_have_attribute("aria-busy", "true")
+    assert page.evaluate("window.benchLarge()") == include_large
+
+
+def check_leaders(page, fits):
+    expanded = page.locator("#include-large").is_checked()
+    cards = page.locator(".lead-metrics a")
+    # The two everyday groups time a turn. Follow-up scripts time all replies.
+    for group, passes, speed, fee in (
+        (
+            "city",
+            "139 / 160" if expanded else "136 / 160",
+            "1.43 s per turn",
+            "0.0455¢ per task",
+        ),
+        (
+            "errands",
+            "24 / 24" if expanded else "23 / 24",
+            "1.46 s per turn",
+            "0.0627¢ per task",
+        ),
+        ("scripts", "47 / 48", "1.70 s per script", "0.0241¢ per script"),
+    ):
+        page.locator(f'.lead-study button[data-pick="{group}"]').click()
+        assert cards.locator("strong").all_text_contents() == [passes, speed, fee]
+        assert ("Gemini 3.8 Flash" in cards.first.text_content()) == expanded
+        assert "Haiku" in cards.nth(1).text_content()
+        assert "Luna" in cards.last.text_content()
+        fits()
+    assert "Ember" in cards.first.text_content()
+
+
+def check_study_charts(page, fits, models):
+    loc = page.locator
+    study = json.loads((DOCS / "data/effort/summary.json").read_text())
+    scripts = {m["key"]: m["overall"] for m in study["setups"]}
+    models = [dict(m, scripts=scripts[m["key"]]) for m in models]
+    keys = {m["key"] for m in models}
+    model_count = 12 if LARGE <= keys else 8
+    for group, size in (
+        ("city", 160),
+        ("errands", 24),
+        ("matched", 48),
+        ("scripts", 48),
+        ("chicago", 24),
+        ("philadelphia", 24),
+    ):
+        loc(f'[data-suite="{group}"]').click()
+        assert f"/ {size}" in loc(".ov-track").first.inner_text()
+        assert loc(".priority-pick").get_attribute("data-group") == group
+        assert loc(".priority-pick").get_attribute("data-model") in keys
+        assert loc(".priority-row").first.get_attribute("data-model") == loc(
+            ".priority-pick"
+        ).get_attribute("data-model")
+        scores = [float(x) for x in loc(".priority-score").all_inner_texts()]
+        assert len(scores) == model_count and scores == sorted(scores, reverse=True)
+        # Each circle’s area encodes the mean price per task.
+        radii = loc(".cp-dot").evaluate_all(
+            "dots=>Object.fromEntries(dots.map(el=>[el.dataset.dot,el.querySelector('.cp-area').r.baseVal.value]))"
+        )
+        assert radii.keys() == keys
+        ratios = [radii[m["key"]] ** 2 * size / m[group]["usd"] for m in models]
+        assert math.isclose(min(ratios), max(ratios), rel_tol=1e-6)
+        fits()
 
 
 def check_overview(page, url, fits):
@@ -31,6 +101,7 @@ def check_overview(page, url, fits):
             "el => el.getAnimations({subtree:true}).length"
         )
     assert "Cinnamon Bench" in page.title()
+    check_leaders(page, fits)
     loc(".ov-button").click()
     assert page.url.endswith("#overview/examples/CHI-L1B")
     summary = json.loads((DOCS / "assets/overview.json").read_bytes())
@@ -65,10 +136,9 @@ def check_overview(page, url, fits):
     )
     fits()
     loc('.ov-actions a[href^="#overview/scores"]').click()
-    large = {"sonnet", "terra-off", "terra-low", "gemini-flash", "gemini-pro"}
     models = summary["models"]
-    compact = {m["key"] for m in models} - large
-    switch = loc(".cp-large input")
+    compact = {m["key"] for m in models} - LARGE
+    switch = loc("#include-large")
     assert not switch.is_checked()
     assert set(loc(".cp-dot").evaluate_all("ds=>ds.map(d=>d.dataset.dot)")) == compact
     assert loc(".cp-focus option").count() == len(compact)
@@ -104,12 +174,21 @@ def check_overview(page, url, fits):
     loc('[data-scope="core"]').click()
     loc(".priority-heading button").click()
     assert loc(".priority-row").count() == 8
-    switch.check()
+    change_scope(page, True)
+    check_leaders(page, fits)
     assert loc(".cp-area").count() == len(models)
+    assert loc(".ov-table tbody tr").count() == 12
+    assert loc(".priority-row").count() == 12
+    for selector in (".ov-tasks", ".ov-memory"):
+        assert loc(selector + " tbody tr").count() == len(models)
+    loc(".ov-expand").click()
+    assert loc(".ov-table tbody tr").count() == len(models)
+    loc(".ov-expand").click()
+    fits()
     loc(".cp-focus select").select_option("sonnet")
-    switch.uncheck()
+    change_scope(page, False)
     assert loc(".cp-focus select").input_value() in compact
-    switch.check()
+    change_scope(page, True)
     loc('[data-dot="sonnet"]').hover()
     loc(".cp-tip").wait_for()
     assert (
@@ -130,6 +209,9 @@ def check_overview(page, url, fits):
     loc(".cp-focus select").select_option("ember-v2")
     assert "0.0966¢" in loc(".cp-stats").inner_text()
     assert loc(".cp-focus option").count() == len(models)
+    check_study_charts(page, fits, models)
+    loc('[data-suite="city"]').click()
+    change_scope(page, False)
     assert loc(".ov-table tbody tr").count() == 8
     for key in ("tinker-mini", "tinker-small", "gemini-31", "gemini-35"):
         assert loc(f'.ov-table a[href^="#lab/{key}/"]').count() == 1
@@ -144,37 +226,24 @@ def check_overview(page, url, fits):
         )
         == compact
     )
-    for group, size in (
-        ("city", 160),
-        ("errands", 24),
-        ("matched", 48),
-        ("chicago", 24),
-        ("philadelphia", 24),
-    ):
-        loc(f'[data-suite="{group}"]').click()
-        assert f"/ {size}" in loc(".ov-track").first.inner_text()
-        assert loc(".priority-pick").get_attribute("data-group") == group
-        assert loc(".priority-pick").get_attribute("data-model") in compact
-        assert loc(".priority-row").first.get_attribute("data-model") == loc(
-            ".priority-pick"
-        ).get_attribute("data-model")
-        scores = [float(x) for x in loc(".priority-score").all_inner_texts()]
-        assert len(scores) == 8 and scores == sorted(scores, reverse=True)
-        # The area, not the radius, encodes the mean price per task.
-        radii = loc(".cp-dot").evaluate_all(
-            "dots=>Object.fromEntries(dots.map(el=>[el.dataset.dot,el.querySelector('.cp-area').r.baseVal.value]))"
-        )
-        ratios = [
-            radii[m["key"]] ** 2 * size / m[group]["usd"] for m in summary["models"]
-        ]
-        assert math.isclose(min(ratios), max(ratios), rel_tol=1e-6)
-        fits()
+    check_study_charts(page, fits, [m for m in models if m["key"] in compact])
     loc(".ov-rank select").select_option("price")
     assert page.url.endswith("#overview/scores/philadelphia/price/all")
     loc(".ov-table th a").first.click()
     loc(".lab-bars").wait_for()
     assert page.url.endswith("/cost")
-    loc('.sections a[href="#lab/size"]').click()
+    assert not loc('.sections a[href="#lab/size"]').is_visible()
+    page.goto(url + "#lab/sonnet/terra-low/success")
+    loc("#scope-gate a").click()
+    loc(".lab-bars").wait_for()
+    first, second = loc(".lab-select select").evaluate_all(
+        "selects => selects.map(select => select.value)"
+    )
+    assert first != second and {first, second} <= compact
+    assert page.url.endswith(f"#lab/{second}/{first}/success")
+    page.goto(url + "#lab/size")
+    loc("#scope-gate button").click()
+    expect(switch).to_be_checked()
     loc('.sections a[href="#lab/size"][aria-current]').wait_for()
     loc("#size-title").wait_for()
     fits()
@@ -182,6 +251,9 @@ def check_overview(page, url, fits):
     loc(".cv-toolbar").wait_for()
     assert loc("#cv-second option").count() >= 19
     assert loc(".cv-turn").count() == 3
+    change_scope(page, False)
+    loc(".cv-toolbar").wait_for()
+    assert loc("#cv-second option").count() == len(compact)
     fits()
 
 
@@ -210,6 +282,17 @@ def check_methods(page, url, fits):
     loc(".est-check input").check()
     loc(".estimate summary").click()
     assert "--estimate all" in loc(".estimate code").inner_text()
+    fits()
+    change_scope(page, False)
+    loc(".est-choice select").select_option("all")
+    revised = [m for m in models if "plan" in m and m["key"] not in LARGE]
+    assert len(revised) == 6
+    compact_cost = sum(m["plan"]["full"]["usd"] for m in revised)
+    assert f"{100 * compact_cost:,.4f}¢" in loc(".est-price").inner_text()
+    loc(".estimate summary").click()
+    command = loc(".estimate code").inner_text()
+    assert "--estimate all" not in command
+    assert all(m["key"] in command for m in revised)
     fits()
 
 
@@ -334,24 +417,54 @@ def check_shops(page, fits):
 
 def check_lab(page, url, fits):
     loc = page.locator
+    change_scope(page, False)
     page.goto(url + "#lab")
     loc(".lab-bars").wait_for()
+    assert loc(".lab-select select").first.locator("option").count() == 14
+    assert loc(".lab-settings tbody tr").count() == 6
+    assert loc(".lab-large-table").count() == 0
+    loc(".lab-caption input").check()
+    assert loc(".lab-bars tbody tr").count() == 14
     assert "31" in loc(".lab-ticket").inner_text()
     assert loc(".lab-tuned").count() == 2
     assert loc(".lab-city [data-outcome='0'] strong").inner_text() == "63"
     assert loc(".lab-guided [data-outcome='1'] strong").inner_text() == "0"
     fits()
+
+    def preset(first):
+        choice = loc(f'.lab-presets button[data-a="{first}"]').first
+        if choice.is_visible():
+            choice.click()
+        else:
+            loc(".lab-presets select").select_option(label=choice.text_content())
+
+    preset("tinker-mini")
+    assert (
+        loc(".lab-radar").get_attribute("href") == "#compare/tinker-mini/tinker-small"
+    )
+    loc(".lab-swap").press("Enter")
+    assert (
+        loc(".lab-radar").get_attribute("href") == "#compare/tinker-small/tinker-mini"
+    )
+    assert page.url.endswith("#lab/tinker-mini/tinker-small/success")
+    loc(".lab-city .lab-extra summary").click()
+    assert "¢" in loc(".lab-city .lab-extra").inner_text()
+    fits()
+    preset("haiku")
     for metric in ("request", "value", "latency", "cost"):
         loc(f"[data-measure='{metric}']").click()
         assert loc(".lab-bars").get_attribute("data-chart") == metric
         assert "NaN" not in loc(".lab-bars").inner_text()
         fits()
+    change_scope(page, True)
+    loc(".lab-bars").wait_for()
+    assert loc(".lab-settings tbody tr").count() == 11
     assert "claude-sonnet-5-5" in loc(".lab-settings").inner_text()
     assert "gemini-3.1-pro-preview" in loc(".lab-settings").inner_text()
     loc("[data-profile=original]").click()
     assert loc(".lab-settings tbody tr").count() == 8
     loc(".lab-caption input").check()
-    assert loc(".lab-bars tbody tr").count() == 14
+    assert loc(".lab-bars tbody tr").count() == 19
     assert loc(".lab-large-table tbody tr").count() == 5
     assert loc(".lab-select select").first.locator("option").count() == 19
     loc(".lab-select select").first.select_option("luna-off")
@@ -395,8 +508,7 @@ def check_lab(page, url, fits):
         loc(".lab-bars").wait_for()
 
 
-def check(base_url):
-    url = base_url + "benchmark.html"
+def check(url):
     study = json.loads((DOCS / "data/study.json").read_bytes())
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -413,12 +525,15 @@ def check(base_url):
         page.goto(url + "#data/downloads")
         page.locator('a.cat-archive[href="data/experiment.zip"]').first.wait_for()
         assert page.evaluate(
-            "performance.getEntriesByType('resource').every(r => !r.name.includes('/data/'))"
+            """performance.getEntriesByType('resource').every(entry => {
+                const path = new URL(entry.name).pathname;
+                return !path.includes('/data/') || path.endsWith('/data/effort/summary.json');
+            })"""
         )
         for path in DOCS.rglob("*"):
             if not path.is_file() or path.name.startswith("."):
                 continue
-            address = base_url + path.relative_to(DOCS).as_posix()
+            address = url + path.relative_to(DOCS).as_posix()
             digest = hashlib.sha256(path.read_bytes()).digest()
             with urlopen(address, timeout=25) as response:
                 assert hashlib.sha256(response.read()).digest() == digest, address
@@ -481,14 +596,21 @@ def check(base_url):
             filt.select_option(label="Anthropic")
             assert "1,506" in page.locator(".cat-bar").inner_text()
             filt.select_option(index=0)
-            for route, expected in (
-                ("scores/trial", "2,024 scores"),
-                ("responses/CHI-L1B/trial", "33 of 5,555 turns"),
-                ("receipts/control", "1,303 requests"),
+            for route, expected, expanded in (
+                ("scores/trial", "1,104 scores", "2,024 scores"),
+                ("responses/CHI-L1B/trial", "18 of 3,030 turns", "33 of 5,555 turns"),
+                ("receipts/trial", "5,971 requests", "10,906 requests"),
+                ("receipts/control", "1,303 requests", "1,303 requests"),
+                ("scripts/CHI-L1B-missing", "14 of 672", "19 of 912"),
             ):
                 page.goto(url + "#data/" + route)
                 page.locator(".cat-bar").filter(has_text=expected).wait_for()
                 fits()
+                change_scope(page, True)
+                page.locator(".cat-bar").filter(has_text=expanded).wait_for()
+                fits()
+                change_scope(page, False)
+                page.locator(".cat-bar").filter(has_text=expected).wait_for()
             check_lab(page, url, fits)
             check_methods(page, url, fits)
         browser.close()

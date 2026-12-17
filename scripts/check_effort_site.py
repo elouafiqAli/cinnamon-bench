@@ -71,9 +71,9 @@ def capture(page, directory, name, element=None):
             page.screenshot(path=path)
 
 
-def keyboard_to(page, selector):
+def keyboard_to(page, selector, reverse=False):
     for _ in range(20):
-        page.keyboard.press("Tab")
+        page.keyboard.press("Shift+Tab" if reverse else "Tab")
         if page.locator(f"{selector}:focus-visible").count():
             return
     raise AssertionError(f"Tab did not reach {selector} on {page.url}")
@@ -172,9 +172,10 @@ def check_results(page, release, a, b, screenshots):
     models, cards, results = release
     original = {m["key"] for m in models if m["prompt"] == "original"}
     keys = {m["key"] for m in models}
+    expanded = LARGE.issubset(keys)
     filters = {
         "pair": {a, b},
-        "large": LARGE,
+        **({"large": LARGE} if expanded else {}),
         "original": original,
         "revised": keys - LARGE - original,
         "all": keys,
@@ -226,12 +227,13 @@ def check_results(page, release, a, b, screenshots):
         fits(page)
 
     # Follow one row, then return to the same measure, filter and setup pair.
-    page.locator("#effort-filter").select_option("large")
-    table.locator('[data-setup="terra-low"] a').click()
-    expect(page.locator("#effort-a")).to_have_value("terra-low")
+    group, target = ("large", "terra-low") if expanded else ("revised", "ember-v2")
+    page.locator("#effort-filter").select_option(group)
+    table.locator(f'[data-setup="{target}"] a').click()
+    expect(page.locator("#effort-a")).to_have_value(target)
     page.go_back()
     expect(table).to_be_in_viewport()
-    expect(page.locator("#effort-filter")).to_have_value("large")
+    expect(page.locator("#effort-filter")).to_have_value(group)
     expect(table.locator('[data-view="script"]')).to_have_attribute(
         "aria-pressed", "true"
     )
@@ -254,8 +256,8 @@ def check_links(page, url):
     links = {
         "methods": "CHI-L1B-stated/meta-ember/haiku",
         "methods/reproduce": "methods",
-        "data/downloads": "results",
-        "lab/luna-low/luna-off/cost": "CHI-L1B-missing/luna-off/luna-low",
+        "data/downloads": "CHI-L1B-missing/meta-ember/haiku",
+        "lab/luna-low/luna-off/cost": "CHI-L1B-missing/luna-off/luna-low/reader",
         "trial/PHL-L1B/terra-low/terra-off": "PHL-L1B-missing/terra-low/terra-off",
         "conversations": "CHI-L1B-missing/haiku/meta-ember",
     }
@@ -302,16 +304,23 @@ def check_journeys(page, url, width, release, screenshots):
     loc = page.locator
     page.goto(url)
     loc(".ov-button").wait_for()
-    keyboard_to(page, '.mast nav a[href="#effort"]')
+    compact = [model for model in models if model["key"] not in LARGE]
+    assert not loc("#include-large").is_checked()
+    keyboard_to(page, '.mast nav a[href="#compare"]')
+    page.keyboard.press("Enter")
+    loc('.sections a[href="#effort"]').wait_for()
+    keyboard_to(page, '.sections a[href="#effort"]', reverse=True)
     page.keyboard.press("Enter")
     loc("#effort-a").wait_for()
-    expect(loc('.mast nav a[aria-current="page"]')).to_have_text("When to ask")
-    check_controls(page, models)
+    expect(loc('.sections a[aria-current="page"]')).to_have_attribute("href", "#effort")
+    check_controls(page, compact)
     if width < 400:
         assert not page.evaluate("document.getAnimations().length")
     fits(page)
     capture(page, screenshots, "reader")
 
+    page.go_back()
+    expect(page).to_have_url(url + "#compare")
     page.go_back()
     loc(".ov-button").click()
     expect(page).to_have_url(url + BAKERY)
@@ -320,8 +329,8 @@ def check_journeys(page, url, width, release, screenshots):
         bar = loc(f'.ov-ask-result [data-when="{condition}"] progress')
         values = [
             e["row"]["primary"]
-            for (_, cid), e in results.items()
-            if cid.endswith(condition)
+            for (model, cid), e in results.items()
+            if cid.endswith(condition) and model not in LARGE
         ]
         assert int(bar.get_attribute("value")) == sum(values)
         assert int(bar.get_attribute("max")) == len(values)
@@ -375,20 +384,27 @@ def check_journeys(page, url, width, release, screenshots):
     loc(f'#effort-pair a[href="#effort/{paired}/{a}/{b}/reader"]').press("Enter")
     expect(loc("#effort-reader")).to_be_focused()
     check_reader(page, paired, a, b, cards, results)
-    check_results(page, release, a, b, screenshots)
+    check_results(page, (compact, cards, results), a, b, screenshots)
+    page.goto(url + f"#effort/{paired}/{a}/{b}/reader")
+    loc("#effort-replies").wait_for()
+    loc("#include-large").press("Space")
+    expect(loc("#include-large")).to_be_checked()
+    expect(loc("#effort-a option")).to_have_count(len(models))
+    check_controls(page, models)
+    check_reader(page, paired, a, b, cards, results)
+    check_results(page, release, a, b, None)
+    check_links(page, url)
     if width == 1360:
         check_matrix(page, models, cards, results)
-    check_links(page, url)
     check_pilot(page)
 
 
-def check(root, screenshots, base_url):
-    url = base_url + "benchmark.html"
+def check(root, screenshots, url):
     release = read_release(root)
     errors = []
 
     def local_only(route):
-        if route.request.url.startswith(base_url):
+        if route.request.url.startswith(url):
             route.continue_()
         else:
             errors.append("Off-site request")

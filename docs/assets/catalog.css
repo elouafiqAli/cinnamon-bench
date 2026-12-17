@@ -37,7 +37,7 @@
   border-radius: 99px; padding: 12px 18px; color: white; background: var(--accent);
 }
 .cat-bundle a:first-child:hover, .cat-catalog .cat-archive:hover { background: #7c301c; color: white }
-.cat-tabs { gap: clamp(18px, 2.5vw, 38px); border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.cat-tabs { gap: clamp(12px, 1.8vw, 30px); border-bottom: 1px solid var(--line); flex-wrap: wrap }
 .cat-tabs a:last-child { margin-left: auto }
 .cat-tabs a {
   position: relative; display: flex; align-items: center; gap: 8px; font-weight: 580; font-size: .98rem;
@@ -159,6 +159,24 @@
   text-decoration: none; padding-block: 10px; overflow-wrap: anywhere; border-bottom: 1px solid var(--line-light);
 }
 .cat-local { flex-wrap: wrap; gap: 5px 16px; margin: 18px 0 0; color: var(--muted); font-size: .84rem }
+/* Three routes into the evidence, before the table at #data. */
+.cat-picks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 24px }
+.cat-picks a {
+  display: flex; gap: 13px; align-items: flex-start; border: 1px solid var(--line);
+  border-radius: 17px; padding: 19px; background: var(--surface); text-decoration: none;
+}
+.cat-picks a:hover { border-color: var(--accent) }
+.cat-picks a:nth-child(2) .cat-symbol { background: #fce5c9; color: #914321 }
+.cat-picks a:nth-child(3) .cat-symbol { background: #e6e7f6; color: #3b5482 }
+.cat-picks .cat-muted { margin: 0; font-weight: 600 }
+.cat-picks b { display: block; color: var(--ink); line-height: 1.3; font-size: 1.06rem; margin: 4px 0 10px }
+.cat-pick-link { font-size: .9rem; font-weight: 580 }
+.cat-picks a:hover .cat-pick-link { text-decoration: underline }
+.cat-calls { margin: 8px 0; padding-left: 22px; font-variant-numeric: tabular-nums }
+.cat-calls li { margin-block: 4px }
+.cat-explorer[data-tab="scripts"] .cat-bar { flex-wrap: wrap; gap: 0 15px }
+.cat-explorer[data-tab="scripts"] .cat-bar > div { flex-wrap: wrap; gap: 0 13px }
+.cat-explorer[data-tab="scripts"] .cat-bar .cat-muted { margin: 0 }
 @media (max-width: 1100px) {
   .cat-filters:has(select:nth-of-type(4)) { flex-wrap: wrap; gap: 8px }
   .cat-filters:has(select:nth-of-type(4)) .cat-search { flex-basis: 100% }
@@ -170,12 +188,17 @@
   .cat-model { max-width: 180px }
   .cat-rows-receipts td { font-size: .83rem }
   .cat-search input { text-overflow: ellipsis }
-  .cat-tabs { gap: 19px }
+  .cat-tabs { gap: 14px }
   .cat-tabs a { font-size: .91rem; gap: 5px }
   .cat-bundle { gap: 10px 16px }
   .cat-bundle a { font-size: .9rem }
   .cat-studies a { padding-inline: 12px }
   .cat-rows-scores td { font-size: .845rem }
+}
+@media (max-width: 980px) {
+  .cat-picks { gap: 9px }
+  .cat-picks a { padding: 13px; gap: 9px }
+  .cat-picks .cat-symbol { display:none }
 }
 @media (max-width: 900px) {
   .cat-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; border-bottom: 0 }
@@ -219,9 +242,17 @@
   .cat-rows-scores td:nth-child(4) { flex-basis: 100% }
 }
 @media (max-width: 650px) {
+  .cat-picks { display: block; margin-bottom: 15px }
+  .cat-picks a { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 0; background: none; align-items: center }
+  .cat-picks a:last-child { border-bottom: 1px solid var(--line) }
+  .cat-picks b { margin: 0; font-size: .92rem }
+  .cat-picks .cat-muted { display: none }
+  .cat-picks .cat-symbol { display: grid; width: 30px; height: 30px }
+  .cat-pick-link { font-size: .81rem }
+
   .cat-tabs { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px }
   .cat-tabs a { grid-column: span 3; font-size: .82rem }
-  .cat-tabs a:nth-last-child(-n+3) { grid-column: span 4 }
+
   .cat-tabs a svg { display: none }
   .cat-study { font-size: .82rem; padding-block: 13px }
   .cat-studies { width: 100%; justify-content: space-between; padding: 3px }

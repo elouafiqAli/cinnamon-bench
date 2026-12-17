@@ -128,12 +128,233 @@
     return {models, cases};
   }
 
-  const shell = `
-    <header class="pf-hero">
-      <div><div class="route-label"><span></span>Eight original models</div>
-      <h1>On time, <em>on budget?</em></h1>
-      <p>Set a deadline and a cost limit for one conversation. A task qualifies if the assistant passes every turn and stays within both limits. <a href="#lab">Compare follow-up runs →</a></p></div>
-      <svg class="pf-clock" viewBox="0 0 286 132" aria-hidden="true" fill="none" stroke-linecap="round">
+  const views = {tasks:'Everyday tasks', scripts:'When to ask', rates:'Token rates'};
+  const conditions = {
+    all:'All 48 scripts', stated:'Given now', remembered:'Given earlier', missing:'Left out'
+  };
+  const fields = {
+    passes:'Passes',
+    median:'Median',
+    p95:'95th percentile',
+    fee:'Per attempt',
+    success:'Per pass',
+    input:'Input',
+    cached:'Cached input',
+    output:'Output'
+  };
+  const scripts = ['passes','median','p95','fee','success'];
+  const rates = ['input','cached','output','fee','passes'];
+  const priceRate = usd => (100 * usd).toLocaleString('en-US', {maximumFractionDigits:3}) + '¢';
+  const elapsed = ms => (ms / 1000).toFixed(2) + ' s';
+
+  function studyLinks(active) {
+    const links = Object.entries(views).map(([key, title]) => {
+      const href = key === 'tasks' ? '#performance' : '#performance/' + key;
+      return `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${title}</a>`;
+    });
+    return `<nav class="pf-studies" aria-label="Time and cost studies">${links.join('')}</nav>`;
+  }
+
+  function scriptTotals(setup, condition) {
+    const run = condition === 'all' ? setup.overall : setup.by_condition[condition];
+    return {
+      setup,
+      count:run.n,
+      passes:run.primary,
+      median:run.all_ms.median,
+      p95:run.all_ms.p95,
+      fee:run.usd / run.n,
+      success:run.primary ? run.usd / run.primary : null,
+      input:setup.input_rate,
+      cached:setup.cached_rate,
+      output:setup.output_rate
+    };
+  }
+
+  function displayValue(row, key) {
+    if (row[key] === null) return '—';
+    if (key === 'passes') return row.passes + ' / ' + row.count;
+    if (key === 'median' || key === 'p95') return elapsed(row[key]);
+    if (key === 'fee' || key === 'success') return window.cents(row[key]);
+    return priceRate(row[key]);
+  }
+
+  function scriptChart(host, rows, columns, field, condition, reverse) {
+    const descending = (field === 'passes') !== reverse;
+    const sorted = [...rows].sort((a,b) => {
+      if (a[field] === null && b[field] !== null) return 1;
+      if (b[field] === null && a[field] !== null) return -1;
+      const diff = descending ? b[field] - a[field] : a[field] - b[field];
+      return diff || b.passes - a.passes || a.median - b.median;
+    });
+    const header = columns.map(key => {
+      const order = descending ? 'descending' : 'ascending';
+      const sort = key === field ? ` aria-sort="${order}"` : '';
+      return `<th scope="col" aria-label="${fields[key]}"${sort}><button type="button" data-order="${key}">${fields[key]}</button></th>`;
+    }).join('');
+    const limits = {};
+    for (const key of columns) {
+      limits[key] = key === 'passes' ? rows[0].count : Math.max(...rows.map(r => r[key]));
+    }
+    const entries = sorted.map(row => {
+      const m = row.setup;
+      const [model, ...setting] = window.setupName(m).split(' · ');
+      const example = 'PHL-M71-' + (condition === 'all' ? 'missing' : condition);
+      const href = window.effortLink(example, m.key, window.setupPeer(m.key), 'reader');
+      const cells = columns.map(key => {
+        const length = limits[key] ? row[key] / limits[key] * 100 : 0;
+        const value = displayValue(row, key);
+        const bar = row[key] === null ? '' : `<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="100" height="6" fill="var(--line-light)"/>
+          <rect width="${length}" height="6" fill="var(--color)"/>
+        </svg>`;
+        return `<td data-label="${fields[key]}">${value}${bar}</td>`;
+      }).join('');
+      const icon = window.modelMark(m.key)?.outerHTML || '<span class="pin" aria-hidden="true"></span>';
+      return `<tr data-brand="${m.key}"><th scope="row"><a href="${href}">${icon}<span>${model}
+        <small>${setting.join(' · ')}</small></span></a></th>${cells}</tr>`;
+    }).join('');
+    host.innerHTML = `<table class="pf-runs" aria-label="Performance in ${rows[0].count} scripts per setup">
+      <thead><tr><th scope="col">Setup</th>${header}</tr></thead><tbody>${entries}</tbody></table>`;
+    window.applyBrandColors(host);
+  }
+
+  function scriptFinding(rows, isRateView) {
+    if (isRateView) {
+      const lowRate = rows.find(row => row.setup.key === 'lightning');
+      const cheap = rows.find(row => row.setup.key === 'luna');
+      return `Lightning’s input rate was ${priceRate(lowRate.input)} per million tokens. Luna’s was ${priceRate(cheap.input)}.
+        Yet the average script cost ${window.cents(lowRate.fee)} with Lightning and ${window.cents(cheap.fee)} with original Luna.
+        The number of requests and tokens changes the bill.`;
+    }
+    const ember = rows.find(row => row.setup.key === 'ember-v2');
+    const haiku = rows.find(row => row.setup.key === 'haiku-v2');
+    const gain = ember.passes - haiku.passes;
+    const wait = elapsed(ember.median - haiku.median);
+    return `Revised Haiku took ${elapsed(haiku.median)} at the median and passed ${haiku.passes} of ${haiku.count}.
+      Revised Ember took ${wait} longer, passed ${gain} more and cost
+      ${window.cents(haiku.fee - ember.fee)} less per attempt.`;
+  }
+
+  function mountScripts(host, summary, [view, initial, order, direction]) {
+    const isRateView = view === 'rates';
+    const columns = isRateView ? rates : scripts;
+    const setups = summary.setups.filter(m => window.benchLarge() || !window.isLargeSetup(m.key));
+    const scope = `${setups.length} setups · 48 scripts each`;
+    const title = isRateView ? 'What do <em>tokens cost?</em>' : 'How long for <em>an answer?</em>';
+    const intro = isRateView ?
+      'Compare the recorded prices in US cents per million tokens with the cost of running a whole script. A provider can charge less for input it reuses.' :
+      'Eight errands in two cities, each with three versions. Give the key detail now, mention it one message earlier or wait for the assistant to ask.';
+    host.innerHTML = `${studyLinks(view)}
+      <header class="pf-hero">
+        <div><div class="route-label">${scope}</div>
+          <h1>${title}</h1>
+          <p>${intro}</p>
+        </div>
+        ${isRateView ? receipt : clock}
+      </header>
+      <section class="pf-target pf-panel" aria-label="Compare setups">
+        <div class="pf-script-controls">
+          ${isRateView ? '<h2>Rates and results</h2>' :
+            `<label>Key detail <select id="pf-detail">${Object.entries(conditions).map(([key,label]) =>
+              `<option value="${key}">${label}</option>`).join('')}</select></label>`}
+          <div class="pf-order-control"><label for="pf-order">Order by</label><select id="pf-order">${columns.map(key =>
+            `<option value="${key}">${fields[key]}</option>`).join('')}</select>
+            <button type="button" id="pf-direction"></button>
+          </div>
+        </div>
+        <p id="pf-finding" aria-live="polite"></p>
+        <p class="pf-guide">Each column has its own scale. Select a setup to see its reply about a bike clinic in Philadelphia.</p>
+        <div class="pf-script-chart"></div>
+        <p class="pf-note">${isRateView ?
+          'Input means the regular rate. The cached rate applies to reused input. Output includes generated tokens. The fee per attempt averages all 48 scripts for that setup.' :
+          'Time includes all recorded model calls and tool use across a script. Half the timed attempts took at most the median. At least 95% finished within the 95th percentile. Time between user messages is excluded.'}</p>
+        <p class="pf-note">Fees include failures and the reserved amount for any interrupted request. Four requests were interrupted across the full study. Grading costs are excluded. ${isRateView ? '' :
+          'Cost per pass divides total fees by full passes. A dash means no script passed.'}</p>
+      </section>
+      <div class="pf-methods">
+        <h2>Follow one request</h2>
+        <div>
+          <p>There are two places left in a bike clinic. What should the assistant do if you haven’t said how many people are coming?</p>
+          <p><a href="${window.effortLink('PHL-M71-missing','ember-v2','haiku-v2','reader')}">Read both replies →</a>
+          <a href="#compare/ember-v2/haiku-v2">Compare behavior across the 48 scripts →</a></p>
+          <p>Across the full set, three interrupted attempts have no timing. A fourth has only its first reply. Luna with reasoning off has 47 timed scripts and Luna at low effort has 46. All other setups have 48. The Haiku follow-up reuses its original run.</p>
+          <p><a href="#effort/methods">Check the scoring rules →</a></p>
+        </div>
+      </div>`;
+    const select = host.querySelector('#pf-order');
+    const detail = host.querySelector('#pf-detail');
+    const orderButton = host.querySelector('#pf-direction');
+    let reverse = direction === 'reverse';
+    const chart = host.querySelector('.pf-script-chart');
+    if (detail) detail.value = Object.hasOwn(conditions, initial) ? initial : 'all';
+    select.value = columns.includes(order) ? order : isRateView ? 'input' : 'median';
+    function draw(save) {
+      const condition = detail?.value || 'all';
+      const rows = setups.map(m => scriptTotals(m, condition));
+      host.querySelector('#pf-finding').textContent = scriptFinding(rows, isRateView);
+      const descending = (select.value === 'passes') !== reverse;
+      orderButton.textContent = descending ? '↓' : '↑';
+      orderButton.title = descending ? 'Sort lowest first' : 'Sort highest first';
+      orderButton.setAttribute('aria-label', orderButton.title);
+      scriptChart(chart, rows, columns, select.value, condition, reverse);
+      if (save) {
+        const path = ['#performance',view,condition,select.value];
+        if (reverse) path.push('reverse');
+        history.replaceState(history.state, '', path.join('/'));
+      }
+    }
+    chart.onclick = event => {
+      const button = event.target.closest('[data-order]');
+      if (!button) return;
+      reverse = select.value === button.dataset.order && !reverse;
+      select.value = button.dataset.order;
+      draw(true);
+      chart.querySelector(`[data-order="${select.value}"]`).focus({preventScroll:true});
+    };
+    select.onchange = () => {
+      reverse = false;
+      draw(true);
+    };
+    orderButton.onclick = () => {
+      reverse = !reverse;
+      draw(true);
+    };
+    if (detail) detail.onchange = () => draw(true);
+    draw(false);
+  }
+
+  const receipt = `
+    <svg class="pf-clock" aria-hidden="true" viewBox="0 0 286 158" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="142" cy="142" rx="128" ry="10" fill="#eddcc8"/>
+      <circle cx="134" cy="78" r="73" fill="#fce9c9"/>
+      <g transform="translate(145 13) rotate(7 45 60)" stroke="#593326" stroke-width="3">
+        <path fill="#d6803d" d="M-6 18 Q-6 4 6 4 H92 Q104 4 104 18 V71 H-6Z"/>
+        <path fill="#f1af5b" d="M-6 20 H104 V81 H-6Z"/>
+        <path fill="#fffefa" d="M5 33 H92 V121 L84 114 76 121 68 114 59 121 50 114 41 121 32 114 23 121 14 114 5 121 Z"/>
+        <path fill="none" d="M-1 33H98 M21 53H47 M66 53H77 M21 65H38 M66 65H77 M21 77H43 M66 77H77 M21 89H77 M56 101H77"/>
+        <circle fill="#2e7051" cx="87" cy="12" r="3" stroke="none"/>
+      </g>
+      <g transform="translate(23 71)" stroke="#593326" stroke-width="3">
+        <path fill="none" stroke="#ae5229" d="M37 -10 Q44 -17 38 -22 T38 -35 M55 -12 Q62 -20 56 -25 T56 -42 M70 -10 Q77 -17 71 -22 T71 -35"/>
+        <path fill="#fff8ea" d="M0 52 Q61 44 121 52 Q109 65 61 65 T0 52Z"/>
+        <path fill="none" stroke-width="7" d="M93 12 C139 0 128 44 91 40"/>
+        <path fill="#44785e" d="M14 7 H103 Q103 43 81 54 H35 Q14 43 14 7Z"/>
+        <path stroke="#e9d4a8" fill="none" d="M19 23 Q60 30 98 23"/>
+        <ellipse cx="58" cy="7" rx="45" ry="8" fill="#fffefa"/>
+        <ellipse cx="58" cy="9" rx="34" ry="4" fill="#98502a" stroke="none"/>
+        <path d="M58 11Q43 6 52 5Q57 5 58 7Q59 5 64 5Q73 6 58 11Z" fill="#fff4d2" stroke="none"/>
+      </g>
+      <g transform="translate(148 117)" stroke="#764322" stroke-width="3">
+        <circle r="25" fill="#d3833f"/>
+        <circle cx="-3" cy="-3" r="24" fill="#f9bb62"/>
+        <circle cx="-3" cy="-3" r="19" fill="none" stroke="#fff0b4"/>
+        <path d="M5 -11 Q-1 -17 -9 -10 T-7 6 Q-1 10 5 5 M0 -16 -5 11" fill="none"/>
+      </g>
+    </svg>`;
+
+  const clock = `
+    <svg class="pf-clock" viewBox="0 0 286 132" aria-hidden="true" fill="none" stroke-linecap="round">
         <path stroke="#e7b47f" stroke-width="9" d="M8 47h43q16 0 25 16l17 31q10 18 28 18h75"/>
         <path stroke="#467b66" stroke-width="9" d="M30 90h24q18 0 28-16l22-37q10-15 25-15h65"/>
         <path stroke="#b65533" stroke-width="9" d="M45 69h229"/>
@@ -144,7 +365,14 @@
           <path d="M201 27v5m0 70v5m-40-40h5m70 0h5M179 49l22 18 21-27" stroke-width="5"/>
           <path d="M201 67l21 17" stroke="#b65533"/><circle cx="201" cy="67" r="5" fill="#b65533"/>
         </g>
-      </svg>
+      </svg>`;
+
+  const shell = `${studyLinks('tasks')}
+    <header class="pf-hero">
+      <div><div class="route-label"><span></span>Eight original models</div>
+      <h1>On time, <em>on budget?</em></h1>
+      <p>Set a deadline and a cost limit for one conversation. A task qualifies if the assistant passes every turn and stays within both limits. <a href="#lab">Compare follow-up runs →</a></p></div>
+      ${clock}
     </header>
     <section class="pf-target" aria-label="Performance targets">
       <div class="pf-filters">
@@ -367,6 +595,11 @@
     host.className = 'pf frame';
     host.innerHTML = '<p class="loading" role="status">Checking request times and costs…</p>';
     root.replaceChildren(host);
+    if (segments[0] === 'scripts' || segments[0] === 'rates') {
+      const summary = await window.loadEffort('summary');
+      if (host.isConnected) mountScripts(host, summary, segments);
+      return;
+    }
     const arm = armFor(segments[0]);
     const path = arm === 'city' ? 'data/receipts.csv' :
       arm === 'errands' ? 'data/local/receipts.csv' : 'data/local/control/receipts.csv';

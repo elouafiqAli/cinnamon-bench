@@ -141,6 +141,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 Open <http://127.0.0.1:8080/>. The chart loads the verified summary. Opening a conversation loads the study files. The [street maps](docs/assets/maps/README.md) use simplified data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. The agent calculates distances from the frozen listings and pins.
 
-To check the website at four screen widths, run `python scripts/check_site.py` in an environment with Playwright for Python and Chromium. The script starts its own local server. It also checks the four opening exchanges against the summary and tests the all-model and Inkling vs Gemini views.
+To check the website at four screen widths, run `python scripts/check_site.py` in an environment with Playwright for Python and Chromium. The script starts its own local server. It also checks the six opening exchanges against the summary and tests the all-model and Inkling vs Gemini views.
 
-To refresh just the static README graph, run `python scripts/capture_tour.py --chart-only`. It plots the same 14 city setups as the interactive chart, labels every point and checks that the labels fit. Omit the flag to regenerate the six tour screenshots too. Those captures also require ffmpeg.
+To refresh just the static README graph, run `python scripts/capture_tour.py --chart-only`. It plots the same 14 city setups as the interactive chart, labels every point and checks that the labels fit. Omit the flag to regenerate the six tour screenshots and the radar preview too. Those captures also require ffmpeg.
+
+See the [reader checks](research/street-reader/README.md) to verify the script rates and six radar measures, replay shared links and record the phone and desktop tours.

@@ -178,3 +178,145 @@
   .pf .pf-rates { padding-inline: 14px }
   .pf-table td::before { font-size: .755rem }
 }
+
+/* Keep the study switch close to the timing unit and fee being compared. */
+.pf-studies {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 26px;
+  padding: 5px;
+  border-radius: 32px;
+  background: #f2e8dc;
+}
+.pf-studies a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .5rem 1.1rem;
+  border-radius: inherit;
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 580;
+  line-height: 1.22;
+  text-decoration: none;
+}
+.pf-studies a[aria-current] { color: var(--surface); background: var(--ink) }
+.pf-studies a:not([aria-current]):hover { background: #e7d5c3 }
+.pf-studies + .pf-hero { padding-top: clamp(24px, 2.5vw, 36px) }
+.pf-script-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+.pf-script-controls label, .pf-order-control {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.pf-script-controls select {
+  border: 1px solid #ccbbab;
+  border-radius: 9px;
+  background: var(--surface);
+  padding: .55rem;
+  font-weight: 500;
+}
+#pf-direction {
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  border: 1px solid #ccbbab;
+  color: var(--accent);
+}
+#pf-direction:hover { background: var(--soft) }
+.pf #pf-finding {
+  margin: 22px 0 12px;
+  padding: 1rem 1.25rem;
+  background: #edf4e9;
+  color: #1f503c;
+  border-radius: 12px;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.pf-guide { font-size: .9rem; margin-bottom: .5rem }
+.pf-runs { width: 100%; border-collapse: collapse; font-size: .96rem; text-align: right }
+.pf-runs tr { border-bottom: 1px solid var(--line) }
+.pf-runs tbody tr:is(:hover,:focus-within) { background-color: #f8efe470 }
+.pf-runs :is(td,th) { padding: 14px 8px 14px 14px; line-height: 1.2; font-weight: 560 }
+.pf-runs th:first-child { width: 29%; text-align: left; padding-left: 0 }
+.pf-runs th[scope=row] a {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pf-runs th[scope=row] a:hover { text-decoration: underline }
+.pf-runs th[scope=row] small {
+  display: block;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.pf-runs th[scope=row] :is(.model-mark,.pin) { margin-right: .75rem }
+.pf-runs th[scope=col] { color: var(--muted); font-size: .9rem }
+.pf-runs thead button { text-align: right; text-decoration: underline dotted; text-underline-offset: .25em }
+.pf-runs [aria-sort] button { color: var(--accent); font-weight: 700; text-decoration: none }
+.pf-runs [aria-sort=ascending] button::after { content: ' ↑' }
+.pf-runs [aria-sort=descending] button::after { content: ' ↓' }
+.pf-runs td { width: 14.2% }
+.pf-runs td svg { display: block; width: 100%; height: 6px; border-radius: 4px; margin-top: 7px }
+.pf-methods p a + a { display: inline-block; margin-inline-start: 1rem }
+@media (max-width: 940px) {
+  .pf-runs { font-size: .9rem }
+  .pf-runs :is(th,td) { padding-inline: 7px }
+  .pf-runs th[scope=col] { font-size: .82rem }
+}
+@media (max-width: 780px) {
+  .pf-runs, .pf-runs tbody { display: block }
+  .pf-runs thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .pf-runs thead button { display: none }
+  .pf-runs tr {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 12px 18px;
+    align-items: end;
+    padding: 18px 0;
+  }
+  .pf-runs td, .pf-runs th:first-child { display: block; width: auto; padding: 0; text-align: left }
+  .pf-runs th:first-child { grid-column: 1 / -1; font-size: 1rem }
+  .pf-runs td::before {
+    display: block;
+    content: attr(data-label);
+    font-size: .79rem;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .pf-script-controls label { width: 100%; justify-content: space-between }
+  .pf-order-control { display: grid; width: 100%; grid-template-columns: 1fr min(12rem, 50%) 42px }
+  .pf-order-control #pf-order { width: 100% }
+  .pf-script-controls select { width: min(17rem, 69%) }
+}
+@media (max-width: 580px) {
+  .pf-runs tr { grid-template-columns: repeat(3,1fr); gap: 14px }
+  .pf-studies { margin-top: 18px; width: 100%; border-radius: 20px }
+  .pf-studies a { width: 100%; font-size: .85rem; padding: 8px 3px; border-radius: 16px }
+  .pf-script-controls label { font-size: .88rem; line-height: 1.25 }
+  .pf-script-controls select { width: 72%; padding-inline: 5px }
+  .pf #pf-finding { margin-top: 16px; padding: 12px; font-size: .92rem }
+  .pf-methods p a + a { display: block; margin: 10px 0 0 }
+}
+@media (max-width: 390px) {
+  .pf-runs tr { grid-template-columns: repeat(2,1fr) }
+  .pf-script-controls label { display: grid; grid-template-columns: 100%; gap: .3rem }
+  .pf-script-controls select { width: 100% }
+  .pf-order-control { grid-template-columns: auto 42px; gap: .3rem .6rem }
+  .pf-order-control label { grid-column: 1 / -1 }
+}
