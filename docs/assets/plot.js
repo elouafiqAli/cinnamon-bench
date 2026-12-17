@@ -18,6 +18,27 @@
   const ink = m => window.brandColor(m.key);
   const limit = (n,a,b) => Math.max(a,Math.min(b,n));
 
+  // Print has no hover target. Route labels around the dense cluster while
+  // retaining the same observations, logarithmic time axis and area scale.
+  function snapshotLabels(points,modelName) {
+    const left = new Set(['haiku-high','haiku-v3','haiku-v2','luna','luna-low','tinker-mini','tinker-small']);
+    const offset = {'luna-low':-19,'haiku-v2':-8,'gemini-31':-16,'gemini-35':8,'tinker-small':-12,luna:6};
+    return points.map(({m,x,y,radius}) => {
+      const dir = left.has(m.key) ? -1 : 1;
+      const shift = offset[m.key] || 0;
+      const name = m.prompt === 'follow-up' ? modelName(m).replace('Claude ','') : modelName(m);
+      const setup = m.prompt === 'follow-up' ? 'prompt 2, '+m.effort+' effort'
+        : m.key.startsWith('luna-') ? 'revised, '+(m.effort==='none'?'off':m.effort)
+        : m.prompt === 'shared' ? 'revised'
+        : points.some(p=>p.m!==m && modelName(p.m)===modelName(m)) ? 'original' : '';
+      const end = x+dir*(radius+25);
+      return `<g class="cp-caption">
+        <path d="M${x+dir*radius} ${y}L${end} ${y+shift}" stroke="${ink(m)}"/>
+        <text class="cp-label" x="${end+dir*7}" y="${y+shift+6}" text-anchor="${dir<0?'end':'start'}" fill="${ink(m)}">${name}${setup?' · '+setup:''}</text>
+      </g>`;
+    }).join('');
+  }
+
   window.mountPlot = (host,models,format) => {
     const {modelName,detail,mark} = format;
     function shortName(m) {
@@ -110,8 +131,9 @@
       if (!host.isConnected || !group) return;
       width=plot.clientWidth;
       if (!width) return;
-      const mobile=width<520, h=mobile?326:342, left=mobile?37:47, right=width-(mobile?17:28);
-      const top=mobile?44:52, bottom=h-34;
+      const snapshot=host.classList.contains('cp-snapshot');
+      const mobile=width<520, h=snapshot?540:mobile?326:342, left=snapshot?64:mobile?37:47, right=width-(mobile?17:28);
+      const top=snapshot?22:mobile?44:52, bottom=h-(snapshot?42:34);
       // Use one area scale per view, including the reference circles. Keep a
       // consistent scale across task sets unless a new observation exceeds it.
       const maxCost=Math.max(...visible.map(m=>100*m[group].usd/m[group].tasks));
@@ -128,7 +150,7 @@
       const times=visible.map(m=>m[group].ms/1000);
       const shortest=Math.min(...times), longest=Math.max(...times);
       const log=longest/shortest>3;
-      const start=log ? shortest*.8 : Math.max(0,Math.floor(shortest*10-1)/10);
+      const start=log ? shortest*(snapshot ? .61 : .8) : Math.max(0,Math.floor(shortest*10-1)/10);
       const end=log ? longest*1.2 : Math.ceil(longest*10+1)/10;
       const x=v=>left+(right-left)*(log?Math.log(v/start)/Math.log(end/start):(v-start)/(end-start));
       at('.cp-unit').textContent='Median seconds per turn'+(log?' · log scale':'');
@@ -143,6 +165,7 @@
       const step=[.1,.2,.25,.5,1,2,5].find(v=>(end-start)/v<=(right-left)/43) || 10;
       const ticks=log ? (mobile?[1.5,2,3,5,8,12,20,30]:[1.5,2,3,4,6,8,12,16,20,30])
         : Array.from({length:Math.ceil(end/step)+1},(_,i)=>Number((i*step).toFixed(2)));
+      if (snapshot && log) ticks.push(1,1.2,5);
       for (const n of ticks.filter(v=>v>=start && v<=end)) {
         grid.push(`<path class="cp-vertical" d="M${x(n)} ${top}V${bottom}"/><text x="${x(n)}" y="${bottom+22}" text-anchor="middle">${n}</text>`);
       }
@@ -153,6 +176,13 @@
           <circle class="cp-area" r="${radius}" fill="${ink(m)}" stroke="${ink(m)}"/>
           <circle class="cp-ring" r="${radius+4}" stroke="${ink(m)}" fill="none"/>
         </g>`);
+      plot.setAttribute('viewBox',`0 0 ${width} ${h}`);
+      const content = `<g class="cp-grid" aria-hidden="true">${grid.join('')}</g>${dots.join('')}`;
+      if (snapshot) {
+        at('.cp-legend strong').textContent = 'City tasks passed ↑';
+        plot.innerHTML = content+snapshotLabels(points,modelName);
+        return;
+      }
       // Label the most useful landmarks. Every setup remains selectable by name.
       const boxes=points.map(p=>[p.x-p.radius-4,p.y-p.radius-4,p.x+p.radius+4,p.y+p.radius+4]);
       const annotations=[], shown=new Set();
@@ -187,8 +217,7 @@
         if (!icon || shown.has(icon) || !place(true)) place(false);
         if (annotations.length>=(mobile?5:9)) break;
       }
-      plot.setAttribute('viewBox',`0 0 ${width} ${h}`);
-      plot.innerHTML=`<g class="cp-grid" aria-hidden="true">${grid.join('')}</g>${dots.join('')}<g aria-hidden="true">${annotations.join('')}</g>`;
+      plot.innerHTML=content+`<g aria-hidden="true">${annotations.join('')}</g>`;
       plot.querySelectorAll('[data-dot]').forEach(g=>{
         const key=g.dataset.dot;
         g.onfocus=()=>inspect(key,true);

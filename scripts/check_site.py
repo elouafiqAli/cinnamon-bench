@@ -31,7 +31,32 @@ def check_overview(page, url, fits):
             "el => el.getAnimations({subtree:true}).length"
         )
     assert "Cinnamon Bench" in page.title()
-    loc('.ov-actions a[href="#overview/tour"]').click()
+    loc(".ov-button").click()
+    assert page.url.endswith("#overview/examples/CHI-L1B")
+    summary = json.loads((DOCS / "assets/overview.json").read_bytes())
+    assert loc(".ov-examples").evaluate(
+        "el => el.getBoundingClientRect().bottom <= document.querySelector('.ov-scores').getBoundingClientRect().top"
+    )
+    for cid, example in summary["examples"].items():
+        button = loc(f'[data-story="{cid}"]')
+        button.press("Enter")
+        assert button.get_attribute("aria-pressed") == "true"
+        assert page.url.endswith("#overview/examples/" + cid)
+        assert loc(".ov-ask blockquote").text_content() == example["prompt"]
+        pair = []
+        for index, reply in enumerate(example["replies"]):
+            card = loc(".ov-answer").nth(index)
+            assert card.locator("blockquote").text_content() == reply["answer"]
+            assert card.locator("code").inner_text() == reply["decision"]
+            assert card.get_attribute("data-pass") == str(reply["passed"]).lower()
+            pair.append(reply["key"])
+        assert loc(".ov-source a").get_attribute("href") == "#trial/" + "/".join(
+            [cid, *pair]
+        )
+        fits()
+    page.reload()
+    loc('[data-story="T15"][aria-pressed=true]').wait_for()
+    loc('.ov-jumps a[href="#overview/tour"]').click()
     images = loc(".ov-gallery img")
     assert images.count() == 6
     images.evaluate_all("imgs => Promise.all(imgs.map(i => i.decode()))")
@@ -39,9 +64,8 @@ def check_overview(page, url, fits):
         "imgs => imgs.every(i => i.naturalWidth === 1080 && i.naturalHeight === 650)"
     )
     fits()
-    loc(".ov-button").click()
+    loc('.ov-actions a[href^="#overview/scores"]').click()
     large = {"sonnet", "terra-off", "terra-low", "gemini-flash", "gemini-pro"}
-    summary = json.loads((DOCS / "assets/overview.json").read_bytes())
     models = summary["models"]
     compact = {m["key"] for m in models} - large
     switch = loc(".cp-large input")
@@ -53,11 +77,33 @@ def check_overview(page, url, fits):
     assert loc(".ov-tasks tbody a").count() == 8 * len(compact)
     assert loc(".ov-memory tbody a").count() == 3 * len(compact)
     weights = loc(".priority-weights input")
+    assert loc(".priority-row").count() == 8
+    for key in ("tinker-mini", "tinker-small", "gemini-31", "gemini-35"):
+        loc(f'.priority-row[data-model="{key}"]').click()
+        assert loc(".priority-inspect").get_attribute("data-model") == key
+        assert (
+            loc(".priority-inspect a").get_attribute("href").startswith(f"#lab/{key}/")
+        )
+        fits()
     for i, winner in enumerate(("ember-v2", "haiku-high", "luna")):
         weights.nth(i).press("End")
         assert loc(".priority-pick").get_attribute("data-model") == winner
     loc(".priority-heading button").click()
     assert weights.evaluate_all("els=>els.map(e=>+e.value)") == [45, 30, 25]
+    loc('[data-scope="focus"]').click()
+    assert page.url.endswith("#overview/priorities/city/passed/best/inkling-gemini")
+    assert loc(".priority-row").count() == 4
+    assert set(
+        loc("[data-region]").evaluate_all("els=>els.map(e=>e.dataset.region)")
+    ) == {"tinker-mini", "gemini-31"}
+    weights.last.press("End")
+    assert loc(".priority-pick").get_attribute("data-model") == "tinker-mini"
+    assert loc(".ov-table tbody tr").count() == 8
+    assert loc(".cp-dot").count() == len(compact)
+    fits()
+    loc('[data-scope="core"]').click()
+    loc(".priority-heading button").click()
+    assert loc(".priority-row").count() == 8
     switch.check()
     assert loc(".cp-area").count() == len(models)
     loc(".cp-focus select").select_option("sonnet")
@@ -84,7 +130,9 @@ def check_overview(page, url, fits):
     loc(".cp-focus select").select_option("ember-v2")
     assert "0.0966¢" in loc(".cp-stats").inner_text()
     assert loc(".cp-focus option").count() == len(models)
-    assert loc(".ov-table tbody tr").count() == 6
+    assert loc(".ov-table tbody tr").count() == 8
+    for key in ("tinker-mini", "tinker-small", "gemini-31", "gemini-35"):
+        assert loc(f'.ov-table a[href^="#lab/{key}/"]').count() == 1
     assert "136" in loc(".ov-table tbody tr").first.inner_text()
     loc(".ov-expand").click()
     assert loc(".ov-table tbody tr").count() == len(compact)
@@ -107,6 +155,11 @@ def check_overview(page, url, fits):
         assert f"/ {size}" in loc(".ov-track").first.inner_text()
         assert loc(".priority-pick").get_attribute("data-group") == group
         assert loc(".priority-pick").get_attribute("data-model") in compact
+        assert loc(".priority-row").first.get_attribute("data-model") == loc(
+            ".priority-pick"
+        ).get_attribute("data-model")
+        scores = [float(x) for x in loc(".priority-score").all_inner_texts()]
+        assert len(scores) == 8 and scores == sorted(scores, reverse=True)
         # The area, not the radius, encodes the mean price per task.
         radii = loc(".cp-dot").evaluate_all(
             "dots=>Object.fromEntries(dots.map(el=>[el.dataset.dot,el.querySelector('.cp-area').r.baseVal.value]))"
@@ -285,7 +338,7 @@ def check_lab(page, url, fits):
     loc(".lab-bars").wait_for()
     assert "31" in loc(".lab-ticket").inner_text()
     assert loc(".lab-tuned").count() == 2
-    assert loc(".lab-city [data-outcome='0'] strong").inner_text() == "44"
+    assert loc(".lab-city [data-outcome='0'] strong").inner_text() == "63"
     assert loc(".lab-guided [data-outcome='1'] strong").inner_text() == "0"
     fits()
     for metric in ("request", "value", "latency", "cost"):
