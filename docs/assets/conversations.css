@@ -1,0 +1,237 @@
+/* The conversation reader owns its two scroll areas, never the page header. */
+.cv-reader {
+  --rail: clamp(318px, 27vw, 390px);
+  --gap: clamp(18px, 3.2vw, 54px);
+  --tint: #f4e5d7;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0,1fr);
+  height: calc(100vh - 72px);
+  height: calc(100dvh - var(--header-height, 72px));
+  min-height: 440px;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.cv-reader :is(input,select,button) { color: inherit; font: inherit; min-width: 0 }
+.cv-reader button { border: 0; padding: 0; background: transparent }
+.cv-reader :is(button,select,summary) { cursor: pointer }
+.cv-reader :is(input,button,select,a,summary) { touch-action: manipulation }
+.cv-reader :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.cv-reader :is(h1,h2,h3) { color: inherit; letter-spacing: -.04em; font-weight: 540 }
+.cv-reader a { color: inherit; text-decoration: none }
+.cv-reader svg {
+  display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
+}
+.cv-reader .cv-btn, .cv-picker, .cv-search, .cv-row, .cv-byline, .cv-grade,
+.cv-meta, .cv-switches, .cv-filters, .cv-entry, .cv-details summary, .cv-review,
+.cv-related, .cv-related a, .cv-reference { display: flex; align-items: center; gap: 8px }
+.cv-reader .cv-btn, .cv-search, .cv-reader .cv-picker select, .cv-reader .cv-share {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  font-size: .875rem; font-weight: 560; height: 38px;
+}
+.cv-reader .cv-btn { justify-content: center; flex: none; padding: 0 12px; white-space: nowrap }
+.cv-reader .cv-btn:enabled:hover, .cv-reader .cv-picker select:hover {
+  border-color: #d8b59e; background: #fff6eb; color: var(--accent);
+}
+.cv-reader .cv-btn:disabled { cursor: default; opacity: .45 }
+.cv-reader .cv-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white }
+.cv-reader .cv-btn[aria-pressed="true"]:hover { background: #84361f; color: white }
+.cv-reader .cv-share { width: 9rem; padding: 0 10px }
+.cv-picker { min-width: 0; flex: auto; position: relative }
+.cv-reader .cv-picker select { width: 100%; appearance: none; padding: 0 31px 0 11px; text-overflow: ellipsis }
+.cv-picker > svg { position: absolute; right: 11px; width: 15px; pointer-events: none }
+.cv-reader :is(#cv-browse,#cv-close) { display: none }
+.cv-reader :is(#cv-next,#cv-prev,#cv-close) { width: 36px; padding: 0 }
+.cv-reader :is(.cv-list,.cv-stream) {
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #dccbb9 transparent;
+}
+
+/* Inbox */
+.cv-rail, .cv-pane { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr) }
+.cv-rail { border-right: 1px solid var(--line); background: var(--surface) }
+.cv-railhead { padding: 25px 20px 17px; border-bottom: 1px solid var(--line-light) }
+.cv-railhead h2 { font-size: 1.74rem; line-height: 1.15 }
+.cv-count {
+  display: inline-grid; place-items: center; font-size: .76rem; font-weight: 680; border-radius: 8px;
+  min-width: 28px; padding: 3px 7px; color: var(--accent); background: #faeadd;
+}
+.cv-railhead .cv-row { gap: 12px }
+.cv-search { background: #fbf7f1; height: 41px; margin: 19px 0 10px; padding: 0 12px; color: var(--muted) }
+.cv-search:focus-within { outline: 2px solid var(--blue); outline-offset: 1px }
+.cv-reader .cv-search input {
+  border: none; outline: 0; padding: 0; width: 100%; background: none; font-weight: 450; color: var(--ink)
+}
+.cv-search input::placeholder { color: #806b5b }
+.cv-filters .cv-picker { flex: 1 }
+.cv-reader .cv-filters select { font-size: .83rem; height: 35px }
+.cv-list { position: relative; padding: 11px 12px 20px }
+.cv-entry {
+  position: relative; gap: 13px; padding: 14px 11px; margin-bottom: 3px; border-radius: 12px;
+  color: var(--ink); border: 1px solid transparent;
+}
+.cv-entry:hover { background: #faf4ec }
+.cv-entry[aria-current] { background: #f9e9da; border-color: #f0d7c1 }
+.cv-entry b { display: block; font-weight: 615; line-height: 1.33; font-size: .935rem; letter-spacing: -.017em }
+.cv-entry small { display: block; margin-top: 4px; font-size: .79rem; color: var(--muted) }
+.cv-symbol, .cv-avatar { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px }
+.cv-symbol { background: #faeee1; color: var(--accent) }
+.cv-symbol svg { width: 21px; height: 21px; stroke-width: 1.65 }
+.cv-entry[data-topic="library"] .cv-symbol { color: #396282; background: #e6eff4 }
+.cv-entry[data-topic="park"] .cv-symbol { color: var(--green); background: #e6f0e6 }
+.cv-entry[data-topic="ride"] .cv-symbol { color: #456576; background: #e6eef1 }
+.cv-entry[data-topic="shield"] .cv-symbol { color: #565271; background: #f1e9f5 }
+.cv-entry[data-topic="shop"] .cv-symbol { color: #815b1d; background: #f8efd3 }
+.cv-entry[aria-current] .cv-symbol { color: white; background: var(--accent) }
+.cv-empty { padding: 22px; color: var(--muted); font-size: .9rem }
+.cv-empty .cv-btn { margin-top: 10px }
+
+/* Header and assistant selectors */
+.cv-toolbar {
+  padding: 21px var(--gap) 20px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.cv-meta { gap: 6px; color: var(--muted); font-size: .84rem; font-weight: 520; margin-right: auto }
+.cv-meta svg { width: 16px; color: var(--accent) }
+.cv-reader .cv-title { font-size: clamp(1.8rem,2.7vw,2.55rem); line-height: 1.12; margin: 3px 0 17px }
+.cv-title:focus { outline: 0 }
+.cv-switches { gap: 12px }
+.cv-switches .cv-picker { max-width: 21rem; flex: 1 }
+.cv-switches .cv-picker .cv-avatar { position: absolute; left: 9px; pointer-events: none }
+.cv-reader .cv-switches select { height: 42px; padding-left: 44px; font-size: .925rem; font-weight: 615 }
+.cv-reader #cv-compare { height: 42px; padding-inline: 16px }
+.cv-avatar {
+  background: var(--green); color: white; width: 26px; height: 26px; border-radius: 50%;
+  font: 565 .89rem/1 var(--serif);
+}
+.cv-avatar[data-key="meta-ember"] { background: #b3482b }
+.cv-avatar[data-key="luna"] { background: #57477b }
+.cv-avatar[data-key="lightning"] { background: #587538 }
+
+/* Transcript */
+.cv-stream { padding: 19px max(var(--gap), calc((100% - 950px)/2)) 55px }
+.cv-reader .cv-stream:focus-visible { outline-offset: -4px }
+.cv-intro, .cv-note, .cv-notice { color: var(--muted); font-size: .85rem }
+.cv-intro { text-align: center; margin-bottom: 28px }
+.cv-notice { background: var(--soft); padding: 13px; margin: 0 0 16px; border-radius: 12px }
+.cv-turn + .cv-turn { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line) }
+.cv-question { display: grid; justify-items: end; margin-bottom: 21px }
+.cv-who { margin-bottom: 7px; color: var(--muted); font-size: .8rem; font-weight: 550 }
+.cv-bubble, .cv-text { line-height: 1.58; letter-spacing: -.006em; white-space: pre-wrap }
+.cv-bubble {
+  max-width: min(86%,65ch); background: #f5e3d2; color: #452b21; font-weight: 470;
+  padding: 14px 20px; border-radius: 20px 5px 20px 20px;
+}
+.cv-columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 14px }
+.cv-answer, .cv-totals {
+  min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 5px 18px 18px;
+  padding: 17px 20px 18px; box-shadow: 0 2px 2px #7f624109;
+}
+.cv-answer:only-child { width: fit-content; min-width: min(370px,100%); max-width: 77ch }
+.cv-byline { font-size: .89rem; flex-wrap: wrap; line-height: 1.28 }
+.cv-byline strong { font-weight: 655; margin-right: auto; letter-spacing: -.01em }
+.cv-text, .cv-missing { margin-top: 12px }
+.cv-issue { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .85rem; color: #932d23 }
+.cv-time, .cv-missing { color: var(--muted) }
+.cv-time { font-size: .8rem }
+.cv-grade {
+  flex: none; gap: 4px; padding: 4px 8px; background: #f1eee7; border-radius: 7px;
+  color: var(--muted); font-weight: 670; font-size: .74rem;
+}
+.cv-grade svg { width: 13px; height: 13px; stroke-width: 2.5 }
+.cv-grade[data-value="Pass"] { color: #276044; background: var(--chip) }
+.cv-grade:is([data-value="Fail"],[data-value="Critical"]) { color: #932d23; background: #fbe8dc }
+.cv-recap { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px }
+.cv-recap h3 { margin-bottom: 14px }
+.cv-recap .cv-note { margin-top: 16px }
+.cv-totals { border-radius: 16px }
+.cv-review { justify-content: end; gap: 6px; flex-wrap: wrap }
+.cv-related { flex-wrap: wrap; margin-top: 24px; gap: 18px }
+.cv-related a { color: var(--accent); font-weight: 615; font-size: .9rem; gap: 3px }
+.cv-related a:hover { text-decoration: underline; text-underline-offset: 3px }
+
+/* Expandable reference and record details */
+.cv-details { font-size: .9rem; color: var(--ink) }
+.cv-details summary { list-style: none; min-height: 38px; width: fit-content; font-size: .83rem; color: var(--muted); font-weight: 600; gap: 5px }
+.cv-details summary::-webkit-details-marker { display: none }
+.cv-details summary:hover, .cv-details[open] > summary { color: var(--accent) }
+.cv-details summary svg { width: 14px; height: 14px; stroke-width: 2.2 }
+.cv-details[open] > summary svg { transform: rotate(90deg) }
+.cv-turn > .cv-details:last-child { margin-top: 6px }
+.cv-turn > .cv-details:first-child {
+  margin: 0 0 24px; border-radius: 14px; background: #f2eee7; padding: 6px 17px;
+}
+.cv-turn > .cv-details:first-child p { color: var(--muted); font-size: .86rem; margin-bottom: 9px }
+.cv-aside { border-top: 1px solid var(--line); padding: 12px 0 5px }
+.cv-aside p:first-child { font-weight: 660 }
+.cv-reference { align-items: flex-start; gap: 12px; background: #eaf1ec; border-radius: 12px; padding: 14px 16px; margin: 7px 0 13px }
+.cv-reference svg { color: var(--green); margin-top: 2px }
+.cv-facts { margin-top: 10px; min-width: 0; font-size: .88rem }
+.cv-facts > div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 5px 0 }
+.cv-facts dt { color: var(--muted); flex: 1 }
+.cv-facts dt::first-letter { text-transform: uppercase }
+.cv-facts dd { font-weight: 555; text-align: right; max-width: 65%; white-space: pre-wrap }
+.cv-trace, .cv-record { margin-block: 14px 8px; padding: 15px; border-radius: 12px; border: 1px solid var(--line); min-width: 0 }
+.cv-details > .cv-details { border-top: 1px solid var(--line); margin-top: 7px }
+.cv-details > .cv-details summary { text-transform: capitalize }
+.cv-record { margin-top: 4px; background: var(--surface) }
+.cv-cited { display: inline-block; margin-left: 10px; color: var(--green); font-weight: 575; font-size: .8rem }
+
+@media(max-width:1000px) {
+  .cv-reader { --rail: 300px; --gap: 20px }
+  .cv-railhead { padding-inline: 15px }
+  .cv-entry { padding: 12px 9px; gap: 10px }
+  .cv-list { padding-inline: 8px }
+  .cv-switches { gap: 7px }
+  .cv-reader #cv-compare { padding-inline: 11px }
+  .cv-toolbar .cv-row { gap: 6px }
+}
+@media(max-width:800px) {
+  .cv-reader { display: block; --gap: clamp(15px,4vw,28px) }
+  .cv-rail, .cv-pane { height: 100%; border-right: 0 }
+  .cv-reader:not(.cv-browsing) .cv-rail, .cv-browsing .cv-pane { display: none }
+  .cv-reader :is(#cv-browse,#cv-close) { display: flex }
+  .cv-reader #cv-browse { padding: 0 10px; margin-right: auto }
+  .cv-reader #cv-close { margin-left: auto }
+  .cv-railhead { padding: 18px var(--gap) 13px }
+  .cv-list { padding-inline: calc(var(--gap) - 6px) }
+  .cv-entry { padding-block: 15px; gap: 14px }
+  .cv-entry b { font-size: 1rem }
+  .cv-reader .cv-search input { font-size: 1rem }
+  .cv-toolbar { padding-block: 13px 15px }
+  .cv-toolbar .cv-row { flex-wrap: wrap }
+  .cv-meta { order: 5; flex-basis: 100%; margin-block: 7px 1px; font-size: .79rem }
+  .cv-reader .cv-title { font-size: clamp(1.6rem,5.8vw,2.1rem); margin: 3px 0 12px }
+  .cv-answer:only-child { max-width: 100% }
+  .cv-switches .cv-picker { max-width: none }
+  .cv-stream { padding-top: 12px }
+  .cv-bubble { max-width: 96% }
+}
+@media(max-width:620px), (min-width:801px) and (max-width:919px) {
+  .cv-switches { display: grid; grid-template-columns: minmax(0,1fr) auto }
+  .cv-switches .cv-picker:nth-child(2) { grid-row: 2 }
+  .cv-switches button { grid-column: 2; grid-row: 1 }
+  .cv-reader .cv-switches select { font-size: .845rem }
+  .cv-reader #cv-compare { gap: 6px; font-size: .82rem }
+  .cv-intro { text-align: left; font-size: .795rem; margin-bottom: 18px }
+  .cv-question { margin-bottom: 14px }
+  .cv-answer, .cv-bubble, .cv-totals { padding: 15px }
+  .cv-turn + .cv-turn { margin-top: 15px; padding-top: 20px }
+  .cv-byline { font-size: .845rem; gap: 6px }
+  .cv-time { font-size: .765rem }
+  .cv-details summary { min-height: 42px }
+}
+@media(max-width:375px) {
+  .cv-reader #cv-compare { padding-inline: 8px }
+  .cv-reader #cv-compare svg { display: none }
+  .cv-reader #cv-copy { padding-inline: 7px; font-size: .8rem }
+  .cv-reader #cv-copy svg { display: none }
+  .cv-reader .cv-switches select { padding-left: 8px }
+  .cv-switches .cv-avatar { display: none }
+}
+@media(max-height:540px) {
+  .cv-reader { min-height: 420px }
+  .cv-toolbar { padding-block: 8px }
+  .cv-reader .cv-title { font-size: 1.38rem; margin-block: 3px 8px }
+  .cv-meta { margin-top: 3px }
+}
