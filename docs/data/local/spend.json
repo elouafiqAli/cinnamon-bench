@@ -1,0 +1,92 @@
+{
+  "models": {
+    "gemini-31": {
+      "calls": 178,
+      "cost_usd": 0.04890025,
+      "cache_adjusted_usd": 0.04890025,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 178,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "gemini-35": {
+      "calls": 191,
+      "cost_usd": 0.0681988,
+      "cache_adjusted_usd": 0.0681988,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 191,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "lightning": {
+      "calls": 221,
+      "cost_usd": 0.02403305,
+      "cache_adjusted_usd": 0.01520489,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 221,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "luna": {
+      "calls": 143,
+      "cost_usd": 0.0150426,
+      "cache_adjusted_usd": 0.0150426,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 143,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "meta-ember": {
+      "calls": 143,
+      "cost_usd": 0.02186289,
+      "cache_adjusted_usd": 0.016555898,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 143,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "tinker-mini": {
+      "calls": 181,
+      "cost_usd": 0.04545375,
+      "cache_adjusted_usd": 0.01747743,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 181,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "tinker-small": {
+      "calls": 145,
+      "cost_usd": 0.0721597,
+      "cache_adjusted_usd": 0.0291325,
+      "held_usd": 0.0,
+      "completed": 24,
+      "settled": 145,
+      "rejected": 0,
+      "pending": 0,
+      "held": 0
+    }
+  },
+  "total": {
+    "calls": 1202,
+    "cost_usd": 0.29565104,
+    "cache_adjusted_usd": 0.210512368,
+    "held_usd": 0.0,
+    "completed": 168,
+    "settled": 1202,
+    "rejected": 0,
+    "pending": 0,
+    "held": 0
+  }
+}

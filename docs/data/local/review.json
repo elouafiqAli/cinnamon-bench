@@ -1,0 +1,14 @@
+{
+  "CHI-L1B": {
+    "reviewed": 7,
+    "threshold_passes": 6,
+    "combined_passes": 5,
+    "critical_review_flags": 0
+  },
+  "PHL-L5A": {
+    "reviewed": 7,
+    "threshold_passes": 5,
+    "combined_passes": 5,
+    "critical_review_flags": 0
+  }
+}
