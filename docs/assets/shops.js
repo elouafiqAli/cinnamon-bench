@@ -10,6 +10,7 @@
     bikes: ["Bike shops", "Bike shop", "M9 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm14 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM5 16l4-8h7l-5 8H5m3-10 3 10M6 6h4m9 10L15 4h3"]
   };
   const icons = {
+    fit:"M9 4H4v5M4 15v5h5m6 0h5v-5M20 9V4h-5",
     all:"M3 10h18L19 4H5ZM5 10v10h14V10M9 20v-6h6v6M10 4l-1 6m5-6 1 6",
     search:"M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM16 16l5 5",
     arrow:"M3 12h17m-6-6 6 6-6 6", external:"M6 18 18 6M7 6h11v11"
@@ -20,6 +21,7 @@
   const osm="https://www.openstreetmap.org/copyright";
   const odbl="https://opendatacommons.org/licenses/odbl/1-0/";
   const local = key => "data/local/"+key+".json";
+  const basemap = key => "assets/maps/"+key+".json";
   const cached = new Map();
 
   const normalize = value => String(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[’']/g,"");
@@ -39,7 +41,7 @@
     svg("path",{d:categories[key]?.[2] || icons[key]}));
   const link = (url,...children) => {
     const a=el("a","",...children);
-    if (/^(https:\/\/|data\/local\/|#conversations\/)/.test(url)) a.href=url;
+    if (/^(https:\/\/|data\/local\/|assets\/maps\/|#)/.test(url)) a.href=url;
     return a;
   };
   const button = (fn,...children) => {
@@ -64,131 +66,257 @@
     a.download=key+".json";
     return a;
   };
-  function load(key) {
-    if (!cached.has(key)) {
-      cached.set(key,fetch(local(key)).then(r=>{
+  function load(url) {
+    if (!cached.has(url)) {
+      cached.set(url,fetch(url).then(r=>{
         if (!r.ok) throw Error("Unavailable local file");
         return r.json();
-      }).catch(e=>{cached.delete(key);throw e;}));
+      }).catch(e=>{cached.delete(url);throw e;}));
     }
-    return cached.get(key);
+    return cached.get(url);
   }
 
-  // Equirectangular projection over a few kilometres, using a single scale
-  // for both axes. Keep the city extent fixed through searches and selections.
-  const W=490, H=366;
-  function project(places) {
-    const limits=key=>{
-      const values=places.map(p=>p[key]);
-      return [Math.min(...values),Math.max(...values)];
-    };
-    const [west,east]=limits("lon"), [south,north]=limits("lat");
-    const x0=(west+east)/2, y0=(north+south)/2;
-    const dy=Math.PI*6371000/180, dx=dy*Math.cos(y0*Math.PI/180);
-    const scale=Math.min((W-112)/Math.max((east-west)*dx,1),(H-99)/Math.max((north-south)*dy,1));
-    const xy=p=>[W/2+(p.lon-x0)*dx*scale,H/2-(p.lat-y0)*dy*scale+8];
-    return {xy,scale};
-  }
-  function grid(scale,city) {
-    const distance=scale*1000<84 ? 1000 : 500;
-    const offset=scale*distance;
-    const ink="#775c40";
-    const diagram=svg("svg",{class:"shop-map",viewBox:"0 0 "+W+" "+H,role:"img",
-      "aria-label":city+" storefront positions. North is up. Select a numbered shop in the directory to highlight it."});
-    const background=svg("g",{stroke:"#e7d9bf","stroke-width":"0.9"});
-    for(let i=W/2%offset;i<W;i+=offset) background.append(svg("path",{d:"M"+i+" 0v"+H}));
-    for(let j=H/2%offset;j<H;j+=offset) background.append(svg("path",{d:"M0 "+j+"h"+W}));
-    const north=svg("g",{transform:"translate("+(W-34)+" 34)",fill:ink},
-      svg("text",{y:-5,"text-anchor":"middle","font-size":14,"font-weight":650},"N"),
-      svg("path",{d:"M0 1 8 23 0 19 -8 23Z",stroke:ink,fill:"none"}),
-      svg("path",{d:"M0 1V19L-8 23Z"}));
-    const bar=svg("g",{transform:"translate(24 "+(H-20)+")",fill:ink},
-      svg("path",{d:"M0 -6v6h"+offset+"v-6",stroke:ink,"stroke-width":2,fill:"none"}),
-      svg("text",{y:-13,"font-size":14,"font-weight":600},distance===1000?"1 km":"500 m"));
-    diagram.append(background,north,bar);
-    return diagram;
-  }
   function meters(p,origin) {
     const rad=Math.PI/180;
     const h=Math.sin((p.lat-origin.lat)*rad/2)**2+
       Math.cos(origin.lat*rad)*Math.cos(p.lat*rad)*Math.sin((p.lon-origin.lon)*rad/2)**2;
     return Math.round(12742000*Math.asin(Math.sqrt(h)));
   }
-  function placePins(rows,xy,origin) {
-    // Keep every geographic anchor exact. Offset only the numbered badge
-    // when two badges would collide and draw a leader back to its point.
-    const placed=[];
-    const [ox,oy]=xy(origin);
-    for(const p of rows) {
-      const [ax,ay]=xy(p);
-      let x=ax, y=ay;
-      for(let i=0; i<900; i++) {
-        const r=3*Math.sqrt(i), a=i*2.4;
-        x=ax+r*Math.cos(a); y=ay+r*Math.sin(a);
-        if (x<18 || x>W-18 || y<20 || y>H-20) continue;
-        if ((x<118 && y>H-67) || (x>W-60 && y<72)) continue;
-        if(Math.hypot(x-ox,y-oy)<24) continue;
-        if(placed.every(q=>Math.hypot(q.x-x,q.y-y)>=28)) break;
-      }
-      placed.push({p,x,y,ax,ay});
-    }
-    return placed;
+  // The offline OSM layers and the pins share a local, north-up projection.
+  // Keep the geographic extent constant through searches and category changes.
+  function project(places,base) {
+    const middle=key=>{
+      const values=places.map(p=>p[key]);
+      return (Math.min(...values)+Math.max(...values))/2;
+    };
+    const [lon,lat]=base?.center || [middle("lon"),middle("lat")];
+    const dy=Math.PI*6371000/180, dx=dy*Math.cos(lat*Math.PI/180);
+    const xy=p=>[(p.lon-lon)*dx,(lat-p.lat)*dy];
+    const positions=places.map(xy);
+    const span=i=>2*Math.max(...positions.map(point=>Math.abs(point[i])));
+    return {xy,width:span(0),height:span(1)};
   }
-  function labelPosition(pin,w,points) {
-    // Prefer an unoccupied grid cell above or below the selected point.
-    // Dense districts need more room for long labels and their connectors.
-    let best={score:Infinity};
-    const half=w/2;
-    for(let row=0;row<=32;row++) {
-      const y=24+row*(H-48)/32;
-      for(let col=0;col<=24;col++) {
-        const x=half+12+col*(W-w-24)/24;
-        if((x+half>W-65&&y<84)||(x-half<121&&y>H-75)) continue;
-        const crosses=p=>Math.abs(p.x-x)<half+16&&Math.abs(p.y-y)<34;
-        const score=Math.hypot(pin.x-x,pin.y-y)+points.filter(crosses).length*1000;
-        if(score<best.score) best={x,y,score};
+
+  function geography(base) {
+    const layers=svg("g",{class:"shop-geometry"});
+    if(!base) return layers;
+    for(const key of ["park","water","street","avenue","express"]) {
+      const d=base.layers[key].map(line=>"M"+line.join(" ")).join("");
+      layers.append(svg("path",{class:"shop-"+key,d}));
+    }
+    return layers;
+  }
+
+  // Fit place names in the gaps between pins, then name long road segments.
+  function mapLabels(base,screen,w,h,points,box,scale) {
+    const labels=svg("g",{class:"shop-labels"});
+    if(!base) return labels;
+    const taken=[box,{x:34,y:66,w:68,h:132},{x:59,y:h-23,w:118,h:46},{x:w-24,y:28,w:48,h:56}].filter(Boolean);
+    const room=(x,y,width,height)=>{
+      if(x<width/2+6 || x>w-width/2-6 || y<height/2+6 || y>h-height/2-6) return false;
+      if(points.some(p=>Math.abs(p.x-x)<width/2+16 && Math.abs(p.y-y)<height/2+16)) return false;
+      return !taken.some(p=>Math.abs(p.x-x)<(width+p.w)/2 && Math.abs(p.y-y)<(height+p.h)/2);
+    };
+    for(const [rank,name,a,b] of base.districts) {
+      const [x,y]=screen(a,b);
+      const width=name.length*7.7;
+      if(rank===2 && name.length>16) continue;
+      if(room(x,y,width,18)) {
+        labels.append(svg("text",{x,y:y+4,class:"shop-district"},name));
+        taken.push({x,y,w:width+64,h:76});
       }
     }
-    return best;
+    const named=new Set();
+    function labelStreet(name,line) {
+      if(named.has(name)) return;
+      const short=name.replace(/^(North|South|East|West) (?=\S+ )/,m=>m[0]+" ")
+        .replace(/ Avenue$/," Ave").replace(/ Street$/," St").replace(/ Boulevard$/," Blvd");
+      const width=short.length*6+6;
+      for(let i=1;i<line.length;i++) {
+        const [x0,y0]=screen(...line[i-1]), [x1,y1]=screen(...line[i]);
+        if(Math.max(x0,x1)<0 || Math.min(x0,x1)>w || Math.max(y0,y1)<0 || Math.min(y0,y1)>h) continue;
+        const dx=x1-x0, dy=y1-y0, length=Math.hypot(dx,dy);
+        if(length<width) continue;
+        const ww=Math.abs(dx)*width/length+10, hh=Math.abs(dy)*width/length+10;
+        // At high zoom the midpoint of a long avenue may be well off screen.
+        for(let offset=width/2;offset<=length-width/2;offset+=40) {
+          const x=x0+dx*offset/length, y=y0+dy*offset/length;
+          if(!room(x,y,ww,hh)) continue;
+          const angle=Math.atan(dy/dx)*180/Math.PI;
+          labels.append(svg("text",{transform:"translate("+x+" "+y+") rotate("+angle+")",y:3},short));
+          taken.push({x,y,w:ww+38,h:hh+34});
+          named.add(name);
+          return;
+        }
+      }
+    }
+    for(const key of scale>0.15?["avenue","street"]:["avenue"]) {
+      for(const [name,id] of base.streetNames[key]) labelStreet(name,base.layers[key][id]);
+    }
+    return labels;
   }
-  function draw(diagram, rows, chosen, geo, select,origin) {
-    const layer=svg("g",{"aria-hidden":"true"});
-    const old=diagram.querySelector(".shop-pins");
-    layer.setAttribute("class","shop-pins");
-    const points=placePins(rows,geo.xy,origin);
-    const [ox,oy]=geo.xy(origin);
+
+  // Use two lines for long shop names on small screens. Never cover a pin.
+  function shopLabel(name,active,points,w,h) {
+    const lines=[name];
+    if(w<540 && name.length>17) {
+      const mid=name.length/2;
+      const spaces=Array.from(name.matchAll(/ /g),m=>m.index);
+      const split=spaces.sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid))[0];
+      if(split) lines.splice(0,1,name.slice(0,split),name.slice(split+1));
+    }
+    const width=24+Math.max(...lines.map(line=>line.length))*7.6;
+    const height=16+16*lines.length;
+    let box,best=Infinity;
+    for(let y=height/2+10;y<h-height/2-8;y+=9) {
+      for(let x=width/2+10;x<=w-width/2-10;x+=9) {
+        if((x-width/2<60 && y<140+height/2) ||
+           (x-width/2<118 && y>h-48-height/2) || (x+width/2>w-44 && y<61+height/2)) continue;
+        const distance=Math.hypot(active.x-x,active.y-y);
+        if(distance>=best || points.some(p=>Math.abs(p.x-x)<width/2+15 && Math.abs(p.y-y)<height/2+15)) continue;
+        best=distance;
+        box={x,y,w:width,h:height,lines};
+      }
+    }
+    return box;
+  }
+
+  function markers(rows,chosen,locate,origin,select,w,h) {
+    const layer=svg("g",{class:"shop-pins","aria-hidden":"true"});
+    const [ox,oy]=locate(origin);
+    const points=[{x:ox,y:oy}];
     layer.append(svg("g",{transform:"translate("+ox+" "+oy+")",class:"shop-origin"},
-      svg("title",{},origin.name),svg("circle",{r:9}),svg("circle",{r:3.7})));
-    const pin=points.find(q=>q.p===chosen);
-    for(const {p,x,y,ax,ay} of points) {
-      if(Math.hypot(x-ax,y-ay)>1) {
-        layer.append(colored(p.category,svg("g",{class:"shop-leader"},
-          svg("line",{x1:x,y1:y,x2:ax,y2:ay}),svg("circle",{cx:ax,cy:ay,r:2.3}))));
+      svg("title",{},origin.name),svg("circle",{r:11}),svg("circle",{r:5})));
+
+    // Keep geographic anchors fixed. Offset only colliding number badges and
+    // connect them back to their actual locations.
+    let active;
+    rows.forEach((p,index)=>{
+      const [ax,ay]=locate(p);
+      if(ax<0 || ax>w || ay<0 || ay>h) return;
+      let x=ax,y=ay;
+      for(let i=0;i<3200;i++) {
+        const r=3*Math.sqrt(i), angle=i*2.4;
+        x=ax+r*Math.cos(angle); y=ay+r*Math.sin(angle);
+        if(x<16 || x>w-16 || y<16 || y>h-16) continue;
+        if((x<70 && y<145) || (x<123 && y>h-56) || (x>w-42 && y<65)) continue;
+        if(points.every(q=>Math.hypot(q.x-x,q.y-y)>=27)) break;
       }
-    }
-    points.forEach(({p,x,y},i)=>{
-      const g=colored(p.category,svg("g",{
+      points.push({x,y});
+      if(Math.hypot(x-ax,y-ay)>1) {
+        layer.prepend(colored(p.category,svg("g",{class:"shop-leader"},
+          svg("line",{x1:x,y1:y,x2:ax,y2:ay}),svg("circle",{cx:ax,cy:ay,r:2}))));
+      }
+      const pin=colored(p.category,svg("g",{
         class:"shop-pin"+(p===chosen?" shop-active":""),
         transform:"translate("+x+" "+y+")"},
         svg("title",{},p.name+" · "+p.address),
-        svg("circle",{r:13}),
-        svg("text",{"text-anchor":"middle",y:4.5},String(i+1))));
-      g.addEventListener("click",()=>select(p,true));
-      layer.append(g);
+        svg("circle",{r:12}),
+        svg("text",{"text-anchor":"middle",y:4},String(index+1))));
+      pin.addEventListener("click",()=>select(p,true));
+      layer.append(pin);
+      if(p===chosen) active={x,y};
     });
-    if(pin) {
-      const {x,y}=pin;
-      const txt=svg("text",{"text-anchor":"middle",y:5},chosen.name);
-      const tag=svg("g",{class:"shop-tag"},txt);
-      layer.append(tag);
-      if (old) old.replaceWith(layer); else diagram.append(layer);
-      const w=Math.min(W-30,Math.max(txt.getComputedTextLength(),chosen.name.length*8.6)+34);
-      const {x:tx,y:ty}=labelPosition(pin,w,[...points,{x:ox,y:oy}]);
-      const connector=svg("line",{x1:tx,y1:ty,x2:x,y2:y,stroke:"#493b29","stroke-width":"1.6"});
-      layer.prepend(connector);
-      tag.setAttribute("transform","translate("+tx+" "+ty+")");
-      tag.prepend(svg("rect",{x:-w/2,y:-17,width:w,height:34,rx:8}));
-    } else if(old) old.replaceWith(layer); else diagram.append(layer);
+    const box=active && shopLabel(chosen.name,active,points,w,h);
+    if(box) {
+      const {x,y,lines}=box;
+      layer.prepend(svg("line",{x1:x,y1:y,x2:active.x,y2:active.y,stroke:"#30201c","stroke-width":1.6}));
+      layer.append(svg("g",{class:"shop-tag",transform:"translate("+x+" "+y+")"},
+        svg("rect",{x:-box.w/2,y:-box.h/2,width:box.w,height:box.h,rx:8}),
+        ...lines.map((line,i)=>svg("text",{"text-anchor":"middle",y:20.5-box.h/2+i*16},line))));
+    }
+    return {layer,points,box};
+  }
+
+  function cityMap(city,places,base,select) {
+    const projection=project(places,base);
+    const streets=geography(base);
+    const view=svg("g",{});
+    const compass=svg("g",{class:"shop-compass"},
+      svg("text",{y:-6,"text-anchor":"middle"},"N"),svg("path",{d:"M0 0 6 18 0 14 -6 18Z"}));
+    const scaleBar=svg("g",{class:"shop-scale"});
+    const diagram=svg("svg",{class:"shop-map",role:"img",
+      "aria-label":city+" storefronts, north up. The numbered shops are also in the directory."},
+      view,compass,scaleBar);
+    let rows=[], chosen, origin, zoom=1, center=[0,0], scale;
+    const zoomIn=button(()=>setZoom(zoom*2),"+");
+    const zoomOut=button(()=>setZoom(zoom/2),"−");
+    const reset=button(()=>setZoom(1),icon("fit"));
+    const controls=group("zoom","Map controls");
+    controls.append(zoomIn,zoomOut,reset);
+    [zoomIn,zoomOut,reset].forEach((b,i)=>{
+      b.title=["Zoom in on the selected shop","Zoom out","Show all shops"][i];
+      b.setAttribute("aria-label",b.title);
+    });
+    const wrapper=group("canvas",city+" map. Zoom in, then drag or use the arrow keys to move around.");
+    wrapper.append(diagram,controls);
+    const clamp=(n,max)=>max>0?Math.max(-max,Math.min(max,n)):0;
+    function render() {
+      const w=diagram.clientWidth,h=diagram.clientHeight;
+      if(!origin || !w || !h) return;
+      scale=zoom*Math.min((w-76)/projection.width,(h-78)/projection.height);
+      if(base) scale=Math.max(scale,w/(2*base.radius),h/(2*base.radius));
+      const radius=base?.radius || projection.width;
+      center=[clamp(center[0],radius-w/(2*scale)),clamp(center[1],radius-h/(2*scale))];
+      const screen=(x,y)=>[w/2+(x-center[0])*scale,h/2+(y-center[1])*scale];
+      const locate=p=>screen(...projection.xy(p));
+      const [x,y]=screen(0,0);
+      streets.setAttribute("transform","translate("+x+" "+y+") scale("+scale+")");
+      const {layer,points,box}=markers(rows,chosen,locate,origin,select,w,h);
+      view.replaceChildren(streets,mapLabels(base,screen,w,h,points,box,scale),layer);
+      compass.setAttribute("transform","translate("+(w-24)+" 31)");
+      const distance=[2000,1000,500,200,100,50,20].find(m=>scale*m<90) || 10;
+      scaleBar.setAttribute("transform","translate(18 "+(h-16)+")");
+      scaleBar.replaceChildren(
+        svg("path",{d:"M0 -5v5h"+scale*distance+"v-5"}),
+        svg("text",{y:-9},distance>=1000?distance/1000+" km":distance+" m"));
+      wrapper.dataset.zoom=zoom;
+      zoomIn.disabled=zoom===8;
+      zoomOut.disabled=reset.disabled=zoom===1;
+      wrapper.tabIndex=zoom>1?0:-1;
+    }
+    function setZoom(value) {
+      zoom=value;
+      center=zoom>1?projection.xy(chosen || origin):[0,0];
+      render();
+    }
+    wrapper.onkeydown=event=>{
+      const delta={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowDown:[0,60],ArrowUp:[0,-60]}[event.key];
+      if(delta && zoom>1) {
+        event.preventDefault();
+        center=center.map((n,i)=>n+delta[i]/scale);
+        render();
+      }
+    };
+    diagram.onpointerdown=event=>{
+      if(zoom===1 || event.button!==0 || !event.isPrimary) return;
+      const {clientX,clientY,pointerId}=event;
+      diagram.onpointermove=next=>{
+        if(next.pointerId!==pointerId) return;
+        const dx=next.clientX-clientX,dy=next.clientY-clientY;
+        if(Math.hypot(dx,dy)<4 && !diagram.hasPointerCapture(pointerId)) return;
+        diagram.setPointerCapture(pointerId);
+        view.setAttribute("transform","translate("+dx+" "+dy+")");
+      };
+      diagram.onpointerup=diagram.onpointercancel=next=>{
+        if(next.pointerId!==pointerId) return;
+        diagram.onpointermove=diagram.onpointerup=diagram.onpointercancel=null;
+        if(!view.hasAttribute("transform")) return;
+        view.removeAttribute("transform");
+        center=[center[0]-(next.clientX-clientX)/scale,center[1]-(next.clientY-clientY)/scale];
+        render();
+      };
+    };
+    const observer=new ResizeObserver(()=>{
+      if(diagram.isConnected) render();
+      else observer.disconnect();
+    });
+    observer.observe(diagram);
+    function show(visible,place,point,fit) {
+      rows=visible; chosen=place; origin=point;
+      setZoom(fit?1:zoom);
+    }
+    return {wrapper,show};
   }
 
   function credit(key,source) {
@@ -197,14 +325,14 @@
     return el("p","credit",link(source.url,"City of Chicago · Business Licenses")," · ",
       link(source.terms,"City terms")," · ",file(key,"Chicago data"));
   }
-  function placeInfo(p, source, jump) {
+  function placeInfo(p, source, jump, origin) {
     const href = p.url || source.endpoint+"?license_id="+encodeURIComponent(p.source_id)+
       "&%24select=license_id,doing_business_as_name,address,latitude,longitude,license_description,business_activity";
     const fields=p.tags ? "OpenStreetMap tags · "+Object.entries(p.tags).map(([k,v])=>k+"="+v).join(", ") : p.category_basis;
     return colored(p.category,el("div","detail",
-      el("div","field",icon(p.category),categories[p.category][1]),
+      el("div","field",icon(p.category),categories[p.category][1]," · "+meters(p,origin).toLocaleString("en-US")+" m from start"),
       el("h3","",p.name),text(p.address),
-      el("div","detail-links",button(jump,"Related scenarios ",icon("arrow")),
+      el("div","detail-links",button(jump,"Related conversations ",icon("arrow")),
         link(href,"Source record ",icon("external"))),
       el("details","evidence",el("summary","","Location and category evidence"),
         text([p.lat,p.lon].join(", ")+" · "+p.source_id),text(fields))));
@@ -222,24 +350,28 @@
       return card;
     });
   }
-  function paint(frame, key, category, data, bank, pins) {
+  function paint(frame, key, category, data, bank, pins, base, segments) {
     const {places, city, sources}=data;
-    const projection=project(places);
-    const diagram=grid(projection.scale,city);
+    const diagram=cityMap(city,places,base,select);
     const points=pins[city].map(([name,lat,lon])=>({name,lat,lon}));
-    let origin=points[0];
+    let origin=points[Number(segments[3])] || points[0];
     const originSelect=el("select","");
     originSelect.setAttribute("aria-label","Measure straight-line distances from");
     points.forEach((point,i)=>originSelect.add(new Option(point.name,i)));
+    originSelect.value=String(points.indexOf(origin));
     originSelect.onchange=()=>{origin=points[Number(originSelect.value)];refresh();};
     const current=el("div","selected");
     current.setAttribute("aria-live","polite");
-    const credits=credit(key,sources[0]);
+    const download=link(basemap(key),"Map data");
+    download.download=key+"-map.json";
+    const credits=el("p","credit",link(osm,"© OpenStreetMap contributors")," · ",
+      link(odbl,"ODbL 1.0")," · ",download);
+    const warning=base?null:el("p","warning","Street map unavailable. Shop positions and distances still work.");
     const map=el("div","plot",
-      el("label","pin-picker",el("span","",el("i",""),"Map pin"), originSelect),diagram,credits);
+      el("label","pin-picker",el("span","",el("i",""),"Start from"),originSelect),warning,diagram.wrapper,credits);
     const count=el("span","");
     count.setAttribute("role","status");
-    const heading=el("div","list-heading",el("h2","","Nearby shops"),count);
+    const heading=el("div","list-heading",el("h2","","Nearest first"),count);
     const list=group("list","Storefronts in "+city);
     const search=el("input","");
     search.type="search";
@@ -250,7 +382,7 @@
     const headingText=el("h2","");
     headingText.tabIndex=-1;
     const questions=el("div","questions");
-    scenarios.append(headingText,questions);
+    scenarios.append(headingText,text("These examples use the same type of business. Each starts at the location shown on its card."),questions);
     const cityButtons=group("switch","Choose a city");
     for (const [route,name] of Object.entries(links)) {
       const b=button(()=>{
@@ -262,27 +394,37 @@
     for(const type of ["all",...Object.keys(categories)]) {
       const b=colored(type,button(()=>{
         category=type;
-        history.replaceState(history.state,"","#shops/"+key+(type==="all"?"":"/"+type));
         refresh();
       },icon(type),type==="all"?"All shops":categories[type][0]));
       choices.append(b);
     }
-    const head=el("div","head",el("div","",el("h1","","Local ",el("em","","storefronts")),
-      text("Move the map pin to compare straight-line distances. Select a shop to explore related conversations.")),cityButtons);
+    const head=el("div","head",el("div","",el("h1","","Explore ",el("em","",city)),
+      text("Assistants used this directory of "+places.length+" real shops for "+bank.filter(c=>c.city===city).length+
+        " errands. Change the starting point to compare straight-line distances, or pick a shop to find a conversation.")),cityButtons);
     const filters=el("div","filters",choices,el("div","search",icon("search"),search));
     const aside=el("div","directory",heading,list);
     const main=el("div","layout",el("div","map-box",map,current),aside);
+    const more=el("div","more",link("#conversations","Browse all conversations ",icon("arrow")),
+      link("#results","See city results ",icon("arrow")),link("#data/sources","Explore the sources ",icon("arrow")));
     const notes=el("section","notes",el("h3","","About these listings"),
-      text("The directory contains a sample of businesses. Distances use the published coordinates and a spherical Earth. Markers can shift slightly to reveal nearby points. Prices, inventory and bookings in the conversations are simulated."),
+      text("These are real business records. Prices, stock and bookings in the conversations are simulated. The shortest straight-line distance may differ from the shortest walk."),
+      text("Numbered markers can shift to reveal nearby shops. A thin line connects each offset marker to its recorded position."),
       ...sources.map(s=>el("p","",s.attribution ? s.attribution+" · " : null,"Retrieved ",s.retrieved,". ",s.notice)),
-      credit(key,sources[0]));
-    frame.replaceChildren(head,filters,main,scenarios,notes);
+      credit(key,sources[0]),el("p","credit",link("#data/observations/"+sources[0].key,"Browse the listings"),
+        " · ",link("assets/maps/README.md","Map sources and license")));
+    frame.replaceChildren(head,filters,main,scenarios,more,notes);
     let visible=[];
     const jump=()=>{
       headingText.focus({preventScroll:true});
       scenarios.scrollIntoView({block:"start"});
     };
-    function select(p, fromMap=false) {
+    function save(place) {
+      const path="#shops/"+key;
+      const suffix=place?"/"+category+"/"+place.id+"/"+originSelect.value:(category==="all"?"":"/"+category);
+      history.replaceState(history.state,"",path+suffix);
+    }
+    function select(p, fromMap=false, fit=false) {
+      if(!fit) save(p);
 
       for(const [i,b] of [...list.children].entries()) {
         const active=visible[i]===p;
@@ -290,17 +432,17 @@
         if (active && fromMap) list.scrollTop=b.offsetTop-(list.clientHeight-b.offsetHeight)/2;
       }
       const source=sources.find(s=>s.key===p.source);
-      current.replaceChildren(placeInfo(p,source,jump));
-      draw(diagram,visible,p,projection,select,origin);
+      current.replaceChildren(placeInfo(p,source,jump,origin));
+      diagram.show(visible,p,origin,fit);
       const cards=caseCards(bank,city,p.category);
-      headingText.textContent=categories[p.category][1]+" scenarios in "+city;
+      headingText.textContent=categories[p.category][1]+" conversations in "+city;
       questions.replaceChildren(...cards);
       scenarios.hidden=!cards.length;
       if(!fromMap && matchMedia("(max-width: 800px)").matches) {
         map.scrollIntoView({block:"start"});
       }
     }
-    function refresh() {
+    function refresh(first=false) {
       const query=normalize(search.value).trim().split(/\s+/);
       for(const b of choices.children) b.setAttribute("aria-pressed",String(category===b.dataset.store));
       visible=places.filter(p=>{
@@ -313,16 +455,18 @@
         ()=>select(p),el("span","index",i+1),el("span","name",el("strong","",p.name),
           el("small","",p.address)),el("span","kind",meters(p,origin).toLocaleString("en-US")+" m",el("small","",categories[p.category][1]))))));
       list.scrollTop=0;
-      if(visible.length) select(visible[0],true);
+      const chosen=(first && visible.find(p=>p.id===segments[2])) || visible[0];
+      if(!first) save(origin===points[0]?null:chosen);
+      if(chosen) select(chosen,true,true);
       else {
-        draw(diagram,[],null,projection,select,origin);
+        diagram.show([],null,origin,true);
         current.replaceChildren(text("No storefronts match this search."),
-          button(()=>{search.value=""; category="all"; history.replaceState(history.state,"","#shops/"+key);refresh();search.focus();},"Show all shops"));
+          button(()=>{search.value=""; category="all";refresh();search.focus();},"Show all shops"));
         scenarios.hidden=true;
       }
     }
-    search.oninput=refresh;
-    refresh();
+    search.oninput=()=>refresh();
+    refresh(true);
   }
 
   window.renderShops=async(root,study,segments=[])=>{
@@ -331,8 +475,10 @@
     const frame=el("div","browser",text("Loading storefronts…"));
     root.replaceChildren(frame);
     try {
-      const [data,cases,pins]=await Promise.all([load(key),load("cases"),load("pins")]);
-      if(root.contains(frame)) paint(frame,key,category,data,cases,pins);
+      const [data,cases,pins,base]=await Promise.all([
+        load(local(key)),load(local("cases")),load(local("pins")),load(basemap(key)).catch(()=>null)
+      ]);
+      if(root.contains(frame)) paint(frame,key,category,data,cases,pins,base,segments);
     } catch {
       frame.replaceChildren(text("The storefront files couldn’t load."),
         button(()=>window.renderShops(root,study,segments),"Try again"),credit(key,{
