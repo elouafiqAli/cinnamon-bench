@@ -6,6 +6,8 @@ How can two assistants agree that the bakery has one roll left and get different
 
 You can verify all the scores, replay the tools, build a practice dataset and estimate a run locally for **0¢ in model fees**. Only [running a model](#run-a-model) sends paid requests.
 
+The [when-to-ask study](research/assistant-effort/PANEL.md#check-the-results-offline) has its own 912-attempt verifier and [paid run instructions](research/assistant-effort/PANEL-RUN.md). Use the checkout containing that study. The commands below reproduce the earlier 184-task release.
+
 ## Install once
 
 Use Git, [uv](https://docs.astral.sh/uv/), Python 3.12 or 3.13 and a POSIX shell. The first sync may download dependencies. Run the rest of the commands from the repository root.

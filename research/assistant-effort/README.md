@@ -1,6 +1,8 @@
 # Does the customer have to say it twice?
 
-**Cinnamon Bench · Paired development study · 17 December 2026**
+**Cinnamon Bench · Paired Haiku study · 17 December 2026**
+
+[Compare all 19 released setups on these scripts](PANEL.md) · [Verify the full comparison](PANEL.md#check-the-results-offline)
 
 [Download the conversation reader](https://github.com/elouafiqAli/cinnamon-bench/raw/refs/heads/research/assistant-effort-design/docs/effort/index.html?download=1) · [Reproduce the study](REPLAY.md) · [Check the protocol](PROTOCOL.md) · [See the earlier diagnostic](DIAGNOSTIC.md)
 

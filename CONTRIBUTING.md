@@ -16,7 +16,8 @@ Use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). The first sync may
 
 ```sh
 uv sync --locked --extra providers
-uv run --locked --offline --extra providers pytest -q
+uv run --locked --offline --extra providers pytest -q tests research/assistant-effort
+uv run --locked --offline --extra providers python scripts/verify_effort.py
 uv run --locked --offline --extra providers ruff check .
 uv run --locked --offline python -m scripts.reader --check
 ```
@@ -26,6 +27,7 @@ For interface changes, [preview the site](REPLICATION.md#check-the-website), try
 ```sh
 uv run --no-project --with playwright python -m playwright install chromium
 uv run --no-project --with playwright python scripts/check_site.py
+uv run --no-project --with playwright python scripts/check_effort_site.py
 ```
 
 To refresh the [tour](https://elouafiqali.github.io/cinnamon-bench/#overview/tour) and the README chart after a visual change, install FFmpeg with WebP support. Run the capture script in the same environment as the browser checks. The tour shows the actual pages in reduced-motion mode. The README should show just the graph, including the axis labels and cost key. Check that the image contains no navigation, selectors, buttons or hover cards before committing.

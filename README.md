@@ -13,7 +13,13 @@ We tested **eight models on 184 everyday tasks**. We used public records from Ch
 
 **[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
-**Development study** · [Does a customer have to say it twice?](research/assistant-effort/README.md) We moved one detail between the current message, an earlier message and a question the assistant needed to ask. The 48 paired examples are separate from the main scores.
+## What if the bakery has both rolls?
+
+The total is $8. You only want the rolls if they fit your budget. Should the assistant offer the order for review or ask how much you can spend?
+
+We moved one detail across 48 scripts and ran 19 setups. **Giving the detail earlier worked about as often as giving it now.** Full passes fell from 233/304 and 229/304 respectively to 125/304 when the assistant needed to ask first. These results are separate from the 184 tasks.
+
+[Compare the 19 setups](research/assistant-effort/PANEL.md) · [Browse the scripts](docs/data/effort/cards.json) · [See the controlled Haiku experiment](research/assistant-effort/README.md)
 
 ## Which model fits a deadline and a budget?
 
@@ -54,11 +60,12 @@ From the checkout, use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 ```sh
 uv sync --locked --extra providers
 uv run --locked --offline python -m scripts.reader --check
+uv run --locked --offline --extra providers python scripts/verify_effort.py
 uv run --locked --offline cinnamon-bench replay T01
 uv run --locked --offline python -m scripts.reader --estimate ember-v2
 ```
 
-The check covers **3,496 conversations and 9,595 turns** across 14 core setups and five larger-model setups. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
+The first check covers **3,496 conversations and 9,595 turns** across 14 core setups and five larger-model setups. The second verifies all 912 attempts in the study of when to ask. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
 
 ## Where to find things
 
@@ -80,6 +87,7 @@ The [archived study notes](archive/README.md) and the first three downloads reta
 | [Guided and control errands](NEIGHBORHOODS.md) | [Directories and results](docs/data/local/) | [ZIP](docs/data/neighborhoods.zip) · [SHA-256](docs/data/neighborhoods.zip.sha256) |
 | [Follow-up experiment](EXPERIMENT.md) | [Models and results](docs/data/experiment/) | [ZIP](docs/data/experiment.zip) · [SHA-256](docs/data/experiment.zip.sha256) |
 | [Luna reasoning](LUNA.md) | [Settings](docs/data/luna/models.json) · [Replies](docs/data/luna/results.json) · [Requests](docs/data/luna/receipts.csv) | [ZIP](docs/data/luna.zip) · [SHA-256](docs/data/luna.zip.sha256) |
+| [When to ask](research/assistant-effort/PANEL.md) | [Replies](docs/data/effort/conversations.jsonl) · [Scores](docs/data/effort/summary.json) · [Costs](docs/data/effort/usage.jsonl) | [Checksums](docs/data/effort/manifest.json) · [Judge audit](docs/data/effort/audit.json) |
 
 ## Credit and reuse
 
