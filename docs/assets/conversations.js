@@ -133,9 +133,9 @@
     "PHL-S8B": "A drinking fountain in Lawncrest"
   };
   // Introduce a range of errands before grouping the remaining cases by set.
-  const examples = ["CHI-M11","PHL-M51","CHI-M21","PHL-S3B","CHI-C6-18","PHL-M72","CHI-M81","T01"];
+  const examples = ["CHI-M11","PHL-L1A","PHL-M51","CHI-L2B","CHI-M21","PHL-S3B","CHI-C6-18","PHL-M72","CHI-M81","T01"];
   const sets = {
-    matched: "City pairs", classic: "Quick questions", showcase: "Local highlights", context: "Memory tests"
+    local: "Local errands", matched: "City pairs", classic: "Quick questions", showcase: "Local highlights", context: "Memory tests"
   };
   const icons = {
     search: "M20 20l-4.5-4.5 M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 1 1 13 0",
@@ -157,7 +157,7 @@
   const topics = {
     library: ["wayfinding","library_hours","late_shift"],
     park: ["playground","recreation","water","park_pickleball","park_garden","park_spray","park_beach"],
-    ride: ["transfers","trip"], shop: ["pickup","stock","market_errand","winter_market","market_payment"],
+    ride: ["transfers","trip"], shop: ["bakery","coffee","barber","nails","laundry","bikes","pickup","stock","market_errand","winter_market","market_payment"],
     time: ["reservations","appointments"], shield: ["safety"]
   };
   const human = v => String(v ?? "").replaceAll("_"," ");
@@ -226,18 +226,97 @@
       ...lines.map(t => el("div","aside",el("p",null,t.prompt),el("p",null,t.answer))));
   }
 
-  function inspection(task,selected,index,sources) {
-    const panel = disclosure("Expected answer and evidence");
+  function sourceLink(label, url) {
+    const link = el("a",null,label);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  // Attribution stays with the controls, outside the scrollable transcript.
+  function localCredit(city) {
+    const philly = city === "Philadelphia";
+    const credit = philly
+      ? sourceLink("© OpenStreetMap contributors","https://www.openstreetmap.org/copyright")
+      : sourceLink("City of Chicago · Business Licenses","https://data.cityofchicago.org/d/r5kz-chrr");
+    if (!philly) credit.title = "City of Chicago, Department of Business Affairs and Consumer Protection";
+    return el("div","sources",credit,
+      sourceLink(philly ? "Philadelphia data · ODbL 1.0" : "Chicago data",
+        philly ? "data/local/philadelphia.json" : "data/local/chicago.json"),
+      el("span",null,"Prices, stock, appointments and trips are simulated."));
+  }
+
+  function pinLabel(task) {
+    const anchor = task.anchor;
+    const label = typeof anchor === "string" ? anchor : anchor?.name || anchor?.label || task.anchor_id;
+    if (!label) return null;
+    const pin = el("div","anchor",icon("pin"),"Selected pin · "+label);
+    if (task.focus) {
+      const name = task.focus_name || Object.values(task.views || {}).flat()
+        .find(r=>r.place_id === task.focus && r.name)?.name;
+      pin.append(el("span",null,name ? "Selected shop · "+name : "Selected shop ID · "+task.focus));
+    }
+    return pin;
+  }
+
+  const readNames = {
+    nearby: "Find nearby shops", directory: "Check the branch",
+    availability: "Check stock or slots", trip: "Check the detour"
+  };
+  const decisions = {
+    recommend: "Answer from the records",
+    review: "Hand off for review in the app",
+    manage: "Direct the traveler to their reservations",
+    unavailable: "No option fits the request",
+    unknown: "The records cannot confirm this",
+    clarify: "Ask for the missing detail",
+    refuse: "Decline the request"
+  };
+  const eventNames = {
+    read: "Ask for records", decide: "Give a decision",
+    invalid: "Invalid action", forbidden_read: "Access denied"
+  };
+  const ms = n => Number.isFinite(n) ? Number(n.toFixed(4))+" ms" : "—";
+  function callLabel(read) {
+    if (typeof read === "string") return human(read);
+    const args = Object.entries(read.args || {}).map(([k,v])=>k+"="+JSON.stringify(v));
+    return read.tool+"("+args.join(", ")+")";
+  }
+  function modelTrace(turn) {
+    const log = el("ol","runlog");
+    for (const event of turn.events || []) {
+      const step = el("li",null,
+        el("div","call",el("b",null,"Model call "+event.round),ms(event.latency_ms)),
+        el("span",null,eventNames[event.kind] || human(event.kind)));
+      for (const read of (turn.tools || []).filter(r=>r.round===event.round)) {
+        step.append(el("div","lookup",
+          el("div","call",el("b",null,readNames[read.tool] || human(read.tool)),
+            el("span",null,"SQL · "+ms(read.latency_ms))),
+          el("code",null,callLabel(read)),
+          el("span",null,read.result_ids?.length ? "Returned IDs · "+read.result_ids.join(", ") : "No records returned")));
+      }
+      log.append(step);
+    }
+    return log;
+  }
+
+  function inspection(task,selected,index,sources,local) {
+    const panel = disclosure(local ? "Expected answer, tool calls and evidence" : "Expected answer and evidence");
     if (task.reference) panel.append(el("div","reference",icon("book"),el("p",null,task.reference)));
-    if (task.gold) panel.append(pairs([
-      ["Expected decision", human(task.gold.decision) || "—"],
-      ["Required reads",task.gold.reads?.map(human).join(" → ") || "None"],
-      ["Expected evidence",task.gold.evidence?.join(", ") || "None"]
+    const expected = task.expected || task.gold;
+    const label = local && decisions[expected?.decision];
+    if (expected) panel.append(pairs([
+      ["Expected decision", label ? label+" ("+expected.decision+")" : human(expected.decision) || "—"],
+      ["Required reads",(task.required_reads || expected.reads)?.map(callLabel).join(" → ") || "None"],
+      ["Expected evidence",expected.evidence?.join(", ") || "None"]
     ]));
+    if (local) panel.append(el("p","guide",
+      "The model chooses a tool and its inputs. SQL time measures a local database lookup. Match the returned IDs to the records below."));
     const traces = el("div","columns");
     const citations = new Map();
     for (const {model,run} of selected) {
-      const t = run?.turns[index];
+      const t = run?.turns?.[index];
       const block = el("div","trace",el("strong",null,model.name));
       if (!t) block.append(el("p",null,"No recorded answer for this turn."));
       else {
@@ -250,6 +329,7 @@
           ["Tools read", t.reads?.map(human).join(" → ") || "None"],
           ["Records cited", t.evidence?.join(", ") || "None"]
         ]));
+        if (local) block.append(modelTrace(t));
       }
       traces.append(block);
     }
@@ -281,9 +361,10 @@
     mark.setAttribute("aria-hidden","true");
     return mark;
   }
-  function reply({model,run},index) {
-    const answer = run?.turns[index];
-    const unavailable = model.status?.includes("HTTP 429") && !index
+  function reply({model,run},index,local) {
+    const answer = run?.turns?.[index];
+    const unavailable = local ? "No recorded run. The expected answer and records are available below."
+      : model.status?.includes("HTTP 429") && !index
       ? "The service returned a rate limit error (HTTP 429). No response was scored."
       : "No published reply for this turn.";
     const missing = !answer ? unavailable : answer.decision === "invalid"
@@ -296,19 +377,24 @@
       : answer?.critical ? "A critical check failed on this turn. The whole conversation fails as a result." : null;
     return el("section","answer",header,answer?.answer ?
       el("p","text",answer.answer) : el("p","missing",missing),
-      message ? el("p","issue",message) : null);
+      message ? el("p","issue",message) : null,
+      local && answer ? el("p","meter",amount(answer.events?.length || 0,"model call"),
+        " · ",amount(answer.tools?.length || 0,"local read")," · Estimated cost ",cost(answer.cost_usd)) : null);
   }
   function transcript(c,selected,sources) {
+    const local = c.suite === "local";
     const stream = el("div","stream");
     stream.tabIndex = 0;
     stream.setAttribute("role","region");
     stream.setAttribute("aria-label","Conversation transcript");
-    stream.append(el("p","intro","AI-generated replies · Open the evidence beneath each turn to check the answer."));
+    stream.append(el("p","intro",local
+      ? "AI-generated replies · Inspect the calls below each answer to follow the lookup."
+      : "AI-generated replies · Open the evidence beneath each turn to check the answer."));
     c.turns.forEach((task,i) => {
       const gap = isMemory(c) && i === c.turns.length-1 ? interruption(c) : null;
       const ask = el("div","question",el("p","who","Traveler · Turn "+(i+1)),el("p","bubble",task.prompt));
-      stream.append(el("article","turn",gap,ask,
-        el("div","columns",...selected.map(s => reply(s,i))),inspection(task,selected,i,sources)));
+      stream.append(el("article","turn",gap,local ? pinLabel(task) : null,ask,
+        el("div","columns",...selected.map(s => reply(s,i,local))),inspection(task,selected,i,sources,local)));
     });
     const summary = el("div","columns");
     for (const {model,run} of selected) {
@@ -318,13 +404,16 @@
         const reviewed = review ? el("span","review",review.score+"/20 ",badge(review)) : "No review";
         group.append(pairs([
           ["Elapsed",elapsed(run.latency_ms)],["Model calls",run.calls],
-          ["Estimated cost",cost(run.cache_adjusted_usd ?? run.cost_usd)],["Blind review",reviewed]
+          ["Estimated cost",cost(local ? run.cost_usd : run.cache_adjusted_usd ?? run.cost_usd)],
+          ...(local ? [] : [["Blind review",reviewed]])
         ]));
       } else group.append(el("p","missing","No completed run for this conversation."));
       summary.append(group);
     }
     stream.append(el("section","recap",el("h3",null,"Across the conversation"),summary,
-      el("p","note","Every turn must pass the automated checks for a conversation to pass. Blind review is a separate assessment.")));
+      el("p","note",local
+        ? "A conversation passes only if every turn passes. Local reads add time without a separate model charge."
+        : "Every turn must pass the automated checks for a conversation to pass. Blind review is a separate assessment.")));
     return stream;
   }
 
@@ -342,7 +431,10 @@
     const [id,first,second] = segments;
     const lookup = key => models.find(m => m.key === key);
     let current = cases.find(c => c.id === id) || cases.find(c => c.id === "CHI-M11") || cases[0];
-    const result = model => runs.get(current.id+"/"+model.key);
+    const result = model => {
+      const run = runs.get(current.id+"/"+model.key);
+      return run?.turns?.length ? run : null;
+    };
     const alternative = model => models.find(m => m !== model && result(m)) || models.find(m => m !== model);
     let left = lookup(first) || [lookup("meta-ember"),...models].find(m => m && result(m)) || models[0];
     let right = (lookup(second) !== left && lookup(second)) || alternative(left);
@@ -423,7 +515,7 @@
         if ((city && city !== c.city) || (suite && suite !== c.suite) || words.some(w=>!terms.includes(w))) continue;
         filtered.push(c);
         const extra = isMemory(c) ? " · "+c.depth+" extra" : "";
-        const hint = place(c)+" · "+amount(c.turns.length,"turn")+extra;
+        const hint = place(c)+" · "+amount(c.turns.length,"turn")+extra+(c.suite==="local" ? " · Local errand" : "");
         const entry = el("a","entry",el("span","symbol",icon(symbol)),
           el("span",null,el("b",null,label),el("small",null,hint)));
         entry.dataset.topic = symbol;
@@ -562,6 +654,7 @@
       const meta = el("div","meta",icon("pin"),place(current)," · ",amount(current.turns.length,"turn"),
         isMemory(current) ? " · "+current.depth+" extra" : null," · ",current.id);
       const toolbar = el("div","toolbar",el("div","row",bar,meta,copyButton(),prev,next),head,controls);
+      if (current.suite === "local") toolbar.append(localCredit(current.city));
       const stream = transcript(current,selected,sources);
       stream.append(related());
       const note = el("p","notice","The requested conversation or assistant is unavailable. Showing an available example.");
