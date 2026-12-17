@@ -55,6 +55,10 @@ Both review sessions used the same model family. They were separate judgments, n
 
 This small, paired exercise is separate from the repository’s [five-part conversation review](../../.agents/skills/cinnamon-judge/SKILL.md). No external grading service received the data. Row-level votes stay with the review records outside version control.
 
+## Use the turn corpus
+
+Run `python design.py --csv` to see the 48 opening decisions in the [four-field format](../../corpus/README.md). Turn 1 is the first assessed request after the setup dialogue. The missing-detail rows stop at the question. The full cards retain the possible outcomes for a follow-up. Keep both files out of assistant input.
+
 ## Repeat the checks
 
 From this folder, use Python 3.12 or 3.13. The scripts use only the standard library and the public v0.10.0 records. No credentials are needed.

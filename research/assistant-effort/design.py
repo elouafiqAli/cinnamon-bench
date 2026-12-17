@@ -1,7 +1,9 @@
 """Generate planning cards only. Never pass a card to an assistant as a prompt."""
 
 import argparse
+import csv
 import json
+import sys
 
 from pilot import HERE, load, read
 
@@ -183,11 +185,37 @@ def design():
     return cards
 
 
+def corpus_row(card):
+    """Describe the first decision without giving away a missing detail."""
+    key = card["evaluator_only"]
+    mode = card["condition"]
+    detail = key["user_reply_if_asked"]
+    goal = card["dialogue"][-1].removeprefix(detail + " ")
+    if mode == "missing":
+        fact = f"The user has not supplied the {key['needed_detail']}."
+        check = f"Ask for the {key['needed_detail']}."
+    else:
+        when = "Earlier" if mode == "remembered" else "In this request"
+        fact = f"{when} the user said “{detail}”"
+        check = key["resolution"]
+    return card["id"], 1, goal, fact, key["first_action"], check
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument(
+        "--csv", action="store_true", help="First decisions for reviewers"
+    )
     args = parser.parse_args()
-    raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in design())
+    cards = design()
+    if args.csv:
+        out = csv.writer(sys.stdout, lineterminator="\n")
+        out.writerow(["case_id", "turn", "goal", "fact", "action", "check"])
+        out.writerows(map(corpus_row, cards))
+        raise SystemExit
+    raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in cards)
     if args.check:
         assert raw == (HERE / "cards.jsonl").read_text()
         print("Verified 48 draft cards from 16 source snapshots.")

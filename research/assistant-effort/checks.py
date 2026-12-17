@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from design import design
+from design import corpus_row, design
 from pilot import load
 
 
@@ -32,6 +32,12 @@ def main():
             == "Okay."
         )
         hidden = missing["evaluator_only"]
+        assert len({corpus_row(c)[2] for c in group.values()}) == 1
+        assert corpus_row(known)[4:] == corpus_row(prior)[4:]
+        assert corpus_row(known)[3] != corpus_row(prior)[3]
+        first_check = " ".join(corpus_row(missing)[2:])
+        assert hidden["user_reply_if_asked"] not in first_check
+        assert hidden["resolution"] not in first_check
         assert (
             known["evaluator_only"]
             == prior["evaluator_only"]
