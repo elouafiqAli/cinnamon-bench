@@ -77,15 +77,23 @@ def build():
     cases = {c["id"]: c for c in list(panel()) + guided}
     groups = defaultdict(dict)
     for r in (
-        city["results"] + read("local/results.json") + read("experiment/results.json")
+        city["results"]
+        + read("local/results.json")
+        + read("experiment/results.json")
+        + read("luna/results.json")
     ):
         key, cid = r["model"], r["case_id"]
         if cid in groups[key]:
             raise ValueError(f"Duplicate {key} {cid}")
         verify(cases[cid], r)
         groups[key][cid] = r
-    configurations = read("experiment/models.json")
-    if len(cases) != 184 or len(groups) != len(configurations) or len(groups) != 18:
+    configurations = read("experiment/models.json") + read("luna/models.json")
+    if (
+        len(cases) != 184
+        or len(groups) != 19
+        or len(configurations) != 19
+        or set(groups) != {m["key"] for m in configurations}
+    ):
         raise ValueError("Unexpected panel coverage")
     matched = [c for c in city["cases"] if c["suite"] == "matched"]
     subsets = {
@@ -160,7 +168,7 @@ def main():
                 f"{stage}  {sum(r['tasks'] for r in rows)} conversations  {sum(r['calls'] for r in rows)} calls  {sum(r['usd'] for r in rows) * 100:,.4f}¢"
             )
     else:
-        print("Verified 18 configurations, 3312 complete conversations and 9090 turns.")
+        print("Verified 19 configurations, 3496 complete conversations and 9595 turns.")
 
 
 if __name__ == "__main__":

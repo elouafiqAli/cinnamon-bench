@@ -78,6 +78,9 @@ def check_overview(page, url, fits):
         "el => el.dispatchEvent(new MouseEvent('click',{bubbles:true}))"
     )
     assert loc(".cp-focus select").input_value() == "haiku-v2"
+    loc(".cp-focus select").select_option("luna-low")
+    assert "low effort" in loc(".cp-stats").inner_text()
+    assert loc(".cp-stats a").get_attribute("href") == "#lab/luna-low/luna-off/latency"
     loc(".cp-focus select").select_option("ember-v2")
     assert "0.0966¢" in loc(".cp-stats").inner_text()
     assert loc(".cp-focus option").count() == len(models)
@@ -124,7 +127,7 @@ def check_overview(page, url, fits):
     fits()
     loc('.mast a[href="#conversations"]').click()
     loc(".cv-toolbar").wait_for()
-    assert loc("#cv-second option").count() >= 18
+    assert loc("#cv-second option").count() >= 19
     assert loc(".cv-turn").count() == 3
     fits()
 
@@ -144,8 +147,11 @@ def check_methods(page, url, fits):
         fits()
     assert "18.4663¢" in loc(".est-price").inner_text()
     loc(".est-choice select").select_option("all")
-    assert "1,679.3437¢" in loc(".est-price").inner_text()
-    for stage, price in (("probe", "14.5636¢"), ("pilot", "100.2680¢")):
+    models = json.loads((DOCS / "assets/overview.json").read_bytes())["models"]
+    plans = [m["plan"] for m in models if "plan" in m]
+    assert len(plans) == 11
+    for stage in ("full", "probe", "pilot"):
+        price = f"{sum(p[stage]['usd'] for p in plans) * 100:,.4f}¢"
         loc(f'[data-stage="{stage}"]').click()
         assert price in loc(".est-price").inner_text()
     loc(".est-check input").check()
@@ -292,9 +298,20 @@ def check_lab(page, url, fits):
     loc("[data-profile=original]").click()
     assert loc(".lab-settings tbody tr").count() == 8
     loc(".lab-caption input").check()
-    assert loc(".lab-bars tbody tr").count() == 13
+    assert loc(".lab-bars tbody tr").count() == 14
     assert loc(".lab-large-table tbody tr").count() == 5
-    assert loc(".lab-select select").first.locator("option").count() == 18
+    assert loc(".lab-select select").first.locator("option").count() == 19
+    loc(".lab-select select").first.select_option("luna-off")
+    loc(".lab-select select").last.select_option("luna-low")
+    assert page.url.endswith("#lab/luna-low/luna-off/cost")
+    assert (
+        "reasoning low"
+        in loc(".lab-select select").last.locator("option:checked").text_content()
+    )
+    assert (
+        "reasoning off"
+        in loc(".lab-select select").first.locator("option:checked").text_content()
+    )
     loc(".lab-select select").first.select_option("terra-off")
     loc(".lab-select select").last.select_option("terra-low")
     assert page.url.endswith("#lab/terra-low/terra-off/cost")
@@ -309,6 +326,11 @@ def check_lab(page, url, fits):
     loc(".cv-toolbar a[href^='#lab/']").click()
     loc(".lab-bars").wait_for()
     assert page.url.endswith("#lab/terra-low/terra-off/success")
+    page.goto(url + "#trial/CHI-L1B/luna-low/luna-off")
+    loc(".cv-meta").filter(has_text="CHI-L1B").wait_for()
+    assert loc(".cv-answer").count() == 6
+    assert "low effort" in loc(".cv-reader").inner_text()
+    fits()
     for cid, count in (("T13", 1), ("CHI-L1B", 3)):
         page.goto(url + f"#trial/{cid}/haiku-v3/sonnet")
         loc(".cv-meta").filter(has_text=cid).wait_for()
@@ -406,8 +428,8 @@ def check(url):
             assert "1,506" in page.locator(".cat-bar").inner_text()
             filt.select_option(index=0)
             for route, expected in (
-                ("scores/trial", "1,840 scores"),
-                ("responses/CHI-L1B/trial", "30 of 5,050 turns"),
+                ("scores/trial", "2,024 scores"),
+                ("responses/CHI-L1B/trial", "33 of 5,555 turns"),
                 ("receipts/control", "1,303 requests"),
             ):
                 page.goto(url + "#data/" + route)

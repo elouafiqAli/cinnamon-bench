@@ -9,7 +9,8 @@
   const studyTab = tab => ["cases","responses","scores","receipts"].includes(tab);
   const tableRoute = (tab, id, arm) => "#data/"+tab+(id ? "/"+encodeURIComponent(id) : "")+
     (studyTab(tab) && arm && arm!=="original" ? "/"+arm : "");
-  const license = "https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md";
+  const repo = "https://github.com/elouafiqAli/cinnamon-bench/blob/main/";
+  const license = repo+"LICENSE.md";
   const pageSize = 15;
   const files = new Map();
   // Keep table position across visits without writing searches to the URL or storage.
@@ -232,7 +233,7 @@
 
   async function receiptsTab(study,models,cases,arm,local) {
     const rates=new Map(study.models.map(m=>[m.key,m]));
-    const ledgers=arm==="trial" ? [["experiment/receipts.csv","F","Follow-up"]] :
+    const ledgers=arm==="trial" ? [["experiment/receipts.csv","F","Follow-up"],["luna/receipts.csv","R","Luna reasoning"]] :
       arm==="control" ? [["local/control/receipts.csv","C","Errand control"]] :
       [["receipts.csv","","City"],...local ? [["local/receipts.csv","L","Guided errand"],
         ["local/control/receipts.csv","C","Errand control"]] : []];
@@ -398,13 +399,14 @@
       link("https://www.openstreetmap.org/copyright","© OpenStreetMap contributors"),
       link("data/local/philadelphia.json","Philadelphia data · ODbL 1.0"));
   }
-  function archive(name,title,description,items) {
+  function archive(name,title,description,report,items) {
     const zip=file(name+".zip",icon("archive"),"Download ZIP");
     zip.setAttribute("aria-label","Download ZIP for "+title);
     zip.className="cat-archive";
     return node("section","package",node("div","",
       node("h2","",title),node("p","",description)),
-      node("div","links",zip,file(name+".zip.sha256","SHA-256 checksum")),
+      node("div","links",zip,file(name+".zip.sha256","SHA-256 checksum"),
+        link(repo+report+".md","Read the study ",icon("link"))),
       node("details","files",node("summary","","Individual files ("+items.length+")"),
         node("div","filelist",...items.map(([path,info])=>file(path,
           node("span","",path,muted(info)),icon("archive"))))));
@@ -414,7 +416,7 @@
       node("p","hint","Files record costs in US dollars. Keep the source credits and AI disclosure with extracts. ",
         link(license,"Reuse terms")," · ",link("#methods/reproduce","Reproduce the study")),
       node("div","packages",
-        archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.",[
+        archive("commuter-bench","City tasks","160 tasks, eight models and nine public datasets.","DATA",[
           ["study.json","Tasks, model answers and scores"],
           ["observations.json","City records and source details"],
           ["receipts.csv","Individual request costs"],
@@ -423,7 +425,7 @@
           ["scores.csv","Scores by task and model"],
           ["manifest.json","File list and checksums"]
         ]),
-        archive("neighborhoods","Neighborhood errands","24 errands with two versions of the directory and instructions.",[
+        archive("neighborhoods","Neighborhood errands","24 errands with two versions of the directory and instructions.","NEIGHBORHOODS",[
           ["local/cases.json","Guided tasks and expected evidence"],
           ["local/results.json","Guided answers and tool calls"],
           ["local/records.json","Lookup records and simulated offers"],
@@ -440,15 +442,22 @@
           ["local/pins.json","Seven map positions"],
           ["local/manifest.json","File list and checksums"]
         ]),
-        archive("experiment","Follow-up","Ten new setups on the same 160 tasks and 24 guided errands.",[
-        ["experiment/models.json","Model settings and rates"],
-        ["experiment/results.json","Follow-up responses and tool calls"],
-        ["experiment/analysis.json","Task scores and paired comparisons"],
-        ["experiment/review.json","Masked qualitative review"],
-        ["experiment/receipts.csv","Follow-up request costs, including interruptions"],
-        ["experiment/spend.json","Follow-up cost summary"],
-        ["experiment/manifest.json","File list and checksums"]
-      ])));
+        archive("experiment","Follow-up","Ten setups on the same 184 tasks, including Luna with reasoning off.","EXPERIMENT",[
+          ["experiment/models.json","Model settings and rates"],
+          ["experiment/results.json","Follow-up responses and tool calls"],
+          ["experiment/analysis.json","Task scores and paired comparisons"],
+          ["experiment/review.json","Masked qualitative review"],
+          ["experiment/receipts.csv","Follow-up request costs, including interruptions"],
+          ["experiment/spend.json","Follow-up cost summary"],
+          ["experiment/manifest.json","File list and checksums"]
+        ]),
+        archive("luna","Luna reasoning","GPT-6 Luna on all 184 tasks with reasoning set to low.","LUNA",[
+          ["luna/models.json","Model settings and rates"],
+          ["luna/results.json","Answers, scores and tool calls"],
+          ["luna/receipts.csv","Individual request costs"],
+          ["luna/spend.json","Cost summary"],
+          ["luna/manifest.json","File list and checksums"]
+        ])));
   }
 
   function navigation(tab,arm,id) {
@@ -471,7 +480,9 @@
       if (key===arm) a.setAttribute("aria-current","page");
       nav.append(a);
     }
-    const note=partial ? "Neighborhood files couldn’t load. Showing city data only." : arm==="trial" ? "Ten new setups tried the same tasks with revised tools and instructions." :
+    const note=partial ? "Neighborhood files couldn’t load. Showing city data only." : arm==="trial" ?
+      node("span","","Ten follow-up setups and a separate run with Luna’s reasoning set to low. ",
+        link("#trial/CHI-L1B/luna-low/luna-off","Compare Luna’s answers →")) :
       arm==="control" ? "These errands used an earlier directory and instructions. Gemini 3.5 completed 11 of 24." :
       tab==="receipts" ? "Includes the city tests, guided errands, controls and repeat runs." :
       "Eight models tried the city tasks and guided errands.";

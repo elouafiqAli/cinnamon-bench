@@ -22,7 +22,7 @@
   const route = (id,a,b) => '#trial/' + [id,a,b].map(encodeURIComponent).join('/');
   const labels = {
     'haiku-v2':'Claude Haiku 5.5', 'haiku-v3':'Claude Haiku 5.5', 'haiku-high':'Claude Haiku 5.5',
-    'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna',
+    'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna', 'luna-low':'GPT-6 Luna',
     'terra-off':'GPT-6.1 Terra', 'terra-low':'GPT-6.1 Terra', sonnet:'Claude Sonnet 5.5',
     lightning:'Nemotron 3.5 Lightning'
   };
@@ -32,6 +32,7 @@
   const setup = m => `${profile(m)} · ${m.effort === 'none' ? 'reasoning off' : m.effort.toLowerCase() + ' effort'}`;
   const description = m => {
     if (m.prompt === 'follow-up') return `Haiku 5.5 · Second prompt · ${m.effort}`;
+    if (m.key.startsWith('luna-')) return 'GPT-6 Luna · Revised · reasoning '+(m.effort==='none'?'off':m.effort);
     if (m.key.startsWith('terra-')) return `${display(m)} · reasoning ${m.effort === 'none' ? 'off' : 'low'}`;
     return `${display(m)} · ${profile(m)}`;
   };
@@ -293,6 +294,7 @@
         <div class="lab-chart-body"></div>
         <p class="lab-follow-up"><strong>Haiku’s second prompt</strong> explains when to recheck a source and how to tell a booking inquiry from a request to change it. With that prompt and the same 512-token limit, <a href="#lab/haiku-high/haiku-v3/success">raising reasoning effort from low to high</a> meant nine more city passes and three fewer errand passes.</p>
       </section>
+      <p class="lab-luna"><strong>Does reasoning help Luna?</strong> With low effort, Luna passed 111 city tasks and 20 errands. With reasoning off, it passed 104 and 18. The city median rose from 1.97 to 4.80 seconds. The grader flagged 25 critical city turns with low effort and 21 with reasoning off. The runs took place at different times, so service load could explain some of the delay. <a href="#lab/luna-low/luna-off/success">Compare the same 184 tasks →</a> · <a href="${docs}LUNA.md">Read the study →</a></p>
       <section class="lab-pair" aria-label="Compare two configurations">
         <div class="lab-top">
           <h2>Which tasks did each assistant pass?</h2>
@@ -344,7 +346,8 @@
         <div class="lab-table"></div>
         <p class="lab-total"></p>
         <div class="lab-download">
-          <a href="data/experiment.zip" download>Download the experiment (ZIP)</a>
+          <a href="data/luna.zip" download>Luna reasoning study (ZIP)</a>
+          <a href="data/experiment.zip" download>Earlier ten setups (ZIP)</a>
           <a href="data/experiment/models.json">Model settings (JSON)</a>
           <a href="data/experiment/results.json">Follow-up results (JSON)</a>
           <a href="data/experiment/receipts.csv">Individual requests (CSV)</a>
@@ -356,9 +359,11 @@
     const find = selector => root.querySelector(selector);
     const total = lab.spend?.total;
     if (total) {
-      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the follow-up cost an estimated ${cents(total.cost_usd)} at list prices or ${cents(total.cache_adjusted_usd)} with reported cache discounts.`
+      find('.lab-total').textContent = `The charts use list prices for completed conversations, including failures. Counting interrupted attempts too, the ${number(total.settled)} metered requests in the first ten follow-up setups cost an estimated ${cents(total.cost_usd)} at list prices or ${cents(total.cache_adjusted_usd)} with reported cache discounts.`
         + (total.held_usd ? ` We kept the ${cents(total.held_usd)} maximum for three timed-out requests separate.` : '');
     }
+    const extra = lab.lunaSpend.total;
+    find('.lab-total').append(` The separate Luna run added ${number(extra.settled)} metered requests at ${cents(extra.cost_usd)} list price.`);
     const [left,right] = root.querySelectorAll('.lab-select select');
     const include = find('.lab-caption input');
     include.checked = showOriginal(from) || showOriginal(to);

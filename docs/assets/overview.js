@@ -5,7 +5,7 @@
   window.isLargeSetup = key => large.has(key);
   const names = {
     'haiku-v2':'Claude Haiku 5.5', 'haiku-v3':'Claude Haiku 5.5', 'haiku-high':'Claude Haiku 5.5',
-    sonnet:'Claude Sonnet 5.5', 'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna',
+    sonnet:'Claude Sonnet 5.5', 'ember-v2':'Muse Ember 1.1', 'luna-off':'GPT-6 Luna', 'luna-low':'GPT-6 Luna',
     'terra-off':'GPT-6.1 Terra', 'terra-low':'GPT-6.1 Terra', lightning:'Nemotron 3.5 Lightning'
   };
   const modelName = m => names[m.key] || m.name;
@@ -21,6 +21,9 @@
   const estimate = n => window.cents(n);
   const mark = m => window.modelMark(m.key)?.outerHTML ||
     '<span aria-hidden="true" class="ov-letter" data-brand="' + m.key + '">' + modelName(m)[0] + '</span>';
+  window.setupPeer = key => ({
+    'ember-v2':'haiku-high','luna-low':'luna-off','luna-off':'luna-low'
+  }[key] || 'ember-v2');
   const groups = {
     city:['City tasks', '160 conversations about city services, travel and bookings. A task passes only if every turn passes.'],
     errands:['Errands', '24 three-turn errands at neighborhood businesses. The assistants choose which records to check. Each city has 12 errands.'],
@@ -75,7 +78,7 @@
       const rows=[...models].sort((a,b)=>metric(a[group])-metric(b[group]) || a[group].ms-b[group].ms);
       host.querySelector('tbody').innerHTML=rows.slice(0,expanded ? rows.length : 6).map(m=>{
         const row=m[group], fraction=row.passed/row.tasks;
-        const peer=m.key==='ember-v2'?'haiku-high':'ember-v2';
+        const peer=window.setupPeer(m.key);
         const hash='#lab/'+m.key+'/'+peer+'/'+({passed:'success',speed:'latency',price:'cost'}[order]);
         return `<tr>
           <th scope="row"><a href="${hash}">${mark(m)}<span>${modelName(m)}<small>${detail(m)}</small></span></a></th>
@@ -109,7 +112,7 @@
       return `<th scope="row"><span>${mark(m)}<span>${modelName(m)}<small>${label}${m.key.startsWith('luna-')?' · '+(m.effort==='none'?'off':m.effort):''}</small></span></span></th>`;
     };
     const sample = (m, r, total, label, content) => {
-      const peer=m.key==='ember-v2'?'haiku-high':'ember-v2';
+      const peer=window.setupPeer(m.key);
       const alt=`${window.setupName(m)}, ${label}, ${r.passed} of ${total} passed. Read ${r.example}`;
       return `<td><a href="#trial/${r.example}/${m.key}/${peer}" aria-label="${alt}" title="${alt}">${content}</a></td>`;
     };
@@ -130,7 +133,7 @@
       <section class="ov-tasks ov-break" tabindex="-1">
         <div class="route-label">48 matched tasks · Chicago and Philadelphia</div>
         <h2>Where did the assistants <em>struggle?</em></h2>
-        <p>Revised Ember passed all six evidence checks. On distance, revised Luna with reasoning off passed five and Ember passed three. <a href="#trial/CHI-M41/luna-off/ember-v2">See the Chinatown question →</a></p>
+        <p>Revised Ember passed all six evidence checks. On distance, Luna passed all six with low reasoning effort and five with reasoning off. Revised Ember passed three. <a href="#trial/CHI-M41/luna-low/ember-v2">See the Chinatown question →</a></p>
         <p class="ov-caption">Each number counts passes out of six, three tasks per city. Darker means more passes. Select a cell to read a miss, or a pass if the setup got all six.</p>
         <label class="ov-mobile-family">Jump to a task type
           <select>${Object.values(families).map(name=>`<option>${name}</option>`).join('')}</select>
@@ -169,11 +172,12 @@
       </header>
       <div class="ov-finding">
         <span class="ov-tag">Key finding</span>
-        <p><strong>The same model won with different instructions.</strong> Muse Ember went from 116 to 136 passes on 160 city tasks after we revised its instructions and tools. On 24 errands, it fell from 23 passes to 18.</p>
+        <p><strong>Two versions of Ember led different tasks.</strong> Muse Ember went from 116 to 136 passes on 160 city tasks after we revised its instructions and tools. On 24 errands, it fell from 23 passes to 18.</p>
         <a href="#lab/ember-v2/meta-ember/success">Compare both runs →</a>
       </div>
-      <nav class="ov-jumps" aria-label="On this page">
+      <nav class="ov-jumps" aria-label="Explore results">
         <a href="#overview/scores">Results</a><a href="#overview/priorities">Priority triangle</a>
+        <a href="#lab/luna-low/luna-off/success">Luna reasoning</a>
         <a href="#overview/tasks">Task breakdown</a><a href="#overview/memory">Interruptions</a>
         <a href="#overview/tour">Inside the benchmark</a>
       </nav>
@@ -204,7 +208,7 @@
         <div class="ov-links">
           <div><a href="#lab/size">Would a larger model help? →</a><p>See what changed when we tested four larger models on the same 184 tasks.</p></div>
           <div><a href="#data/receipts/CHI-L1B">Check the costs →</a><p>Trace a conversation down to individual requests, billed tokens and estimated fees.</p></div>
-          <div><a href="#methods/reproduce">Run the benchmark →</a><p>Verify 3,312 scores offline, <a href="#methods/datasets">write two tasks</a> or <a href="#methods/cost">estimate the cost</a> of fresh answers.</p></div>
+          <div><a href="#methods/reproduce">Run the benchmark →</a><p>Verify 3,496 scores offline, <a href="#methods/datasets">write two tasks</a> or <a href="#methods/cost">estimate the cost</a> of fresh answers.</p></div>
         </div>
       </section>
       <p class="ov-note">The tests combine public records with simulated offers, travel times and bookings. No real transactions took place. We revised the instructions after reading the first results, then reused the same tasks. These scores describe those tasks and settings.</p>
@@ -227,7 +231,7 @@
       target.focus({preventScroll:true});
       target.scrollIntoView();
     }
-    root.querySelectorAll('.ov-actions a, .ov-jumps a').forEach(a=>a.onclick=e=>{
+    root.querySelectorAll('.ov-actions a, .ov-jumps a[href^="#overview/"]').forEach(a=>a.onclick=e=>{
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (location.hash!==a.hash) history.pushState(history.state,'',a.hash);
@@ -243,7 +247,7 @@
       <div class="est-choice">
         <label>Model and instructions<select>
           ${models.map(m=>`<option value="${m.key}" ${m.key==='ember-v2'?'selected':''}>${modelName(m)} · ${detail(m)}</option>`).join('')}
-          <option value="all">All ten configurations</option></select></label>
+          <option value="all">All ${models.length} revised setups</option></select></label>
         <div class="est-stages" role="group" aria-label="Run size per setup">${Object.entries(stages).map(([k,v])=>`<button type="button" data-stage="${k}">${v}</button>`).join('')}</div>
         <label class="est-check"><input type="checkbox"> Apply recorded cache discounts</label>
       </div>

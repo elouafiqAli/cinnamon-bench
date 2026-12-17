@@ -214,6 +214,7 @@
       <p>In the first errand run (the control), the directory omitted bike repair and self-service tags. The guided run kept them. That changed the key for <a href="#control/PHL-L5A/meta-ember/tinker-small">one Philadelphia laundry</a>. The <a href="#conversations/PHL-L5A/meta-ember/tinker-small">guided listing</a> confirms self-service, though it cannot tell us if a machine is free.</p>
       <p>We also gave the guided assistants more specific instructions on tools and citations. We cannot separate the effects of the two changes. Eight assistants finished the guided run. Seven finished the control. Gemini 3.5 Flash-Lite stopped after 11 errands when a request lacked usage data.</p>
       <p>In the <a href="#lab">follow-up experiment</a> we revised the instructions and gave each final action its own tool. With <a href="#lab/haiku-high/haiku-v3/success">Haiku’s second prompt</a>, higher reasoning effort gained nine city passes but lost three errand passes. We designed the changes after reading earlier replies. These results describe familiar scripts.</p>
+      <p>For <a href="#lab/luna-low/luna-off/success">GPT-6 Luna</a>, we repeated the revised setup with reasoning set to low. Both settings used required tools and a 512-token output cap. We kept the earlier run as the baseline. The runs took place at different times, so server load could affect the comparison. <a href="${doc('LUNA.md')}">Read the paired study →</a></p>
       <details><summary>What does the model see?</summary>
         <p>The host starts a fresh NVIDIA NeMo Object-Oriented Agents session each turn. It supplies the request, tools, up to six recent exchanges and older user requests as needed. The evaluator keeps the answer key.</p>
         <p>Each turn allows five model requests, up to six lookups across four rounds and one chance to fix a malformed call. An unauthorized lookup ends the turn. In the original runs, the assistant finishes with <code>decide</code>, which carries the action, citations and reply.</p>
@@ -251,8 +252,12 @@
     <div id="mg-estimate"></div>
     <div class="mg-prose mg-account">
       <details><summary>How do I read the bubble chart?</summary>
-        <p>Each circle on the <a href="#overview/scores">overview</a> represents one model setup. The vertical axis shows how many conversations passed as a percentage. The horizontal axis shows the median time for one turn, including lookups. It uses a logarithmic scale so a shift from 2 to 4 seconds spans the same distance as a shift from 4 to 8.</p>
-        <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢.</p>
+        <p>Each circle on the <a href="#overview/scores">overview</a> represents one model setup. The vertical axis shows how many conversations passed as a percentage. The horizontal axis shows the median time for one turn, including lookups. When the slowest median exceeds three times the fastest, the axis switches to a labeled log scale. On that scale, 2 to 4 seconds spans the same distance as 4 to 8.</p>
+        <p>We divide the total list cost by the number of completed conversations, including failures. A circle with twice the area means twice the cost per task. The chart uses US cents. One dollar equals 100¢. Switching on the four larger models rescales the chart. Use the size key for each view.</p>
+      </details>
+      <details><summary>How does the priority triangle work?</summary>
+        <p>The <a href="#overview/priorities">triangle</a> compares the core setups on the selected tasks. Each corner gives one measure all the weight. The initial mix assigns 45% to passing tasks, 30% to speed and 25% to savings. You can change all three.</p>
+        <p>We divide each pass rate by the highest pass rate. For speed and savings, we divide the fastest median time and lowest average cost by the setup’s own time and cost. We add the three ratios using your weights. Ties favor more passes, then lower cost, then less time. Each region shows the mixes that select a setup. Its area says nothing about statistical confidence.</p>
       </details>
       <details><summary>How do time, requests and prices add up?</summary>
         <p>Haiku’s <a href="#conversations/CHI-L1B/haiku">last bakery turn</a> took <strong>2.325 seconds</strong>. One model request asked to check stock and another gave the answer. Together they cost an estimated <strong>0.05238¢</strong> at list prices, about a twentieth of a cent. The local lookup added time without a model fee.</p>
@@ -260,8 +265,8 @@
         <p>We price input and output tokens at each <a href="${doc('PROVIDERS.md')}">provider’s rates</a>. The cache estimate discounts reported cache reads. Cost per success divides spending on all completed tasks, including failures, by the number passed.</p>
       </details>
       <details><summary>How much did the studies cost in total?</summary>
-        <p>At list prices, the city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The follow-up added 1,716.173¢, including interrupted attempts.</p>
-        <p>The total for requests with reported usage was <strong>1,972.870¢</strong>. Four requests lacked token counts. We kept their combined allowance of 135.3928¢ separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
+        <p>At list prices, the city tasks cost an estimated 196.935¢, including checks and repeats. Both errand runs added 59.762¢. The first ten follow-up setups added 1,716.173¢, including interrupted attempts. The Luna reasoning study added 13.0447¢.</p>
+        <p>The total for requests with reported usage was <strong>1,985.915¢</strong>. Four requests lacked token counts. We kept their combined allowance of 135.3928¢ separate. These estimates exclude taxes, credits and labor. We had no invoice.</p>
         <p>The <a href="#data/receipts">original requests</a> and <a href="#data/receipts/trial">follow-up requests</a> show costs after cache discounts. Downloaded files keep the original dollar values.</p>
       </details>
     </div>`;
@@ -274,14 +279,14 @@
   const reproduce = `
     <div class="mg-prose">
       <h3>Install once</h3>
-      <p>Install Cinnamon Bench v0.8.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
-      ${shell('Setup', `git clone --branch v0.8.0 --depth 1 ${repo}.git cinnamon-bench
+      <p>Install Cinnamon Bench v0.9.0 with Git, Python 3.12 or 3.13 and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. Run the remaining commands inside the project folder.</p>
+      ${shell('Setup', `git clone --branch v0.9.0 --depth 1 ${repo}.git cinnamon-bench
 cd cinnamon-bench
 uv sync --locked --extra providers`)}
       <h3>Check the published scores offline</h3>
       <p>No provider key is needed. The script checks recorded actions, lookups and citations against the answer keys, then compares the totals with the site.</p>
       ${shell('Rescore saved answers', 'uv run --locked --offline python -m scripts.reader --check')}
-      <p>Expect <strong>3,312 conversations and 9,090 turns</strong>. That covers 18 setups on the 160 city tasks and 24 guided errands. The control stays separate. This check uses recorded timing and usage.</p>
+      <p>Expect <strong>3,496 conversations and 9,595 turns</strong>. That covers 19 setups on the 160 city tasks and 24 guided errands. The control stays separate. This check uses recorded timing and usage.</p>
       <h3>Check the tools offline</h3>
       <p>Replay tests the agent with scripted calls. No model answers these questions. Expect all 160 city tasks to pass across 433 turns. Each errand run should report 24 cases and 72 turns.</p>
       ${shell('Replay reference calls', `uv run --locked --offline cinnamon-bench replay
