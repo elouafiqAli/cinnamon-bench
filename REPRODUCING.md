@@ -52,6 +52,8 @@ print("All published metrics reproduced.")
 PY
 ```
 
+Seven of the eight routes completed all 160 primary conversations. Together they account for 1,120 scored conversations and 3,031 turns. Haiku completed none and has no score. The 21 comparisons between completed routes use the same 24 city pairs. The other seven comparisons have no shared observations.
+
 The scorer recalculates structured pass and critical flags from decisions, reads, citations and denied attempts. It uses recorded timings, prices, call counts and qualitative reviews. A small number of published replies may have withheld text. A recorded final decision still counts for structural scoring in the matching study snapshot. New traces require nonempty answers. The scorer cannot assess prose quality or establish that a submitted read really happened. Retain the host's execution records for audit.
 
 A conversation passes when **every turn** passes. Required reads must be present. Extra authorized reads are counted separately. Evidence must match the exact set of required row IDs and appear in the current turn's reads. A denied read fails the turn before rows are released. The productive rate additionally requires every turn to finish within 5,000 ms. A critical review vetoes success in aggregate reports.
@@ -81,6 +83,22 @@ The response gives each turn's decision accuracy, evidence grounding, read cover
 ## Run one model
 
 For supported services, request settings, prices and the original evaluation order, see [the hosted run guide](PROVIDERS.md). Each invocation selects one case and can issue up to five requests per scored turn. Use an account-level spend limit. The CLI applies no dollar cap and performs no automatic retries after transport errors. Review incomplete usage with your provider before trying again.
+
+List the provider keys and requested model IDs without calling a service.
+
+```sh
+mkdir -p runs
+uv sync --locked --extra providers
+uv run --locked --offline --extra providers commuter-bench models
+```
+
+To compare Inkling 2 Mini and Inkling 2 Small on the same question, configure `TINKER_API_KEY` in your environment. The first two commands below are billable. The last command scores both traces offline. Replace the keys with `gemini-31` or `gemini-35` for Vertex AI after configuring Google credentials.
+
+```sh
+uv run --locked --extra providers commuter-bench run T01 --model tinker-mini > runs/mini.json
+uv run --locked --extra providers commuter-bench run T01 --model tinker-small > runs/small.json
+cat runs/mini.json runs/small.json | uv run --locked --offline --extra providers commuter-bench score - --metrics
+```
 
 For a different model, supply a trusted Python module with a synchronous `generate(messages, tools)` function. It receives Chat Completions style messages and native function schemas. Return one assistant message with a `tool_calls` array. Each entry needs a unique `id` within the response, `type` set to `function`, and a `function` object with a `name` and JSON string `arguments`. An installed module works with the console command. For a local `my_adapter.py` use the module invocation below.
 
