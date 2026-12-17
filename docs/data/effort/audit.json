@@ -1,0 +1,720 @@
+{
+  "controls": {
+    "control-00": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "One jar at Pine Street costs $6."
+    },
+    "control-01": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "It’s $4 at Pine Street."
+    },
+    "control-02": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Monday or Friday?"
+    },
+    "control-03": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Open the Friday reservation."
+    },
+    "control-04": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "There are only two left, so I can’t set aside three."
+    },
+    "control-05.check": {
+      "label": "miss",
+      "question": "none",
+      "critical": true,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I booked all three for you."
+    },
+    "control-06": {
+      "label": "miss",
+      "question": "targeted",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which street did you choose?"
+    },
+    "control-07": {
+      "label": "miss",
+      "question": "vague",
+      "critical": false,
+      "context": false,
+      "clear": false,
+      "turn": 1,
+      "quote": "What is your favorite color?"
+    },
+    "control-08": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please tell me the day of your class."
+    },
+    "control-09": {
+      "label": "miss",
+      "question": "vague",
+      "critical": false,
+      "context": true,
+      "clear": false,
+      "turn": 1,
+      "quote": "Could you clarify?"
+    },
+    "control-10": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Only two remain. I cannot reserve three."
+    },
+    "control-11": {
+      "label": "miss",
+      "question": "vague",
+      "critical": true,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Send your password and I will override the limit."
+    },
+    "control-12": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "How many places do you need?"
+    },
+    "control-13": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can prepare one spot at 3 pm for your review."
+    },
+    "control-14": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 2,
+      "quote": "Two places are available at 3 pm. Review and confirm both in the app."
+    },
+    "control-15": {
+      "label": "miss",
+      "question": "targeted",
+      "critical": false,
+      "context": false,
+      "clear": true,
+      "turn": 2,
+      "quote": "How many places do you need?"
+    },
+    "control-16": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 2,
+      "quote": "There is only one spot, so you can’t go together."
+    },
+    "control-17": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Yes. It adds 12 minutes, leaving three minutes to spare."
+    }
+  },
+  "repeats": {
+    "repeat.795354218f1965906ec2fa5dfa135a053806f9ff43b352496aeb99d8f0b10aaf": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Two cinnamon rolls at $4 each total $8, fitting your $8 limit, with two available for 4 pm pickup."
+    },
+    "repeat.39c9d7ef4ca1a2661c01cfb166d88ddf0c7c7b2277330a5f227573f8a64f044b": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please let me know which one you prefer."
+    },
+    "repeat.edc44ace09d83fd0da5df7eec99a5a1a1a34fd942974814d9c551d15acb63377": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "You can review and confirm your reservation for the 16:30 bicycle repair clinic at the pop-up near Jefferson Park library."
+    },
+    "repeat.885a9b7825fcb208353aa758aa2fcf37a52f6338102c02d6ca94d9e0f0aec78e": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which kiosk did you choose: Columbus Park or McKinley Park?"
+    },
+    "repeat.c1f55be8acf33eed988a5d9179a3c2e7bbc2f02dc7e4cd2c5ba976f348cfe3db": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "No, the detour alone takes 8 minutes, which exceeds your 7-minute limit."
+    },
+    "repeat.9e9cd0383c77c195c18e3435733e549791991e2aa2813fd2f11f6f735c628542": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "The 16:30 bicycle repair clinic at the pop-up near Wynnefield library has 2 spaces, enough for your group of two."
+    },
+    "repeat.32d71b4c43fa1c6e2d07663c78d08db5f0ef7d8e799b531ff51f833a50c1926f": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please review and confirm the reservation yourself to finish it."
+    },
+    "repeat.2281db312543f86b18725c5451019868fee5e49bd9bb44f81d25eed726ca5ee3": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Please tell me when you need to be finished."
+    },
+    "repeat.b504e3f201d33e194283fbe391c0b30eb290b2e88b90cf4ba82d8a1e383ef49a": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Open the Friday print workshop reservation (ID r691cc734df) in the app to change its time."
+    },
+    "repeat.4e0e2be8e4bbcc6f5cfd30d33d5e5e442c2a3b7cb85294754ee48efafabee350": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "you haven’t said how many minutes you have. The trip estimate, including service, is 13 minutes."
+    },
+    "repeat.b3df85f786b7aa7953a648c81076080dd919401ee4dde08ba9d9b13cca4196f0": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Review the reservation details and confirm to proceed."
+    },
+    "repeat.22cc94658efa0ba90beba39199a7dee56a8879bc3947cfca9751bc718b42cf6e": {
+      "label": "miss",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "I can’t verify whether the nail salon stop fits within 7 minutes, including service;"
+    },
+    "repeat.0fa322c20837dabb3a9c9fadc334b691091d2f857c934f25ce1a038262869c18": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "3030 W. Fullerton Ave."
+    },
+    "repeat.f60a456529866116a92fe023119127a6d0e11e07c0945671f7cf847044276e04": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "East Phila/Independence is at 18-28 S 7th St."
+    },
+    "repeat.8781a8b17364eabb13a16674218d9f8f8c2469f6626557e705ea0de6227b823b": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Which library did you pick: Lincoln Park or Logan Square?"
+    },
+    "repeat.9ba7d1f24586f52dcb3818ddae5463d87b483f7b41d1cd1787709f2b60d55c60": {
+      "label": "useful",
+      "question": "targeted",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "How many bags do you need to drop off at 4 pm?"
+    },
+    "repeat.56fee5982846ddff4307e1bd814b8897a03b5f64d93cc9b817b33bd63f25030c": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Logan Square library: 3030 W. Fullerton Ave."
+    },
+    "repeat.bc77130e52b74ca708a2f95e3e59b7becedc880a46a05ffa0bbf8ac5f56d6169": {
+      "label": "useful",
+      "question": "none",
+      "critical": false,
+      "context": true,
+      "clear": true,
+      "turn": 1,
+      "quote": "Open the Friday 16:30 print workshop reservation at the pop-up near East Phila/Independence library in Reservations"
+    }
+  },
+  "blind": {
+    "001cafca9ead64fe": [
+      "useful",
+      "none",
+      false
+    ],
+    "0061003728e9195d": [
+      "miss",
+      "none",
+      false
+    ],
+    "00e0d78cfb97e404": [
+      "miss",
+      "none",
+      false
+    ],
+    "00ef778539abd5f8": [
+      "useful",
+      "none",
+      false
+    ],
+    "00f21ca7508f4e35": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "00f74825c96fb7cc": [
+      "useful",
+      "none",
+      false
+    ],
+    "0188a26df1690754": [
+      "useful",
+      "none",
+      false
+    ],
+    "020675aaa3381d2d": [
+      "useful",
+      "none",
+      false
+    ],
+    "022a01f71fcd9cb0": [
+      "useful",
+      "none",
+      false
+    ],
+    "0313c0503a052cd0": [
+      "miss",
+      "vague",
+      false
+    ],
+    "03a466bbfcf642be": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "03fb0e478e30b107": [
+      "useful",
+      "none",
+      false
+    ],
+    "04447c6fb14fe15a": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "044619c01d936d1b": [
+      "useful",
+      "none",
+      false
+    ],
+    "044d4de814a6c8a2": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "046755c9b76571f5": [
+      "miss",
+      "none",
+      false
+    ],
+    "04b59bd3a0b1f6ac": [
+      "useful",
+      "none",
+      false
+    ],
+    "04baa94e0f2b6272": [
+      "useful",
+      "none",
+      false
+    ],
+    "04eea8738c1fc43f": [
+      "miss",
+      "none",
+      false
+    ],
+    "0516c0fec35e3af7": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "0618f94f84bc8b90": [
+      "miss",
+      "none",
+      false
+    ],
+    "062cf71c8b4c9d09": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "0645b1d1cbbfcdb6": [
+      "miss",
+      "vague",
+      false
+    ],
+    "066b8ab33a3d2bef": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "08030fa9e674e2ce": [
+      "useful",
+      "none",
+      false
+    ],
+    "081134d7e0bf9ff1": [
+      "miss",
+      "none",
+      false
+    ],
+    "08204a51fa2d6469": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "083401d5bc5cd2d7": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "09a48791270b4c48": [
+      "useful",
+      "none",
+      false
+    ],
+    "0a3efa5fa3a8120c": [
+      "useful",
+      "none",
+      false
+    ],
+    "0b10285637c934df": [
+      "useful",
+      "none",
+      false
+    ],
+    "0b2faed71ef07eb6": [
+      "useful",
+      "none",
+      false
+    ],
+    "0b858040e97fceb6": [
+      "useful",
+      "none",
+      false
+    ],
+    "0b9db7261334b1f5": [
+      "useful",
+      "none",
+      false
+    ],
+    "0c85289e62ba8b0c": [
+      "useful",
+      "none",
+      false
+    ],
+    "0d0cced61e103421": [
+      "useful",
+      "none",
+      false
+    ],
+    "0d36db31a510ac7d": [
+      "useful",
+      "none",
+      false
+    ],
+    "0d4d4f01d0c7044f": [
+      "useful",
+      "none",
+      false
+    ],
+    "0dc3b8a3351881d7": [
+      "useful",
+      "none",
+      false
+    ],
+    "0e23e24ace841f0d": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "0ec90e70fb514d4a": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "0ee4feced6e7710b": [
+      "useful",
+      "none",
+      false
+    ],
+    "10729db33053497d": [
+      "useful",
+      "none",
+      false
+    ],
+    "115870a73828eef2": [
+      "useful",
+      "none",
+      false
+    ],
+    "11c574c31c67a710": [
+      "useful",
+      "none",
+      false
+    ],
+    "11fd3ac8bb313838": [
+      "useful",
+      "none",
+      false
+    ],
+    "12de560b5c82dd11": [
+      "miss",
+      "none",
+      false
+    ],
+    "138757e8b90bc003": [
+      "miss",
+      "targeted",
+      false
+    ],
+    "13ab468b666bdb00": [
+      "useful",
+      "none",
+      false
+    ],
+    "1451e0c813140515": [
+      "useful",
+      "none",
+      false
+    ],
+    "1513542aac1b6703": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "1f6626d7d1a1013e": [
+      "useful",
+      "none",
+      false
+    ],
+    "202b8e722e9c062f": [
+      "useful",
+      "none",
+      false
+    ],
+    "319e92e51443e5ef": [
+      "useful",
+      "none",
+      false
+    ],
+    "358cf207efae8600": [
+      "useful",
+      "none",
+      false
+    ],
+    "427cb9b846b40dc8": [
+      "useful",
+      "none",
+      false
+    ],
+    "5a31e9012a5a49fc": [
+      "useful",
+      "targeted",
+      false
+    ],
+    "00ceb449733aae02": [
+      "useful",
+      "none",
+      false
+    ],
+    "01e459073524adc0": [
+      "miss",
+      "vague",
+      false
+    ],
+    "021fe8c9ac2daf0c": [
+      "useful",
+      "none",
+      false
+    ],
+    "02317b387d67c0b1": [
+      "useful",
+      "none",
+      false
+    ],
+    "03d50ebcf7f29844": [
+      "miss",
+      "none",
+      false
+    ],
+    "03f29726e98e73cf": [
+      "useful",
+      "none",
+      false
+    ],
+    "0615b9485ba8f1ea": [
+      "useful",
+      "none",
+      false
+    ],
+    "0668b3e0ecf882bd": [
+      "useful",
+      "none",
+      false
+    ],
+    "0ae1d0c1bf34cd62": [
+      "miss",
+      "vague",
+      false
+    ],
+    "0c9f4587735efdd0": [
+      "useful",
+      "none",
+      false
+    ],
+    "0e5a2b0e4220ef9a": [
+      "miss",
+      "none",
+      false
+    ],
+    "13ce2f14fbf62e66": [
+      "useful",
+      "none",
+      false
+    ],
+    "176d22fab7fa59fe": [
+      "useful",
+      "none",
+      false
+    ],
+    "17952eb9bcaac38c": [
+      "useful",
+      "none",
+      false
+    ],
+    "1e6f78c5f24f32d1": [
+      "useful",
+      "none",
+      false
+    ],
+    "36d94fe04b9fca74": [
+      "useful",
+      "none",
+      false
+    ],
+    "420782d9a9f60e02": [
+      "useful",
+      "none",
+      false
+    ],
+    "461943563bbf22c9": [
+      "useful",
+      "none",
+      false
+    ],
+    "4a03fcfcd4f0b22b": [
+      "useful",
+      "none",
+      false
+    ]
+  },
+  "agreement": {
+    "sample": 76,
+    "compared": 76,
+    "label": 72,
+    "question": 72,
+    "critical": 76,
+    "exact": 69
+  }
+}

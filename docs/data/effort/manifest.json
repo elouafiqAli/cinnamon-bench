@@ -1,0 +1,11 @@
+{
+  "study": "assistant-effort",
+  "version": "0.11.0",
+  "sha256": {
+    "audit.json": "d5484163729f877c733da0be7c0e91aeadc931ed024ca341ff832f58fff1c190",
+    "cards.json": "4ecf69838dd3a1a4e62049944cb8eb3c68dadc8c67e80e5a77981e05350457e0",
+    "conversations.jsonl": "60b8122c3836a76922ca77e82d9b504ca0bd3257afedbe0c29b88deebbf1747c",
+    "summary.json": "667a0c5c72f80acb5d0087898685f2b3e65aea7e3f0f6697356298bf60156ca8",
+    "usage.jsonl": "4fc4b69887d31c437f8d1558e06f3cddaae963385905c05d9247582e7bd0fe46"
+  }
+}
