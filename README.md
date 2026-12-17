@@ -11,7 +11,7 @@
 
 We tested **eight models on 184 everyday tasks**. We used public records from Chicago and Philadelphia and simulated the trips, offers and bookings. No one placed an order. These examples come from recorded runs and were chosen after scoring.
 
-**[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [Build a dataset](examples/README.md)
+**[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
 ## Which model fits a deadline and a budget?
 

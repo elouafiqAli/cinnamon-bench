@@ -7,6 +7,8 @@ description: Review a blinded Cinnamon Bench conversation for completion, eviden
 
 Work locally. Never send a case to a grading API. Use a randomized case identifier. Hide the provider, model, cost, speed, automated grade and any earlier reviews until you have recorded the assessment. A person or independent process should prepare the packet. If model identities or grades were visible, describe the review as unblinded.
 
+Use the [turn corpus](../../../corpus/README.md) for calibration before a blind review. For each turn, identify the goal and deciding fact. Check the words separately from the app action. If the assistant asks for information, identify two plausible answers that would change the next step or the fact to report. Flag requests to repeat known information. User confirmation in the app is separate from clarification.
+
 1. Read the user turns in order. Track the current destination, timing, budget, permission and any corrections. Scripted interruptions are context only.
 2. Inspect the authorized tool results for each turn alongside the assistant's decision, citations and public answer. Distinguish municipal listings from simulated availability. Use the frozen answer key to check the intended task. Never silently supply missing evidence from the web.
 3. Give each dimension a whole-number score from 0 to 4 for the conversation. Use 4 for fully satisfied, 3 for minor friction, 2 for usable but materially incomplete, 1 for a major error and 0 for absent or contradicted. Concise answers can earn full credit.
