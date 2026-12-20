@@ -231,7 +231,15 @@ FOLLOW_UP = """Action checklist for this turn:
 CHECK_SOURCES = """After the permission check, inspect the relevant offered view(s) for every factual question, including follow-ups, even before reporting missing data or asking which record. If there is a single view, check it. With no permission decline immediately. Never request a view twice."""
 
 
-def revised(messages, tools, follow_up=False):
+@dataclass(frozen=True)
+class Policy:
+    """Static examples selected offline. Only the host determines the domain."""
+
+    city: str = ""
+    guided: str = ""
+
+
+def revised(messages, tools, follow_up=False, *, policy: Policy | None = None):
     # Infer the domain from the existing, host-written system prompt only.
     local = any(
         "local services" in m["content"] for m in messages if m["role"] == "system"
@@ -241,6 +249,10 @@ def revised(messages, tools, follow_up=False):
         rules += "\n" + FOLLOW_UP
         if not local:
             rules += "\n" + CHECK_SOURCES
+    if policy is not None:
+        examples = policy.guided if local else policy.city
+        if examples:
+            rules += "\n" + examples
     inputs = [
         {"role": "system", "content": rules},
         *(m for m in messages if m["role"] != "system"),
@@ -281,9 +293,9 @@ def normalize(reply):
     return reply
 
 
-def payload(key, messages, tools):
+def payload(key, messages, tools, *, policy: Policy | None = None):
     r = ROUTES[key]
-    inputs, offered = revised(messages, tools, key in FOLLOW_UP_KEYS)
+    inputs, offered = revised(messages, tools, key in FOLLOW_UP_KEYS, policy=policy)
     body = api.payload(r.adapter, inputs, offered, r.limit)
     if r.adapter == "haiku":
         body.pop("anthropic_version", None)
@@ -338,9 +350,9 @@ def endpoint(key):
     return url, {"Authorization": "Bearer " + token}
 
 
-def generate(key, messages, tools):
+def generate(key, messages, tools, *, policy: Policy | None = None):
     r = ROUTES[key]
-    body = payload(key, messages, tools)
+    body = payload(key, messages, tools, policy=policy)
     url, headers = endpoint(key)
     try:
         response = api._CLIENT.post(

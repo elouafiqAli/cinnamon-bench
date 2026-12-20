@@ -513,3 +513,19 @@ def test_manually_hold_only_full_duration_unmetered_requests(interrupted):
             "SELECT reserved_nusd,cost_nusd FROM interrupted WHERE status='held'"
         ).fetchone() == (runner.maximum_cost(route), None)
     runner.run(args, provider, play, play)
+
+
+def test_pilot_cap_releases_only_a_claim_with_no_request(scenario):
+    args, provider = scenario
+    provider.cap_nusd = 1
+    with pytest.raises(runner.StopRun, match="budget"):
+        runner.run(args, provider, play, play)
+    assert query(args, "SELECT * FROM experiments") == []
+    assert query(args, "SELECT * FROM receipts") == []
+    provider.cap_nusd = runner.maximum_cost(provider.ROUTES[args.model])
+    with pytest.raises(runner.StopRun, match="budget"):
+        runner.run(args, provider, play, play)
+    assert query(args, "SELECT trace FROM experiments") == [(None,)]
+    assert query(args, "SELECT status FROM receipts") == [("settled",)]
+    with pytest.raises(runner.StopRun, match="reconcile_before_resume"):
+        runner.run(args, provider, play, play)

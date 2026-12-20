@@ -1,0 +1,77 @@
+{
+  "stage": "pilot",
+  "city": {
+    "tasks": 8,
+    "turns": 20,
+    "baseline": {
+      "model": "luna-off",
+      "passed": 4,
+      "passed_turns": 15,
+      "missing_reads": 2,
+      "wrong_decisions": 3,
+      "wrong_evidence": 1,
+      "critical_turns": 3,
+      "calls": 37,
+      "median_turn_ms": 1458.0,
+      "list_usd": 0.0047916,
+      "archived_calls": 0,
+      "archived_list_usd": 0.0
+    },
+    "compiled": {
+      "model": "luna-off+dspy",
+      "passed": 7,
+      "passed_turns": 19,
+      "missing_reads": 1,
+      "wrong_decisions": 0,
+      "wrong_evidence": 0,
+      "critical_turns": 0,
+      "calls": 38,
+      "median_turn_ms": 1422.0,
+      "list_usd": 0.0054286,
+      "archived_calls": 0,
+      "archived_list_usd": 0.0
+    },
+    "gained": 4,
+    "lost": 1,
+    "net": 3,
+    "new_critical_turns": 0,
+    "resolved_critical_turns": 3
+  },
+  "guided": {
+    "tasks": 6,
+    "turns": 18,
+    "baseline": {
+      "model": "luna-off",
+      "passed": 5,
+      "passed_turns": 16,
+      "missing_reads": 1,
+      "wrong_decisions": 2,
+      "wrong_evidence": 1,
+      "critical_turns": 0,
+      "calls": 37,
+      "median_turn_ms": 1590.5,
+      "list_usd": 0.0053492,
+      "archived_calls": 0,
+      "archived_list_usd": 0.0
+    },
+    "compiled": {
+      "model": "luna-off+dspy",
+      "passed": 4,
+      "passed_turns": 16,
+      "missing_reads": 1,
+      "wrong_decisions": 1,
+      "wrong_evidence": 2,
+      "critical_turns": 0,
+      "calls": 37,
+      "median_turn_ms": 1812.0,
+      "list_usd": 0.005979,
+      "archived_calls": 0,
+      "archived_list_usd": 0.0
+    },
+    "gained": 0,
+    "lost": 1,
+    "net": -1,
+    "new_critical_turns": 0,
+    "resolved_critical_turns": 0
+  }
+}

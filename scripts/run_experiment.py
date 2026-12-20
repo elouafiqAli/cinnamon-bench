@@ -48,7 +48,7 @@ def frozen(name):
     return json.loads(raw, object_pairs_hook=unique_fields)
 
 
-def stages():
+def stages(*, pilot_ids=None):
     city = [("city", c) for c in schedule(panel(), "primary")]
     guided = [("guided", c) for c in frozen("cases.json")]
     if (
@@ -59,7 +59,12 @@ def stages():
         or guided[0][1]["id"] != "CHI-L1A"
     ):
         raise StopRun("unexpected_panel")
-    return city[:1] + guided[:1], city[:10] + guided[:4], city + guided
+    probe, pilot, full = city[:1] + guided[:1], city[:10] + guided[:4], city + guided
+    if pilot_ids is not None:
+        pilot = [item for item in full if item[1]["id"] in pilot_ids]
+        if len(pilot) != len(pilot_ids) or any(item not in pilot for item in probe):
+            raise StopRun("unexpected_pilot")
+    return probe, pilot, full
 
 
 def fingerprint(route):
@@ -235,8 +240,11 @@ def recover(root, model, *, timeout_route=None):
         return {"attempt": attempt, "cases": cases, "receipts": archived}
 
 
-def reserve(db, model, cid, phase, seq, maximum, stop):
+def reserve(db, model, cid, phase, seq, maximum, stop, *, cap_nusd=None):
     # The sum and pending entry must share a write transaction across processes.
+    if cap_nusd is not None and (type(cap_nusd) is not int or cap_nusd <= 0):
+        raise StopRun("configuration")
+    limit = min(CAP, cap_nusd) if cap_nusd is not None else CAP
     with db:
         db.execute("BEGIN IMMEDIATE")
         if (
@@ -247,7 +255,7 @@ def reserve(db, model, cid, phase, seq, maximum, stop):
             ).fetchone()
         ):
             raise StopRun("route_stopped")
-        if spent(db) + maximum > CAP:
+        if spent(db) + maximum > limit:
             raise StopRun("budget")
         return db.execute(
             """INSERT INTO receipts(model,case_id,phase,seq,status,reserved_nusd)
@@ -311,7 +319,29 @@ def dispatch(
 ):
     route = provider.ROUTES[model]
     maximum = maximum_cost(route)
-    rid = reserve(db, model, cid, phase, seq, maximum, stop)
+    try:
+        rid = reserve(
+            db,
+            model,
+            cid,
+            phase,
+            seq,
+            maximum,
+            stop,
+            cap_nusd=getattr(provider, "cap_nusd", None),
+        )
+    except StopRun:
+        # A first reservation that never dispatched may safely release its
+        # empty claim. Never discard a partially paid or uncertain attempt.
+        if seq == 1:
+            with db:
+                db.execute(
+                    """DELETE FROM experiments WHERE model=? AND case_id=? AND phase=?
+                       AND trace IS NULL AND NOT EXISTS (
+                         SELECT 1 FROM receipts WHERE model=? AND case_id=?)""",
+                    (model, cid, phase, model, cid),
+                )
+        raise
     start = time.perf_counter()
     try:
         msg, usage = provider.generate(model, messages, tools)
@@ -410,7 +440,7 @@ def run(args, provider, city_play, guided_play):
 
 
 def measure(args, provider, city_play, guided_play):
-    probe, pilot, full = stages()
+    probe, pilot, full = stages(pilot_ids=getattr(args, "pilot_ids", None))
     target, required, workers = {
         "probe": (probe, [], 1),
         "pilot": (pilot, probe, min(3, args.jobs)),
