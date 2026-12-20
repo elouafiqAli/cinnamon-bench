@@ -1,0 +1,63 @@
+# Can SIMBA or MIPROv2 improve the GEPA policy?
+
+This study compares five policies on the same NVIDIA NOOA city agent using GPT-6 Luna, reasoning off. It tests two ways to improve a frozen prompt and one way to spend more compute at inference. All scenarios, records, requests and references are fictional. This experiment leaves the released Cinnamon Bench scores and defaults unchanged.
+
+## Protocol
+
+| Arm | What changes | Question |
+| --- | --- | --- |
+| B | Shared handwritten rules with seven final actions | How strong is the released baseline? |
+| G | Frozen [GEPA replacement C](../gepa-luna/policies.json) | Does the previous result transfer? |
+| S | DSPy SIMBA starts from G and appends rules | Do rules learned from contrasting attempts reduce mistakes? |
+| M | DSPy MIPROv2 starts from G and jointly searches instructions and synthetic example sets | Does a different prompt and example combination help? |
+| V | G plus an independent factual check after the first successful read batch of each turn | Does an extra model call help enough to justify its cost? |
+
+The two primary comparisons are S versus G and M versus G. Compare V to G as an exploratory test and all four candidates to B as secondary tests. Favor a change only with repeatable gains, no newly critical cases and acceptable cost. Report the trade-offs even if none qualify.
+
+### What counts as an improvement
+
+Keep the [native agent](../../cinnamon_bench/agent.py), function schemas, authorization, output limit of 512 tokens per call, history and [scorer](../../cinnamon_bench/cases.py) fixed. The server continues to enforce which sources may be accessed. Every turn must select the right action, read each required view, cite exactly the expected records seen on this turn and give a nonempty answer. A critical flag vetoes success. These checks do not evaluate the accuracy of every sentence. A flag can indicate an unsupported positive action, a prohibited read or an evidence error. No actual transaction occurs.
+
+The optimizer scores a clean conversation as 1, an ordinary miss as 0.5 and a critical failure as 0. This ranks candidates by clean passes minus critical failures at equal sample size. The reported pass rate is strictly binary. The optimizer never receives the fresh test tasks.
+
+### Training and selection
+
+The [previous study](../gepa-luna/) is now development data. Its 36 former test tasks are retired from testing. A seeded shuffle allocates 12 of those plus the previous 12 validation cases to MIPROv2 tuning and the remaining 24 to a common selection panel. Both searches use the same 24 synthetic training scenarios. The training mix and optimizer mechanics differ. The study compares complete recipes for improving G, so it cannot identify a universally superior optimizer.
+
+- [SIMBA](https://dspy.ai/current/api/optimizers/SIMBA/) samples three attempts on eight tasks per step for six steps. It ranks the tasks by variability and scores four proposed policy changes per batch. We replace the standard update strategy with one that passes structured diagnostics from the strongest and weakest attempts and synthetic requests to Luna. This also allows a rule when all attempts fail. Every change appends one rule. The stock SIMBA finalist evaluation scores four policies on all 24 training scenarios. That gives 432 conversation evaluations and 24 rule proposals. NOOA uses the same inference settings for each new draw, without overriding the model temperature.
+- [MIPROv2](https://dspy.ai/current/api/optimizers/MIPROv2/) uses its grounded proposer with a metered adapter and eight proposal calls. DSPy reserves instruction slot zero for G. To avoid bootstrapping answers that contain grader diagnostics, the example search uses eight fixed sets drawn from synthetic training labels, including an empty set. Each demonstration lists the user request, required sources, action and authored reference text without private row IDs. Optuna searches the joint space with a multivariate TPE sampler, using the seed and 17 further trials. Each trial evaluates all 24 tuning cases for 432 conversation evaluations. Repeated combinations count toward the budget.
+- For each method we take its two highest-ranked distinct variants that changed G, keeping G as a separate control even if an optimizer preferred the seed. We evaluate each finalist and G twice on the common selection panel. Within each method choose the largest number of passes minus critical failures, breaking ties by fewer critical failures then shorter instructions. Freeze these choices before testing. This estimates the performance of the best selected changes. It is possible for a selected change to be worse than G.
+- [V](../../scripts/beyond_verify_arm.py) runs a separate tool-free Luna request on the visible conversation and available tool outputs after the first successful batch of reads. Its factual checklist is marked as untrusted context on the next actor call. V cannot access hidden records or answer keys. A turn that never reads has no extra request. The verifier is the same model and can share the actor’s errors.
+
+### Test design
+
+Two independently written panels contain 24 scenarios each. [Alder Point](north.jsonl) and [Sable Mills](south.jsonl) use distinct service domains. Together they contain 36 single-turn and 12 two-turn cases, 60 turns and all seven actions. An independent review checked arithmetic, action choices, authorization and evidence. Every reference was replayed offline. The splits are disjoint by case, group and exact prompt. Similar underlying decisions recur.
+
+Run all five arms three times per scenario, resetting the session each time. Shuffle case order and arm order within each case per repeat, with seed 4251 plus the repeat index. There are 720 conversations and 900 turns. Report gains and losses within matched repeats. For uncertainty, keep all repeats of a scenario together. The independent sample size remains **48 distinct scenarios**. Compute 95% descriptive bootstrap intervals with 4,000 draws. Use the exact two-sided sign test on scenario-level net differences, excluding ties. Apply Holm adjustment to the two primary comparisons. The scenarios are a deliberately selected challenge set. Results may differ on real traffic.
+
+## Reproduction
+
+From the repository root use Python 3.12, NOOA 0.0.13, DSPy 3.5.1 and Optuna 4.5.0. Optuna identifies its multivariate sampler option as experimental. DSPy loads only for policy search. Both the search and the test use the same NOOA request transformation. All model calls including the auxiliary calls use GPT-6 Luna with reasoning disabled, storage disabled, no temperature override and no hosted judge. The study used up to 16 concurrent workers.
+
+### Offline checks
+
+```sh
+uv sync --locked --extra providers
+uv run --locked --extra providers python -m scripts.beyond_trial
+uv run --locked --extra providers --with dspy==3.5.1 --with optuna==4.5.0 python -m pytest -q tests/test_beyond*.py
+python -m scripts.beyond_stats research/beyond-gepa/runs.json
+```
+
+The [optimizer tests](../../tests/test_beyond_search.py) run both DSPy optimizers against simulated inference, and the [verifier tests](../../tests/test_beyond_verify_arm.py) check how the extra call interacts with the authorization boundary. The [paired report](../../scripts/beyond_stats.py) rejects missing pairs, duplicate trials and inconsistent counts.
+
+### Billable reproduction
+
+Set `OPENAI_API_KEY` in the environment. Set `root` to a private directory outside the repository, with permissions 0700. Use the same directory for every stage in the study, including earlier runs that count toward the same spending allowance. A fresh directory starts a separate ledger. Do not switch ledgers to bypass reservations. The safety ceiling is $5 in estimated list prices, inclusive of earlier charges and holds. Reconcile interrupted usage before resuming. Inference costs are based on $0.10 per million input tokens and $0.50 per million output tokens. They are estimates and can differ from invoices.
+
+```sh
+umask 077
+uv run --locked --extra providers --with dspy==3.5.1 --with optuna==4.5.0 python -m scripts.beyond_search --root "$root" --jobs 16 --execute
+uv run --locked --extra providers python -m scripts.beyond_trial --root "$root" --jobs 16 --execute
+```
+
+The [search](../../scripts/beyond_search.py) writes a private frozen policy file. The [test](../../scripts/beyond_trial.py) pins the panel and policy fingerprints, uses the shared SQLite meter for every request and regrades every test trace after all workers finish. It checks the ordering and pricing of usage receipts against actor and verifier calls. Recheck the private exports offline against that ledger snapshot with `python -m scripts.beyond_trial --root "$root" --verify`. The published data contain selected policy text, fictional scenarios and structured measurements. Private assistant transcripts and auxiliary reports stay outside Git.

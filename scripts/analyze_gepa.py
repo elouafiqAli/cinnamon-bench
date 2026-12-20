@@ -23,14 +23,14 @@ DRAWS = 4_000
 SEED = 12
 
 
-def _panel(rows):
+def _panel(rows, arms=ARMS):
     if not isinstance(rows, list) or not rows:
         raise ValueError("Expected a nonempty JSON array")
-    panel = {arm: {} for arm in ARMS}
+    panel = {arm: {} for arm in arms}
     cases = {}
     repeats = set()
     for i, row in enumerate(rows, 1):
-        if not isinstance(row, dict) or row.get("arm") not in ARMS:
+        if not isinstance(row, dict) or row.get("arm") not in arms:
             raise ValueError(f"Invalid arm in row {i}")
         for key in ("case_id", "group"):
             if not isinstance(row.get(key), str) or not row[key].strip():
@@ -64,7 +64,7 @@ def _panel(rows):
 
     # All arm keys are subsets of cases × repeats, with duplicates excluded.
     if any(len(arm) != len(cases) * len(repeats) for arm in panel.values()):
-        raise ValueError("Incomplete panel. Every case and repeat needs all four arms")
+        raise ValueError("Incomplete panel. Every case and repeat needs all arms")
     return panel, len(cases), len(repeats)
 
 
