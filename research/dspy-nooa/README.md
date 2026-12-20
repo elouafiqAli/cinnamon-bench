@@ -70,6 +70,25 @@ The [meter](../../scripts/run_experiment.py) reserves a conservative maximum bef
 
 After workers stop, the [report](../../scripts/compare_policies.py) verifies matching route fingerprints, requires complete settled pairs, regrades the traces and replays guided lookups. It reports whole-task wins and losses by domain, new and resolved critical turns, calls, median turn time and list cost. A task needs every turn correct and no critical flags. These checks evaluate actions, read coverage, citations and a nonempty answer. They cannot establish that every sentence is accurate.
 
+### Muse Ember through Google Cloud
+
+The [Vertex AI Meta endpoint](https://docs.cloud.google.com/gemini/platform/models/partner-models/meta#use-meta-models) accepts the same stateless Responses body for [Muse Ember 1.1](https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-ember-1-1). The `ember-vertex` pair preserves Ember's minimal effort, automatic tool choice, 512-token cap and reviewed examples. Both arms use the global Google endpoint. Neither reads a Meta API key. Check [partner model access](https://console.cloud.google.com/agent-platform/publishers/meta/model-garden/muse-ember-1.1) and [pricing](https://cloud.google.com/model-garden/partner-models/pricing#metas-models) in the intended project first.
+
+Use the same private `root` and total cap as the other arms. Set `GOOGLE_CLOUD_PROJECT` to the project ID. Keep that value for offline reports too, since changing projects changes the route fingerprint. The CLI accepts Application Default Credentials or the signed-in Google Cloud CLI account with `--gcloud`.
+
+```sh
+gcloud auth login
+export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
+uv run --locked --extra providers python -m scripts.dspy_nooa --model ember-vertex --gcloud --stage probe
+```
+
+That last command checks the plan without making a model call. The following probe is **billable**. After reviewing it, replace `probe` with `pilot` in both commands to complete the same 14 tasks.
+
+```sh
+uv run --locked --extra providers python -m scripts.dspy_nooa --root "$root" --model ember-vertex --gcloud --stage probe --jobs 3 --cap-cents 25 --execute
+uv run --locked --offline --extra providers python -m scripts.compare_policies --root "$root" --model ember-vertex --stage probe
+```
+
 ## What to optimize next
 
 - **Try [GEPA](https://dspy.ai/current/getting-started/gepa-optimization/) first for recurring errors.** Let it revise only the optional guidance. Score a complete NOOA conversation as one for a clean pass and zero otherwise. Return short feedback such as “asked which departure before checking availability” or “cited the ranking for an address-only request.” Keep private records out of feedback. Count every proposal and trial against a separate budget.

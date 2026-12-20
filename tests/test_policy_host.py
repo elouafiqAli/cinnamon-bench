@@ -154,3 +154,71 @@ def test_city_only_option_preserves_exact_errand_request():
             "luna-off", messages, tools, policy=None if local else route.policy
         )
         assert request == expected
+
+
+@pytest.mark.parametrize("suffix", ["", "+dspy"])
+def test_vertex_ember_uses_google_auth_and_same_body(monkeypatch, suffix):
+    from scripts.run_experiment import fingerprint
+
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "test-project-42")
+    monkeypatch.delenv("MUSE_API_KEY", raising=False)
+    monkeypatch.setattr(providers, "_vertex_token", lambda project: "mock-" + project)
+    adapter = provider()
+    key = "ember-vertex" + suffix
+    direct = "ember-v2" + suffix
+    route = adapter.ROUTES[key]
+    assert fingerprint(route) != fingerprint(adapter.ROUTES[direct])
+    assert route.rate.input_rate == adapter.ROUTES[direct].rate.input_rate
+    messages = [{"role": "user", "content": "Which option works?"}]
+    tools = agent._tools({"search"})
+    policy = adapter.ROUTES["ember-v2+dspy"].policy if suffix else None
+    expected = experiment.payload("ember-v2", messages, tools, policy=policy)
+
+    def respond(request):
+        assert request.method == "POST"
+        assert str(request.url) == (
+            "https://aiplatform.googleapis.com/v1/projects/test-project-42"
+            "/locations/global/publishers/meta/v1/responses"
+        )
+        assert request.headers["Authorization"] == "Bearer mock-test-project-42"
+        body = json.loads(request.content)
+        assert body == expected
+        assert body["model"] == "muse-ember-1.1"
+        assert body["reasoning"] == {"effort": "minimal"}
+        assert body["store"] is False and body["tool_choice"] == "auto"
+        return httpx.Response(
+            200,
+            json={
+                "model": body["model"],
+                "status": "completed",
+                "usage": {"input_tokens": 250, "output_tokens": 20},
+                "output": [
+                    {
+                        "type": "function_call",
+                        "call_id": "test",
+                        "name": "read",
+                        "arguments": json.dumps({"view": "search"}),
+                    }
+                ],
+            },
+        )
+
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "another-test-project")
+    assert fingerprint(route) != fingerprint(provider().ROUTES[key])
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        monkeypatch.setattr(providers, "_CLIENT", client)
+        message, usage = adapter.generate(key, messages, tools)
+    assert message["tool_calls"][0]["function"]["name"] == "read"
+    assert usage["input_tokens"] == 250
+
+
+def test_vertex_never_falls_back_to_meta(monkeypatch):
+    monkeypatch.delenv("GOOGLE_CLOUD_PROJECT", raising=False)
+    monkeypatch.setattr(experiment, "endpoint", lambda *_: pytest.fail("direct route"))
+    monkeypatch.setattr(providers, "_vertex_token", lambda *_: pytest.fail("token"))
+    with pytest.raises(providers.APIError, match="GOOGLE_CLOUD_PROJECT"):
+        provider().generate("ember-vertex", [], [])
+    with pytest.raises(providers.APIError, match="GOOGLE_CLOUD_PROJECT"):
+        experiment.vertex_ember_endpoint("../other")
+    with pytest.raises(providers.APIError, match="requires Ember"):
+        experiment.generate("luna-off", [], [], vertex_project="test-project-42")

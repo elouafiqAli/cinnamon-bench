@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from scripts import run_experiment as runner
 from scripts.analyze_experiment import paired
-from scripts.dspy_nooa import BASES, PILOT_IDS, STAGES, provider
+from scripts.dspy_nooa import MODELS, PILOT_IDS, STAGES, provider
 from scripts.export_experiment import project
 from scripts.reader import measure
 
@@ -131,7 +131,7 @@ def compare(root, model, stage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--model", choices=BASES, required=True)
+    parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--stage", choices=STAGES, required=True)
     try:
         print(json.dumps(compare(**vars(parser.parse_args())), indent=2))

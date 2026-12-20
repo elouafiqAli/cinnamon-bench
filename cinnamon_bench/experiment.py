@@ -6,6 +6,7 @@ In particular there are no case identifiers, reference answers or scores here.
 
 import json
 import os
+import re
 from dataclasses import asdict, dataclass
 
 import httpx
@@ -350,10 +351,31 @@ def endpoint(key):
     return url, {"Authorization": "Bearer " + token}
 
 
-def generate(key, messages, tools, *, policy: Policy | None = None):
+def vertex_ember_endpoint(project):
+    """Google's global Meta Responses endpoint. Never fall back to a direct key."""
+    if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", project):
+        raise api.APIError("Missing or invalid GOOGLE_CLOUD_PROJECT")
+    url = (
+        f"https://aiplatform.googleapis.com/v1/projects/{project}"
+        "/locations/global/publishers/meta/v1/responses"
+    )
+    token = api._vertex_token(project)
+    if not token or not token.strip():
+        raise api.APIError("Missing Vertex credential")
+    return url, {"Authorization": "Bearer " + token.strip()}
+
+
+def generate(
+    key, messages, tools, *, policy: Policy | None = None, vertex_project=None
+):
     r = ROUTES[key]
     body = payload(key, messages, tools, policy=policy)
-    url, headers = endpoint(key)
+    if vertex_project is None:
+        url, headers = endpoint(key)
+    elif key == "ember-v2":
+        url, headers = vertex_ember_endpoint(vertex_project)
+    else:
+        raise api.APIError("The Vertex Meta route requires Ember")
     try:
         response = api._CLIENT.post(
             url, json=body, headers=headers, follow_redirects=False

@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,6 +13,7 @@ from cinnamon_bench.cases import unique_fields
 from scripts import run_experiment as runner
 
 BASES = ("ember-v2", "luna-off")
+MODELS = (*BASES, "ember-vertex")
 STAGES = ("probe", "pilot")
 # The standard pilot has no clarify targets or address-only follow-ups.
 # Preserve the two runner probes and cover all seven decisions in 14 tasks.
@@ -29,7 +30,13 @@ REVIEWED = "4e0ee35e6388e603ed15328d8cebcf1de67c678c91e664047c6d33fa28da5d47"
 class Variant(experiment.Route):
     # Both fields are part of the runner's persistent route fingerprint.
     base: str
-    policy: experiment.Policy
+    policy: experiment.Policy | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class VertexVariant(Variant):
+    # Keep projects separate even if the model name and prompts match.
+    project: str
 
 
 def provider(cap_cents=25):
@@ -46,8 +53,28 @@ def provider(cap_cents=25):
             **vars(routes[key]), base=key, policy=experiment.Policy(**policies[key])
         )
 
+    ember = routes["ember-v2"]
+    vertex = VertexVariant(
+        **vars(
+            replace(ember, rate=replace(ember.rate, provider="Vertex AI · Meta global"))
+        ),
+        base="ember-v2",
+        policy=None,
+        project=os.getenv("GOOGLE_CLOUD_PROJECT", ""),
+    )
+    routes["ember-vertex"] = vertex
+    routes["ember-vertex+dspy"] = replace(vertex, policy=routes["ember-v2+dspy"].policy)
+
     def generate(key, messages, tools):
         route = routes[key]
+        if isinstance(route, VertexVariant):
+            return experiment.generate(
+                route.base,
+                messages,
+                tools,
+                policy=route.policy,
+                vertex_project=route.project,
+            )
         if isinstance(route, Variant):
             return experiment.generate(route.base, messages, tools, policy=route.policy)
         return experiment.generate(key, messages, tools)
@@ -59,7 +86,10 @@ def provider(cap_cents=25):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=BASES, required=True)
+    parser.add_argument("--model", choices=MODELS, required=True)
+    parser.add_argument(
+        "--gcloud", action="store_true", help="Use the signed-in gcloud CLI for Vertex"
+    )
     parser.add_argument("--stage", choices=STAGES, default="probe")
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument(
@@ -73,6 +103,10 @@ def main():
     )
     parser.add_argument("--execute", action="store_true", help="Send billable requests")
     args = parser.parse_args()
+    if args.gcloud and args.model != "ember-vertex":
+        parser.error("--gcloud only applies to --model ember-vertex")
+    if args.model == "ember-vertex" and not os.getenv("GOOGLE_CLOUD_PROJECT"):
+        parser.error("Set GOOGLE_CLOUD_PROJECT for Vertex")
     if not 0 < args.cap_cents <= runner.CAP // 10_000_000:
         parser.error("--cap-cents must be between 1 and 4500")
     adapter = provider(args.cap_cents)
@@ -87,7 +121,12 @@ def main():
     if not args.root:
         parser.error("--execute needs --root")
     # Fail before reserving a charge if the route has no configured credential.
-    experiment.endpoint(args.model)
+    if args.model == "ember-vertex":
+        if args.gcloud:
+            experiment.api._access_token = runner.meter.token
+        experiment.vertex_ember_endpoint(adapter.ROUTES[args.model].project)
+    else:
+        experiment.endpoint(args.model)
     for key in arms:
         job = SimpleNamespace(
             model=key,
