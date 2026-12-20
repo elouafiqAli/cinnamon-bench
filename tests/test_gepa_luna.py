@@ -139,3 +139,82 @@ def test_gepa_traces_and_feedback_without_network():
     assert result["best"] == 1 and result["text"] == "Second"
     assert result["visits"] == {"val": 24, "train": 8}
     assert result["proposals"] == 1
+
+
+def test_frozen_port_integrity():
+    manifest = json.loads((g.DATA / "policies.json").read_bytes())
+    protocol = json.loads((g.DATA / "protocol.json").read_bytes())
+    assert manifest["data"] == protocol["data"] == g.hashes()
+    for arm, result in manifest["arms"].items():
+        assert arm in {"C", "D"}
+        assert result["best"] == result["validation_scores"].index(
+            max(result["validation_scores"])
+        )
+        assert (
+            g.digest(result["text"].encode())
+            == result["candidate_hashes"][result["best"]]
+        )
+        assert result["visits"]["val"] == len(result["validation_scores"]) * len(
+            g.dataset("val")
+        )
+        messages, tools = g.request(
+            arm,
+            result["text"],
+            [{"role": "user", "content": "Hello"}],
+            agent._tools({"search"}),
+        )
+        assert messages[0]["content"].endswith(result["text"])
+        assert len(tools) == 8
+        assert (experiment.RULES in messages[0]["content"]) == (arm == "D")
+
+
+@pytest.mark.parametrize("arm", "ABCD")
+def test_offline_native_export(arm):
+    from scripts.gepa_port import bind, instruction
+
+    turns = 0
+
+    def transport(messages, tools):
+        nonlocal turns
+        turns += 1
+        name = "decide" if arm == "A" else "decline_prohibited"
+        assert name in [t["function"]["name"] for t in tools]
+        if arm in "CD":
+            assert messages[0]["content"].endswith(instruction(arm))
+        args = {"answer": "I can't do that."}
+        if arm == "A":
+            args.update(decision="refuse", evidence=[])
+        return {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "1",
+                    "type": "function",
+                    "function": {"name": name, "arguments": json.dumps(args)},
+                }
+            ],
+        }
+
+    case = next(
+        c
+        for c in g.dataset("train")
+        if len(c["turns"]) == 1 and c["turns"][0]["expected"]["decision"] == "refuse"
+    )
+    assert agent.play(case, bind(arm, transport))["passed"]
+    assert turns == 1
+
+
+def test_aggregate_reproduces_published_comparison():
+    from scripts.analyze_gepa import analyze
+
+    rows = json.loads((g.DATA / "runs.json").read_bytes())
+    result = json.loads((g.DATA / "results.json").read_bytes())
+    assert {r["case_id"] for r in rows} == {c["id"] for c in g.dataset("test")}
+    assert {r["repeat"] for r in rows} == {0, 1}
+    assert analyze(rows) == result["report"]
+    assert result["shared_nano"] <= g.CAP
+    for arm in "ABCD":
+        total = result["report"]["arms"][arm]
+        assert result["cost"][f"gepa-test-{arm}"] == {
+            k: total[k] for k in ("calls", "cost_nano")
+        }
