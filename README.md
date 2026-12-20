@@ -86,6 +86,7 @@ The first check covers **3,496 conversations and 9,595 turns** across 14 core se
 | [Agent](cinnamon_bench/) | [City tools](cinnamon_bench/agent.py), [errand tools](cinnamon_bench/local_agent.py) and [scoring](cinnamon_bench/cases.py) |
 | [DSPy and NOOA](research/dspy-nooa/) | [Compile examples offline](scripts/compile_policy.py) and [compare Luna with reasoning off](research/dspy-nooa/pilot.md) |
 | [GEPA and Luna](research/gepa-luna/) | [Four native policies](scripts/gepa_luna.py) on 36 fresh test scenarios |
+| [Beyond GEPA](research/beyond-gepa/) | [SIMBA and MIPROv2](scripts/beyond_search.py) plus a [factual verifier](scripts/beyond_verify_arm.py) |
 | [Scripts](scripts/) | [Check scores and estimate costs](scripts/reader.py) or [run an experiment](scripts/run_experiment.py) |
 | [Website](docs/) | [Browse the evidence](https://elouafiqali.github.io/cinnamon-bench/#data) or [run the site locally](REPLICATION.md#check-the-website) |
 | [Tests](tests/) | [Contribute a case or correction](CONTRIBUTING.md) |

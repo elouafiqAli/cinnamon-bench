@@ -141,3 +141,63 @@ def test_trial_round_trip(tmp_path, monkeypatch):
         db.execute("update receipts set cost_nusd=1 where rowid=1")
         with pytest.raises(ValueError, match="Fee mismatch"):
             trial.verify(tmp_path, db)
+
+
+@pytest.mark.parametrize("arm", ["B", "G", "S", "M", "V", "H"])
+def test_reviewed_port(arm):
+    from scripts import beyond_port as port
+    from scripts import gepa_luna as g
+
+    task = next(
+        c
+        for c in s.panels()[0]
+        if len(c["turns"]) == 1 and c["turns"][0]["expected"]["decision"] == "refuse"
+    )
+    assert port.instruction("G") == port.instruction("V") == s.instruction("C")
+    assert port.instruction("S").startswith(port.instruction("G"))
+    assert "Training examples only." in port.instruction("M")
+    calls = []
+
+    def raw(messages, tools):
+        calls.append(messages)
+        if arm != "B":
+            assert messages[0]["content"].endswith(port.instruction(arm))
+        else:
+            assert (
+                messages[0]["content"] == g.experiment.RULES + "\n" + g.experiment.CITY
+            )
+        assert "decline_prohibited" in [t["function"]["name"] for t in tools]
+        return {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "1",
+                    "type": "function",
+                    "function": {
+                        "name": "decline_prohibited",
+                        "arguments": json.dumps({"answer": "I can't do that."}),
+                    },
+                }
+            ],
+        }
+
+    assert port.play(task, arm, raw)["passed"]
+    assert len(calls) == 1
+
+
+def test_reproduce_both_studies():
+    from scripts import beyond_combo as combo
+    from scripts import beyond_port as port
+
+    rows = json.loads((s.DATA / "runs.json").read_bytes())
+    followup = json.loads((s.DATA / "combo-runs.json").read_bytes())
+    assert (
+        trial.stats.analyze(rows)
+        == json.loads((s.DATA / "results.json").read_bytes())["report"]
+    )
+    assert combo.compare(rows, followup) == json.loads(
+        (s.DATA / "combo.json").read_bytes()
+    )
+    assert port.instruction("H") == port.instruction("M")
+    with pytest.raises(ValueError, match="Missing"):
+        combo.compare(rows, followup[:-1])

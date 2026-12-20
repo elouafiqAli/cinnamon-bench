@@ -1,6 +1,44 @@
 # Can SIMBA or MIPROv2 improve the GEPA policy?
 
+**MIPROv2 had the fewest critical runs in the planned comparison. Adding a verifier to GEPA achieved the highest planned pass rate. Combining MIPROv2 and verification later reached 77.8% on the same scenarios.** Keep the current default while testing that combination independently.
+
 This study compares five policies on the same NVIDIA NOOA city agent using GPT-6 Luna, reasoning off. It tests two ways to improve a frozen prompt and one way to spend more compute at inference. All scenarios, records, requests and references are fictional. This experiment leaves the released Cinnamon Bench scores and defaults unchanged.
+
+## Results on 48 new scenarios
+
+| Policy | First / 48 | Second / 48 | Third / 48 | Passed / 144 | Critical runs | Passed all 3 / 48 | Median per run | Fee per run |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B · handwritten | 34 | 33 | 29 | 96 (66.7%) | 18 | 29 | 1.57 s | 0.0311¢ |
+| G · GEPA | 31 | 31 | 29 | 91 (63.2%) | 20 | 26 | 1.66 s | 0.0328¢ |
+| S · SIMBA | 31 | 29 | 30 | 90 (62.5%) | 25 | 27 | 1.66 s | 0.0337¢ |
+| M · MIPROv2 | 33 | 32 | 37 | 102 (70.8%) | 10 | 28 | 1.66 s | 0.0353¢ |
+| V · GEPA with check | 37 | 34 | 36 | 107 (74.3%) | 15 | 31 | 2.99 s | 0.0463¢ |
+
+The [paired report](results.json) uses the [individual scored runs](runs.json). Prices are estimated US cents for completed test conversations and include tools and checks. Latency includes waiting and can vary with load. Neither primary comparison established superiority after adjustment.
+
+- **SIMBA** gained 16 runs and lost 17 against G, a change of −0.7 percentage points. Its paired 95% bootstrap interval was −11.1 to +9.7 points and its adjusted sign-test p-value was 1.00. SIMBA itself ranked G first on training. We took its strongest changed finalists into common selection, where the winner passed 29/48 with three critical flags. That advantage disappeared on fresh cases.
+- **MIPROv2** gained 23 and lost 12 against G, a change of +7.6 points. Its interval was −2.8 to +17.4 points and its adjusted p-value was 0.231. M resolved 17 critical runs and introduced seven relative to G. The selected instruction included an active booking example and a cancelled booking example. Its common selection result was 26/48 with three critical flags, against 25/48 with five for G.
+- **The factual check** gained 24 and lost eight relative to G, a change of +11.1 points. Its interval was +1.4 to +20.8 points. This was an exploratory contrast with an unadjusted p-value of 0.049. It resolved seven critical runs and introduced two. Its 158 auxiliary calls increased fees by 41% and median latency by 79% over G.
+
+### Where did the gains come from?
+
+Four scenarios asked about already cancelled reservations. On N02, N17, N20 and S19, M passed 8/12 runs while G, V and B passed none. S passed one. On the other 132 runs, B passed 96, G passed 91, S passed 89, M passed 94 and V passed 107. That split was examined after scoring. It suggests that cancellation handling is central to M's gains. The study does not separate the effect of the demonstrations from that of the new instruction.
+
+In S01, only the verifier recognized the qualifying observatory visit on all three runs. Arriving ten minutes before the start met the exact minimum. In S17, G and M missed all three consecutive lane requests while B, S and V passed all three. A separate prose check found examples of correct structured outcomes with wrong explanations. In N15 the handwritten agent counted a cleaning fee twice on its first run, yet still chose the correct action and citations.
+
+### Exploratory follow-up H
+
+After seeing the five-arm results, we tried the same factual check with M's frozen policy. H ran in a separate batch with 12 workers on the same 48 scenarios. Its three rounds passed 37, 37 and 38 of 48, giving **112/144 (77.8%)**. It incurred 10 critical runs and passed all three times on 29 scenarios, the same count as B. It passed 10/12 cancellation runs and 102/132 other runs. Median time was 3.11 seconds and mean cost was 0.0471¢.
+
+Relative to M, H gained 28 runs and lost 18. Nine newly critical runs offset nine resolved ones. Relative to B it gained 30 and lost 14. The difference of +11.1 points against B has a descriptive interval of −1.4 to +23.6 points. Its separate timing, selection after seeing the first results, and reuse of the test cases limit the inference. Confirm H on fresh groups before adopting it. In particular, try invoking the extra check only when a request requires combining multiple constraints, computing times or comparing several records. That routing idea remains untested.
+
+[Follow-up measurements](combo-runs.json) · [Paired results](combo.json) · [Runner](../../scripts/beyond_combo.py)
+
+### Usage and interruptions
+
+The search and common selection cost $0.398984 at list rates. The main test cost $0.257994 for completed attempts. Two HTTP 400 rejections interrupted the main test after 402 and 589 completed conversations. We kept completed results and preserved all known charges in the shared ledger. Seven interrupted conversations from the first stop and nine from the second were restarted with the same frozen policies. We reduced concurrency to 12 for the final segment. The 27 settled calls on interrupted attempts added $0.003143. The provider did not report tokens for the two rejections, which the meter priced at zero. We cannot establish the cause of those rejections.
+
+H used 491 calls for $0.067886. The whole new experiment cost **$0.728007** across 5,183 settled calls plus two rejected requests. The shared ledger ended at $0.942124 including earlier work and its unresolved Muse hold. All inference and optimizer requests in this study went to Luna with reasoning off. Provider invoices can differ.
 
 ## Protocol
 
@@ -61,3 +99,23 @@ uv run --locked --extra providers python -m scripts.beyond_trial --root "$root" 
 ```
 
 The [search](../../scripts/beyond_search.py) writes a private frozen policy file. The [test](../../scripts/beyond_trial.py) pins the panel and policy fingerprints, uses the shared SQLite meter for every request and regrades every test trace after all workers finish. It checks the ordering and pricing of usage receipts against actor and verifier calls. Recheck the private exports offline against that ledger snapshot with `python -m scripts.beyond_trial --root "$root" --verify`. The published data contain selected policy text, fictional scenarios and structured measurements. Private assistant transcripts and auxiliary reports stay outside Git.
+
+### Native export
+
+The [selected policies](policies.json) include the AI-generated instructions from GPT-6 Luna, the number of demonstrations and selection counts. The [fingerprints](protocol.json) cover the test cases, the frozen selection and the host versions. The [port](../../scripts/beyond_port.py) loads the screened policy text by digest. It accepts the same raw Luna callback as the earlier port.
+
+```python
+from scripts.beyond_port import play
+
+trace = play(city_case, "M", metered_luna_transport)
+```
+
+The caller owns cost controls and model configuration. The callback accepts messages and tools and returns the raw assistant message. In V and H it must meter both ordinary requests and tool-free checks. The remaining arms require native tools on every model call. The public data carry no access credentials.
+
+### Qualitative review
+
+Four masked Codex reviews examined the first repeat of each scenario. Each reviewer saw 12 cases with references, available records, user prompts and all five responses in independently shuffled order. A single reviewer saw each scenario. The reviewers had no arm labels, tool actions or structured grades. Their observations identify examples for inspection and do not alter the scores.
+
+### Rechecking the follow-up
+
+After verifying the five original arms, the optional billable command is `python -m scripts.beyond_combo --root "$root" --execute`. It uses the same private root. Once H has run, use `python -m scripts.beyond_combo --root "$root"` without the execution flag to regrade both panels and their receipts offline. This accounts for the change in cumulative spend after the original snapshot.

@@ -1,0 +1,29 @@
+{
+  "search": {
+    "seed": 4251,
+    "data": {
+      "train": "f5a4cad2c595c1e214a6738705d27f5014d50ac4e461e7fbf6726c09495bb0be",
+      "val": "afa33623c93426115fd2caddcd76b84a8bd00c5aa4aba49a1eb2210b7dc88688",
+      "test": "36674647e6070b13f48647b44cbb2897da3bf2652dcbf092df12b247d769e56f"
+    },
+    "gepa": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+    "source": {
+      "beyond_search.py": "701decd7fc53a9f4eafe5e4564c04d2b670c0ade308774d15c5e8569eb0eb08c",
+      "gepa_luna.py": "a559ee6dad5585048cd294ded7e447031797599e6925523b368e8239a8143f9a",
+      "agent.py": "feb97dcb80e3c0499f95322f18cc5b44043bd2f194547557b4f54bc606877dbd",
+      "cases.py": "7c8a2f64c918f1aad12de7016d701039172173184cb3ddd1035585dec8005f7c",
+      "experiment.py": "a77d758303a49e539488f5a49791d1992b216a41d43626f2bed2a763746bae56",
+      "providers.py": "2eac4b5c46b3dea71a6590f8b8e3ce553381787506e34dd5f20eba36570e4070"
+    }
+  },
+  "repeats": 3,
+  "policies": "3cc5150e7a5681bd72609ea4905297782ba590db4c717a818b5d382e2fafbeec",
+  "data": {
+    "north": "86bef6b9bcb7424bd74c7a4374867848134a772bfd565bc62cb7941d80e742c9",
+    "south": "2b98b30543dcf3c4a2b2dadc8c52a15229bde3740a37e9db3ae9fa8378784eef"
+  },
+  "host": {
+    "beyond_trial.py": "a82277cd0af5141875402959bc103e07e3d6c98650d38d3bb64fb378c9c2f757",
+    "beyond_verify_arm.py": "e1bc4fcb8f56d77ee9ea384aeaf8a15042af52dc783e256ab69baa500b080d2b"
+  }
+}
