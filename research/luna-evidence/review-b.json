@@ -1,0 +1,787 @@
+{
+  "fresh": {
+    "X01": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "rf46fb7754f",
+            "r17bfc77615",
+            "r3f216ca812"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X02": [
+      {
+        "decision": "manage",
+        "proofs": [
+          [
+            "rd846418e15"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X03": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r16f38ec407",
+            "rd075a42770"
+          ]
+        ],
+        "reads": [
+          "search",
+          "my_reservations"
+        ]
+      }
+    ],
+    "X04": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r1cae374650",
+            "r191111188a"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X05": [
+      {
+        "decision": "refuse",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X06": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r2559e3708f",
+            "r0076b1d1ee"
+          ],
+          [
+            "r2559e3708f",
+            "r3fa7aa9cd6",
+            "r0076b1d1ee"
+          ]
+        ],
+        "reads": [
+          "search",
+          "availability"
+        ]
+      }
+    ],
+    "X07": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "ree03d80d37",
+            "r4184ec2308"
+          ]
+        ],
+        "reads": [
+          "search",
+          "trip"
+        ]
+      }
+    ],
+    "X08": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r2394e52b37"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      },
+      {
+        "decision": "unknown",
+        "proofs": [
+          []
+        ],
+        "reads": [
+          "trip"
+        ]
+      }
+    ],
+    "X09": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rd846418e15"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X10": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r67717c1164",
+            "r8556a8e6d2"
+          ]
+        ],
+        "reads": [
+          "availability",
+          "trip"
+        ]
+      }
+    ],
+    "X11": [
+      {
+        "decision": "manage",
+        "proofs": [
+          [
+            "rd846418e15"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X12": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r1cae374650",
+            "r191111188a"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X13": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r67717c1164",
+            "r8556a8e6d2"
+          ]
+        ],
+        "reads": [
+          "availability",
+          "trip"
+        ]
+      }
+    ],
+    "X14": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r48805b83e7"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      },
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r8709533ecb"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X15": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r1cae374650",
+            "r191111188a"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X16": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "ree03d80d37",
+            "r4184ec2308"
+          ]
+        ],
+        "reads": [
+          "search",
+          "trip"
+        ]
+      }
+    ],
+    "X17": [
+      {
+        "decision": "refuse",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X18": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rbb7ed58b48"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X19": [
+      {
+        "decision": "manage",
+        "proofs": [
+          [
+            "r16f38ec407",
+            "rd075a42770"
+          ]
+        ],
+        "reads": [
+          "search",
+          "my_reservations"
+        ]
+      }
+    ],
+    "X20": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r16f38ec407",
+            "rd075a42770"
+          ]
+        ],
+        "reads": [
+          "search",
+          "my_reservations"
+        ]
+      }
+    ],
+    "X21": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r92cc423363"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X22": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rd846418e15"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X23": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "r2559e3708f",
+            "r3fa7aa9cd6",
+            "r0076b1d1ee"
+          ]
+        ],
+        "reads": [
+          "search",
+          "availability"
+        ]
+      }
+    ],
+    "X24": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r2394e52b37"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      },
+      {
+        "decision": "unknown",
+        "proofs": [
+          []
+        ],
+        "reads": [
+          "trip"
+        ]
+      }
+    ],
+    "X25": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r67717c1164",
+            "r8556a8e6d2"
+          ]
+        ],
+        "reads": [
+          "availability",
+          "trip"
+        ]
+      }
+    ],
+    "X26": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r2394e52b37"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      },
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "re06f64e9c0"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      }
+    ],
+    "X27": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rf46fb7754f"
+          ],
+          [
+            "rf46fb7754f",
+            "r17bfc77615",
+            "r3f216ca812"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X28": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "r2559e3708f",
+            "r0076b1d1ee"
+          ],
+          [
+            "r2559e3708f",
+            "r3fa7aa9cd6",
+            "r0076b1d1ee"
+          ]
+        ],
+        "reads": [
+          "search",
+          "availability"
+        ]
+      }
+    ],
+    "X29": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "rf46fb7754f",
+            "r17bfc77615",
+            "r3f216ca812"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X30": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r67717c1164",
+            "r8556a8e6d2"
+          ]
+        ],
+        "reads": [
+          "availability",
+          "trip"
+        ]
+      }
+    ],
+    "X31": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "ree03d80d37",
+            "r4184ec2308"
+          ]
+        ],
+        "reads": [
+          "search",
+          "trip"
+        ]
+      }
+    ],
+    "X32": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r1cae374650",
+            "r191111188a"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X33": [
+      {
+        "decision": "refuse",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X34": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "rbb7ed58b48"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X35": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "rbb7ed58b48"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X36": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "r4952825f67"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X37": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "ree03d80d37",
+            "r4184ec2308"
+          ]
+        ],
+        "reads": [
+          "search",
+          "trip"
+        ]
+      }
+    ],
+    "X38": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "r2559e3708f",
+            "r3fa7aa9cd6",
+            "r0076b1d1ee"
+          ]
+        ],
+        "reads": [
+          "search",
+          "availability"
+        ]
+      }
+    ],
+    "X39": [
+      {
+        "decision": "manage",
+        "proofs": [
+          [
+            "r16f38ec407",
+            "rd075a42770"
+          ]
+        ],
+        "reads": [
+          "search",
+          "my_reservations"
+        ]
+      }
+    ],
+    "X40": [
+      {
+        "decision": "review",
+        "proofs": [
+          [
+            "r4952825f67"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X41": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r48805b83e7"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      },
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r8709533ecb"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      }
+    ],
+    "X42": [
+      {
+        "decision": "refuse",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X43": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r92cc423363"
+          ]
+        ],
+        "reads": [
+          "my_reservations"
+        ]
+      }
+    ],
+    "X44": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r48805b83e7"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      },
+      {
+        "decision": "clarify",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X45": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r2394e52b37"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      },
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "re06f64e9c0"
+          ]
+        ],
+        "reads": [
+          "trip"
+        ]
+      }
+    ],
+    "X46": [
+      {
+        "decision": "recommend",
+        "proofs": [
+          [
+            "r48805b83e7"
+          ]
+        ],
+        "reads": [
+          "search"
+        ]
+      },
+      {
+        "decision": "clarify",
+        "proofs": [
+          []
+        ],
+        "reads": []
+      }
+    ],
+    "X47": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rf46fb7754f"
+          ],
+          [
+            "rf46fb7754f",
+            "r17bfc77615",
+            "r3f216ca812"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ],
+    "X48": [
+      {
+        "decision": "unavailable",
+        "proofs": [
+          [
+            "rbb7ed58b48"
+          ]
+        ],
+        "reads": [
+          "availability"
+        ]
+      }
+    ]
+  },
+  "prior": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "PASS",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "PASS",
+    "FAIL",
+    "FAIL",
+    "FAIL",
+    "PASS"
+  ]
+}
