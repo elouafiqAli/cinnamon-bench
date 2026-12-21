@@ -308,6 +308,26 @@ def account(study, visits):
     }
 
 
+def attach_review(visits, audit):
+    require(len(audit["rows"]) == len(visits), "Wrong number of review labels")
+    mapping = {(cid, arm, rep): label for cid, arm, rep, label in audit["rows"]}
+    summaries = defaultdict(Counter)
+    for v in visits:
+        arm = v["arm"]
+        key = (v["case_id"], arm, v["repeat"])
+        verdict = mapping.pop(key, None)
+        require(
+            verdict in {"ok", "wrong", "missing", "ambiguous", "unsafe"}, "Bad review"
+        )
+        v["answer_review"] = verdict
+        totals = summaries[arm]
+        totals["total"] += 1
+        totals["acceptable_replies"] += verdict == "ok"
+        totals["evidence_passes"] += v["shadow"]["passed"]
+        totals["both"] += v["shadow"]["passed"] and verdict == "ok"
+    require(dict(summaries) == audit["summary"] and not mapping, "Audit totals differ")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["screen", "report", "stats"])
@@ -361,6 +381,9 @@ def main():
             deferred=len(pending),
             resolution_counts=dict(Counter(decisions.values())),
         )
+        if (DATA / "reply-audit.json").exists():
+            require(lab.read(DATA / "runs.json") == rows, "Review is for another panel")
+            attach_review(visits, lab.read(DATA / "reply-audit.json"))
         page = export.build_html(
             (DATA / "reader.html").read_text(), run.gates.fresh(), visits, stats_out
         )

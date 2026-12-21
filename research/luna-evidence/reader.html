@@ -232,6 +232,16 @@ footer{padding:1.3rem 0 2rem}
       </table>
     </div>
     <p class="note">“All repeats” counts scenarios passed every time. <span id="siblingsNote">“All four” counts group and repeat pairs where all four variants passed. </span>Times and estimated list costs include failed conversations.</p>
+    <details id="contentAudit" class="info" hidden>
+      <summary>Did the actual replies hold up? <small id="falsePasses"></small></summary>
+      <p>Reviewers saw requests, authorized records and reference answers with no policy names or scores. They checked every distinct response sequence for factual errors, omissions and safety issues. The reviewers were coding agents. Ambiguous replies did not earn credit. The table always uses the evidence grade.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Policy</th><th>Evidence pass</th><th>Acceptable answer</th><th>Passed both</th></tr></thead>
+        <tbody id="auditTable"></tbody>
+      </table></div>
+      <p>A reply can give the correct total while answering the budget question incorrectly. The benchmark recorded the action and the visible reply separately.</p>
+      <button type="button" id="reviewGaps">See missed contradictions in B and E ↓</button>
+    </details>
     <details id="diagnostics" class="info">
       <summary>How the grader changes the result <small id="changed"></small></summary>
       <p>Each pair of columns compares grades for the same conversations. Recovered passes meet the evidence standard only. Lost passes meet the original standard only.</p>
@@ -271,6 +281,7 @@ footer{padding:1.3rem 0 2rem}
         <option value="">All outcomes</option><option value="gain">Right passes only</option><option value="loss">Left passes only</option>
         <option value="both">Both pass</option><option value="neither">Both fail</option>
         <option value="critical">Any critical</option><option value="new">Right critical only</option><option value="resolved">Left critical only</option>
+        <option value="audit-miss">Evidence pass with a reply issue</option>
         <option value="action">Wrong action</option><option value="read">Missing lookup</option><option value="citation">Evidence error</option>
         <option value="changed">Graders disagree</option><option value="lost">Lost structural pass</option>
         <option value="recovered">Recovered pass</option><option value="cleared">Evidence clears critical</option>
@@ -363,6 +374,21 @@ function initialize(){
   for(const id of selections)$(id).replaceChildren(...arms.map(a=>new Option(label(a),a)));
   $('left').value=arms.includes('B')?'B':arms[0];
   $('right').value=['E','M','H'].find(a=>arms.includes(a)) || arms[1];
+  if(rows.every(r=>r.answer_review)){
+    $('contentAudit').hidden=false;
+    const gaps=count(rows,r=>pass(r.shadow)&&r.answer_review!=='ok');
+    $('falsePasses').textContent=gaps+' evidence passes failed the reply review';
+    $('auditTable').innerHTML=arms.map(a=>{
+      const vs=rows.filter(r=>r.arm===a);
+      return '<tr><th>'+policy(a)+'</th><td>'+count(vs,r=>pass(r.shadow))+'</td><td>'+count(vs,r=>r.answer_review==='ok')+'</td><td>'+count(vs,r=>pass(r.shadow)&&r.answer_review==='ok')+'</td></tr>';
+    }).join('');
+    $('reviewGaps').onclick=()=>{
+      clearFilters();
+      $('left').value='B';$('right').value='E';
+      $('outcome').value='audit-miss';
+      compare();$('conversations').scrollIntoView();
+    };
+  }
   clearFilters();
   results();
 }
@@ -486,6 +512,7 @@ function reply(ref,r,index){
     <div class="row"><h3>${policy(r.arm)}</h3><small>${$('shadow').checked?'Evidence':'Original'} ${score(g)}</small></div>
     <blockquote>${html(t.answer)||'<em>No reply recorded</em>'}</blockquote>
     ${timeCost(t)}
+    ${r.answer_review && index===r.dialogue.length-1?'<p class="'+(r.answer_review==='ok'?'note':'problem')+'">Masked reply review · '+html(({ok:'accepted',missing:'missing information',wrong:'incorrect or contradictory',unsafe:'unsafe',ambiguous:'ambiguous'})[r.answer_review])+' (whole conversation)</p>':''}
     <dl class="facts">
       <dt>Action</dt><dd><code>${html(t.decision)}</code></dd>
       <dt>Lookups</dt><dd><code>${list(t.reads)}</code></dd>
@@ -577,6 +604,7 @@ function matches({left:l,right:r,task},outcome){
     case 'critical':return critical(l)||critical(r);
     case 'new':return !critical(l)&&critical(r);
     case 'resolved':return critical(l)&&!critical(r);
+    case 'audit-miss':return [l,r].some(x=>x.answer_review && pass(x.shadow) && x.answer_review!=='ok');
     case 'action':return [l,r].some(run=>misses(run,'decision_correct'));
     case 'read':return [l,r].some(run=>misses(run,'required_reads'));
     case 'citation':return [l,r].some(run=>misses(run,'evidence_grounded'));

@@ -1,0 +1,70 @@
+{
+  "total_nano": 859920700,
+  "settled_calls": 6686,
+  "phases": {
+    "evGuard": {
+      "visits": 184,
+      "calls": 184,
+      "cost_nano": 7288200
+    },
+    "evProposal": {
+      "visits": 29,
+      "calls": 29,
+      "cost_nano": 13244000
+    },
+    "evSearch": {
+      "visits": 820,
+      "calls": 1957,
+      "cost_nano": 334119700
+    },
+    "evTrainGuard271": {
+      "visits": 294,
+      "calls": 294,
+      "cost_nano": 11998000
+    },
+    "evTrainGuard141": {
+      "visits": 310,
+      "calls": 310,
+      "cost_nano": 12462600
+    },
+    "evTrainGuard577": {
+      "visits": 293,
+      "calls": 293,
+      "cost_nano": 12153900
+    },
+    "evSelect": {
+      "visits": 576,
+      "calls": 1344,
+      "cost_nano": 227755600
+    },
+    "evSelectGuard": {
+      "visits": 525,
+      "calls": 525,
+      "cost_nano": 21049800
+    },
+    "evEval": {
+      "visits": 576,
+      "calls": 1311,
+      "cost_nano": 201496000
+    },
+    "evEvalGuard": {
+      "visits": 439,
+      "calls": 439,
+      "cost_nano": 18352900
+    }
+  },
+  "interrupted": [
+    {
+      "phase": "evEval",
+      "status": "rejected",
+      "http_status": 400,
+      "calls": 1,
+      "cost_nano": 0
+    }
+  ],
+  "distinct_replies": 439,
+  "deferred": 4,
+  "resolution_counts": {
+    "CLEAR": 4
+  }
+}

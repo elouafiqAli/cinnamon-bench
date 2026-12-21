@@ -79,3 +79,50 @@ def test_pending_stays_blind():
     pending, qa = report.mask(triples + deepcopy(triples), {"A reply": "CRITICAL"})
     assert pending == ["A reply"] and len(qa) == 1
     assert set(qa[0]) == {"request", "reference", "reply"}
+
+
+def test_published_results_and_reply_replay():
+    data = report.DATA
+    load = report.lab.read
+    rows = load(data / "runs.json")
+    assert report.analyze(rows) == load(data / "results.json")
+    assert not any(
+        set(r) & {"answer", "messages", "trace", "dialogue", "reference", "prompt"}
+        for r in rows
+    )
+    audit = load(data / "reply-audit.json")
+    report.attach_review(rows, audit)
+    assert {r["answer_review"] for r in rows} <= {
+        "ok",
+        "wrong",
+        "missing",
+        "unsafe",
+        "ambiguous",
+    }
+    bad = deepcopy(audit)
+    bad["rows"][0] = bad["rows"][1]
+    with pytest.raises(ValueError):
+        report.attach_review(rows, bad)
+    fees = load(data / "accounting.json")
+    assert sum(r["cost_nano"] for r in rows) == fees["phases"]["evEval"]["cost_nano"]
+    assert fees["total_nano"] == sum(
+        x["cost_nano"] for x in fees["phases"].values()
+    ) + sum(x["cost_nano"] for x in fees["interrupted"])
+    assert fees["settled_calls"] == sum(x["calls"] for x in fees["phases"].values())
+
+
+def test_frozen_experiment_contract_and_winners():
+    data = report.DATA
+    load = report.lab.read
+    assert report.run.contract() == load(data / "contract.json")
+    result = load(data / "selected.json")
+    assert set(result["policies"]) == {"M", "E"}
+    assert len(set(report.run.policies(result).values())) == 4
+    table = result["selection"]
+    for k, w in result["winners"].items():
+        assert report.lab.digest(result["policies"][k]) == table[w]["sha256"]
+        key = lambda n: (
+            table[n]["passes"] - 2 * table[n]["penalties"],
+            -table[n]["penalties"],
+        )
+        assert key(w) == max(map(key, result["entrants"][k]))
