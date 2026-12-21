@@ -181,6 +181,7 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
     <p>GEPA and MIPROv2 are two ways of optimizing the agent’s instructions. The verifier uses an additional Luna call to check facts after retrieval. <span id="design">We set reasoning to off or low for the agent and its verifier together.</span></p>
     <p>A clean pass requires the right action, required lookups, exact supporting records and a nonempty answer on every turn. A critical flag blocks a pass. It can indicate an unsupported action or an evidence error. The checks can miss errors in the wording of an answer.</p>
     <p>Each repeat starts a new session. Repeats of a scenario are related. <span id="sample">Fresh scenarios were added for this test. Reused scenarios appeared in the previous policy study. Intervals for the main comparisons resample whole scenario groups. Adjusted sign tests account for all four low versus off comparisons.</span></p>
+    <p id="meter"></p>
     <p>Time includes waiting and can vary with service load. The median is p50 and the 95th percentile is p95. Cost estimates use reported token usage. Requests and records are fictional, and no real transaction occurred.</p>
   </details>
 </section>
@@ -201,6 +202,8 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
     <select id="outcome" aria-label="Outcome">
       <option value="">All outcomes</option><option value="gain">Gains</option><option value="loss">Losses</option>
       <option value="both">Both pass</option><option value="neither">Both fail</option>
+      <option value="empty">Empty verifier</option><option value="limit">Verifier at 512 tokens</option>
+      <option value="action">Wrong action</option><option value="read">Missing lookup</option><option value="citation">Evidence error</option>
       <option value="critical">Any critical</option><option value="new">New critical</option><option value="resolved">Resolved critical</option>
     </select>
     <button type="button" id="multi" aria-pressed="false">Multi-turn</button>
@@ -236,6 +239,12 @@ if(stages){
 const policies = stages?{V:'GEPA',H:'MIPROv2'}:
   {G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
 const names = Object.keys(stats.arms);
+if(stats.accounting){
+  const a=stats.accounting;
+  const extra=a.interrupted.reduce((sum,x)=>sum+x.cost_or_reserved_nano,0);
+  const usd=n=>'$'+(n/1e9).toFixed(5);
+  $('meter').textContent=`Across this study, ${a.calls.toLocaleString('en-US')} model calls in completed conversations cost an estimated ${usd(a.cost_nano)} at list prices. Interrupted attempts added ${usd(extra)}. The verifier returned no checklist on ${a.empty_checks} of ${a.audits} checks. The agent then relied on the retrieved records. Use the Empty verifier filter on a comparison with a verifier to inspect these cases.`;
+}
 const variant = r => stages?[r.arm,r.effort,r.checker].join('_'):[r.arm,r.effort].join('_');
 const byRun = new Map(runs.map(r => [`${variant(r)}/${r.case_id}/${r.repeat}`,r]));
 const html = value => String(value).replace(/[&<>"']/g, char =>
@@ -281,7 +290,8 @@ function ranking(){
 
 function contrast(a,b){
   const {arms,comparisons={},pairs:n}=scope(), x=arms[a], y=arms[b];
-  const c=comparisons[b+'_vs_'+a], reverse=comparisons[a+'_vs_'+b];
+  const extra=stats.arm_comparisons?.[$('panel').value==='all'?'pooled':$('panel').value]?.comparisons||{};
+  const c=extra[b+'_vs_'+a]??comparisons[b+'_vs_'+a], reverse=extra[a+'_vs_'+b]??comparisons[a+'_vs_'+b];
   const ci=c?.ci95 ?? reverse?.ci95?.map(v=>-v).reverse();
   const p=c?.p_holm ?? reverse?.p_holm;
   const gains=pairs.filter(({left,right})=>!clean(left)&&clean(right)).length;
@@ -297,7 +307,7 @@ function contrast(a,b){
     </div>
     <p class="note">Changes for <b>${label(b)}</b> against <b>${label(a)}</b> across ${n} pairs.
     ${newFlags} new critical flags and ${resolved} resolved.
-    ${ci?'95% interval '+signed(ci[0]*100)+' to '+signed(ci[1]*100)+' percentage points.':''}
+    ${ci?(p==null?'Exploratory 95% interval ':'95% interval ')+signed(ci[0]*100)+' to '+signed(ci[1]*100)+' percentage points.':''}
     ${p!=null?'Holm-adjusted p '+(p<.001?'&lt; 0.001':'= '+p.toFixed(3))+'.':''}</p>`;
 }
 
@@ -320,6 +330,7 @@ function reply(ref,r,index){
   if(!t.decision_correct)issues.push('Incorrect action');
   if(!t.required_reads)issues.push('Missing lookup');
   if(!t.evidence_grounded)issues.push('Evidence check failed');
+  if(t.forbidden_read)issues.push('Attempted a prohibited lookup');
   if(!t.answer.trim())issues.push('No answer');
   return `<section class="reply ${r.effort}">
     <div class="row"><h3 class="mode">${label(variant(r))}</h3>${score(t)}</div>
@@ -406,6 +417,11 @@ function filter(){
       case 'loss':return clean(left)&&!clean(right);
       case 'both':return clean(left)&&clean(right);
       case 'neither':return !clean(left)&&!clean(right);
+      case 'empty':return left.empty_checks>0||right.empty_checks>0;
+      case 'limit':return [left,right].some(r=>r.dialogue.some(t=>t.audit_at_limit));
+      case 'action':return [left,right].some(r=>r.dialogue.some(t=>!t.decision_correct));
+      case 'read':return [left,right].some(r=>r.dialogue.some(t=>!t.required_reads));
+      case 'citation':return [left,right].some(r=>r.dialogue.some(t=>!t.evidence_grounded));
       case 'critical':return left.critical||right.critical;
       case 'new':return !left.critical&&right.critical;
       case 'resolved':return left.critical&&!right.critical;

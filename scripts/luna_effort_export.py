@@ -100,6 +100,8 @@ def _events(ref, turn):
     _screen(action["answer"])
     for citation in action["evidence"]:
         _screen(citation)
+    if events[-1]["kind"] == "forbidden_read":
+        action["forbidden_read"] = True
     return {**action, "reads": reads}
 
 

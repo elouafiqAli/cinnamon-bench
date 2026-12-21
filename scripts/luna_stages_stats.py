@@ -117,7 +117,7 @@ def analyze(rows):
             ):
                 comparisons[f"{a}_vs_{b}"] = {
                     "stage": stage,
-                    **_contrast(panel, arms, a, b, pooled=True),
+                    **_contrast(panel, arms, a, b, infer=True),
                 }
     return {
         "cases": len(CASES),
