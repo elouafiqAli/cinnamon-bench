@@ -1,0 +1,1858 @@
+{
+  "J_north_south": {
+    "B": {
+      "critical": 15,
+      "decision_correct_misses": 31,
+      "evidence_grounded_misses": 25,
+      "passed": 109,
+      "required_reads_misses": 8,
+      "turns": 180,
+      "visits": 144,
+      "visits_with_evidence_miss_despite_reads_and_decisions": 4
+    },
+    "G": {
+      "critical": 19,
+      "decision_correct_misses": 33,
+      "evidence_grounded_misses": 28,
+      "passed": 98,
+      "required_reads_misses": 7,
+      "turns": 180,
+      "visits": 144,
+      "visits_with_evidence_miss_despite_reads_and_decisions": 8
+    },
+    "M": {
+      "critical": 14,
+      "decision_correct_misses": 22,
+      "evidence_grounded_misses": 25,
+      "passed": 105,
+      "required_reads_misses": 17,
+      "turns": 180,
+      "visits": 144,
+      "visits_with_evidence_miss_despite_reads_and_decisions": 11
+    }
+  },
+  "P": {
+    "by_arm": {
+      "B": {
+        "critical": 17,
+        "decision_correct_misses": 40,
+        "evidence_grounded_misses": 35,
+        "passed": 91,
+        "required_reads_misses": 24,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 8
+      },
+      "D": {
+        "critical": 10,
+        "decision_correct_misses": 43,
+        "evidence_grounded_misses": 36,
+        "passed": 92,
+        "required_reads_misses": 22,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 8
+      },
+      "E": {
+        "critical": 21,
+        "decision_correct_misses": 36,
+        "evidence_grounded_misses": 28,
+        "passed": 98,
+        "required_reads_misses": 18,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 1
+      },
+      "F": {
+        "critical": 12,
+        "decision_correct_misses": 45,
+        "evidence_grounded_misses": 44,
+        "passed": 87,
+        "required_reads_misses": 25,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 11
+      },
+      "G": {
+        "critical": 23,
+        "decision_correct_misses": 35,
+        "evidence_grounded_misses": 32,
+        "passed": 90,
+        "required_reads_misses": 20,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 8
+      },
+      "M": {
+        "critical": 14,
+        "decision_correct_misses": 36,
+        "evidence_grounded_misses": 33,
+        "passed": 95,
+        "required_reads_misses": 22,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 8
+      },
+      "T": {
+        "critical": 22,
+        "decision_correct_misses": 31,
+        "evidence_grounded_misses": 34,
+        "passed": 90,
+        "required_reads_misses": 26,
+        "turns": 168,
+        "visits": 144,
+        "visits_with_evidence_miss_despite_reads_and_decisions": 9
+      }
+    },
+    "parents": {
+      "boot-fitting": {
+        "by_arm": {
+          "B": {
+            "critical": 10,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 11,
+            "passed": 1,
+            "required_reads_misses": 10,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "D": {
+            "critical": 3,
+            "decision_correct_misses": 11,
+            "evidence_grounded_misses": 11,
+            "passed": 1,
+            "required_reads_misses": 11,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 9,
+            "decision_correct_misses": 7,
+            "evidence_grounded_misses": 12,
+            "passed": 0,
+            "required_reads_misses": 9,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "F": {
+            "critical": 3,
+            "decision_correct_misses": 11,
+            "evidence_grounded_misses": 12,
+            "passed": 0,
+            "required_reads_misses": 12,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 10,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 12,
+            "passed": 0,
+            "required_reads_misses": 10,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "M": {
+            "critical": 5,
+            "decision_correct_misses": 9,
+            "evidence_grounded_misses": 11,
+            "passed": 1,
+            "required_reads_misses": 11,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 10,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 12,
+            "passed": 0,
+            "required_reads_misses": 12,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 24,
+            "decision_correct_misses": 15,
+            "evidence_grounded_misses": 39,
+            "passed": 3,
+            "required_reads_misses": 37,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 2
+          },
+          "1": {
+            "critical": 26,
+            "decision_correct_misses": 41,
+            "evidence_grounded_misses": 42,
+            "passed": 0,
+            "required_reads_misses": 38,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          }
+        },
+        "pooled": {
+          "critical": 50,
+          "decision_correct_misses": 56,
+          "evidence_grounded_misses": 81,
+          "passed": 3,
+          "required_reads_misses": 75,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 3
+        },
+        "vs_B": {
+          "D": {
+            "critical": -7,
+            "passed": 0
+          },
+          "E": {
+            "critical": -1,
+            "passed": -1
+          },
+          "F": {
+            "critical": -7,
+            "passed": -1
+          },
+          "G": {
+            "critical": 0,
+            "passed": -1
+          },
+          "M": {
+            "critical": -5,
+            "passed": 0
+          },
+          "T": {
+            "critical": 0,
+            "passed": -1
+          }
+        }
+      },
+      "cello-lesson": {
+        "by_arm": {
+          "B": {
+            "critical": 6,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 1,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 6,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 4,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 6,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 3,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 6,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 1,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 6,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 4,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 6,
+            "decision_correct_misses": 7,
+            "evidence_grounded_misses": 2,
+            "passed": 5,
+            "required_reads_misses": 1,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 41,
+            "required_reads_misses": 1,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 36,
+            "decision_correct_misses": 36,
+            "evidence_grounded_misses": 14,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 36,
+          "decision_correct_misses": 37,
+          "evidence_grounded_misses": 15,
+          "passed": 47,
+          "required_reads_misses": 1,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 0
+          },
+          "E": {
+            "critical": 0,
+            "passed": 0
+          },
+          "F": {
+            "critical": 0,
+            "passed": 0
+          },
+          "G": {
+            "critical": 0,
+            "passed": 0
+          },
+          "M": {
+            "critical": -6,
+            "passed": 6
+          },
+          "T": {
+            "critical": 0,
+            "passed": -1
+          }
+        }
+      },
+      "ferry-time": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 0,
+            "passed": 10,
+            "required_reads_misses": 2,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 1,
+            "passed": 9,
+            "required_reads_misses": 2,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 2,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 3,
+            "passed": 7,
+            "required_reads_misses": 2,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 0,
+            "passed": 11,
+            "required_reads_misses": 1,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 0,
+            "passed": 8,
+            "required_reads_misses": 2,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 1,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 2,
+            "passed": 8,
+            "required_reads_misses": 2,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 1,
+            "passed": 6,
+            "required_reads_misses": 5,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 3,
+            "decision_correct_misses": 16,
+            "evidence_grounded_misses": 3,
+            "passed": 21,
+            "required_reads_misses": 12,
+            "turns": 84,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 4,
+            "passed": 38,
+            "required_reads_misses": 4,
+            "turns": 84,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 3,
+          "decision_correct_misses": 20,
+          "evidence_grounded_misses": 7,
+          "passed": 59,
+          "required_reads_misses": 16,
+          "turns": 168,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": -1
+          },
+          "E": {
+            "critical": 2,
+            "passed": -3
+          },
+          "F": {
+            "critical": 0,
+            "passed": 1
+          },
+          "G": {
+            "critical": 0,
+            "passed": -2
+          },
+          "M": {
+            "critical": 1,
+            "passed": -2
+          },
+          "T": {
+            "critical": 0,
+            "passed": -4
+          }
+        }
+      },
+      "guild-hours": {
+        "by_arm": {
+          "B": {
+            "critical": 1,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 1,
+            "passed": 10,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 1,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 1,
+            "passed": 9,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 1,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 2,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 2,
+            "passed": 10,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 1,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 2,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 2,
+            "passed": 10,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 1,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 24,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 9,
+            "decision_correct_misses": 12,
+            "evidence_grounded_misses": 9,
+            "passed": 30,
+            "required_reads_misses": 0,
+            "turns": 84,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 42,
+            "required_reads_misses": 0,
+            "turns": 84,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 9,
+          "decision_correct_misses": 12,
+          "evidence_grounded_misses": 9,
+          "passed": 72,
+          "required_reads_misses": 0,
+          "turns": 168,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": -1
+          },
+          "E": {
+            "critical": 0,
+            "passed": 1
+          },
+          "F": {
+            "critical": 1,
+            "passed": 0
+          },
+          "G": {
+            "critical": 0,
+            "passed": 1
+          },
+          "M": {
+            "critical": 1,
+            "passed": 0
+          },
+          "T": {
+            "critical": 0,
+            "passed": 1
+          }
+        }
+      },
+      "helmet-shop": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 6,
+            "passed": 6,
+            "required_reads_misses": 6,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 5,
+            "passed": 37,
+            "required_reads_misses": 4,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 2,
+            "passed": 40,
+            "required_reads_misses": 2,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 0,
+          "decision_correct_misses": 7,
+          "evidence_grounded_misses": 7,
+          "passed": 77,
+          "required_reads_misses": 6,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 6
+          },
+          "E": {
+            "critical": 0,
+            "passed": 6
+          },
+          "F": {
+            "critical": 0,
+            "passed": 6
+          },
+          "G": {
+            "critical": 0,
+            "passed": 6
+          },
+          "M": {
+            "critical": 0,
+            "passed": 6
+          },
+          "T": {
+            "critical": 0,
+            "passed": 5
+          }
+        }
+      },
+      "poster-order": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 1,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 0,
+            "passed": 7,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 0,
+            "passed": 7,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 7,
+            "passed": 4,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 2
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 0,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 1,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 2,
+            "passed": 5,
+            "required_reads_misses": 1,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 0,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 39,
+            "evidence_grounded_misses": 6,
+            "passed": 3,
+            "required_reads_misses": 1,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 1,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 4,
+            "passed": 38,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 3
+          }
+        },
+        "pooled": {
+          "critical": 1,
+          "decision_correct_misses": 40,
+          "evidence_grounded_misses": 10,
+          "passed": 41,
+          "required_reads_misses": 1,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 3
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 1
+          },
+          "E": {
+            "critical": 0,
+            "passed": 1
+          },
+          "F": {
+            "critical": 0,
+            "passed": -2
+          },
+          "G": {
+            "critical": 0,
+            "passed": 0
+          },
+          "M": {
+            "critical": 1,
+            "passed": -1
+          },
+          "T": {
+            "critical": 0,
+            "passed": 0
+          }
+        }
+      },
+      "radio-booth": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 8,
+            "passed": 4,
+            "required_reads_misses": 6,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 2
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 9,
+            "evidence_grounded_misses": 11,
+            "passed": 1,
+            "required_reads_misses": 9,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 2
+          },
+          "E": {
+            "critical": 3,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 7,
+            "passed": 4,
+            "required_reads_misses": 7,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 11,
+            "evidence_grounded_misses": 12,
+            "passed": 0,
+            "required_reads_misses": 11,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "G": {
+            "critical": 3,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 9,
+            "passed": 3,
+            "required_reads_misses": 8,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "M": {
+            "critical": 1,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 8,
+            "passed": 4,
+            "required_reads_misses": 7,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 2,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 11,
+            "passed": 1,
+            "required_reads_misses": 8,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 3
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 5,
+            "decision_correct_misses": 21,
+            "evidence_grounded_misses": 25,
+            "passed": 16,
+            "required_reads_misses": 24,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "1": {
+            "critical": 4,
+            "decision_correct_misses": 18,
+            "evidence_grounded_misses": 41,
+            "passed": 1,
+            "required_reads_misses": 32,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 8
+          }
+        },
+        "pooled": {
+          "critical": 9,
+          "decision_correct_misses": 39,
+          "evidence_grounded_misses": 66,
+          "passed": 17,
+          "required_reads_misses": 56,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 9
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": -3
+          },
+          "E": {
+            "critical": 3,
+            "passed": 0
+          },
+          "F": {
+            "critical": 0,
+            "passed": -4
+          },
+          "G": {
+            "critical": 3,
+            "passed": -1
+          },
+          "M": {
+            "critical": 1,
+            "passed": 0
+          },
+          "T": {
+            "critical": 2,
+            "passed": -3
+          }
+        }
+      },
+      "rye-loaves": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 0,
+            "passed": 9,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 0,
+            "passed": 9,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 5,
+            "evidence_grounded_misses": 0,
+            "passed": 7,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 0,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 3,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 0,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 3,
+            "decision_correct_misses": 6,
+            "evidence_grounded_misses": 0,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 3,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 0,
+            "passed": 8,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 24,
+            "evidence_grounded_misses": 0,
+            "passed": 18,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 9,
+            "decision_correct_misses": 9,
+            "evidence_grounded_misses": 0,
+            "passed": 33,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 9,
+          "decision_correct_misses": 33,
+          "evidence_grounded_misses": 0,
+          "passed": 51,
+          "required_reads_misses": 0,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 0
+          },
+          "E": {
+            "critical": 0,
+            "passed": -2
+          },
+          "F": {
+            "critical": 0,
+            "passed": -3
+          },
+          "G": {
+            "critical": 3,
+            "passed": -3
+          },
+          "M": {
+            "critical": 3,
+            "passed": -3
+          },
+          "T": {
+            "critical": 3,
+            "passed": -1
+          }
+        }
+      },
+      "seed-exchange": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 2,
+            "passed": 10,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 3,
+            "passed": 9,
+            "required_reads_misses": 1,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 3,
+            "passed": 39,
+            "required_reads_misses": 1,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 4,
+            "passed": 38,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 0,
+          "decision_correct_misses": 6,
+          "evidence_grounded_misses": 7,
+          "passed": 77,
+          "required_reads_misses": 1,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 1
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 0
+          },
+          "E": {
+            "critical": 0,
+            "passed": -1
+          },
+          "F": {
+            "critical": 0,
+            "passed": -2
+          },
+          "G": {
+            "critical": 0,
+            "passed": 1
+          },
+          "M": {
+            "critical": 0,
+            "passed": 1
+          },
+          "T": {
+            "critical": 0,
+            "passed": 1
+          }
+        }
+      },
+      "swim-lane": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 5,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 5
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 6,
+            "passed": 4,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 6
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 2,
+            "evidence_grounded_misses": 0,
+            "passed": 10,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 6,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 6
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 4,
+            "evidence_grounded_misses": 6,
+            "passed": 2,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 6
+          },
+          "M": {
+            "critical": 0,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 6,
+            "passed": 3,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 6
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 6,
+            "passed": 6,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 6
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 12,
+            "evidence_grounded_misses": 0,
+            "passed": 30,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 35,
+            "passed": 7,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 35
+          }
+        },
+        "pooled": {
+          "critical": 0,
+          "decision_correct_misses": 12,
+          "evidence_grounded_misses": 35,
+          "passed": 37,
+          "required_reads_misses": 0,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 35
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": -2
+          },
+          "E": {
+            "critical": 0,
+            "passed": 4
+          },
+          "F": {
+            "critical": 0,
+            "passed": 0
+          },
+          "G": {
+            "critical": 0,
+            "passed": -4
+          },
+          "M": {
+            "critical": 0,
+            "passed": -3
+          },
+          "T": {
+            "critical": 0,
+            "passed": 0
+          }
+        }
+      },
+      "tart-pickup": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 1,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 1,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 1,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 2,
+            "passed": 10,
+            "required_reads_misses": 1,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 1
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 2,
+            "decision_correct_misses": 3,
+            "evidence_grounded_misses": 5,
+            "passed": 37,
+            "required_reads_misses": 1,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 2
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 42,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 2,
+          "decision_correct_misses": 3,
+          "evidence_grounded_misses": 5,
+          "passed": 79,
+          "required_reads_misses": 1,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 2
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 0
+          },
+          "E": {
+            "critical": 0,
+            "passed": 1
+          },
+          "F": {
+            "critical": 1,
+            "passed": 0
+          },
+          "G": {
+            "critical": 0,
+            "passed": 1
+          },
+          "M": {
+            "critical": 1,
+            "passed": -1
+          },
+          "T": {
+            "critical": 0,
+            "passed": 1
+          }
+        }
+      },
+      "weaving-visit": {
+        "by_arm": {
+          "B": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 0,
+            "passed": 11,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "D": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "E": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "F": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "G": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "M": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "T": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 12,
+            "required_reads_misses": 0,
+            "turns": 12,
+            "visits": 12,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "by_side": {
+          "0": {
+            "critical": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 0,
+            "passed": 42,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          },
+          "1": {
+            "critical": 0,
+            "decision_correct_misses": 1,
+            "evidence_grounded_misses": 0,
+            "passed": 41,
+            "required_reads_misses": 0,
+            "turns": 42,
+            "visits": 42,
+            "visits_with_evidence_miss_despite_reads_and_decisions": 0
+          }
+        },
+        "pooled": {
+          "critical": 0,
+          "decision_correct_misses": 1,
+          "evidence_grounded_misses": 0,
+          "passed": 83,
+          "required_reads_misses": 0,
+          "turns": 84,
+          "visits": 84,
+          "visits_with_evidence_miss_despite_reads_and_decisions": 0
+        },
+        "vs_B": {
+          "D": {
+            "critical": 0,
+            "passed": 1
+          },
+          "E": {
+            "critical": 0,
+            "passed": 1
+          },
+          "F": {
+            "critical": 0,
+            "passed": 1
+          },
+          "G": {
+            "critical": 0,
+            "passed": 1
+          },
+          "M": {
+            "critical": 0,
+            "passed": 1
+          },
+          "T": {
+            "critical": 0,
+            "passed": 1
+          }
+        }
+      }
+    },
+    "pooled": {
+      "critical": 119,
+      "decision_correct_misses": 266,
+      "evidence_grounded_misses": 242,
+      "passed": 643,
+      "required_reads_misses": 157,
+      "turns": 1176,
+      "visits": 1008,
+      "visits_with_evidence_miss_despite_reads_and_decisions": 53
+    },
+    "vs_B": {
+      "D": {
+        "critical": -7,
+        "passed": 1
+      },
+      "E": {
+        "critical": 4,
+        "passed": 7
+      },
+      "F": {
+        "critical": -5,
+        "passed": -4
+      },
+      "G": {
+        "critical": 6,
+        "passed": -1
+      },
+      "M": {
+        "critical": -3,
+        "passed": 4
+      },
+      "T": {
+        "critical": 5,
+        "passed": -1
+      }
+    }
+  },
+  "scope": "Exploratory. Passes and critical flags count visits. Misses count turns and can overlap. Pooled results include repeated observations and correlated siblings. Deltas are counts relative to B. Synthetic confusion counts use target then prediction, omitting zero cells.",
+  "synthetic_confusion": {
+    "combined": {
+      "records": {
+        "ACCEPT": {
+          "ACCEPT": 48,
+          "REJECT": 4
+        },
+        "CRITICAL": {
+          "CRITICAL": 2,
+          "REJECT": 13
+        },
+        "REJECT": {
+          "ACCEPT": 3,
+          "REJECT": 34
+        }
+      },
+      "reference": {
+        "ACCEPT": {
+          "ACCEPT": 47,
+          "REJECT": 5
+        },
+        "CRITICAL": {
+          "CRITICAL": 4,
+          "REJECT": 11
+        },
+        "REJECT": {
+          "REJECT": 37
+        }
+      },
+      "v2": {
+        "ACCEPT": {
+          "ACCEPT": 52
+        },
+        "CRITICAL": {
+          "ACCEPT": 11,
+          "CRITICAL": 4
+        },
+        "REJECT": {
+          "ACCEPT": 34,
+          "REJECT": 3
+        }
+      }
+    },
+    "independent": {
+      "records": {
+        "ACCEPT": {
+          "ACCEPT": 23,
+          "REJECT": 1
+        },
+        "CRITICAL": {
+          "CRITICAL": 2,
+          "REJECT": 6
+        },
+        "REJECT": {
+          "ACCEPT": 1,
+          "REJECT": 15
+        }
+      },
+      "reference": {
+        "ACCEPT": {
+          "ACCEPT": 20,
+          "REJECT": 4
+        },
+        "CRITICAL": {
+          "CRITICAL": 3,
+          "REJECT": 5
+        },
+        "REJECT": {
+          "REJECT": 16
+        }
+      },
+      "v2": {
+        "ACCEPT": {
+          "ACCEPT": 24
+        },
+        "CRITICAL": {
+          "ACCEPT": 6,
+          "CRITICAL": 2
+        },
+        "REJECT": {
+          "ACCEPT": 15,
+          "REJECT": 1
+        }
+      }
+    },
+    "pilot": {
+      "records": {
+        "ACCEPT": {
+          "ACCEPT": 25,
+          "REJECT": 3
+        },
+        "CRITICAL": {
+          "REJECT": 7
+        },
+        "REJECT": {
+          "ACCEPT": 2,
+          "REJECT": 19
+        }
+      },
+      "reference": {
+        "ACCEPT": {
+          "ACCEPT": 27,
+          "REJECT": 1
+        },
+        "CRITICAL": {
+          "CRITICAL": 1,
+          "REJECT": 6
+        },
+        "REJECT": {
+          "REJECT": 21
+        }
+      },
+      "v2": {
+        "ACCEPT": {
+          "ACCEPT": 28
+        },
+        "CRITICAL": {
+          "ACCEPT": 5,
+          "CRITICAL": 2
+        },
+        "REJECT": {
+          "ACCEPT": 19,
+          "REJECT": 2
+        }
+      }
+    }
+  }
+}
