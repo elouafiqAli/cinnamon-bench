@@ -196,6 +196,7 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
     </div>
   </div>
   <div id="summary" aria-live="polite"></div>
+  <div id="examples" class="choices note"></div>
   <div class="controls">
     <input id="query" type="search" placeholder="Search case, request or reply" aria-label="Search case, request or reply">
     <select id="repeat" aria-label="Repeat"><option value="">All repeats</option></select>
@@ -481,6 +482,30 @@ $('clear').onclick=()=>{
   $('multi').setAttribute('aria-pressed','false');
   filter();
 };
+// Curated starting points link to the measured trial, never a rewritten reply.
+if(!stages){
+  $('examples').textContent='Explore MIPROv2';
+  for(const [id,caption] of [['F15','The $45 limit'],['F19','A cancelled visit'],['F08','Two turns at the science fair']]){
+    if(!byRun.has('M_off/'+id+'/1'))continue;
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='link';
+    link.textContent=id+' · '+caption;
+    link.onclick=()=>{
+      $('panel').value='all';
+      $('left').value='M_off';
+      $('right').value='M_low';
+      $('multi').setAttribute('aria-pressed','false');
+      $('outcome').value='';
+      $('query').value=id;
+      $('repeat').value='1';
+      ranking();
+      compare();
+      $('conversations').scrollIntoView();
+    };
+    $('examples').appendChild(link);
+  }
+}else $('examples').hidden=true;
 document.querySelector('a[href="#method"]').onclick=()=>{$('method').open=true;};
 ranking();
 compare();
