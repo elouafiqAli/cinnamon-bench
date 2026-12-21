@@ -1,0 +1,209 @@
+{
+  "B": {
+    "title": "Astra original",
+    "origin": "Astra Ultra 6.3",
+    "parent": null,
+    "goal": "Answer a city request through native tools while keeping transactions read-only.",
+    "changes": [
+      "Use the original company rules developed with Astra in a coding harness.",
+      "Keep six recent exchanges and fold older user requests into the current question.",
+      "Let Luna choose the final function directly after its lookups."
+    ],
+    "focus": {
+      "continuity": "Use history to resolve references and let the latest correction win.",
+      "clarify": "Ask for missing user information before guessing.",
+      "evidence": "Refresh each relevant source once and cite every record needed to support the winner.",
+      "decision": "Separate missing facts from proven failures before considering confirmation or booking changes.",
+      "reply": "Show only the winning option and check that the function agrees with the answer."
+    },
+    "watch": "B passed 180 of 240 turns, yet only one of 24 conversations passed all ten turns."
+  },
+  "H": {
+    "title": "Astra with checks",
+    "origin": "Astra Ultra 6.3 + NOOA",
+    "parent": "B",
+    "goal": "Give Luna a chance to correct a risky draft before delivery.",
+    "changes": [
+      "Keep Astra’s company text and add the shared NOOA check instructions.",
+      "Suggest pairs of records that share a place and may belong together.",
+      "Let Luna revise a checked draft and let the host enforce supported corrections."
+    ],
+    "focus": {
+      "continuity": "Keep B’s six recent exchanges and the older user requests.",
+      "clarify": "Ask for missing user details before committing to a target.",
+      "evidence": "Gather all needed records before checking a draft, since the check only sees existing reads.",
+      "decision": "Inspect check feedback on the proposed action and citations before choosing a final function.",
+      "reply": "Submit the proposed wording for high-stakes requests so Luna can address warnings."
+    },
+    "watch": "Luna’s revisions turned 38 failing drafts into passes, yet 11 conversations still had a critical turn."
+  },
+  "K": {
+    "title": "Astra with full history",
+    "origin": "Astra Ultra 6.3 + NOOA",
+    "parent": "H",
+    "goal": "Test whether retaining earlier assistant replies helps Astra’s design resume a plan.",
+    "changes": [
+      "Keep H’s company instructions, tools and checks unchanged.",
+      "Keep earlier user and assistant messages in order until a permission reset."
+    ],
+    "focus": {
+      "continuity": "Earlier assistant replies stay visible as context for references and corrections.",
+      "clarify": "Ask for missing user details before committing to a target.",
+      "evidence": "Read current records again even when an earlier answer remains visible.",
+      "decision": "Apply H’s ordering for unknown facts, failed constraints and feasible requests.",
+      "reply": "Keep H’s winner-only answer and final agreement check."
+    },
+    "watch": "K and H each passed 184 turns, and K completed one conversation against H’s two."
+  },
+  "D": {
+    "title": "Intent first",
+    "origin": "Engineering · Round 1",
+    "parent": null,
+    "goal": "Keep the user’s plan intact through corrections, pronouns and side trips.",
+    "changes": [
+      "Write a new company prompt around the user’s last selection and limits for each task.",
+      "Ask one question naming the alternatives when the choice matters.",
+      "Keep the shared NOOA checks and six recent exchanges."
+    ],
+    "focus": {
+      "continuity": "Update only the corrected detail and preserve other plans during a detour.",
+      "clarify": "Name the alternatives, then continue from the user’s answer without restarting.",
+      "evidence": "Resolve similar names using identifying details and refresh facts that can change.",
+      "decision": "Test the whole plan, including service time, fees, minimums and exact limits.",
+      "reply": "Lead with the answer and offer one useful next step where needed."
+    },
+    "watch": "D handled 22 of 30 returns to a topic, yet none of its 24 conversations passed every turn."
+  },
+  "S": {
+    "title": "Evidence first",
+    "origin": "Engineering · Round 1",
+    "parent": null,
+    "goal": "Test the leading option against every constraint before recommending it.",
+    "changes": [
+      "Write an independent policy around the facts needed for each claim.",
+      "Look for evidence that would rule out the leading option.",
+      "Check whether the customer’s answer and the chosen action agree."
+    ],
+    "focus": {
+      "continuity": "Rebuild the active target and exclusions from the user’s words after topic changes.",
+      "clarify": "Ask the smallest question that resolves a missing preference or ambiguous match.",
+      "evidence": "Match the exact place and item across records and support each disqualified option.",
+      "decision": "Distinguish price questions, new orders and requests to change an existing booking.",
+      "reply": "Give actual values, explain the decisive tradeoff and omit irrelevant alternatives."
+    },
+    "watch": "S asked 22 of 24 needed questions, but only 12 clarification and follow-up pairs passed both reviews."
+  },
+  "M": {
+    "title": "MIPROv2 from intent",
+    "origin": "MIPROv2 · Round 1",
+    "parent": "D",
+    "goal": "Teach Luna to finish gathering evidence while following changes in the user’s plan.",
+    "changes": [
+      "Rewrite D’s instructions and select one four-turn example.",
+      "Demonstrate a lunch quote, a venue lookup and a change of walking origin.",
+      "Make the limits of the check tool explicit."
+    ],
+    "focus": {
+      "continuity": "Track the active constraints and leave unrelated plans intact.",
+      "clarify": "Ask for a missing choice only when it changes the answer, as with the example’s walking origin.",
+      "evidence": "Use each source only for facts it establishes and gather all required records before checking.",
+      "decision": "Report evidence gaps, explain known blockers and offer confirmation only for a feasible request.",
+      "reply": "Cover each requested detail directly and add a useful next step."
+    },
+    "watch": "The same selected text scored 64.83 and 59.00 on repeat validation runs and passed no full fresh conversations."
+  },
+  "E": {
+    "title": "GEPA from evidence",
+    "origin": "GEPA · Round 1",
+    "parent": "S",
+    "goal": "Use a resolved choice to continue the task without asking the user again.",
+    "changes": [
+      "Rewrite S using feedback from complete training conversations.",
+      "Classify the user’s request before choosing which sources to read.",
+      "Keep the policy free of embedded examples."
+    ],
+    "focus": {
+      "continuity": "Apply reversals immediately and retain preferences that remain relevant.",
+      "clarify": "Treat the target as resolved once the user’s choice and current records identify it.",
+      "evidence": "Keep directory, live status, route and booking evidence distinct when matching the target.",
+      "decision": "Classify existing bookings, new requests, information and prohibited requests before lookup.",
+      "reply": "State the decisive limit and direct eligible booking changes to Reservations."
+    },
+    "watch": "E completed 11 of 24 clarification and follow-up pairs, one fewer than its starting policy S."
+  },
+  "C": {
+    "title": "Revision with shorter history",
+    "origin": "Engineering · Round 2",
+    "parent": "R",
+    "goal": "Isolate how much the revised company instructions depend on full conversation history.",
+    "changes": [
+      "Use R’s exact instructions and NOOA checks.",
+      "Keep six recent exchanges and prepend older user requests to the current question."
+    ],
+    "focus": {
+      "continuity": "Recover older plans from user requests once the earlier assistant replies fall outside the window.",
+      "clarify": "Ask for a missing choice before letting a route record imply the user’s starting point.",
+      "evidence": "Match the exact subject and date and copy current record identifiers into citations.",
+      "decision": "Choose the prescribed function for each verified outcome, including a single failed limit.",
+      "reply": "State the conclusion first and give the actual value and limit when a constraint fails."
+    },
+    "watch": "C and R each had seven critical conversations, with only one critical conversation in common."
+  },
+  "R": {
+    "title": "Revision with full history",
+    "origin": "Engineering · Round 2",
+    "parent": null,
+    "goal": "Bind each verified outcome to a specific function while preserving separate plans.",
+    "changes": [
+      "Synthesize a new policy from pilot errors and the first two searches.",
+      "Name the final functions for failed limits, missing facts, new orders and active changes.",
+      "Retain both sides of earlier exchanges until a permission reset."
+    ],
+    "focus": {
+      "continuity": "Track each person’s place, origin, party size, timing and limits separately.",
+      "clarify": "Ask for consequential missing choices and look up facts the service can supply.",
+      "evidence": "Plan every read before checking and cite the current identifiers for each necessary link.",
+      "decision": "A single verified failure calls for no_feasible_option and missing decisive data calls for cannot_verify.",
+      "reply": "Reconcile warnings with the records, give the conclusion and explain the next step."
+    },
+    "watch": "The same R instructions scored 64.17 and 37.50 at the start of the two validation searches."
+  },
+  "N": {
+    "title": "MIPROv2 from revision",
+    "origin": "MIPROv2 · Round 2",
+    "parent": "R",
+    "goal": "Distinguish questions about feasibility from a request to start or change a booking.",
+    "changes": [
+      "Rewrite R and select a four-turn example with two bookings at the same venue.",
+      "Demonstrate resolving the afternoon booking and then checking a walking limit.",
+      "Keep full history and require warnings to be checked against the fetched records."
+    ],
+    "focus": {
+      "continuity": "Preserve the rest of the plan when the user corrects one detail.",
+      "clarify": "Ask one question when ambiguity changes the answer, then use the chosen booking.",
+      "evidence": "Match the place, item, date and route exactly and cite the smallest sufficient set of current rows.",
+      "decision": "Separate a price inquiry from a feasible new request before offering confirmation.",
+      "reply": "Give the conclusion, the relevant calculation or limit and a useful next step."
+    },
+    "watch": "N asked all 24 needed questions and 16 unnecessary ones, with only 14 follow-up pairs passing both reviews."
+  },
+  "G": {
+    "title": "GEPA from revision",
+    "origin": "GEPA · Round 2",
+    "parent": "R",
+    "goal": "Turn a verified fact such as travel time into a decision about the user’s actual limit.",
+    "changes": [
+      "Rewrite R using feedback on training conversations and retain full history.",
+      "Separate a route estimate from the judgment that a deadline is achievable.",
+      "Give an explicit rule for partial substitutes without embedding an example."
+    ],
+    "focus": {
+      "continuity": "Carry forward the group size, chosen place, route and timing as details change.",
+      "clarify": "Resolve missing choices or identities once, then read the relevant source.",
+      "evidence": "Refresh current facts and explicitly calculate arrival times, quantities and totals.",
+      "decision": "Treat a failed requirement as unavailable even when a partial substitute fits.",
+      "reply": "Keep the explanation concise and include the calculation and useful next step."
+    },
+    "watch": "G sent a positive action for seven failed constraints, with acceptable wording on six."
+  }
+}
