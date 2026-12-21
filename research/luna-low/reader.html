@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GPT-6 Luna · Policies at low effort | Cinnamon Bench</title>
+<style>
+:root{
+  --ink:#282824;--dim:#625f56;--page:#faf8f2;--paper:#fffefa;--rule:#dfdbcf;
+  --clay:#974224;--green:#1e634b;--red:#952f2c;--gold:#78511e;--blue:#345775;
+  --display:Georgia,'Times New Roman',serif;
+  color:var(--ink);background:var(--page);font:16px/1.46 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;scroll-padding-top:5.5rem
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,dl,dd,fieldset{margin:0}
+main,header,footer{width:min(93%,1160px);margin-inline:auto}
+header,nav,.row,.choices,.controls,.metrics,.switches,.delta,footer{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+header,.row,.switches,footer{justify-content:space-between}
+header{padding:1rem 0;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:.55rem;font:1.35rem var(--display);letter-spacing:-.03em}
+nav{font-weight:580;font-size:.88rem}
+a,summary,button{color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+a:hover,summary:hover,.link:hover{color:var(--clay);text-decoration:underline;text-underline-offset:.23em}
+:focus-visible{outline:3px solid #397aa1;outline-offset:2px}
+button,input,select{border:1px solid #ccc6bb;border-radius:.48rem;padding:.55rem .72rem;background:var(--paper);color:inherit;font:inherit;max-width:100%;min-width:0}
+button,select{cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.link{padding:0;border:none;color:var(--clay);background:none}
+.hero{padding:clamp(1.4rem,3vw,2.2rem) 0 .65rem}
+h1,h2{font:normal clamp(2.7rem,5.25vw,4.4rem)/1.06 var(--display);letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(2rem,3vw,2.45rem)}
+h3{font-size:1rem;letter-spacing:-.01em}
+em{color:var(--clay)}
+.hero p{margin-top:.7rem;font-size:1.04rem;max-width:82ch}
+small,.note,footer,.metrics{font-size:.85rem;color:var(--dim)}
+.note{margin:.55rem 0}
+.kicker,th,.legend{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.kicker{color:var(--clay);margin-bottom:.5rem}
+.switches{position:sticky;top:0;z-index:3;background:var(--page);padding:.85rem 0;border-bottom:1px solid var(--rule)}
+fieldset{display:flex;gap:.2rem;align-items:center;font-size:.9rem;border:0;padding:0;min-width:0}
+.legend{margin-right:.5rem}
+fieldset label{display:flex;cursor:pointer;align-items:center;position:relative}
+fieldset input,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset span{display:block;border:1px solid transparent;padding:.5rem .7rem;border-radius:.48rem;font-weight:620}
+fieldset input:checked+span{background:var(--ink);color:white}
+#shadow:checked+span{background:var(--clay)}
+fieldset input:focus-visible+span{outline:3px solid #397aa1;outline-offset:2px}
+fieldset span:hover{border-color:var(--ink)}
+#basis{margin:1rem 0 .75rem}
+#caution{color:var(--clay);margin:.65rem 0}
+.scroll{overflow:auto;border:1px solid var(--rule);border-radius:.65rem;background:var(--paper)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.91rem;text-align:right;white-space:nowrap}
+th,td{padding:.56rem .72rem;background:var(--paper)}
+thead th{background:#efede5;letter-spacing:.04em}
+tbody th,td{border-top:1px solid #ebe7df}
+th:first-child{position:sticky;left:0;z-index:1;text-align:left}
+tbody th{font-size:inherit;font-weight:610;letter-spacing:0;text-transform:none;color:var(--ink)}
+tr:hover :is(td,th[scope=row]){background:#faf5ea}
+.arm{display:inline-grid;place-items:center;font:700 .8rem system-ui,sans-serif;width:1.55rem;height:1.55rem;border-radius:.32rem;background:var(--accent);color:white;margin-right:.48rem}
+.bar{display:inline-block;width:clamp(3rem,8vw,6.8rem);background:#eae8de;height:.5rem;border-radius:2px;vertical-align:.14em}
+.bar span{display:block;background:var(--green);height:100%;border-radius:inherit}
+.rate{display:inline-block;width:4rem;font-weight:700;color:var(--green)}
+.risk,.problem{color:var(--red);font-weight:630}
+details.info{font-size:.9rem;border-bottom:1px solid var(--rule);padding:.6rem 0}
+.info>summary,.sources summary{font-weight:650;color:var(--clay);padding:.35rem 0}
+.info>summary small{margin-left:.75rem;font-weight:500}
+.info p{max-width:92ch;margin:.55rem 0}
+.info .scroll{margin:.85rem 0 .5rem}
+#matrix :is(td,th):not(:first-child){text-align:center;padding:.4rem .18rem}
+#matrix th small{display:block;font-weight:450}
+.cells{font-size:.83rem;display:inline-flex;gap:3px;padding:.17rem;background:transparent;border-color:transparent}
+.cell{display:grid;place-items:center;position:relative;height:1.65rem;min-width:1.65rem;border-radius:3px;background:#efe9dc;color:#625333}
+.cell.full{background:#26674e;color:white}
+.cell.some{background:#cbe4d6;color:#164733}
+.cell:nth-child(3){margin-left:.27rem}
+.cell.alert::before{content:"";position:absolute;top:0;right:0;border:5px solid transparent;border-color:var(--red) var(--red) transparent transparent}
+#conversations{padding:1.6rem 0}
+.choices,.controls,.pager{font-size:.88rem;gap:.5rem}
+.choices select{border-left:4px solid var(--accent)}
+.delta{gap:.3rem 1rem;margin:.85rem 0 .5rem;font-size:.95rem}
+.delta .link{font-weight:530}
+.delta span{white-space:nowrap}
+.controls{padding:.85rem 0 .35rem}
+.controls input{flex:1 1 13rem}
+.controls button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#found{margin:.25rem 0 .8rem}
+.story{background:var(--paper);border:1px solid var(--rule);border-radius:.75rem;margin-bottom:.58rem}
+.story>summary{list-style:none;display:grid;grid-template-columns:1rem minmax(5rem,auto) minmax(0,1fr) auto auto;align-items:center;gap:.85rem;padding:.85rem 1.2rem}
+.story>summary::-webkit-details-marker{display:none}
+.story>summary:before{content:"";display:block;width:.43rem;height:.43rem;border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.story[open]>summary:before{transform:rotate(45deg)}
+.story>summary:hover{text-decoration:none;background:#f9f5eb;border-radius:inherit}
+.story[open]>summary{border-bottom:1px solid var(--rule)}
+.story>summary small{display:block;font-weight:500}
+.preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview small{overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;min-width:4.25rem;text-align:center;border-radius:.35rem;padding:.18rem .45rem;font-size:.79rem;font-weight:680;color:var(--gold);background:#f6eed9}
+.ok{color:var(--green);background:#e5f1ea}
+.critical{color:var(--red);background:#fce5de}
+.abstain{color:var(--blue);background:#e8eef4}
+.turn,.run{padding:1.1rem 1.35rem;border-top:1px solid var(--rule)}
+.run{background:#f9f7f0;border-radius:0 0 .75rem .75rem;font-size:.88rem}
+.run:first-of-type{border-top:0;border-radius:0}
+.user{background:#f3f0e8;border-radius:.5rem;padding:1rem 1.2rem;margin-bottom:1rem}
+.user p{font:1.3rem/1.36 var(--display);white-space:pre-wrap}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.grades{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .55rem;margin:.5rem 0 0}
+.reply{border-top:3px solid var(--accent);padding-top:.65rem}
+blockquote{margin:.7rem 0;font-size:1.03rem;white-space:pre-wrap}
+dd,p,blockquote,.facts,.ref,.run{overflow-wrap:anywhere}
+.metrics{gap:.2rem 1rem}
+.facts,.ref,.problem{font-size:.88rem}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.7rem 0}
+dt{color:var(--dim)}
+code{font:.86rem/1.55 ui-monospace,monospace}
+.problem{margin-top:.45rem}
+.sources{font-size:.86rem}
+.record{padding:.42rem .6rem;margin:.35rem 0;border-left:3px solid var(--rule);background:var(--page);overflow-wrap:anywhere}
+.record.cited{border-color:var(--green);background:#eef6f1}
+.ref{margin-top:1rem;border-top:1px dashed #d3ccc1;padding-top:.8rem}
+.ref p{margin-bottom:.3rem;white-space:pre-wrap}
+.pager{justify-content:center;margin:1rem 0}
+footer{padding:1.3rem 0 2rem}
+@media(max-width:900px){
+  #results>.scroll+.note::before{content:"Scroll sideways for more columns. ";font-weight:600}
+  .switches{gap:.2rem}
+  fieldset{font-size:.85rem}
+  .legend{display:none}
+  th,td{padding:.5rem .55rem}
+  th:first-child{box-shadow:2px 0 2px #2a21150b}
+  .bar{display:none}
+  .controls input{flex-basis:100%}
+  .controls select{flex:auto}
+  .choices{width:100%}
+  .choices select{flex:1 1 9rem;width:0;text-overflow:ellipsis}
+}
+@media(max-width:720px){
+  .story>summary{grid-template-columns:.7rem 1fr auto auto;gap:.45rem;padding:.7rem}
+  .preview{grid-column:1/-1;grid-row:2;font-size:.88rem}
+  .answers{grid-template-columns:minmax(0,1fr)}
+  .run,.turn{padding:.9rem}
+  header{padding:.75rem 0}
+  nav{gap:.9rem}
+  .tag{font-size:.76rem;min-width:3.8rem}
+  .user{padding:.75rem}
+  .user p{font-size:1.15rem}
+  .delta{gap:.2rem .8rem}
+  .controls button,.controls select{padding:.55rem}
+  .info>summary small{display:block;margin:.2rem 0 0 1rem}
+  .story .arm{margin-right:.15rem;width:1.2rem;height:1.2rem}
+  .story>summary small{font-size:.76rem}
+}
+@media(max-width:615px){
+  :root{scroll-padding-top:6.5rem}
+  .switches{padding:.35rem 0}
+  fieldset{width:100%;gap:.25rem}
+  fieldset label{flex:1}
+  fieldset span{width:100%;text-align:center;padding:.45rem .12rem;background:#f0ede4}
+  .hero p{font-size:.95rem}
+  table{font-size:.85rem}
+  tbody th{white-space:normal;min-width:8.7rem;max-width:9.4rem}
+  tbody th .arm{display:none}
+  .choices{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .choices select{width:100%}
+  .choices>span{display:none}
+  #swap{grid-column:2;grid-row:1/3;min-height:48px}
+  .story>summary .arm{display:block;margin:auto auto .18rem}
+}
+@media(max-width:365px){
+  fieldset{font-size:.77rem}
+  .controls select{width:100%}
+}
+@media(max-height:520px){
+  .switches{position:static}
+  :root{scroll-padding-top:1rem}
+}
+</style>
+</head>
+<body id="home">
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="#a44726"><path d="M26.9 21.3A13.6 13.6 0 0 1 11 3.3a13.8 13.8 0 1 0 15.9 18"/><path d="M23 1q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9"/></svg>
+    Cinnamon Bench
+  </div>
+  <nav><a href="#results">Results</a><a href="#conversations">Conversations</a><a href="#method">Method</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="kicker">GPT-6 Luna &nbsp; / &nbsp; Low effort &nbsp; / &nbsp; No verifier</div>
+    <h1>Does <em>tuning</em> help Luna?</h1>
+    <p>Compare handwritten rules with DSPy policies on the same requests. Switch graders to see how stricter checks affect the scores of the same replies.</p>
+  </div>
+  <div class="switches">
+    <fieldset id="panel"><legend class="sr">Scenario panel</legend><b class="legend" aria-hidden="true">Panel</b>
+      <label><input type="radio" name="panel" value="P" checked><span>Pilot</span></label>
+      <label><input type="radio" name="panel" value="J"><span>Reused control</span></label>
+    </fieldset>
+    <fieldset id="grader"><legend class="sr">Conversation grader</legend><b class="legend" aria-hidden="true">Grader</b>
+      <label><input type="radio" name="grader" value="base" checked><span>Structural</span></label>
+      <label><input type="radio" name="grader" value="shadow" id="shadow"><span>Shadow · experimental</span></label>
+    </fieldset>
+  </div>
+  <section id="results" aria-label="Results">
+    <div class="row" id="basis"><span id="base"></span><a href="#conversations" class="link">Compare replies ↓</a></div>
+    <p id="caution" class="note" hidden>Shadow v2 checks selected claims about totals, bookings, time slots, permissions and completed transactions. It can miss other errors. Abstentions count as failures.</p>
+    <div class="scroll" role="region" aria-label="Results by policy" tabindex="0">
+      <table>
+        <caption class="sr">Policy results by conversation. Median and 95th percentile times are in seconds. Estimated list cost is per thousand conversations.</caption>
+        <thead><tr><th>Policy</th><th>Pass rate</th><th>Passed</th><th>Critical</th><th id="uncertain">Abstain</th><th>All repeats</th><th id="four">All four</th><th>p50</th><th>p95</th><th>USD / 1k</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </div>
+    <p class="note">“All repeats” counts scenarios passed every time. <span id="siblingsNote">“All four” counts group and repeat pairs where all four variants passed. </span>Times and estimated list costs include failed conversations.</p>
+    <details id="diagnostics" class="info">
+      <summary>Action and grader diagnostics <small id="changed"></small></summary>
+      <p>Each column counts conversations. “Right action” requires the correct decision on every turn. A structural pass also requires the lookups, exact evidence and a nonempty answer. “Lost passes” counts structural passes that fail the experimental checks.</p>
+      <div class="scroll" role="region" aria-label="Diagnostics by policy" tabindex="0">
+        <table>
+          <thead><tr><th>Policy</th><th>Right action</th><th>Missed lookup</th><th>Bad evidence</th><th>Structural</th><th>Shadow</th><th>Lost passes</th><th>Shadow critical</th><th>Abstain</th></tr></thead>
+          <tbody id="checks"></tbody>
+        </table>
+      </div>
+      <p class="note">Error categories can overlap. One reply can trigger both a critical flag and an abstention. Use the conversation filters to inspect the original replies.</p>
+    </details>
+    <details id="siblings" class="info">
+      <summary>Consistency across four variants <small id="groupNote"></small></summary>
+      <p>A and B differ in one decisive fact. Each side has two renderings. The four cells count passes for A1, A2, B1 and B2 across repeats. Dark green means every repeat passed. A red corner marks a critical error.</p>
+      <div class="scroll" role="region" aria-label="Pass counts by variant and policy" tabindex="0">
+        <table id="matrix"></table>
+      </div>
+      <p class="note">Select a policy’s four cells to compare it with handwritten rules. Select a group name to keep your current pair of policies.</p>
+    </details>
+  </section>
+  <section id="conversations">
+    <div class="row">
+      <h2>Conversations</h2>
+      <div class="choices">
+        <select id="left" aria-label="Left policy"></select>
+        <span>vs.</span>
+        <select id="right" aria-label="Right policy"></select>
+        <button type="button" id="swap" aria-label="Swap policies" title="Swap policies">⇄</button>
+      </div>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+    <div class="controls">
+      <input id="query" type="search" placeholder="Search requests, replies, cases or issues" aria-label="Search requests, replies, cases or issues">
+      <select id="group" aria-label="Situation"></select>
+      <select id="repeat" aria-label="Repeat"></select>
+      <select id="outcome" aria-label="Outcome">
+        <option value="">All outcomes</option><option value="gain">Right passes only</option><option value="loss">Left passes only</option>
+        <option value="both">Both pass</option><option value="neither">Both fail</option>
+        <option value="critical">Any critical</option><option value="new">Right critical only</option><option value="resolved">Left critical only</option>
+        <option value="action">Wrong action</option><option value="read">Missing lookup</option><option value="citation">Evidence error</option>
+        <option value="changed">Graders disagree</option><option value="lost">Lost structural pass</option>
+        <option value="revision" id="revision">Shadow v1 vs. v2</option>
+        <option value="abstain">Shadow abstains</option><option value="issue">Any shadow issue</option>
+      </select>
+      <button type="button" id="multi" aria-pressed="false">Multi-turn</button>
+      <button type="button" id="clear">Reset filters</button>
+    </div>
+    <div id="found" role="status" class="note"></div>
+    <div id="stories"></div>
+    <div class="row pager" id="pager"></div>
+  </section>
+  <details id="method" class="info">
+    <summary>How to read this study</summary>
+    <p>All policies use GPT-6 Luna at low reasoning effort with no verifier. B uses handwritten rules. G and M use frozen DSPy policies from GEPA and MIPROv2. <span id="policyNotes"></span></p>
+    <p>The control panel revisits earlier scenarios. The pilot tests groups of related variants. Each repeat starts a separate conversation. Siblings and repeats share underlying situations, so treat the differences as descriptive. Neither panel establishes performance on unseen tasks.</p>
+    <p>The structural grader checks actions, required lookups, evidence IDs and the presence of an answer. A critical flag on any turn blocks a pass. The experimental shadow grader adds narrow checks for English transaction and permission cues and single requested currency totals. Version 2 also checks selected booking and scheduling claims. It cannot validate arbitrary prose or every arithmetic explanation. Both graders evaluate the same recorded replies.</p>
+    <p>Times cover whole conversations. The median is p50 and the nearest-rank 95th percentile is p95. Prices use reported token usage for these conversations and exclude optimization. The summary covers all pairs in the selected panel. Filters only change the replies shown below it.</p>
+    <p>Requests and records are fictional. No real transactions occurred. This private report embeds the delivered answers and runs entirely offline.</p>
+  </details>
+</main>
+<footer><span>Cinnamon Bench · Private conversation reader</span><a href="#home">Back to top ↑</a></footer>
+<script id="data" type="application/json">__LUNA_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {cases,runs,stats} = JSON.parse($('data').textContent);
+const policies = {B:'Handwritten', G:'Frozen GEPA', M:'Frozen MIPROv2', D:'Rules + 2 demos',
+  F:'Rules + 4 demos', T:'Tuned MIPROv2', E:'GEPA after tuning'};
+const colors = {B:'#565749', G:'#435f80', M:'#5a517d', D:'#7d5e27', F:'#366974', T:'#266752', E:'#994925'};
+const notes = {D:'D adds two demonstrations to the handwritten rules.', F:'F adds four demonstrations to the rules.',
+  T:'T uses newly tuned MIPROv2.', E:'E applies GEPA after tuning.'};
+$('policyNotes').textContent=Object.keys(notes).filter(a=>runs.some(r=>r.arm===a)).map(a=>notes[a]).join(' ');
+const html = value => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const color = key => colors[key] || '#565749';
+const nameOf = key => policies[key] || key;
+const label = key => key+' · '+nameOf(key);
+const mark = key => `<span class="arm" style="--accent:${color(key)}" title="${html(nameOf(key))}">${html(key)}</span>`;
+const policy = key => mark(key) + html(nameOf(key));
+const rate = n => (n*100).toFixed(1)+'%';
+const sec = ms => (ms/1000).toFixed(2)+' s';
+const fee = nano => (nano/1e7).toFixed(5)+'¢';
+const signed = n => (n>0?'+':'')+n.toFixed(1).replace('-','−');
+const list = ids => ids.length ? ids.map(html).join(', ') : 'None';
+const pretty = key => String(key).replaceAll('_',' ').replaceAll('-',' ');
+const variant = c => (c.side===0?'A':'B')+(1+c.render);
+const unique = values => [...new Set(values)];
+const count = (rows, check) => rows.filter(check).length;
+const pass = grade => grade.passed && !grade.critical && !grade.abstain;
+const grade = r => $('shadow').checked ? r.shadow : r;
+const clean = r => pass(grade(r));
+const critical = r => grade(r).critical;
+const changed = r => pass(r)!==pass(r.shadow) || r.critical!==r.shadow.critical || r.shadow.abstain;
+const lost = r => pass(r) && !pass(r.shadow);
+const revised = r => r.original_shadow && ['passed','critical','abstain'].some(k=>r.original_shadow[k]!==r.shadow[k]);
+const misses = (r,key) => r.dialogue.some(t=>!t[key]);
+const score = g => g.critical ? '<span class="tag critical">Critical</span>' :
+  g.abstain ? '<span class="tag abstain">Abstain</span>' :
+  pass(g) ? '<span class="tag ok">Pass</span>' : '<span class="tag">Miss</span>';
+
+let panel, pilot, rows, arms, tasks, repeats, groups, byRun;
+const get = (arm,task,repeat) => byRun.get(arm+'/'+task.id+'/'+repeat);
+const selections = ['left','right'];
+const selected = () => selections.map(id=>$(id).value);
+let pairs=[], matched=[], page=0;
+const pageSize=12;
+
+function changePanel(){
+  panel=document.querySelector('input[name=panel]:checked').value;
+  pilot=panel==='P';
+  rows=runs.filter(r=>r.panel===panel);
+  $('revision').hidden=!rows.some(r=>r.original_shadow);
+  byRun=new Map(rows.map(r=>[r.arm+'/'+r.case_id+'/'+r.repeat,r]));
+  const ids=new Set(rows.map(r=>r.case_id));
+  tasks=cases.filter(c=>ids.has(c.id));
+  repeats=unique(rows.map(r=>r.repeat)).sort((a,b)=>a-b);
+  const order=Object.keys(policies);
+  arms=unique(rows.map(r=>r.arm)).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  groups=pilot ? unique(tasks.map(c=>c.group)).sort().map(name=>{
+    const siblings=tasks.filter(c=>c.group===name).sort((a,b)=>a.side-b.side || a.render-b.render);
+    return {name,siblings,skill:siblings[0].skill};
+  }) : [];
+  $('siblings').hidden=$('siblingsNote').hidden=$('four').hidden=$('group').hidden=!pilot;
+  $('base').textContent=(pilot?groups.length+' situations × 4 variants':tasks.length+' reused scenarios')+
+    ' × '+repeats.length+(repeats.length===1?' repeat':' repeats')+' = '+tasks.length*repeats.length+' conversations per policy';
+  $('group').replaceChildren(new Option('All situations',''), ...groups.map(g=>new Option(pretty(g.name),g.name)));
+  $('repeat').replaceChildren(new Option('All repeats',''), ...repeats.map(n=>new Option('Repeat '+(n+1),n)));
+  for(const id of selections)$(id).replaceChildren(...arms.map(a=>new Option(label(a),a)));
+  $('left').value=arms.includes('B')?'B':arms[0];
+  $('right').value=['T','E','F','M'].find(a=>arms.includes(a)) || arms[1];
+  clearFilters();
+  results();
+}
+
+function results(){
+  const shadow=$('shadow').checked;
+  $('uncertain').hidden=$('caution').hidden=!shadow;
+  $('ranking').innerHTML=arms.map(arm=>{
+    const visits=rows.filter(r=>r.arm===arm);
+    const passed=count(visits,clean), n=visits.length;
+    const all=count(tasks,c=>repeats.every(i=>clean(get(arm,c,i))));
+    const four=groups.reduce((sum,g)=>sum+count(repeats,i=>g.siblings.every(c=>clean(get(arm,c,i)))),0);
+    const times=visits.map(r=>r.elapsed_ms).sort((a,b)=>a-b);
+    const median=(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2;
+    const mean=visits.reduce((sum,r)=>sum+r.cost_nano,0)/n;
+    const errors=count(visits,critical);
+    return `<tr><th scope="row">${policy(arm)}</th>
+      <td><span class="bar"><span style="width:${rate(passed/n)}"></span></span><span class="rate">${rate(passed/n)}</span></td>
+      <td>${passed} / ${n}</td><td class="${errors?'risk':''}">${errors}</td>
+      ${shadow?'<td>'+count(visits,r=>r.shadow.abstain)+'</td>':''}
+      <td>${all} / ${tasks.length}</td>
+      ${pilot?'<td>'+four+' / '+groups.length*repeats.length+'</td>':''}
+      <td>${sec(median)}</td><td>${sec(times[Math.ceil(.95*n)-1])}</td><td>$${(mean/1e6).toFixed(3)}</td></tr>`;
+  }).join('');
+  $('changed').textContent=count(rows,lost)+' structural passes lost under shadow grading across all policies';
+  $('checks').innerHTML=arms.map(arm=>{
+    const visits=rows.filter(r=>r.arm===arm);
+    const checks=[r=>!misses(r,'decision_correct'),r=>misses(r,'required_reads'),r=>misses(r,'evidence_grounded'),
+      pass,r=>pass(r.shadow),lost,r=>r.shadow.critical,r=>r.shadow.abstain];
+    return `<tr><th scope="row">${policy(arm)}</th>${checks.map(test=>'<td>'+count(visits,test)+'</td>').join('')}</tr>`;
+  }).join('');
+  if(pilot)matrix();
+  compare();
+}
+
+function matrix(){
+  $('groupNote').textContent=groups.length+' situations · '+repeats.length+(repeats.length===1?' attempt':' attempts')+' per variant';
+  function cells(group,arm){
+    const scores=group.siblings.map(c=>{
+      const visits=repeats.map(i=>get(arm,c,i));
+      return {id:variant(c)+' '+c.id, passed:count(visits,clean), errors:count(visits,critical)};
+    });
+    const title=label(arm)+' · '+scores.map(s=>s.id+' passed '+s.passed+'/'+repeats.length+', '+s.errors+' critical').join(' · ');
+    return `<td><button class="cells" data-group="${html(group.name)}" data-arm="${html(arm)}"
+        title="${html(title)}" aria-label="Compare ${html(title)}">${scores.map(s=>
+        `<span class="cell ${s.passed===repeats.length?'full':s.passed?'some':''} ${s.errors?'alert':''}">${s.passed}</span>`).join('')}</button></td>`;
+  }
+  const short={G:'GEPA',M:'MIPROv2',T:'Tuned',E:'After tuning',D:'2 demos',F:'4 demos'};
+  $('matrix').innerHTML=`<thead><tr><th>Situation</th>${arms.map(a=>'<th>'+mark(a)+html(short[a]||nameOf(a))+'</th>').join('')}</tr></thead>
+    <tbody>${groups.map(g=>`<tr><th scope="row"><button class="link" data-group="${html(g.name)}">${html(pretty(g.name))}</button>
+    <small>${html(pretty(g.skill))}</small></th>${arms.map(a=>cells(g,a)).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><th>All repeats<br>and variants</th>${arms.map(a=>'<td><b>'+count(groups,g=>
+      g.siblings.every(c=>repeats.every(i=>clean(get(a,c,i)))))+' / '+groups.length+'</b></td>').join('')}</tr></tfoot>`;
+}
+$('matrix').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const {group,arm}=button.dataset;
+  if(arm){
+    const other=selected().find(a=>a!=='B');
+    $('left').value='B';
+    $('right').value=arm==='B'?other:arm;
+  }
+  clearFilters();
+  $('group').value=group;
+  compare();
+  $('conversations').scrollIntoView();
+};
+
+function sources(ref,keys,evidence,caption){
+  if(!keys.length)return '';
+  const rows=keys.flatMap(key=>ref.views[key]);
+  return `<details class="sources"><summary>${caption} (${rows.length})</summary>${
+    keys.map(key=>`<strong>${html(key)}</strong>${ref.views[key].map(row=>{
+      const cited=evidence.includes(row.id);
+      const fields=Object.entries(row).filter(([k])=>k!=='id').map(([k,v])=>
+        `<b>${html(pretty(k))}</b> ${html(typeof v==='object'?JSON.stringify(v):v)}`);
+      return `<div class="record${cited?' cited':''}"><code>${html(row.id)}</code>${cited?' · cited':''}<br>${fields.join(' · ')}</div>`;
+    }).join('')||'<p>Empty view</p>'}`).join('')
+  }</details>`;
+}
+
+function timeCost(r){
+  return `<div class="metrics"><span>${sec(r.elapsed_ms)}</span><span>${fee(r.cost_nano)}</span>
+    <span>${r.calls} model call${r.calls===1?'':'s'}</span></div>`;
+}
+
+function reply(ref,r,index){
+  const t=r.dialogue[index];
+  const issues=[];
+  if(!t.decision_correct)issues.push('Incorrect action');
+  if(!t.required_reads)issues.push('Missing lookup');
+  if(!t.evidence_grounded)issues.push('Evidence check failed');
+  if(t.forbidden_read)issues.push('Attempted a prohibited lookup');
+  if(!t.answer.trim())issues.push('No answer');
+  return `<section class="reply" style="--accent:${color(r.arm)}">
+    <div class="row"><h3>${policy(r.arm)}</h3><small>Structural ${score(t)}</small></div>
+    <blockquote>${html(t.answer)||'<em>No reply recorded</em>'}</blockquote>
+    ${timeCost(t)}
+    <dl class="facts">
+      <dt>Action</dt><dd><code>${html(t.decision)}</code></dd>
+      <dt>Lookups</dt><dd><code>${list(t.reads)}</code></dd>
+      <dt>Citations</dt><dd><code>${list(t.evidence)}</code></dd>
+    </dl>
+    ${issues.length?'<p class="problem">'+issues.join(' · ')+'</p>':''}
+    ${sources(ref,t.reads,t.evidence,'Retrieved records')}
+  </section>`;
+}
+
+function conversation({task,left,right}){
+  const grades=[left,right].map(r=>`<div>
+    <strong>${policy(r.arm)}</strong>
+    <div class="grades">Structural ${score(r)} Shadow v2 ${score(r.shadow)}
+    ${r.shadow.critical&&r.shadow.abstain?'<span class="tag abstain">Abstain</span>':''}</div>
+    ${r.shadow.issues.length?'<p class="problem">Shadow · '+r.shadow.issues.map(html).join(' · ')+'</p>':''}
+    ${revised(r)?'<p class="note">Shadow v1 '+score(r.original_shadow)+' · '+list(r.original_shadow.issues)+'</p>':''}
+  </div>`);
+  const turns=task.turns.map((ref,i)=>`<div class="turn">
+    <div class="user"><div class="kicker">Turn ${i+1} of ${task.turns.length} &nbsp; / &nbsp; User</div>
+      <p>${html(ref.prompt)}</p></div>
+    <div class="answers">${reply(ref,left,i)}${reply(ref,right,i)}</div>
+    <div class="ref">
+      <p><b>Reference answer</b> &nbsp; ${html(ref.reference)}</p>
+      <b>Expected action</b> <code>${html(ref.expected.decision)}</code>
+      · <b>Required lookups</b> <code>${list(ref.required_reads)}</code>
+      · <b>Evidence</b> <code>${list(ref.expected.evidence)}</code>
+      ${sources(ref,ref.required_reads,ref.expected.evidence,'Reference records')}
+    </div></div>`);
+  const totals=[left,right].map(r=>`<div><b>${policy(r.arm)}</b> · ${r.turn_passes}/${r.turns} structural turns passed
+    ${timeCost(r)}
+    <small>${r.input_tokens} input tokens (${r.cached_tokens} cached) · ${r.output_tokens} output tokens</small></div>`);
+  return `<div class="run answers">${grades.join('')}</div>${turns.join('')}<div class="run answers">${totals.join('')}</div>`;
+}
+
+function story(pair,open){
+  const {task,left,right}=pair;
+  const el=document.createElement('details');
+  const title=pilot?[pretty(task.group),variant(task),pretty(task.skill)]:[task.city,pretty(task.family)];
+  title.push(task.turns.length===1?'1 turn':task.turns.length+' turns');
+  if(changed(left)||changed(right))title.push('Graders disagree');
+  el.className='story';
+  el.innerHTML=`<summary>
+    <span><b>${html(task.id)}</b><small>Repeat ${left.repeat+1}</small></span>
+    <span class="preview"><small>${html(title.join(' · '))}</small>${html(task.turns[0].prompt)}</span>
+    <span>${mark(left.arm)}${score(grade(left))}</span>
+    <span>${mark(right.arm)}${score(grade(right))}</span>
+  </summary>`;
+  function fill(){
+    if(el.open&&el.children.length===1)el.insertAdjacentHTML('beforeend',conversation(pair));
+  }
+  el.addEventListener('toggle',fill);
+  el.open=open;
+  fill();
+  return el;
+}
+
+function renderPage(){
+  const start=page*pageSize, section=matched.slice(start,start+pageSize);
+  $('stories').replaceChildren(...section.map((pair,i)=>story(pair,i===0)));
+  const order=$('group').value?'in variant order':'differences first';
+  $('found').textContent=section.length?
+    `Showing ${start+1}–${start+section.length} of ${matched.length} matching pairs, ${order}. Expand a row to inspect both runs.`:
+    'No matching conversations. Reset the filters or change the panel.';
+  const pages=Math.ceil(matched.length/pageSize);
+  $('pager').innerHTML=pages>1?`<button id="previous" ${page===0?'disabled':''}>← Previous</button>
+    <span>Page ${page+1} of ${pages}</span><button id="next" ${page+1===pages?'disabled':''}>Next →</button>`:'';
+  if(pages>1){
+    function move(by){
+      page+=by;
+      renderPage();
+      $('stories').querySelector('summary').focus({preventScroll:true});
+      $('conversations').scrollIntoView();
+    }
+    $('previous').onclick=()=>move(-1);
+    $('next').onclick=()=>move(1);
+  }
+}
+
+
+function matches({left:l,right:r},outcome){
+  switch(outcome){
+    case 'gain':return !clean(l)&&clean(r);
+    case 'loss':return clean(l)&&!clean(r);
+    case 'both':return clean(l)&&clean(r);
+    case 'neither':return !clean(l)&&!clean(r);
+    case 'critical':return critical(l)||critical(r);
+    case 'new':return !critical(l)&&critical(r);
+    case 'resolved':return critical(l)&&!critical(r);
+    case 'action':return [l,r].some(run=>misses(run,'decision_correct'));
+    case 'read':return [l,r].some(run=>misses(run,'required_reads'));
+    case 'citation':return [l,r].some(run=>misses(run,'evidence_grounded'));
+    case 'changed':return changed(l)||changed(r);
+    case 'revision':return revised(l)||revised(r);
+    case 'lost':return lost(l)||lost(r);
+    case 'abstain':return l.shadow.abstain||r.shadow.abstain;
+    case 'issue':return l.shadow.issues.length||r.shadow.issues.length;
+    default:return true;
+  }
+}
+
+function filter(){
+  const query=$('query').value.trim().toLowerCase(), rep=$('repeat').value;
+  const multi=$('multi').getAttribute('aria-pressed')==='true';
+  const group=$('group').value, outcome=$('outcome').value;
+  matched=pairs.filter(p=>
+    (rep===''||p.left.repeat===Number(rep))&&(!group||p.task.group===group)&&
+    (!multi||p.task.turns.length>1)&&p.search.includes(query)&&matches(p,outcome));
+  if(group)matched.sort((x,y)=>x.left.repeat-y.left.repeat||x.task.side-y.task.side||x.task.render-y.task.render);
+  page=0;
+  renderPage();
+}
+
+function clearFilters(){
+  $('query').value=$('group').value=$('repeat').value=$('outcome').value='';
+  $('multi').setAttribute('aria-pressed','false');
+}
+
+function contrast(a,b){
+  const total=outcome=>count(pairs,p=>matches(p,outcome));
+  const gains=total('gain'), losses=total('loss');
+  const comparisons=stats?.panels?.[panel]?.comparisons || {};
+  const forward=comparisons[b+'_vs_'+a], reverse=comparisons[a+'_vs_'+b];
+  const report=forward || reverse;
+  let ci=($('shadow').checked?report?.shadow:report)?.ci95;
+  if(ci&&!forward)ci=[-ci[1],-ci[0]];
+  const interval=ci?`Exploratory 95% interval ${signed(ci[0]*100)} to ${signed(ci[1]*100)} percentage points, resampling whole groups.`:'';
+  const link=(key,text)=>`<button class="link" data-outcome="${key}"><b>${total(key)}</b> ${text}</button>`;
+  $('summary').innerHTML=`<div class="delta">
+    <span><b>${signed(100*(gains-losses)/pairs.length)} pp</b> pass rate</span>
+    ${link('gain','gains')} ${link('loss','losses')}
+    <span>${pairs.length-gains-losses} ties</span>
+    ${link('new','new critical')} ${link('resolved','resolved critical')}
+    </div>
+    <p class="note">${html(label(b))} compared with ${html(label(a))} on all ${pairs.length} pairs.
+    ${interval} Select a count to inspect those conversations.</p>`;
+}
+
+function compare(){
+  const [a,b]=selected();
+  for(const id of selections){
+    const sel=$(id);
+    sel.style.setProperty('--accent',color(sel.value));
+    for(const option of sel.options)option.disabled=option.value===(id==='left'?b:a);
+  }
+  pairs=[];
+  for(const task of tasks){
+    for(const rep of repeats){
+      const left=get(a,task,rep),right=get(b,task,rep);
+      const search=[task.id,task.city,task.group,task.family,task.skill,...task.turns.flatMap(t=>[t.prompt,t.reference]),
+        ...[left,right].flatMap(r=>[...r.shadow.issues,...r.dialogue.flatMap(t=>[t.answer,t.decision,...t.reads,...t.evidence])])].join(' ').toLowerCase();
+      const priority=Number(clean(left)!==clean(right))*4+Number(changed(left)||changed(right))*2+Number(critical(left)||critical(right));
+      pairs.push({task,left,right,search,priority});
+    }
+  }
+  pairs.sort((x,y)=>y.priority-x.priority||x.task.id.localeCompare(y.task.id)||x.left.repeat-y.left.repeat);
+  contrast(a,b);
+  filter();
+}
+
+for(const id of selections)$(id).onchange=compare;
+$('panel').onchange=changePanel;
+$('grader').onchange=results;
+$('swap').onclick=()=>{
+  const [a,b]=selected();
+  $('left').value=b;
+  $('right').value=a;
+  compare();
+};
+$('query').oninput=filter;
+$('outcome').onchange=$('repeat').onchange=$('group').onchange=filter;
+$('multi').onclick=()=>{
+  $('multi').setAttribute('aria-pressed',$('multi').getAttribute('aria-pressed')!=='true');
+  filter();
+};
+$('clear').onclick=()=>{clearFilters();filter();};
+$('summary').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  clearFilters();
+  $('outcome').value=button.dataset.outcome;
+  filter();
+};
+document.querySelector('a[href="#method"]').onclick=()=>{$('method').open=true;};
+changePanel();
+</script>
+</body>
+</html>
