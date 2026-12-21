@@ -113,3 +113,32 @@ def test_private_fields_are_never_exposed():
         }
     )
     assert result == {**data, "steps": [step]}
+
+
+def test_action_only_impact_preserves_original_scores():
+    from scripts import luna_dialogue_diagnosis as diag
+
+    t = {
+        "critical": True,
+        "passed": False,
+        "review": "ok",
+        "decision": "recommend",
+        "expected": "unavailable",
+        "issues": ["action", "critical_structure"],
+    }
+    missed = {**t, "issues": [*t["issues"], "lookup"]}
+    wrong = {**t, "review": "wrong"}
+    ok = {**t, "critical": False, "passed": True, "expected": "recommend", "issues": []}
+    rows = [
+        {"arm": "G", "steps": [t, x]}
+        for x in (ok, wrong, missed, {**ok, "review": "missing"})
+    ]
+    assert diag.analyze(rows)["G"] == {
+        "critical": 6,
+        "critical_but_helpful": 5,
+        "positive_on_failure": 6,
+        "isolated": 4,
+        "episodes_only_these_critical": 2,
+        "episodes_only_these_failures": 1,
+    }
+    assert t["critical"] and not t["passed"]

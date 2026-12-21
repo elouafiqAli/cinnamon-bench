@@ -300,6 +300,7 @@ footer{border-top:1px solid var(--rule);margin-top:1rem;padding:1.2rem 0 2rem}
           <option value="resolved">Only left is critical</option>
           <option value="review">Review flagged a reply</option>
           <option value="falsepass">Pass flagged in review</option>
+          <option value="positive">Helpful reply, incorrect positive action</option>
           <option value="mismatch">Different actions</option>
           <option value="missed">Missed clarification</option>
           <option value="extra">Unnecessary clarification</option>
@@ -414,8 +415,9 @@ function displayResults(){
       ?'The selected policy cleared all five conditions against H. Other comparisons are exploratory.'
       :'No clear win against H. Unmet conditions include '+missing.map(k=>checkNames[k]).join(', ')+'. Other comparisons are exploratory.';
   }
-  if(stats.agreement?.turns){
+  if(stats.agreement?.turns&&!$('agreement')){
     const line=document.createElement('p'),qa=stats.agreement;
+    line.id='agreement';
     line.textContent='Six agents reviewed masked replies in context. Two reviewers agreed on '+qa.agree+' of '+qa.turns+' double-reviewed turns across '+qa.double_reviewed+' conversations. The primary review determines the reported label.';
     $('method').appendChild(line);
   }
@@ -634,6 +636,7 @@ function match(l,r,i,k){
     case 'resolved':return critical(l)&&!critical(r);
     case 'review':return either(flagged);
     case 'falsepass':return either(s=>pass(s)&&flagged(s));
+    case 'positive':return either(s=>ok(s)&&s.decision==='recommend'&&s.expected==='unavailable'&&s.issues.length===2&&s.issues.includes('action')&&s.issues.includes('critical_structure'));
     case 'mismatch':return l.decision!==r.decision;
     case 'missed':return either(missed);
     case 'extra':return either(extra);
@@ -728,10 +731,12 @@ function filter(){
   const q=$('query').value.trim().toLowerCase(),family=$('family').value,rep=$('repeat').value;
   const k=$('outcome').value,t=$('turn').value,kind=$('tag').value;
   const byChat=Object.hasOwn(wholeFilters,k);
+  const exactCase=q&&cases.some(c=>c.id.toLowerCase()===q);
   const targeted=!!(q||t||kind||(k&&!byChat));
   let size=0,hits=0;
   const fragment=document.createDocumentFragment();
   for(const p of pairs){
+    if(exactCase&&p.c.id.toLowerCase()!==q)continue;
     if((family&&p.c.family!==family)||(rep!==''&&p.left.repeat!==+rep)||(byChat&&!wholeFilters[k](p)))continue;
     const matched=[];
     if(targeted){
@@ -808,7 +813,7 @@ $('trend').onclick=e=>{
   filter();
   $('conversations').scrollIntoView();
 };
-for(const [a,b] of [['B','H'],['H','K'],['K','D'],['K','S'],['D','M'],['S','E'],['D','S'],['M','E'],['H','C'],['C','R'],['K','R'],['R','N'],['R','G'],['N','G'],['H','R'],['H','M'],['H','E'],['H','N'],['H','G']]){
+for(const [a,b] of [['H','S'],['B','H'],['H','K'],['H','D'],['D','M'],['S','E'],['D','S'],['M','E'],['H','C'],['C','R'],['K','R'],['R','N'],['R','G'],['N','G'],['H','R'],['H','M'],['H','E'],['H','N'],['H','G']]){
   if(!arms.includes(a)||!arms.includes(b))continue;
   const btn=document.createElement('button');
   btn.type='button';

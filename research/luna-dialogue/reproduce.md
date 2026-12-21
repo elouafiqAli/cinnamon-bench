@@ -15,12 +15,14 @@ python_command=(uv run --locked --extra providers --with dspy==3.5.1 --with optu
 from scripts import luna_dialogue_report as report
 from scripts import luna_dialogue_stats as stats
 from scripts import luna_dialogue_alignment as alignment
+from scripts import luna_dialogue_diagnosis as diagnosis
 from scripts import luna_lab as lab
 from scripts.luna_dialogue import DATA
 def read(name):
     return lab.read(DATA / (name + ".json"))
 result = stats.analyze(read("runs"), list(report.NAMES))
 assert result == read("metrics")
+assert diagnosis.analyze(read("runs")) == read("diagnosis")
 assert report.gate(result, read("selected")["winner"]) == read("outcome")
 for k in "MENG":
     assert alignment.audit(read("search-"+k)["report"]) == read("alignment")[k]
@@ -77,3 +79,22 @@ PY
 No live stage resumes with unresolved active receipts. If a stage stops on an ambiguous provider failure, inspect receipt status without exposing inputs, stop all workers, and run `python -m scripts.luna_dialogue_resume --root "$root"` in the project environment. That command backs up the database, preserves interrupted charges and unresolved reserves, and archives incomplete visits only. Rerun the same stage with the unchanged gate. The live transport supports two bounded retries for exceptions without HTTP status. These attempts stay in the accounting even when the final dispatch succeeds. The historical study used the original transport until the first two interruptions, then the retry wrapper.
 
 Even with fixed search seeds, generated text, the chosen policy, timing, cache usage and scores may vary. An independent replication must record its own selection, labels, costs and hashes.
+
+## Reuse a compiled policy in NOOA
+
+The training and serving paths use the same [native dispatch function](../../scripts/luna_dialogue.py). To inspect any saved system text or use a policy in an offline harness, load it without the private ledger or DSPy.
+
+```python
+from scripts import luna_dialogue as dialogue
+from scripts import luna_lab
+
+saved = luna_lab.read(dialogue.DATA / "policies.json")["G"]
+policy = dialogue.Policy(**{key: saved[key] for key in ("behavior", "full_history", "astra", "checks")})
+assert policy.config() == saved
+print(policy.system())
+
+# In an existing, metered Luna Low harness, call
+# trace = dialogue.play(case, policy, call)
+```
+
+Use the `full_history` value in the record. Copying the string alone omits memory handling, tool schemas, current evidence indexing, native checking and final enforcement. The callable takes the native messages and tool descriptions and returns one assistant tool response. The experiment runners supply that callable and meter every actual dispatch.
