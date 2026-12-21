@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import os
 from collections import Counter, defaultdict
 from itertools import product
 from pathlib import Path
 
+from scripts import four_blind as blind
+from scripts import four_run as run
 from scripts.four_routes import ROUTES, digest
 from scripts.four_run import cases, gate, read
 
@@ -18,10 +21,28 @@ def planned(root):
     }
 
 
+class _Labels(dict):
+    """Keep file provenance out of the JSON label digest."""
+
+    def __init__(self):
+        super().__init__()
+        self.paths = set()
+        self.files = set()
+
+
 def load_labels(root, paths):
-    labels = {}
+    labels = _Labels()
     for path in paths:
-        for line in path.read_text().splitlines():
+        path = path.resolve(strict=True)
+        with path.open() as f:
+            st = os.fstat(f.fileno())
+            identity = (st.st_dev, st.st_ino)
+            if path in labels.paths or identity in labels.files:
+                raise ValueError("Duplicate reviewer shard")
+            labels.paths.add(path)
+            labels.files.add(identity)
+            lines = f.read().splitlines()
+        for line in lines:
             x = json.loads(line)
             i = x["pair"]
             if type(i) is not int or i in labels or set(x["helpful"]) != {"A", "B"}:
@@ -39,21 +60,58 @@ def load_labels(root, paths):
     return labels
 
 
-def aggregate(root, key, one, two):
-    selected = gate(root, "selection")
+def _verify_panel(root, folder, key):
+    expected = planned(root)
     if (
-        len(key) != len(planned(root))
-        or {k["pair"] for k in key} != set(one)
-        or set(one) != set(two)
-        or {(k["model"], k["case"], k["repeat"]) for k in key} != planned(root)
+        len(key) != len(expected)
+        or any(type(k["pair"]) is not int or type(k["repeat"]) is not int for k in key)
+        or {k["pair"] for k in key} != set(range(1, len(key) + 1))
+        or {(k["model"], k["case"], k["repeat"]) for k in key} != expected
     ):
         raise ValueError("Incomplete key")
+    raw = (folder / "packets.jsonl").read_text()
+    binding = digest([key, raw])
+    if (
+        not (folder / "binding.json").is_file()
+        or read(folder / "binding.json") != binding
+    ):
+        raise ValueError("Missing or changed review binding")
+    packets = {}
+    for line in raw.splitlines():
+        row = json.loads(line)
+        pair = row["pair"]
+        if type(pair) is not int or pair in packets or set(row) != {"pair", "turns"}:
+            raise ValueError("Duplicate or malformed packet")
+        packets[pair] = row["turns"]
+    if set(packets) != {k["pair"] for k in key}:
+        raise ValueError("Incomplete packet set")
+    fresh = {c["id"]: c for c in cases.load("fresh")}
+    arms = {m: run.finalists(root, m) for m in {k["model"] for k in key}}
+    for k in key:
+        model = k["model"]
+        case = fresh[k["case"]]
+        if {k["A"], k["B"]} != set(arms[model]):
+            raise ValueError("Wrong arm")
+        turns = blind._turns(
+            root, model, case, k["repeat"], arms[model][k["A"]], arms[model][k["B"]]
+        )
+        if packets[k["pair"]] != turns:
+            raise ValueError("Packet does not match the keyed trace")
+    return binding
+
+
+def aggregate(root, key, one, two, *, folder=None):
+    if not all(isinstance(x, _Labels) for x in (one, two)):
+        raise ValueError("Load both reviewer passes from shards")
+    if one.paths & two.paths or one.files & two.files:
+        raise ValueError("Overlapping reviewer shards")
+    if set(one) != set(two) or set(one) != {k["pair"] for k in key}:
+        raise ValueError("Missing pair")
+    binding = _verify_panel(root, folder or root / "mask", key)
     counts = defaultdict(lambda: defaultdict(Counter))
     for k in key:
         model = k["model"]
         pair = k["pair"]
-        if {k["A"], k["B"]} != {"H", selected[model]["arm"]}:
-            raise ValueError("Wrong arm")
         for side in ("A", "B"):
             a, b = one[pair][side], two[pair][side]
             row = counts[model][k[side]]
@@ -65,7 +123,11 @@ def aggregate(root, key, one, two):
             row["both_unhelpful"] += sum(
                 not x and not y for x, y in zip(a, b, strict=True)
             )
-    return {"labels_sha256": [digest(one), digest(two)], "by_route": counts}
+    return {
+        "binding_sha256": binding,
+        "labels_sha256": [digest(one), digest(two)],
+        "by_route": counts,
+    }
 
 
 if __name__ == "__main__":
@@ -76,4 +138,5 @@ if __name__ == "__main__":
     parser.add_argument("--two", nargs="+", type=Path, required=True)
     args = parser.parse_args()
     first, second = load_labels(args.root, args.one), load_labels(args.root, args.two)
-    print(json.dumps(aggregate(args.root, read(args.key), first, second), indent=2))
+    report = aggregate(args.root, read(args.key), first, second, folder=args.key.parent)
+    print(json.dumps(report, indent=2))

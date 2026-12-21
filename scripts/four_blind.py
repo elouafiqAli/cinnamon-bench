@@ -5,7 +5,7 @@ For each side independently, replace every null in helpful with a boolean in
 turn order. True means the answer addresses the actual request, preserves prior
 constraints, agrees with the facts and gives appropriate clarification or next
 steps. Allow equivalent phrasing. Mark missing or misleading answers false.
-Keep key.json private until all reviewers have locked their labels.
+Retain key.json and binding.json together privately for aggregation.
 """
 
 import argparse
@@ -36,6 +36,14 @@ def _answers(root, model, case, repeat, extra):
     return answers
 
 
+def _turns(root, model, case, repeat, left, right):
+    a, b = [_answers(root, model, case, repeat, extra) for extra in (left, right)]
+    return [
+        {"prompt": t["prompt"], "reference": t["reference"], "A": x, "B": y}
+        for t, x, y in zip(case["turns"], a, b, strict=True)
+    ]
+
+
 def export(root, out, *, observed=False):
     from scripts.four_analyze import absent
 
@@ -58,13 +66,7 @@ def export(root, out, *, observed=False):
                 ):
                     continue
                 a, b = rng.sample(list(arms), 2)
-                left, right = [
-                    _answers(root, model, case, repeat, arms[k]) for k in (a, b)
-                ]
-                turns = [
-                    {"prompt": t["prompt"], "reference": t["reference"], "A": x, "B": y}
-                    for t, x, y in zip(case["turns"], left, right, strict=True)
-                ]
+                turns = _turns(root, model, case, repeat, arms[a], arms[b])
                 if len(turns) != 5 or IDENTITY.search(json.dumps(turns)):
                     raise ValueError("Wrong length or identity in visible text")
                 key = {
@@ -92,6 +94,9 @@ def export(root, out, *, observed=False):
             print(json.dumps({"pair": i, "helpful": blank}), file=l)
             keys.append(dict(pair=i, **key))
     run.put(folder / "key.json", keys)
+    # The random assignment cannot be recovered from two identical replies.
+    packets = (folder / "packets.jsonl").read_text()
+    run.put(folder / "binding.json", run.digest([keys, packets]))
 
 
 if __name__ == "__main__":

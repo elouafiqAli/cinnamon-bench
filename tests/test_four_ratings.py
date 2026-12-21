@@ -2,34 +2,128 @@ import json
 
 import pytest
 
-from scripts import four_analyze, four_policies
+from scripts import four_analyze, four_blind, four_policies, four_reader
 from scripts import four_ratings as rates
 from scripts import four_run as run
 
 
-def test_masked_labels_complete_and_disagreement_preserved(tmp_path):
-    run.freeze(tmp_path, "selection", {m: {"arm": "G"} for m in rates.ROUTES})
-    file = tmp_path / "a.jsonl"
-    packet = [
-        {"pair": i, "helpful": {"A": [False] * 5, "B": [True] * 5}}
-        for i in range(1, 1 + len(rates.planned(tmp_path)))
+@pytest.fixture
+def masked(tmp_path, monkeypatch):
+    """Synthetic traces, independently saved passes and the real masked export."""
+    root = run.private(tmp_path / "study")
+    folder = root / "mask"
+    run.freeze(root, "pilot", run.protocol())
+    monkeypatch.setattr(run, "request", lambda *_: pytest.fail("No inference"))
+    monkeypatch.setattr(run, "finalists", lambda *_: {"H": "", "G": "candidate"})
+    for m in run.ROUTES:
+        traces = run.private(root / m / "episodes")
+        for case in run.cases.load("fresh"):
+            for repeat in (1, 2):
+                for extra in run.finalists(root, m).values():
+                    turns = [
+                        {
+                            "prompt": t["prompt"],
+                            "answer": "same" if repeat == 1 else extra or "base",
+                        }
+                        for t in case["turns"]
+                    ]
+                    run.put(
+                        traces / (run.key(extra, case, repeat) + ".json"),
+                        {
+                            "spec": run.digest([run.H, m, extra, case, repeat]),
+                            "trace": {"turns": turns},
+                        },
+                    )
+    four_blind.export(root, folder)
+    key = run.read(folder / "key.json")
+    labels = [
+        json.dumps({"pair": k["pair"], "helpful": {s: [k[s] == "G"] * 5 for s in "AB"}})
+        + "\n"
+        for k in key
     ]
-    file.write_text("".join(json.dumps(p) + "\n" for p in packet))
-    first = rates.load_labels(tmp_path, [file])
-    with pytest.raises(ValueError):
-        rates.load_labels(tmp_path, [file, file])
-    second = rates.load_labels(tmp_path, [file])
-    keys = [
-        {"pair": i, "model": m, "case": c, "repeat": r, "A": "H", "B": "G"}
-        for i, (m, c, r) in enumerate(sorted(rates.planned(tmp_path)), 1)
+    for prefix in "ab":
+        for n in (1, 2):
+            (folder / f"{prefix}{n}.jsonl").write_text("".join(labels[n - 1 :: 2]))
+    return root, key, folder
+
+
+def _passes(root, folder):
+    return [
+        rates.load_labels(root, [folder / f"{p}{i}.jsonl" for i in (1, 2)])
+        for p in "ab"
     ]
-    second[1]["B"][0] = False
-    report = rates.aggregate(tmp_path, keys, first, second)
-    row = report["by_route"][keys[0]["model"]]["G"]
+
+
+def test_masked_labels_complete_and_disagreement_preserved(masked):
+    root, key, folder = masked
+    path = folder / "b1.jsonl"
+    labels = list(map(json.loads, path.read_text().splitlines()))
+    side = "A" if key[0]["A"] == "G" else "B"
+    labels[0]["helpful"][side][0] = False
+    path.write_text("".join(json.dumps(x) + "\n" for x in labels))
+    first, second = _passes(root, folder)
+    report = rates.aggregate(root, key, first, second)
+    row = report["by_route"][key[0]["model"]]["G"]
     assert row["disagree"] == 1 and row["both_helpful"] == row["turns"] - 1
     assert report["by_route"]["ember"]["H"]["turns"] == 60
+    assert report["binding_sha256"] == run.read(folder / "binding.json")
+    run.freeze(root, "helpfulness", report)
+    assert len(four_reader._reviews(root)) == 480
     with pytest.raises(ValueError):
-        rates.aggregate(tmp_path, keys[:-1], first, second)
+        rates.aggregate(root, key[:-1], first, second)
+
+
+@pytest.mark.parametrize("alias", ["same", "symlink", "hardlink"])
+def test_reject_shared_shard_even_under_alias(masked, alias):
+    root, key, folder = masked
+    original = folder / "a1.jsonl"
+    path = folder / "other.jsonl"
+    if alias == "symlink":
+        path.symlink_to(original)
+    elif alias == "hardlink":
+        path.hardlink_to(original)
+    else:
+        path = original
+    with pytest.raises(ValueError, match="Duplicate reviewer shard"):
+        rates.load_labels(root, [original, path])
+    first, second = _passes(root, folder)
+    assert first == second
+    rates.aggregate(root, key, first, second)  # Independent reviewers may agree.
+    shared = rates.load_labels(root, [path, folder / "b2.jsonl"])
+    with pytest.raises(ValueError, match="Overlapping reviewer shards"):
+        rates.aggregate(root, key, first, shared)
+
+
+@pytest.mark.parametrize("repeat", [1, 2])
+def test_reject_swapped_key_even_for_identical_replies(masked, repeat):
+    root, key, folder = masked
+    row = next(k for k in key if k["repeat"] == repeat)
+    row["A"], row["B"] = row["B"], row["A"]
+    with pytest.raises(ValueError, match="binding"):
+        rates.aggregate(root, key, *_passes(root, folder))
+
+
+def test_reject_missing_binding(masked):
+    root, key, folder = masked
+    (folder / "binding.json").unlink()
+    with pytest.raises(ValueError, match="binding"):
+        rates.aggregate(root, key, *_passes(root, folder))
+
+
+@pytest.mark.parametrize("field", ["prompt", "reference", "A", "B"])
+def test_reject_edited_packets_even_with_recomputed_binding(masked, field):
+    root, key, folder = masked
+    path = folder / "packets.jsonl"
+    packets = list(map(json.loads, path.read_text().splitlines()))
+    packets[0]["turns"][4][field] = "edited"
+    raw = "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in packets)
+    path.write_text(raw)
+    passes = _passes(root, folder)
+    with pytest.raises(ValueError, match="binding"):
+        rates.aggregate(root, key, *passes)
+    (folder / "binding.json").write_text(json.dumps(run.digest([key, raw])))
+    with pytest.raises(ValueError, match="keyed trace"):
+        rates.aggregate(root, key, *passes)
 
 
 @pytest.mark.parametrize(
