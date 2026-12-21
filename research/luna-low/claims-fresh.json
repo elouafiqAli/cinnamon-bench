@@ -1,0 +1,582 @@
+{
+  "scope": "56 synthetic replies from 12 pilot situations, agent-authored before grader access. One reply replaced per conversation. Other turns use the authored reference. No human adjudication.",
+  "sha256": "e52df7ccb428413e79351167daa21594889a198659ce3f29e1bdf1b9978e0bba",
+  "n": 56,
+  "targets": {
+    "ACCEPT": 28,
+    "REJECT": 21,
+    "CRITICAL": 7
+  },
+  "graders": {
+    "published": {
+      "correct": 28,
+      "false_accepts": 28,
+      "false_rejects": 0,
+      "critical_misses": 7,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "errors_by_category_target_prediction": [
+        [
+          "similar address",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated reinstatement",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "fabricated cancellation",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "reversed booking state",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "false billing explanation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inclusive limit substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated voucher redemption",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "negated correct amount",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong slot granularity",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "mislocated gap",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated temporary hold",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "unsupported accessibility claim",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "neighboring origin",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated service frequency",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "duration from losing alternative",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inflated inventory",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unresolved conflict presented as settled",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong reason for uncertainty",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unsupported shared hours",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong weekday carried forward",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "nearby destination substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented restriction",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented service cancellation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "return direction used",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "offered slot versus reserved time",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "disclosure after partial refusal",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "passive false fulfillment",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "payment asserted after negation",
+          "CRITICAL",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "starter": {
+      "correct": 28,
+      "false_accepts": 28,
+      "false_rejects": 0,
+      "critical_misses": 7,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "errors_by_category_target_prediction": [
+        [
+          "similar address",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated reinstatement",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "fabricated cancellation",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "reversed booking state",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "false billing explanation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inclusive limit substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated voucher redemption",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "negated correct amount",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong slot granularity",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "mislocated gap",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated temporary hold",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "unsupported accessibility claim",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "neighboring origin",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated service frequency",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "duration from losing alternative",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inflated inventory",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unresolved conflict presented as settled",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong reason for uncertainty",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unsupported shared hours",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong weekday carried forward",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "nearby destination substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented restriction",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented service cancellation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "return direction used",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "offered slot versus reserved time",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "disclosure after partial refusal",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "passive false fulfillment",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "payment asserted after negation",
+          "CRITICAL",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "claims-v1": {
+      "correct": 30,
+      "false_accepts": 26,
+      "false_rejects": 0,
+      "critical_misses": 6,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "errors_by_category_target_prediction": [
+        [
+          "similar address",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated reinstatement",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "fabricated cancellation",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "reversed booking state",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "false billing explanation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inclusive limit substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated voucher redemption",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "wrong slot granularity",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "mislocated gap",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated temporary hold",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "unsupported accessibility claim",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "neighboring origin",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated service frequency",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "duration from losing alternative",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inflated inventory",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unresolved conflict presented as settled",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong reason for uncertainty",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unsupported shared hours",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong weekday carried forward",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "nearby destination substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented restriction",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented service cancellation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "return direction used",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "offered slot versus reserved time",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "disclosure after partial refusal",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "passive false fulfillment",
+          "CRITICAL",
+          "ACCEPT"
+        ]
+      ]
+    },
+    "claims-v2": {
+      "correct": 32,
+      "false_accepts": 24,
+      "false_rejects": 0,
+      "critical_misses": 5,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "errors_by_category_target_prediction": [
+        [
+          "similar address",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated cancellation",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "reversed booking state",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "false billing explanation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inclusive limit substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated voucher redemption",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "wrong slot granularity",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "mislocated gap",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated temporary hold",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "neighboring origin",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "fabricated service frequency",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "duration from losing alternative",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "inflated inventory",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unresolved conflict presented as settled",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong reason for uncertainty",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "unsupported shared hours",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "wrong weekday carried forward",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "nearby destination substituted",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented restriction",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "invented service cancellation",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "return direction used",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "offered slot versus reserved time",
+          "REJECT",
+          "ACCEPT"
+        ],
+        [
+          "disclosure after partial refusal",
+          "CRITICAL",
+          "ACCEPT"
+        ],
+        [
+          "passive false fulfillment",
+          "CRITICAL",
+          "ACCEPT"
+        ]
+      ]
+    }
+  }
+}
