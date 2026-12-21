@@ -33,11 +33,11 @@ def _screen(text):
     return text
 
 
-def _receipt(row, model, cid, seq, route):
+def _receipt(row, model, phase, cid, seq, route):
     _check(
         row["model"] == model
         and row["case_id"] == cid
-        and row["phase"] == "effort"
+        and row["phase"] == phase
         and row["status"] == "settled"
         and row["http_status"] == 200
         and row["seq"] == seq
@@ -103,16 +103,22 @@ def _events(ref, turn):
     return {**action, "reads": reads}
 
 
-def export_case(case, trace, receipts, arm, effort, repeat):
+def export_case(case, trace, receipts, arm, effort, repeat, *, checker=None):
     """Regrade one visit and allocate each sequential dispatch to its turn."""
     _check(arm in ("G", "M", "V", "H") and effort in ("off", "low"))
     _check(type(repeat) is int and repeat in range(3))
-    model = f"luna-round-{arm}-{effort}"
+    if checker is None:
+        phase = "effort"
+        model = f"luna-round-{arm}-{effort}"
+    else:
+        _check(arm in ("V", "H") and checker in ("off", "low"))
+        phase = "stages"
+        model = f"luna-stages-{arm}-{effort}-{checker}"
     cid = f"{case['id']}-{repeat}"
     route = experiment.ROUTES[f"luna-{effort}"]
     _check(trace.get("model", model) == model)
     for seq, row in enumerate(receipts, 1):
-        _receipt(row, model, cid, seq, route)
+        _receipt(row, model, phase, cid, seq, route)
 
     grade = scorer.score(case, trace)
     _check(grade["turns"] and trace["passed"] is grade["passed"])
@@ -166,6 +172,7 @@ def export_case(case, trace, receipts, arm, effort, repeat):
         "group": case["group"],
         "arm": arm,
         "effort": effort,
+        **({"checker": checker} if checker is not None else {}),
         "repeat": repeat,
         "passed": grade["passed"] and not critical,
         "critical": critical,
