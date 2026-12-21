@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 
 from cinnamon_bench import agent
-from scripts import beyond_trial
+from scripts import beyond_port, beyond_trial
 from scripts.luna_effort_export import build_html, export_case
 
 
@@ -14,7 +14,9 @@ from scripts.luna_effort_export import build_html, export_case
 def example():
     case = next(c for c in beyond_trial.panel() if c["id"] == "N18")
     trace = agent.replay(case)
-    trace.update(latency_ms=21, audit_count=1, signature="do not publish")
+    trace.update(
+        latency_ms=21, audit_count=1, empty_checks=0, signature="do not publish"
+    )
     for turn in trace["turns"]:
         turn.update(latency_ms=10, reasoning="do not publish")
         turn["events"][0]["raw_response"] = "do not publish"
@@ -60,17 +62,88 @@ def test_verifier_and_read_free_turn(visit, arm):
     assert result["turn_passes"] == result["turns"] == 2
     assert result["calls"] == len(rows)
     assert result["audits"] == int(verifier)
+    assert result["empty_checks"] == 0
     assert result["cost_nano"] == sum(r["cost_nusd"] for r in rows)
     assert result["output_tokens"] == (100 if verifier else 60)
     assert result["cached_tokens"] == 100 * len(rows)
     assert result["input_tokens"] == 1000 * len(rows)
     first, second = result["dialogue"]
     assert first["audits"] == int(verifier)
+    assert ("audit_at_limit" in first) == verifier
+    assert ("empty_check" in first) == verifier
     assert first["cost_nano"] == sum(r["cost_nusd"] for r in rows[:-1])
     assert first["calls"] == 2 + int(verifier)
     assert second["audits"] == 0 and second["calls"] == 1
+    assert "audit_at_limit" not in second and "empty_check" not in second
     assert second["answer"] == case["turns"][1]["reference"]
     assert "do not publish" not in json.dumps(result)
+
+
+def test_verifier_limit_after_repair_and_ambiguous_empty_count(visit):
+    _, _, samples = visit
+    case = next(c for c in beyond_trial.panel() if c["id"] == "N03")
+    first, second = case["turns"]
+    script = iter(
+        [
+            ("read", {"view": "invalid"}),
+            ("read", {"view": "availability"}),
+            (
+                "give_result",
+                {
+                    "answer": first["reference"],
+                    "evidence": first["expected"]["evidence"],
+                },
+            ),
+            ("read", {"view": "availability"}),
+            (
+                "no_feasible_option",
+                {
+                    "answer": second["reference"],
+                    "evidence": second["expected"]["evidence"],
+                },
+            ),
+        ]
+    )
+    rows = []
+
+    def generate(messages, tools):
+        seq = len(rows) + 1
+        row = {**samples[0], "case_id": "N03-2", "seq": seq}
+        rows.append(row)
+        if seq in (3, 7):  # First verifier and last actor, respectively.
+            row.update(
+                output_tokens=512, cost_nusd=356_000, cache_adjusted_nusd=347_000
+            )
+        if not tools:
+            assert seq in (3, 6)
+            return {"role": "assistant", "content": "Private verifier output"}
+        name, args = next(script)
+        return {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "type": "function",
+                    "id": f"call-{seq}",
+                    "function": {"name": name, "arguments": json.dumps(args)},
+                }
+            ],
+        }
+
+    trace = beyond_port.play(case, "H", generate)
+    trace["latency_ms"] = 21
+    for turn in trace["turns"]:
+        turn["latency_ms"] = 10
+    for empty in (0, 1, 2):
+        trace["empty_checks"] = empty
+        result = export_case(case, trace, rows, "H", "low", 2)
+        assert result["empty_checks"] == empty
+        turns = result["dialogue"]
+        assert [t["audit_at_limit"] for t in turns] == [True, False]
+        if empty == 1:
+            assert all("empty_check" not in t for t in turns)
+        else:
+            assert all(t["empty_check"] is bool(empty) for t in turns)
+        assert "Private verifier output" not in json.dumps(result)
 
 
 @pytest.mark.parametrize(
@@ -108,6 +181,10 @@ def test_corrupt_receipts(visit, field, value):
         lambda trace, rows: rows.pop(),
         lambda trace, rows: rows.reverse(),
         lambda trace, rows: trace.update(audit_count=0),
+        lambda trace, rows: trace.update(empty_checks=-1),
+        lambda trace, rows: trace.update(empty_checks=True),
+        lambda trace, rows: trace.update(empty_checks=2),
+        lambda trace, rows: trace.pop("empty_checks"),
         lambda trace, rows: trace.update(latency_ms=5),
         lambda trace, rows: trace.update(passed=False),
         lambda trace, rows: trace["turns"][0].update(critical=True),
