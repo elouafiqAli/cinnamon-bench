@@ -4,6 +4,13 @@ The architecture reader is a self-contained offline HTML file. It compares the 1
 
 For the training decisions, scoring tradeoffs and proposed next experiments, read the [DSPy engineering lessons](../lessons.md).
 
+<details>
+<summary>See the two setups side by side on a phone</summary>
+
+![The reader compares checked Astra with MIPROv2 on a 390-pixel screen. The first stages show six recent pairs versus full history and the company instructions used by each setup.](overview-phone.png)
+
+</details>
+
 ## Where to start
 
 Use the two setup selectors or **All 11 setups**. The swap button reverses the comparison. The selections carry across all six sections. Open the guide for a list of shortcuts. **Export pair** downloads the two setup definitions, exact instructions, tool catalog, training settings and fresh metrics as JSON. It excludes evaluation transcripts and writer feedback.
