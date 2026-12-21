@@ -169,6 +169,9 @@ def test_interrupted(ledger):
                VALUES('lab-dlgEval-D','partial','dlgEval','rejected',429,0,0)""")
     fees = audit.account(study, rows)
     assert len(fees["interrupted"]) == 2
+    assert fees["completed_calls"] == sum(d["calls"] for d in fees["phases"].values())
+    assert fees["settled_calls"] == fees["completed_calls"] + 1
+    assert fees["total_attempts"] == fees["settled_calls"] + 1
     assert fees["total_nano"] == meter.spent(db) > before
     assert sum(stage["cost_nano"] for stage in fees["phases"].values()) == before
     db.execute("UPDATE interrupted SET status='held' WHERE status='rejected'")

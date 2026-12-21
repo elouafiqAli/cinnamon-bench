@@ -6,6 +6,7 @@ from the successful-visit phase counts and included once in the grand total.
 """
 
 import json
+import math
 import re
 from collections import Counter, defaultdict
 
@@ -61,7 +62,8 @@ def _archive(db):
             require(
                 code is None
                 and r["reserved_nusd"] == amount
-                and r["latency_ms"] is not None
+                and type(r["latency_ms"]) in (int, float)
+                and math.isfinite(r["latency_ms"])
                 and r["latency_ms"] > 0
                 and all(
                     r[k] is None
@@ -237,7 +239,9 @@ def account(study, rows):
         "total_usd": totals["cost_nano"] / 1e9,
         "total_nano": totals["cost_nano"],
         "total_cache_adjusted_nano": totals["cache_adjusted_nano"],
-        "settled_calls": totals["calls"],
+        "completed_calls": totals["calls"],
+        "settled_calls": totals["calls"]
+        + sum(event["calls"] for event in interrupted if event["status"] == "settled"),
         "total_attempts": totals["calls"]
         + sum(event["calls"] for event in interrupted),
         "completed_visits": totals["visits"],
