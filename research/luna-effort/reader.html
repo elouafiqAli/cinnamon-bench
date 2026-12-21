@@ -79,6 +79,12 @@ details.info{font-size:.9rem;margin:.65rem 0}
 .story>summary:hover{text-decoration:none;background:#f9f5eb;border-radius:inherit}
 .story[open]>summary{border-bottom:1px solid var(--rule)}
 .story>summary small{display:block;font-weight:500}
+.stages .story>summary .mode:before{display:none}
+.stages th:nth-child(3),.stages td:nth-child(3){text-align:left}
+.stages .bar{width:5vw}
+@media(min-width:801px){
+  .stages .story>summary{grid-template-columns:1rem 6rem minmax(0,1fr) 6rem 6rem}
+}
 .preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;text-align:center;border-radius:.35rem;padding:.18rem .55rem;font-size:.79rem;font-weight:680;color:#70512c;background:#f6eed9}
 .ok{color:var(--green);background:#e5f1ea}
@@ -132,6 +138,12 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
   #swap{grid-column:2;grid-row:1/3;min-height:48px}
   .story>summary small{font-size:.76rem}
 }
+@media(min-width:541px) and (max-width:740px){
+  .stages .top .choices{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .stages .top .choices select{width:100%}
+  .stages .top .choices span{display:none}
+  .stages #swap{grid-column:2;grid-row:1/3}
+}
 </style>
 </head>
 <body id="home">
@@ -159,16 +171,16 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
   <div class="scroll" role="region" aria-label="Results by policy and effort" tabindex="0">
     <table>
       <caption class="sr">Variants ranked by clean pass rate. Response times and costs are per conversation.</caption>
-      <thead><tr><th>Policy</th><th>Effort</th><th>Pass rate</th><th>Passed</th><th>Critical</th><th>All repeats</th><th>p50</th><th>p95</th><th>Mean cost</th><th>Calls / run</th></tr></thead>
+      <thead><tr><th>Policy</th><th id="effortHead">Effort</th><th>Pass rate</th><th>Passed</th><th>Critical</th><th>All repeats</th><th>p50</th><th>p95</th><th>Mean cost</th><th>Calls / run</th></tr></thead>
       <tbody id="ranking"></tbody>
     </table>
   </div>
   <p class="note">Each run is one conversation. “All repeats” counts scenarios passed every time. Waits are measured in seconds, estimated costs in US cents.</p>
   <details id="method" class="info">
     <summary>How the test works</summary>
-    <p>GEPA and MIPROv2 are two ways of optimizing the agent’s instructions. The verifier uses an additional Luna call to check facts after retrieval. We set reasoning to off or low for the agent and its verifier together.</p>
+    <p>GEPA and MIPROv2 are two ways of optimizing the agent’s instructions. The verifier uses an additional Luna call to check facts after retrieval. <span id="design">We set reasoning to off or low for the agent and its verifier together.</span></p>
     <p>A clean pass requires the right action, required lookups, exact supporting records and a nonempty answer on every turn. A critical flag blocks a pass. It can indicate an unsupported action or an evidence error. The checks can miss errors in the wording of an answer.</p>
-    <p>Each repeat starts a new session. Fresh scenarios were added for this test. Reused scenarios appeared in the previous policy study. Repeats of a scenario are related. Intervals for the main comparisons resample whole scenario groups. Adjusted sign tests account for all four low versus off comparisons.</p>
+    <p>Each repeat starts a new session. Repeats of a scenario are related. <span id="sample">Fresh scenarios were added for this test. Reused scenarios appeared in the previous policy study. Intervals for the main comparisons resample whole scenario groups. Adjusted sign tests account for all four low versus off comparisons.</span></p>
     <p>Time includes waiting and can vary with service load. The median is p50 and the 95th percentile is p95. Cost estimates use reported token usage. Requests and records are fictional, and no real transaction occurred.</p>
   </details>
 </section>
@@ -205,13 +217,34 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
 'use strict';
 const $ = id => document.getElementById(id);
 const {cases,runs,stats} = JSON.parse($('data').textContent);
-const policies = {G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
+const stages = stats.stages===true;
+if(stages){
+  document.body.classList.add('stages');
+  document.title='Luna · Actor and verifier effort | Cinnamon Bench';
+  document.querySelector('h1').innerHTML='Where should Luna <em>reason?</em>';
+  document.querySelector('.hero .kicker').textContent='GPT-6 Luna  /  Actor and verifier';
+  $('effortHead').textContent='Actor';
+  $('effortHead').insertAdjacentHTML('afterend','<th>Verifier</th>');
+  $('panel').hidden=true;
+  document.querySelector('label[for="panel"]').hidden=true;
+  $('design').textContent='The actor chooses lookups, takes an app action and writes the answer. We varied its reasoning effort independently from the verifier’s. Each policy has four combinations.';
+  $('sample').textContent='This follow-up uses the fresh scenarios from the main study. Its comparisons are descriptive. The compact labels show actor effort first, followed by verifier effort.';
+  document.querySelector('nav').insertAdjacentHTML('beforeend','<a class="link" href="luna-effort.html">Main study →</a>');
+}else if(stats.has_stages===true){
+  document.querySelector('nav').insertAdjacentHTML('beforeend','<a class="link" href="luna-stages.html">Actor vs. verifier →</a>');
+}
+const policies = stages?{V:'GEPA',H:'MIPROv2'}:
+  {G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
 const names = Object.keys(stats.arms);
-const byRun = new Map(runs.map(r => [`${r.arm}_${r.effort}/${r.case_id}/${r.repeat}`,r]));
+const variant = r => stages?[r.arm,r.effort,r.checker].join('_'):[r.arm,r.effort].join('_');
+const byRun = new Map(runs.map(r => [`${variant(r)}/${r.case_id}/${r.repeat}`,r]));
 const html = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const mode = name => name.split('_')[1];
-const label = name => policies[name[0]]+' · '+(mode(name)==='off'?'Off':'Low');
+const checker = name => name.split('_')[2];
+const label = name => policies[name[0]]+' · '+(stages?
+  'actor '+mode(name)+' · verifier '+checker(name):(mode(name)==='off'?'Off':'Low'));
+const compact = r => html(r.arm+' · '+r.effort+(stages?'/'+r.checker:''));
 const rate = n => (n*100).toFixed(1)+'%';
 const sec = ms => (ms/1000).toFixed(2)+' s';
 const fee = nano => (nano/1e7).toFixed(5)+'¢';
@@ -222,7 +255,7 @@ const score = r => r.critical?'<span class="tag critical">Critical</span>':
   clean(r)?'<span class="tag ok">Pass</span>':'<span class="tag">Miss</span>';
 const timeCost = r => `<div class="metrics"><span>${sec(r.elapsed_ms)}</span><span>${fee(r.cost_nano)}</span>
   <span>${r.calls} API call${r.calls===1?'':'s'}${r.audits?' (including '+r.audits+' verifier)':''}</span></div>`;
-const initial = ['M_off','M_low'];
+const initial = stages?['H_off_off','H_off_low']:['M_off','M_low'];
 const pageSize=12;
 let pairs=[], matched=[], page=0;
 const scope = () => $('panel').value==='all'?stats:stats.panels[$('panel').value];
@@ -234,10 +267,11 @@ function ranking(){
   const leaders=sorted.filter(([,r])=>r.passed===max).map(([k])=>label(k));
   $('lead').textContent=leaders.join(' and ')+(leaders.length>1?' tied for the highest pass rate at ':' had the highest pass rate at ')+rate(max/s.pairs)+
     ' ('+max+' of '+s.pairs+' conversations).';
-  $('base').textContent=`${s.cases} scenarios × ${s.repeats} repeats per variant`;
+  $('base').textContent=(stages?'Fresh panel · ':'')+`${s.cases} scenarios × ${s.repeats} repeats per variant`;
   $('ranking').innerHTML=sorted.map(([key,r])=>`
     <tr class="${mode(key)}">
       <td><small>${key[0]}</small> &nbsp;${policies[key[0]]}</td><td class="mode">${mode(key)==='off'?'Off':'Low'}</td>
+      ${stages?'<td class="mode '+checker(key)+'">'+(checker(key)==='off'?'Off':'Low')+'</td>':''}
       <td class="${r.passed===max?'best':''}"><span class="bar"><span style="width:${rate(r.pass_rate)}"></span></span>${rate(r.pass_rate)}</td>
       <td>${r.passed} / ${s.pairs}</td><td>${r.critical}</td><td>${r.cases_passed_all_repeats} / ${s.cases}</td>
       <td>${sec(r.p50_elapsed_ms)}</td><td>${sec(r.p95_elapsed_ms)}</td>
@@ -246,7 +280,7 @@ function ranking(){
 }
 
 function contrast(a,b){
-  const {arms,comparisons,pairs:n}=scope(), x=arms[a], y=arms[b];
+  const {arms,comparisons={},pairs:n}=scope(), x=arms[a], y=arms[b];
   const c=comparisons[b+'_vs_'+a], reverse=comparisons[a+'_vs_'+b];
   const ci=c?.ci95 ?? reverse?.ci95?.map(v=>-v).reverse();
   const p=c?.p_holm ?? reverse?.p_holm;
@@ -288,7 +322,7 @@ function reply(ref,r,index){
   if(!t.evidence_grounded)issues.push('Evidence check failed');
   if(!t.answer.trim())issues.push('No answer');
   return `<section class="reply ${r.effort}">
-    <div class="row"><h3 class="mode">${label(r.arm+'_'+r.effort)}</h3>${score(t)}</div>
+    <div class="row"><h3 class="mode">${label(variant(r))}</h3>${score(t)}</div>
     <blockquote>${html(t.answer)||'<em>No reply recorded</em>'}</blockquote>
     ${timeCost(t)}
     ${t.audit_at_limit?'<p class="note">Verifier used the full 512-token output allowance.</p>':''}
@@ -315,7 +349,7 @@ function conversation({task,left,right}){
       · <b>Evidence</b> <code>${list(ref.expected.evidence)}</code>
     </div></div>`).join('');
   return turns+`<div class="run answers">${[left,right].map(r=>`
-    <div class="${r.effort}"><span class="mode">${label(r.arm+'_'+r.effort)}</span> · ${r.turn_passes}/${r.turns} turns passed
+    <div class="${r.effort}"><span class="mode">${label(variant(r))}</span> · ${r.turn_passes}/${r.turns} turns passed
     ${timeCost(r)}
     ${r.empty_checks?'<p class="note">Empty verifier responses in this run — '+r.empty_checks+' of '+r.audits+'</p>':''}
     <small>${r.input_tokens} input tokens (${r.cached_tokens} cached) · ${r.output_tokens} output tokens</small></div>`).join('')}</div>`;
@@ -328,8 +362,8 @@ function story(pair,open){
   el.innerHTML=`<summary>
     <span><b>${html(task.id)}</b><small>Repeat ${left.repeat+1}</small></span>
     <span class="preview"><small>${html(task.city)} · ${html(task.family.replaceAll("_"," "))} · ${task.turns.length===1?'1 turn':task.turns.length+' turns'}</small>${html(task.turns[0].prompt)}</span>
-    <span><small class="${left.effort} mode" title="${label($('left').value)}">${left.arm} · ${left.effort}</small>${score(left)}</span>
-    <span><small class="${right.effort} mode" title="${label($('right').value)}">${right.arm} · ${right.effort}</small>${score(right)}</span>
+    <span><small class="${left.effort} mode" title="${label($('left').value)}">${compact(left)}</small>${score(left)}</span>
+    <span><small class="${right.effort} mode" title="${label($('right').value)}">${compact(right)}</small>${score(right)}</span>
   </summary>`;
   // Render the rows on first expansion.
   function fill(){
