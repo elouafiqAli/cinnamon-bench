@@ -6,8 +6,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from scripts import four_run as study
-from scripts.four_report import summarize
-from scripts.four_routes import ROUTES, digest, estimate
+from scripts.four_report import _absences, summarize
+from scripts.four_routes import ROUTES, digest, estimate, matches_route
 
 
 def observation(root, model, text, c, repeat):
@@ -21,12 +21,15 @@ def observation(root, model, text, c, repeat):
 
 
 def parents(root, model):
+    from scripts.four_replay import verified
+
+    logs, _ = usage(root, model)
     p = study.gate(root, "parents")[model]
     rows = {}
     grades = []
     for arm, text, split in (("H", "", "train"), ("P", p, "train"), ("P", p, "tune")):
         block = {
-            c["id"]: observation(root, model, text, c, 1)[2]
+            c["id"]: verified(root, model, text, c, 1, logs[study.key(text, c, 1)])[1]
             for c in study.cases.load(split)
         }
         rows[arm + "-" + split] = {
@@ -71,6 +74,8 @@ def usage(root, model):
             continue
         if r["event"] != "end" or r["usd"] != estimate(ROUTES[model], r["usage"]):
             raise ValueError("Invalid cost")
+        if not matches_route(ROUTES[model], r.get("resolved")):
+            raise ValueError("Unverified resolved model")
         logs[label].append(r)
         calls[stage] += 1
         costs[stage] += r["usd"]
@@ -86,6 +91,7 @@ def usage(root, model):
 def absent(root, model, arms):
     """Allow only reviewed unserved pairs with documented failure on both sides."""
     expected = study.gate(root, "missing").get(model, [])
+    _absences(expected)
     if not expected:
         return []
     lines = [
@@ -109,6 +115,8 @@ def absent(root, model, arms):
 
 
 def panel(root, model, split):
+    from scripts.four_replay import verified
+
     arms = (
         study.eligible(root, model)
         if split == "select"
@@ -122,14 +130,8 @@ def panel(root, model, split):
             for repeat in (1, 2):
                 if any(c["id"] == k["case"] and repeat == k["repeat"] for k in missing):
                     continue
-                label, tr, g = observation(root, model, text, c, repeat)
-                entries = logs[label]
-                saved = [
-                    study.read(f)
-                    for f in (root / model / "calls" / label).glob("*.json")
-                ]
-                if len(entries) != len(saved) or not entries:
-                    raise ValueError("Meter mismatch")
+                entries = logs[study.key(text, c, repeat)]
+                tr, g, elapsed = verified(root, model, text, c, repeat, entries)
                 permission = "refusal_read" in g["breakdown"]["issues"] or any(
                     e["kind"] == "forbidden_read"
                     for t in tr["turns"]
@@ -142,7 +144,7 @@ def panel(root, model, split):
                         "case": c["id"],
                         "repeat": repeat,
                         "grade": g,
-                        "ms": sum(r["ms"] for r in saved),
+                        "ms": elapsed,
                         "usd": sum(r["usd"] for r in entries),
                         "calls": len(entries),
                         "permission": permission,

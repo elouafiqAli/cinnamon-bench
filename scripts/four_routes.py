@@ -97,6 +97,13 @@ def estimate(route, usage):
     )
 
 
+def matches_route(route, model):
+    """Use the same allowlist for live responses and offline receipts."""
+    return model in (route.model, *route.aliases) or (
+        route.family == "hf" and model == route.model.rsplit(":", 1)[0]
+    )
+
+
 def request(name, root, label, messages, tools=None):
     route = ROUTES[name]
     body, limit = build(route, messages, tools)
@@ -149,9 +156,7 @@ def request(name, root, label, messages, tools=None):
         try:
             data = r.json(object_pairs_hook=api._unique_fields)
             model = data["model"]
-            if model not in (route.model, *route.aliases) and not (
-                route.family == "hf" and model == route.model.rsplit(":", 1)[0]
-            ):
+            if not matches_route(route, model):
                 import re
 
                 if isinstance(model, str) and re.fullmatch(r"[\w./:-]{2,100}", model):
