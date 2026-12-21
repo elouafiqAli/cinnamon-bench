@@ -14,6 +14,7 @@ from scripts import luna_evidence_guard as guard
 from scripts import luna_evidence_report as old
 from scripts import luna_lab as lab
 from scripts import luna_precision_report as review
+from scripts import luna_recovery_review as spot
 from scripts import luna_recovery_run as run
 from scripts import luna_recovery_stats as stats
 
@@ -264,6 +265,8 @@ def queue(labels):
 def screen(study, root, triples, jobs):
     for skill, rows in review.packets(triples).items():
         lab.freeze(root / f"qa-{skill}.json", rows)
+        lab.freeze(root / f"spot-{skill}.json", spot.sample(rows, skill)[0])
+        lab.freeze(root / f"records-{skill}.json", spot.sources(rows, skill))
         print(
             "MASK", skill, len(rows), sum(len(r["answers"]) for r in rows), flush=True
         )
@@ -396,6 +399,7 @@ def main():
     parser.add_argument("--html", type=Path)
     parser.add_argument("--jobs", type=int, choices=range(1, 25), default=15)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--second-review", action="store_true")
     a = parser.parse_args()
     if a.stage == "stats":
         print(writer._json(stats.analyze(lab.read(DATA / "runs.json"))))
@@ -423,6 +427,8 @@ def main():
 
     exports = []
     optional = {}
+    if a.second_review:
+        exports.append(("agreement", spot.audit(a.root)))
 
     with lab.meter.ledger_lock(a.root, exclusive=True) as path:
         study = run.Study(path)
