@@ -97,6 +97,8 @@ The team iteratively designed the prompts and rules for baseline B with Astra Ul
 | [Luna Low in long conversations](research/luna-dialogue/) | [DSPy engineering lessons](research/luna-dialogue/lessons.md) · [Full company instructions](research/luna-dialogue/design.md) · [Paired fresh evaluation](research/luna-dialogue/metrics.json) · [Reproduction](research/luna-dialogue/reproduce.md) |
 | [Luna Low with action and price checks](research/luna-precision/) | [Mixed tasks](research/luna-precision/results.json) · [Explicit yes or no](research/luna-confirm/) · [Varied price requests](research/luna-stress/) |
 | [Luna Low evidence study](research/luna-evidence/) | [Astra-designed baseline vs MIPROv2 and GEPA](research/luna-evidence/results.json) · [Blind response audit](research/luna-evidence/reply-audit.json) |
+| [Four-model NOOA methods](research/four-models/) | [Synthetic cases](research/four-models/cases.jsonl), instruction search and private review gates |
+| [Five-turn agent comparison](research/inkling/) | [Progressive pass rates](scripts/ink_prefix.py), [fresh scripts](research/inkling/cases.md) and [GEPA with MIPROv2](research/inkling/search.md) |
 | [Scripts](scripts/) | [Check scores and estimate costs](scripts/reader.py) or [run an experiment](scripts/run_experiment.py) |
 | [Website](docs/) | [Browse the evidence](https://elouafiqali.github.io/cinnamon-bench/#data) or [run the site locally](REPLICATION.md#check-the-website) |
 | [Tests](tests/) | [Contribute a case or correction](CONTRIBUTING.md) |
