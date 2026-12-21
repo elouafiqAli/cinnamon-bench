@@ -78,12 +78,25 @@ uv run --locked --offline python -m scripts.reader --estimate ember-v2
 
 The first check covers **3,496 conversations and 9,595 turns** across 14 core setups and five larger-model setups. The second verifies all 912 attempts in the study of when to ask. The replay follows a scripted lunch question. The estimate prices 2, 14 and 184 tasks for Ember. [Run all 184 tasks](REPLICATION.md), [connect your own model](REPRODUCING.md) or [fix a bad citation](examples/README.md).
 
+## How the Luna baseline was developed
+
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran the policies in the [matched DSPy comparison](research/luna-low/).
+
 ## Where to find things
 
 | Folder | Start here |
 |---|---|
 | [Examples](examples/) | [Two editable trips](examples/cases.json) and [sample replies](examples/responses.json) |
 | [Agent](cinnamon_bench/) | [City tools](cinnamon_bench/agent.py), [errand tools](cinnamon_bench/local_agent.py) and [scoring](cinnamon_bench/cases.py) |
+| [DSPy and NOOA](research/dspy-nooa/) | [Compile examples offline](scripts/compile_policy.py) and [compare Luna with reasoning off](research/dspy-nooa/pilot.md) |
+| [GEPA and Luna](research/gepa-luna/) | [Four native policies](scripts/gepa_luna.py) on 36 fresh test scenarios |
+| [Beyond GEPA](research/beyond-gepa/) | [SIMBA and MIPROv2](scripts/beyond_search.py) plus a [factual verifier](scripts/beyond_verify_arm.py) |
+| [Luna reasoning study](research/luna-effort/) | [GEPA and MIPROv2 with reasoning off and low](research/luna-effort/stats.json) and [independent verifier settings](research/luna-effort/stages/stats.json) |
+| [Luna Low and NOOA](research/luna-low/) | [Matched Astra-designed control, three-seed DSPy search and seven-policy pilot](research/luna-low/results.json) with [grader audits](research/luna-low/diagnostics.json) |
+| [Luna Low with live NOOA checks](research/luna-recovery/) | [Basic tools, Astra-designed controls, MIPROv2 and two GEPA paths](research/luna-recovery/results.json) · [Recovery by stage](research/luna-recovery/transitions.json) |
+| [Luna Low in long conversations](research/luna-dialogue/) | [DSPy engineering lessons](research/luna-dialogue/lessons.md) · [Full company instructions](research/luna-dialogue/design.md) · [Paired fresh evaluation](research/luna-dialogue/metrics.json) · [Reproduction](research/luna-dialogue/reproduce.md) |
+| [Luna Low with action and price checks](research/luna-precision/) | [Mixed tasks](research/luna-precision/results.json) · [Explicit yes or no](research/luna-confirm/) · [Varied price requests](research/luna-stress/) |
+| [Luna Low evidence study](research/luna-evidence/) | [Astra-designed baseline vs MIPROv2 and GEPA](research/luna-evidence/results.json) · [Blind response audit](research/luna-evidence/reply-audit.json) |
 | [Scripts](scripts/) | [Check scores and estimate costs](scripts/reader.py) or [run an experiment](scripts/run_experiment.py) |
 | [Website](docs/) | [Browse the evidence](https://elouafiqali.github.io/cinnamon-bench/#data) or [run the site locally](REPLICATION.md#check-the-website) |
 | [Tests](tests/) | [Contribute a case or correction](CONTRIBUTING.md) |

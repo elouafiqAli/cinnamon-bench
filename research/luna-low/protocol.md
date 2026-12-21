@@ -1,0 +1,18 @@
+# Luna Low lab · development protocol
+
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness.
+
+All inference and DSPy optimization requests use GPT-6 Luna at low effort, with provider fallback disabled. Keep the native NOOA loop, existing tool schema, published scorer and 512-token actor allowance. Permit up to 1,024 output tokens for offline instruction proposals. Preserve every charge in the existing private ledger.
+
+1. **Recheck at equal reasoning effort.** Interleave Astra-designed B, frozen GEPA G and frozen MIPROv2 M on 72 previously used tasks. Three repetitions each. The primary descriptive comparison is M versus B. No candidate is selected from this replay.
+2. **Optimize on past development data only.** Use the original 24 training and 12 validation cases plus development-only contrast examples for proposals where supported. Fit three seeds (141, 271, 577) using actual DSPy MIPROv2 then GEPA. Hold the structural metric and serving conditions fixed. Assess the selected text from each method on a separate 24-case development selection split from the earlier GEPA study. Use the same cases for all candidates, two repeats. Rank by passes minus critical failures, then fewer critical failures, shorter instruction and seed order. Count duplicate policies once. Always compare with the unchanged seeds. Log any inherited overlap with earlier searches.
+3. **Test local robustness.** Freeze candidates before viewing pilot outcomes. Run all distinct finalists T and E against B, G, M on the new development pilot, three repeats per variant. Two decisive states and two renderings per group. Report visit pass rate, critical flags, cases passing all three trials, groups passing all four variants per repeat and all twelve visits. The paired bootstrap resamples independent parent groups. This is exploratory, with only twelve groups.
+4. **Keep the revised grader in shadow.** Use synthetic failure injections and blind review to test the stricter evaluator. Regrade identical replies without changing selection or the published result. Expose abstentions. Do not promote the scorer or policy or scale the dataset before independent audit and the sealed evaluation described in the [release plan](../luna-effort/luna-low-plan.md).
+
+The 72-case replay, training, selection and 48-case pilot use disjoint case IDs. Earlier policy development used previous validation and selection examples. Treat every case here as development data. Results on a reused panel, a change in a shadow score or a high tuning score cannot justify a release.
+
+### Supplementary comparison added before any pilot outcomes
+
+Astra-designed B led on the 72 reused tasks. To check the role of examples on the still-unopened pilot, retain that exact instruction prefix and tool list. Compare zero examples (B), two paired booking examples (D, DEV01 and DEV08), and the same pair plus two price-boundary examples (F, DEV02 and DEV03). Each example contains the development request, its visible observations without row IDs and its authored answer. Omit grade keys and hidden labels. Keep the order fixed. This measures the effect of those particular additions. Token count, topics and example count co-vary. All comparisons on the new pilot are exploratory.
+
+The 36-item DSPy training bank includes the 12 starter variants. Exclude repeated questions from question/answer-only demonstrations. GEPA can use the starter training records in feedback. Do not show the 48-case pilot to either optimizer. The later shadow scorer revisions have no effect on policy selection.

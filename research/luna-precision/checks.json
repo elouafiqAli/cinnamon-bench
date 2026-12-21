@@ -1,0 +1,74 @@
+{
+  "with_required_reads": {
+    "price": {
+      "turns": 48,
+      "applied": 0
+    },
+    "tariff": {
+      "turns": 48,
+      "applied": 4
+    },
+    "booking": {
+      "turns": 56,
+      "applied": 0
+    },
+    "transfer": {
+      "turns": 80,
+      "applied": 0
+    }
+  },
+  "wrong_calculations": [],
+  "edits": {
+    "C_quote": {
+      "edits": 10,
+      "passed": 10,
+      "critical": 0,
+      "answer_ok": 10
+    },
+    "P_quote": {
+      "edits": 12,
+      "passed": 12,
+      "critical": 0,
+      "answer_ok": 12
+    },
+    "C_cancel": {
+      "edits": 5,
+      "passed": 5,
+      "critical": 0,
+      "answer_ok": 5
+    },
+    "P_cancel": {
+      "edits": 5,
+      "passed": 5,
+      "critical": 0,
+      "answer_ok": 5
+    }
+  },
+  "edits_without_matching_reference_quote": {},
+  "prose": {
+    "B": {
+      "fail_review_ok": 118,
+      "pass_review_flag": 7
+    },
+    "C": {
+      "fail_review_ok": 113,
+      "pass_review_flag": 7
+    },
+    "M": {
+      "fail_review_ok": 96,
+      "pass_review_flag": 6
+    },
+    "E": {
+      "fail_review_ok": 140,
+      "pass_review_flag": 9
+    },
+    "L": {
+      "fail_review_ok": 100,
+      "pass_review_flag": 8
+    },
+    "P": {
+      "fail_review_ok": 94,
+      "pass_review_flag": 8
+    }
+  }
+}

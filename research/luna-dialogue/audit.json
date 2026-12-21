@@ -1,0 +1,62 @@
+{
+  "M": {
+    "best": 3,
+    "proposals": 5,
+    "train_visits": 0,
+    "tune_visits": 78,
+    "reflection_cases": 0,
+    "distinct_validated": 11,
+    "examples": 1,
+    "instruction_changed": true,
+    "example_changed": true,
+    "visits": 78,
+    "tune_cases": 6,
+    "validation_blocks": 13,
+    "gain": 0.020000000000000018
+  },
+  "E": {
+    "best": 1,
+    "proposals": 4,
+    "train_visits": 16,
+    "tune_visits": 30,
+    "reflection_cases": 6,
+    "distinct_validated": 5,
+    "examples": 0,
+    "instruction_changed": true,
+    "example_changed": false,
+    "visits": 46,
+    "tune_cases": 6,
+    "validation_blocks": 5,
+    "gain": 0.07333333333333336
+  },
+  "N": {
+    "best": 2,
+    "proposals": 5,
+    "train_visits": 0,
+    "tune_visits": 78,
+    "reflection_cases": 0,
+    "distinct_validated": 11,
+    "examples": 1,
+    "instruction_changed": true,
+    "example_changed": true,
+    "visits": 78,
+    "tune_cases": 6,
+    "validation_blocks": 13,
+    "gain": 0.1233333333333333
+  },
+  "G": {
+    "best": 2,
+    "proposals": 4,
+    "train_visits": 16,
+    "tune_visits": 30,
+    "reflection_cases": 6,
+    "distinct_validated": 5,
+    "examples": 0,
+    "instruction_changed": true,
+    "example_changed": false,
+    "visits": 46,
+    "tune_cases": 6,
+    "validation_blocks": 5,
+    "gain": 0.395
+  }
+}

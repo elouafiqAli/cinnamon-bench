@@ -1,0 +1,43 @@
+{
+  "booking": {
+    "n": 211,
+    "exact": 208,
+    "pass_agreement": 208,
+    "first_ok": 183,
+    "second_ok": 180,
+    "first_then_second": {
+      "missing-missing": 21,
+      "ok-missing": 2,
+      "ok-ok": 180,
+      "ok-wrong": 1,
+      "wrong-wrong": 7
+    }
+  },
+  "price": {
+    "n": 139,
+    "exact": 138,
+    "pass_agreement": 139,
+    "first_ok": 115,
+    "second_ok": 115,
+    "first_then_second": {
+      "missing-missing": 4,
+      "missing-wrong": 1,
+      "ok-ok": 115,
+      "wrong-wrong": 19
+    }
+  },
+  "transfer": {
+    "n": 181,
+    "exact": 179,
+    "pass_agreement": 180,
+    "first_ok": 158,
+    "second_ok": 157,
+    "first_then_second": {
+      "ambiguous-wrong": 1,
+      "missing-missing": 8,
+      "ok-missing": 1,
+      "ok-ok": 157,
+      "wrong-wrong": 14
+    }
+  }
+}

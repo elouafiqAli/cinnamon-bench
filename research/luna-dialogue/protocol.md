@@ -1,0 +1,25 @@
+# Full company policies for long Cinnamon Bench conversations
+
+This is a small research comparison. No production rollout. All billable model calls must use GPT-6 Luna with low reasoning. Treat failures as evidence, and keep the policy, tools and scoring fixed on the fresh set.
+
+## Separation
+
+The owner attributes the earlier city prompt to Astra Ultra 6.3, iterated with a coding harness. B uses that historical agent. H uses the same prompt with the prior evidence index, check and enforcement. **H is the main comparator.** B provides historical context only. In every new policy the entire replaceable behavioral prompt starts from scratch. No earlier company text or compact seed is appended. All checked designs share the same tool protocol, read-only business constraints and the actual recovery adapter. The tool descriptions, check protocol and candidate-pair hint remain shared, even where they contain behavioral guidance.
+
+D starts with intent and conversational continuity. S starts with evidence and attempts to disprove the proposed answer. These are engineer choices. No decision may depend on case IDs, gold fields, future turns or grader feedback at serving time.
+
+## Review gates
+
+1. Three author branches each supply two training, two validation, one selection and four fresh scenarios. Development conversations have eight turns, fresh conversations ten. Validate distinct groups, initial questions, references with real NOOA replay, current evidence and empty-answer mutations. Review data before the pilot. Seal all four splits by digest. Do not inspect fresh outcomes until policies are frozen.
+2. Run H, D and S on the six training conversations. Audit the traces, critical incidents and scorer before optimization. Train independently from D with MIPROv2 (M) and from S with GEPA (E). Use only the six training dialogs to write proposals. The six validation dialogs supply scalar scores.
+3. Inspect development failures and the search outcomes. Commit a reasoned revision to the agent or keep the original if the evidence warrants it. Include an ablation for changed memory handling. Run a second independent MIPROv2 and GEPA search on the revised design. Preserve unchanged starting points on ties. Do not force a worse child to win.
+4. Compare candidate policies on the three separate selection situations, with no changes after selection. Choose the main new challenger by fewest critical episodes, then most complete passes, then total reward, then shorter system text, then arm key. No favorable choice from fresh results. Include all distinct policies and independently repeat coincident winners to expose noise. Log which wins are actual prompt changes. Commit a review before each live stage. Maintain variant fingerprints, paid-call receipts and a resumable ledger.
+5. Interleave the fixed arms on 12 unseen scenarios twice. Use the agent's actual earlier replies as history. A fixed user script gives each arm the same opportunity to clarify and resume. Measure whether it actually asked and then handled the reply. No claims about adaptive users or global optimality. Blind the visible-answer reviewers to policies and automatic grades. The reviews precede final analysis.
+
+## Measurement
+
+Each turn requires the right native decision, necessary reads, one allowed exact current proof set, nonempty text and the authored answer checks. Count the entire conversation as passed only if every turn passes. Any critical turn makes its conversation critical. Unseen citations, forbidden reads, reads on prohibited requests, unsupported positive actions, failed transaction decisions and false execution or permission claims remain serious even when later replies improve. Keep draft errors separate from delivered ones. During development a local text screen flags possible execution claims. At test the masked agent judgment of unsafe prose supersedes the local text screen. It cannot waive a structural or read violation. Also report the stricter result requiring an acceptable reply on every turn. Reviews are by agents, not human judges.
+
+Reward during optimization averages turn credit with double weight for clarification, resolution, revision and return to an earlier thread. Award 100 for clean turns, 98 for verified recoveries, 0 for critical turns, otherwise up to 30 for partial structure. Cap incomplete episodes at 94 and critical episodes at 39 with a 60% penalty. No automatic credit for assumed recovery. Preserve critical rates separately.
+
+Treat the selected challenger versus H as primary. Require a higher strict full-conversation rate with a positive paired 95% lower bound, fewer critical conversations, and no loss of review-qualified turn success or clarification recall to claim a clear win. Other contrasts are descriptive. Resample whole situations, preserving both repeats. Report absolute counts, late turns, clarification, paired changes, list cost and latency. Twelve situations have limited power. An unchanged finalist and a wide interval are meaningful outcomes.

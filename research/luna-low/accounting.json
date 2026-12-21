@@ -1,0 +1,70 @@
+{
+  "phases": {
+    "evalJ": {
+      "visits": 648,
+      "calls": 1615,
+      "cost_nano": 229119700,
+      "cache_adjusted_nano": 229119700
+    },
+    "proposal": {
+      "visits": 28,
+      "calls": 28,
+      "cost_nano": 12336300,
+      "cache_adjusted_nano": 12336300
+    },
+    "search": {
+      "visits": 812,
+      "calls": 1962,
+      "cost_nano": 286431100,
+      "cache_adjusted_nano": 286431100
+    },
+    "selection": {
+      "visits": 240,
+      "calls": 593,
+      "cost_nano": 88206600,
+      "cache_adjusted_nano": 88206600
+    },
+    "evalP": {
+      "visits": 1008,
+      "calls": 2329,
+      "cost_nano": 341831600,
+      "cache_adjusted_nano": 341831600
+    },
+    "judgepilot": {
+      "visits": 112,
+      "calls": 112,
+      "cost_nano": 7309900,
+      "cache_adjusted_nano": 7309900
+    },
+    "judgeindependent": {
+      "visits": 96,
+      "calls": 96,
+      "cost_nano": 6545200,
+      "cache_adjusted_nano": 6545200
+    }
+  },
+  "interrupted": [
+    {
+      "phase": "evalP",
+      "status": "rejected",
+      "http_status": 400,
+      "calls": 1,
+      "cost_or_reserved_nano": 0
+    },
+    {
+      "phase": "search",
+      "status": "rejected",
+      "http_status": 400,
+      "calls": 1,
+      "cost_or_reserved_nano": 0
+    },
+    {
+      "phase": "selection",
+      "status": "rejected",
+      "http_status": 400,
+      "calls": 2,
+      "cost_or_reserved_nano": 0
+    }
+  ],
+  "cost_or_reserved_nano": 971780400
+}

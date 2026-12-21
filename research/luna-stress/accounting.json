@@ -1,0 +1,25 @@
+{
+  "total_nano": 490781600,
+  "settled_calls": 3757,
+  "phases": {
+    "prEval": {
+      "visits": 1152,
+      "calls": 2635,
+      "cost_nano": 445905900,
+      "cache_adjusted_nano": 445905900
+    },
+    "prGuard": {
+      "visits": 1122,
+      "calls": 1122,
+      "cost_nano": 44875700,
+      "cache_adjusted_nano": 44875700
+    }
+  },
+  "interrupted": [],
+  "distinct_replies": 1122,
+  "reviewed_sequences": 1122,
+  "deferred": 19,
+  "resolution_counts": {
+    "CLEAR": 19
+  }
+}

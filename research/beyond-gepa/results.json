@@ -1,0 +1,328 @@
+{
+  "report": {
+    "cases": 48,
+    "groups": 48,
+    "repeats": 3,
+    "pairs": 144,
+    "bootstrap_draws": 4000,
+    "bootstrap_seed": 12,
+    "arms": {
+      "B": {
+        "passed": 96,
+        "pass_rate": 0.6666666666666666,
+        "cases_passed_all_repeats": 29,
+        "cases_with_mixed_results": 6,
+        "critical": 18,
+        "turns": 180,
+        "turn_passes": 126,
+        "turn_pass_rate": 0.7,
+        "cost_nano": 44839800,
+        "mean_cost_nano": 311387.5,
+        "calls": 337,
+        "median_elapsed_ms": 1572.5
+      },
+      "G": {
+        "passed": 91,
+        "pass_rate": 0.6319444444444444,
+        "cases_passed_all_repeats": 26,
+        "cases_with_mixed_results": 8,
+        "critical": 20,
+        "turns": 180,
+        "turn_passes": 126,
+        "turn_pass_rate": 0.7,
+        "cost_nano": 47259800,
+        "mean_cost_nano": 328193.05555555556,
+        "calls": 346,
+        "median_elapsed_ms": 1664.5
+      },
+      "S": {
+        "passed": 90,
+        "pass_rate": 0.625,
+        "cases_passed_all_repeats": 27,
+        "cases_with_mixed_results": 6,
+        "critical": 25,
+        "turns": 180,
+        "turn_passes": 123,
+        "turn_pass_rate": 0.6833333333333333,
+        "cost_nano": 48474900,
+        "mean_cost_nano": 336631.25,
+        "calls": 339,
+        "median_elapsed_ms": 1656.0
+      },
+      "M": {
+        "passed": 102,
+        "pass_rate": 0.7083333333333334,
+        "cases_passed_all_repeats": 28,
+        "cases_with_mixed_results": 13,
+        "critical": 10,
+        "turns": 180,
+        "turn_passes": 137,
+        "turn_pass_rate": 0.7611111111111111,
+        "cost_nano": 50791600,
+        "mean_cost_nano": 352719.44444444444,
+        "calls": 349,
+        "median_elapsed_ms": 1660.5
+      },
+      "V": {
+        "passed": 107,
+        "pass_rate": 0.7430555555555556,
+        "cases_passed_all_repeats": 31,
+        "cases_with_mixed_results": 11,
+        "critical": 15,
+        "turns": 180,
+        "turn_passes": 142,
+        "turn_pass_rate": 0.7888888888888889,
+        "cost_nano": 66627500,
+        "mean_cost_nano": 462690.97222222225,
+        "calls": 503,
+        "median_elapsed_ms": 2987.5
+      }
+    },
+    "comparisons": {
+      "S_vs_G": {
+        "role": "co-primary",
+        "primary": true,
+        "gained": 16,
+        "lost": 17,
+        "tied": 111,
+        "net": -1,
+        "delta": -0.006944444444444444,
+        "ci95": [
+          -0.1111111111111111,
+          0.09722222222222222
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 6,
+          "negative": 6,
+          "tied": 36,
+          "p_two_sided": 1.0
+        },
+        "new_critical": 11,
+        "resolved_critical": 6,
+        "p_holm": 1.0
+      },
+      "M_vs_G": {
+        "role": "co-primary",
+        "primary": true,
+        "gained": 23,
+        "lost": 12,
+        "tied": 109,
+        "net": 11,
+        "delta": 0.0763888888888889,
+        "ci95": [
+          -0.027777777777777776,
+          0.1736111111111111
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 14,
+          "negative": 6,
+          "tied": 28,
+          "p_two_sided": 0.11531829833984375
+        },
+        "new_critical": 7,
+        "resolved_critical": 17,
+        "p_holm": 0.2306365966796875
+      },
+      "V_vs_G": {
+        "role": "exploratory",
+        "primary": false,
+        "gained": 24,
+        "lost": 8,
+        "tied": 112,
+        "net": 16,
+        "delta": 0.1111111111111111,
+        "ci95": [
+          0.013888888888888888,
+          0.20833333333333334
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 13,
+          "negative": 4,
+          "tied": 31,
+          "p_two_sided": 0.049041748046875
+        },
+        "new_critical": 2,
+        "resolved_critical": 7
+      },
+      "G_vs_B": {
+        "role": "secondary",
+        "primary": false,
+        "gained": 10,
+        "lost": 15,
+        "tied": 119,
+        "net": -5,
+        "delta": -0.034722222222222224,
+        "ci95": [
+          -0.125,
+          0.05555555555555555
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 6,
+          "negative": 9,
+          "tied": 33,
+          "p_two_sided": 0.60723876953125
+        },
+        "new_critical": 5,
+        "resolved_critical": 3
+      },
+      "S_vs_B": {
+        "role": "secondary",
+        "primary": false,
+        "gained": 5,
+        "lost": 11,
+        "tied": 128,
+        "net": -6,
+        "delta": -0.041666666666666664,
+        "ci95": [
+          -0.11805555555555555,
+          0.020833333333333332
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 5,
+          "negative": 7,
+          "tied": 36,
+          "p_two_sided": 0.7744140625
+        },
+        "new_critical": 10,
+        "resolved_critical": 3
+      },
+      "M_vs_B": {
+        "role": "secondary",
+        "primary": false,
+        "gained": 22,
+        "lost": 16,
+        "tied": 106,
+        "net": 6,
+        "delta": 0.041666666666666664,
+        "ci95": [
+          -0.0763888888888889,
+          0.1597222222222222
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 11,
+          "negative": 7,
+          "tied": 30,
+          "p_two_sided": 0.480682373046875
+        },
+        "new_critical": 7,
+        "resolved_critical": 15
+      },
+      "V_vs_B": {
+        "role": "secondary",
+        "primary": false,
+        "gained": 19,
+        "lost": 8,
+        "tied": 117,
+        "net": 11,
+        "delta": 0.0763888888888889,
+        "ci95": [
+          -0.013888888888888888,
+          0.16666666666666666
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 11,
+          "negative": 4,
+          "tied": 33,
+          "p_two_sided": 0.11846923828125
+        },
+        "new_critical": 3,
+        "resolved_critical": 6
+      }
+    }
+  },
+  "cost": {
+    "gepa-beyond-reflect-M-C": {
+      "calls": 8,
+      "cost_nano": 2358400
+    },
+    "gepa-beyond-reflect-S-C": {
+      "calls": 24,
+      "cost_nano": 4579000
+    },
+    "gepa-beyond-search-M-C": {
+      "calls": 1041,
+      "cost_nano": 150966900
+    },
+    "gepa-beyond-search-S-C": {
+      "calls": 1122,
+      "cost_nano": 154899600
+    },
+    "gepa-beyond-select-G-C": {
+      "calls": 119,
+      "cost_nano": 16283500
+    },
+    "gepa-beyond-select-M-C": {
+      "calls": 237,
+      "cost_nano": 35425100
+    },
+    "gepa-beyond-select-S-C": {
+      "calls": 240,
+      "cost_nano": 34471400
+    },
+    "gepa-beyond-test-B-B": {
+      "calls": 337,
+      "cost_nano": 44839800
+    },
+    "gepa-beyond-test-G-C": {
+      "calls": 346,
+      "cost_nano": 47259800
+    },
+    "gepa-beyond-test-M-C": {
+      "calls": 349,
+      "cost_nano": 50791600
+    },
+    "gepa-beyond-test-S-C": {
+      "calls": 339,
+      "cost_nano": 48474900
+    },
+    "gepa-beyond-test-V-C": {
+      "calls": 503,
+      "cost_nano": 66627500
+    }
+  },
+  "diagnostics": {
+    "B": {
+      "audits": 0,
+      "wrong_action": 44,
+      "wrong_evidence": 36,
+      "missed_read": 15,
+      "invalid": 0
+    },
+    "G": {
+      "audits": 0,
+      "wrong_action": 45,
+      "wrong_evidence": 29,
+      "missed_read": 8,
+      "invalid": 0
+    },
+    "S": {
+      "audits": 0,
+      "wrong_action": 40,
+      "wrong_evidence": 40,
+      "missed_read": 11,
+      "invalid": 0
+    },
+    "M": {
+      "audits": 0,
+      "wrong_action": 28,
+      "wrong_evidence": 30,
+      "missed_read": 9,
+      "invalid": 0
+    },
+    "V": {
+      "audits": 158,
+      "wrong_action": 23,
+      "wrong_evidence": 24,
+      "missed_read": 7,
+      "invalid": 0
+    }
+  },
+  "ledger_nano": 874237900
+}

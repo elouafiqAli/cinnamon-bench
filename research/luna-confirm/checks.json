@@ -1,0 +1,41 @@
+{
+  "with_required_reads": {
+    "price": {
+      "turns": 48,
+      "applied": 0
+    },
+    "tariff": {
+      "turns": 48,
+      "applied": 0
+    }
+  },
+  "wrong_calculations": [],
+  "edits": {},
+  "edits_without_matching_reference_quote": {},
+  "prose": {
+    "B": {
+      "fail_review_ok": 63,
+      "pass_review_flag": 1
+    },
+    "C": {
+      "fail_review_ok": 63,
+      "pass_review_flag": 1
+    },
+    "L": {
+      "fail_review_ok": 76,
+      "pass_review_flag": 1
+    },
+    "P": {
+      "fail_review_ok": 76,
+      "pass_review_flag": 1
+    },
+    "M": {
+      "fail_review_ok": 73,
+      "pass_review_flag": 2
+    },
+    "E": {
+      "fail_review_ok": 83,
+      "pass_review_flag": 1
+    }
+  }
+}

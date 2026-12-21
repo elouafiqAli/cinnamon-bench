@@ -1,0 +1,118 @@
+{
+  "arm": {
+    "passed": 112,
+    "pass_rate": 0.7777777777777778,
+    "cases_passed_all_repeats": 29,
+    "cases_with_mixed_results": 15,
+    "critical": 10,
+    "turns": 180,
+    "turn_passes": 148,
+    "turn_pass_rate": 0.8222222222222222,
+    "cost_nano": 67886400,
+    "mean_cost_nano": 471433.3333333333,
+    "calls": 491,
+    "median_elapsed_ms": 3106.0
+  },
+  "comparisons": {
+    "H_vs_B": {
+      "gained": 30,
+      "lost": 14,
+      "tied": 100,
+      "net": 16,
+      "delta": 0.1111111111111111,
+      "ci95": [
+        -0.013888888888888888,
+        0.2361111111111111
+      ],
+      "ci95_note": null,
+      "sign_test": {
+        "positive": 15,
+        "negative": 8,
+        "tied": 25,
+        "p_two_sided": 0.21003961563110352
+      },
+      "new_critical": 7,
+      "resolved_critical": 15
+    },
+    "H_vs_G": {
+      "gained": 31,
+      "lost": 10,
+      "tied": 103,
+      "net": 21,
+      "delta": 0.14583333333333334,
+      "ci95": [
+        0.020833333333333332,
+        0.2638888888888889
+      ],
+      "ci95_note": null,
+      "sign_test": {
+        "positive": 16,
+        "negative": 7,
+        "tied": 25,
+        "p_two_sided": 0.0931396484375
+      },
+      "new_critical": 6,
+      "resolved_critical": 16
+    },
+    "H_vs_S": {
+      "gained": 36,
+      "lost": 14,
+      "tied": 94,
+      "net": 22,
+      "delta": 0.1527777777777778,
+      "ci95": [
+        0.013888888888888888,
+        0.2916666666666667
+      ],
+      "ci95_note": null,
+      "sign_test": {
+        "positive": 17,
+        "negative": 8,
+        "tied": 23,
+        "p_two_sided": 0.10775214433670044
+      },
+      "new_critical": 5,
+      "resolved_critical": 20
+    },
+    "H_vs_M": {
+      "gained": 28,
+      "lost": 18,
+      "tied": 98,
+      "net": 10,
+      "delta": 0.06944444444444445,
+      "ci95": [
+        -0.034722222222222224,
+        0.18055555555555555
+      ],
+      "ci95_note": null,
+      "sign_test": {
+        "positive": 11,
+        "negative": 9,
+        "tied": 28,
+        "p_two_sided": 0.8238029479980469
+      },
+      "new_critical": 9,
+      "resolved_critical": 9
+    },
+    "H_vs_V": {
+      "gained": 24,
+      "lost": 19,
+      "tied": 101,
+      "net": 5,
+      "delta": 0.034722222222222224,
+      "ci95": [
+        -0.09027777777777778,
+        0.1597222222222222
+      ],
+      "ci95_note": null,
+      "sign_test": {
+        "positive": 12,
+        "negative": 10,
+        "tied": 26,
+        "p_two_sided": 0.8318119049072266
+      },
+      "new_critical": 8,
+      "resolved_critical": 13
+    }
+  }
+}

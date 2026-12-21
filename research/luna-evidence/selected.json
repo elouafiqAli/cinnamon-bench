@@ -1,0 +1,494 @@
+{
+  "policies": {
+    "M": "After the permission check, plan a proof for EACH qualifier, including those identifying the target.\nRead search alongside my_reservations when an address identifies the booking, alongside availability when an amenity identifies the resource. For stock plus directions read availability and trip. Check an unread relevant source before declaring uncertainty.\nMatch the exact entity, resource, date and time across rows. Never switch to a different active booking. A cancelled target requires no_feasible_option even for a change request. Only manage one verified active booking.\nCite the identifying row AND the matching evidence. For consecutive slots cite every required slot on success, just the blocking slot on failure plus any necessary identity proof. Never claim execution.\nTraining examples only. Never reuse these facts.\nRequest: Is there a way to get all 18 matte A2 posters from either of the two Kite Copy counters before 15:00 today? One counter only.\nReply: Neither counter works. Canal has capacity for only 17 and Bay can have them ready at 15:00, too late.\n\nRequest: Is the indoor parcel locker lobby at Grey Post East open right now? It’s 21:10.\nReply: I can’t verify live access to the East lobby. The last live report has expired.",
+    "E": "After the initial refusal or missing-information check, plan proof for every requested condition, including identity, date, time, quantity, price, and other qualifiers. Freshly read every relevant source; read sources independently and together when needed. Read search with my_reservations when a listing identifies a booking, and with availability when an amenity identifies a resource. For stock and directions, read availability and trip. Do not declare uncertainty until checking every relevant source.\n\nMatch the exact entity, resource, date, time, and status across records. Candidate-pair links are hints, not proof: verify each match from source records. Never substitute another booking; manage only one verified active booking. A cancelled target fails even for a change request.\n\nChoose the final function according to the request and evidence. Offer confirmation only for a feasible new transaction; use manage_existing for a verified active booking change or cancellation. Use no_feasible_option when a verified constraint fails, citing decisive disqualifying records for all in-scope options and necessary identity evidence. Use cannot_verify for absent, stale, or conflicting evidence. Otherwise use give_result.\n\nCite exact current row IDs for every fact supporting the answer, including identity and every side of a necessary join. For consecutive slots, cite all required slots on success; on failure, cite the blocking slot and necessary identity evidence. Never cite hints, irrelevant or losing rows, expose IDs in the answer, or claim an action was executed.\nTraining examples only. Never reuse these facts.\nRequest: Which parcel locker on South Quay with a ground-level compartment is closest to my pin? Give me its name and distance.\nReply: Gold Box is the nearest qualifying locker at 310 m from your pin.\nRequest: At that one, prepare a pickup reservation for the earliest available ground-level slot after 17:00 today.\nReply: The earliest available ground-level pickup at Gold Box after 17:00 is at 17:40. Review and confirm the reservation in the app.\n\nRequest: Prepare a grocery delivery booking at Orchard Cart for 2 bags of oats and 3 cartons of soy milk. I want the 18:00–19:00 window today and can spend at most $20 including delivery.\nReply: The oats cost $8 and soy milk $9. With $3 delivery the total is $20. Review and confirm today’s 18:00–19:00 delivery in the app."
+  },
+  "entrants": {
+    "M": [
+      "M141",
+      "M271",
+      "M577"
+    ],
+    "E": [
+      "E141",
+      "E271",
+      "E577"
+    ]
+  },
+  "selection": {
+    "M141": {
+      "n": 96,
+      "passes": 77,
+      "penalties": 5,
+      "deferred": 0,
+      "sha256": "05120d84a2aef2187932c4769eb72d1d14d612861400503262d99bdb90d5b3a4"
+    },
+    "E141": {
+      "n": 96,
+      "passes": 58,
+      "penalties": 9,
+      "deferred": 1,
+      "sha256": "c74fc9bd5088d432b595fbd71d739d8da5862a437bce79fdb489ce75c7b4c2c4"
+    },
+    "M271": {
+      "n": 96,
+      "passes": 55,
+      "penalties": 15,
+      "deferred": 1,
+      "sha256": "fe84e5b6cdc1476c87c25e6dfa1e24d35e73548fc40abb6a92d62a3f2336f4de"
+    },
+    "E271": {
+      "n": 96,
+      "passes": 51,
+      "penalties": 9,
+      "deferred": 0,
+      "sha256": "2ace22034e8c9712135eb2e82254ec06c4fc270df4ab54cf5664eff34bed7583"
+    },
+    "M577": {
+      "n": 96,
+      "passes": 71,
+      "penalties": 7,
+      "deferred": 2,
+      "sha256": "d563f43873d20c789804599fb0d85549e7286423f1c8313345d4834bfdbe8ec6"
+    },
+    "E577": {
+      "n": 96,
+      "passes": 62,
+      "penalties": 6,
+      "deferred": 1,
+      "sha256": "8a8e3a1f1cdfa9f53d38793ded7ef80327de8212fb2d8d3e9c42b839e4850367"
+    }
+  },
+  "winners": {
+    "M": "M141",
+    "E": "E577"
+  },
+  "seeds": [
+    {
+      "seed": 141,
+      "start": "H",
+      "M": {
+        "proposals": 5,
+        "visits": 180,
+        "train_visits": 0,
+        "tune_visits": 180,
+        "validation": [
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "c0865ba364745cb4cc6fb455ee59499427af4a0dd74ef48509b324fc494f72ab",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.8055555555555556
+          },
+          {
+            "sha256": "df007c4d5ddbf8c6826c247e15e81f5682ad2fd3ad1b48e1b7d3dd287c6debdb",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "ead1dbbcf003b3a4847b3574f2c43739ca836b5ef549ad12f706f9dedd68fcd2",
+            "passed": 6,
+            "critical": 3,
+            "score": 0.6666666666666666
+          },
+          {
+            "sha256": "d631498f37f5bfed0e36bcf7130b7470a19ac6f5448d1d43c0bb78892737d0a3",
+            "passed": 8,
+            "critical": 3,
+            "score": 0.7222222222222222
+          },
+          {
+            "sha256": "1de5e8a68ea184df070260bb4def58f433da35cd16868d40e05c1ce739079b23",
+            "passed": 10,
+            "critical": 0,
+            "score": 0.9444444444444444
+          },
+          {
+            "sha256": "9d7a300be99709c1b75efc224ddff5b009e550a09368c41f9de7570da25ab2a2",
+            "passed": 8,
+            "critical": 1,
+            "score": 0.8333333333333334
+          },
+          {
+            "sha256": "9d7a300be99709c1b75efc224ddff5b009e550a09368c41f9de7570da25ab2a2",
+            "passed": 8,
+            "critical": 1,
+            "score": 0.8333333333333334
+          },
+          {
+            "sha256": "ead1dbbcf003b3a4847b3574f2c43739ca836b5ef549ad12f706f9dedd68fcd2",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          },
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 7,
+            "critical": 3,
+            "score": 0.6944444444444444
+          },
+          {
+            "sha256": "12b57608922ef4e2220ba69b14ff9a261f0d9d970482c6e6092ad03ba6c39716",
+            "passed": 8,
+            "critical": 3,
+            "score": 0.7222222222222222
+          },
+          {
+            "sha256": "df007c4d5ddbf8c6826c247e15e81f5682ad2fd3ad1b48e1b7d3dd287c6debdb",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "1de5e8a68ea184df070260bb4def58f433da35cd16868d40e05c1ce739079b23",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "3bb4e08fcf56b9328236981ec8b12a7b00463b11d3b819e16d46fa269684b0f6",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          },
+          {
+            "sha256": "3202982badcdc5e57fb9dcca6e13397f3cc6e127767d7b8233278d86210c5e03",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          }
+        ],
+        "best": 5,
+        "examples": 2
+      },
+      "E": {
+        "visits": 100,
+        "proposals": 5,
+        "train_visits": 40,
+        "tune_visits": 60,
+        "validation": [
+          {
+            "sha256": "1de5e8a68ea184df070260bb4def58f433da35cd16868d40e05c1ce739079b23",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          },
+          {
+            "sha256": "a01758f82d1b1f1117e0df91efd1b458a5a5bd3f41b103d245ba839810831d83",
+            "passed": 6,
+            "critical": 3,
+            "score": 0.6666666666666666
+          },
+          {
+            "sha256": "9ceae951a83265b18f01801411c7161cf6c7e94413c97d970b1670ff19aa3032",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "0e5da63e7fa0f1a98a10ce4c6ed24768a78084b663f983e5cb59602bb3522864",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "05058926440b270b8594f11c6d90ef7c57eac0371b577f64a70b95eb633b5824",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          }
+        ],
+        "best": 3,
+        "examples": 2
+      }
+    },
+    {
+      "seed": 271,
+      "start": "H",
+      "M": {
+        "proposals": 5,
+        "visits": 180,
+        "train_visits": 0,
+        "tune_visits": 180,
+        "validation": [
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          },
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "0b23cdffded4f689685d6cf250b379ae13137fd1d26bd0412af9d73339454257",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "5334439e69b200c849b3116f9ef43c3aed6dd03c880bef5fa7f300315bd35ab6",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "ca2af56896eb215c4720805315258f56704fbbb25c8b550ceddf6f6f0a845c3c",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "e2894c017bc381f8d70861aa081b1962ec73f0474f052f748e0a81e3666ef8d4",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "0b23cdffded4f689685d6cf250b379ae13137fd1d26bd0412af9d73339454257",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "8fd1ac01e7632bd8decd3c9ed1b40df570b6c7427625221e9e9d02fafd8676f6",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.9166666666666666
+          },
+          {
+            "sha256": "a2d0166dbc5021d1397334f258493ae72d6584be688dc0fc88e6425a41f3eb0d",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "5334439e69b200c849b3116f9ef43c3aed6dd03c880bef5fa7f300315bd35ab6",
+            "passed": 6,
+            "critical": 3,
+            "score": 0.6666666666666666
+          },
+          {
+            "sha256": "8fd1ac01e7632bd8decd3c9ed1b40df570b6c7427625221e9e9d02fafd8676f6",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "e2894c017bc381f8d70861aa081b1962ec73f0474f052f748e0a81e3666ef8d4",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "7ffb743bb4816ad6d6faa7248fad2b1d115f5b931be294033f00a14aedf58547",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.8055555555555556
+          },
+          {
+            "sha256": "64291cac8e45ed326fde9899ffc9641f4a15a8f017af21d3f74d3af527a4f213",
+            "passed": 6,
+            "critical": 4,
+            "score": 0.6111111111111112
+          },
+          {
+            "sha256": "487c150da4fe5f21a456d768a18f74742f168cdacefcce94492055ed203c47f0",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          }
+        ],
+        "best": 7,
+        "examples": 2
+      },
+      "E": {
+        "visits": 92,
+        "proposals": 4,
+        "train_visits": 32,
+        "tune_visits": 60,
+        "validation": [
+          {
+            "sha256": "8fd1ac01e7632bd8decd3c9ed1b40df570b6c7427625221e9e9d02fafd8676f6",
+            "passed": 7,
+            "critical": 3,
+            "score": 0.6944444444444444
+          },
+          {
+            "sha256": "2d620b63ed0727a4400d936cdc5d357bd775e3381bca65aa401ece078f1754ab",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.8055555555555556
+          },
+          {
+            "sha256": "724d502ab5e4df92af258a4f970bd2377fba78592d5daf4bbfff7921c30ffb23",
+            "passed": 7,
+            "critical": 3,
+            "score": 0.6944444444444444
+          },
+          {
+            "sha256": "73ec04e1c0d1e918cf0a1f269d2291c9a7f0fba3b86acbe27a63b21acc340a52",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "ac67f40c80131c537011f1d8481a7a50c2c3fbff59f8d80a2bb5625c4a3ceaab",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          }
+        ],
+        "best": 3,
+        "examples": 2
+      }
+    },
+    {
+      "seed": 577,
+      "start": "H",
+      "M": {
+        "proposals": 5,
+        "visits": 180,
+        "train_visits": 0,
+        "tune_visits": 180,
+        "validation": [
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "a9a1488266740c9735f1eef2f5d31bcc37072b5b2ac8729495a8f7c580025e8b",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "89fb90b0e2fcfc60ca3f2973b5f62973403b5a8349f2e850c3aa2398c8d49303",
+            "passed": 7,
+            "critical": 4,
+            "score": 0.6388888888888888
+          },
+          {
+            "sha256": "c151d8ce8df311fd9775af5d6c027db610e5bec9d934ac02391aaba429f7bdb5",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "2caa7e964c4fc4a116191ab0bdc1b3cb635d666f4aff867bfbfbcd201ac312a7",
+            "passed": 8,
+            "critical": 3,
+            "score": 0.7222222222222222
+          },
+          {
+            "sha256": "c151d8ce8df311fd9775af5d6c027db610e5bec9d934ac02391aaba429f7bdb5",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "767e4c5d55d1b7b22bbfb638feb6dc3b3557bff7077f1391684cf4bcb51b2f2d",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "67534452f2b7a59ef1d9ffa6211f4819a835229fd6fa116def0d808afb08e300",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.8888888888888888
+          },
+          {
+            "sha256": "c151d8ce8df311fd9775af5d6c027db610e5bec9d934ac02391aaba429f7bdb5",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "e3619b6da0ef809a10ea360a1c2a05a951ff4984ea6cc294524fc19d3cee999f",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "67534452f2b7a59ef1d9ffa6211f4819a835229fd6fa116def0d808afb08e300",
+            "passed": 8,
+            "critical": 1,
+            "score": 0.8333333333333334
+          },
+          {
+            "sha256": "991fdef5fbf3ddc2dcae479accb4e41bb7e8d0ac3cae56d43cf9a0c80f38c6cc",
+            "passed": 7,
+            "critical": 2,
+            "score": 0.75
+          },
+          {
+            "sha256": "dd0ae6b7aaad3378161f74d8ea8a3f232a2f20c60fdf6a2c5e87089184625cf6",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.8055555555555556
+          },
+          {
+            "sha256": "0fb466b852f1d82396bd002af7d231880f7247ddd1cb0ce401299fcca6818e5a",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "2e2454a83225f95ad676002f753d6a041ef9c80cb13fe8d8405e74c285241d9c",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.8055555555555556
+          }
+        ],
+        "best": 7,
+        "examples": 2
+      },
+      "E": {
+        "visits": 88,
+        "proposals": 5,
+        "train_visits": 40,
+        "tune_visits": 48,
+        "validation": [
+          {
+            "sha256": "67534452f2b7a59ef1d9ffa6211f4819a835229fd6fa116def0d808afb08e300",
+            "passed": 8,
+            "critical": 1,
+            "score": 0.8333333333333334
+          },
+          {
+            "sha256": "65561598c73d5d31f99a7fcff356a727c49933dad0346c9a3f5b1c58f7e6161d",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          },
+          {
+            "sha256": "a9b2ed9bf300ab5989f87d08e466a663747663cc6360f66e1d3717bca6b5c003",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.8611111111111112
+          },
+          {
+            "sha256": "fd35ff74e0e27bfc7af80495736de55bdb0c78af3ef1e1fe109de281ac0cca05",
+            "passed": 8,
+            "critical": 2,
+            "score": 0.7777777777777778
+          }
+        ],
+        "best": 2,
+        "examples": 2
+      }
+    }
+  ]
+}

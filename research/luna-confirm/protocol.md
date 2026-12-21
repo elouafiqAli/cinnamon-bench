@@ -1,0 +1,7 @@
+# Second trial on 24 new price situations
+
+The frozen first calculator recognized four of 96 pricing cases on an offline replay with exactly the required reads. Common problems were counting the word “one” in “one order” as the product quantity, requiring stock to answer an informational price request and failing to separate tariff categories. We treated the entire first panel as development data for the second policy. We kept the first study, including its original calculator, unchanged.
+
+The new version distinguishes a request for a displayed price from an explicit pickup, checks stock for pickup, matches stated tariff categories before joining a fee, and separates fee scope and output instructions from quantities and budget amounts. It can abstain. It uses no case IDs, reference answers, labels or tool reads unavailable to the actor.
+
+Use 12 new stock and 12 new posted pricing situations including three unfamiliar pricing schemes. Each gets two states, two orders of the rows and three repeats. Same four live Luna Low policies, same two paired checks on B and L drafts, identical independent scoring and masked review procedures. Only the calculator in C and P changes. The new data are a targeted pricing test. Do not pool results with the broad panel or infer an overall domain win. Compare P against B as primary and P against its own L drafts to isolate the checks. Apply the same thresholds as the [first protocol](../luna-precision/protocol.md) and inspect every bound quote against the independent reference. Neither trial authorizes release.

@@ -1,0 +1,93 @@
+{
+  "winner": "S",
+  "selection": {
+    "B": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 1,
+      "turns": 24,
+      "turn_passes": 16,
+      "units": 171
+    },
+    "H": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 2,
+      "turns": 24,
+      "turn_passes": 17,
+      "units": 140
+    },
+    "K": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 1,
+      "turns": 24,
+      "turn_passes": 18,
+      "units": 187
+    },
+    "D": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 2,
+      "turns": 24,
+      "turn_passes": 19,
+      "units": 153
+    },
+    "S": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 0,
+      "turns": 24,
+      "turn_passes": 17,
+      "units": 236
+    },
+    "M": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 0,
+      "turns": 24,
+      "turn_passes": 15,
+      "units": 204
+    },
+    "E": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 2,
+      "turns": 24,
+      "turn_passes": 12,
+      "units": 91
+    },
+    "C": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 1,
+      "turns": 24,
+      "turn_passes": 20,
+      "units": 203
+    },
+    "R": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 2,
+      "turns": 24,
+      "turn_passes": 16,
+      "units": 143
+    },
+    "N": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 1,
+      "turns": 24,
+      "turn_passes": 16,
+      "units": 186
+    },
+    "G": {
+      "episodes": 3,
+      "passed": 0,
+      "critical": 2,
+      "turns": 24,
+      "turn_passes": 16,
+      "units": 99
+    }
+  }
+}

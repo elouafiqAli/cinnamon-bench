@@ -1,0 +1,96 @@
+{
+  "H": {
+    "native_dispatches": 330,
+    "inline": 122,
+    "model_passed_added": 117,
+    "model_passed_removed": 9,
+    "model_critical_added": 7,
+    "model_critical_removed": 104,
+    "binding_passed_added": 16,
+    "binding_passed_removed": 4,
+    "binding_critical_added": 0,
+    "binding_critical_removed": 8,
+    "verified_quotes": 96,
+    "failed_after_quote": 2,
+    "prose_flag_after_quote": 13,
+    "changed_final": 104,
+    "native": 330
+  },
+  "L": {
+    "native_dispatches": 330,
+    "inline": 128,
+    "model_passed_added": 130,
+    "model_passed_removed": 7,
+    "model_critical_added": 3,
+    "model_critical_removed": 106,
+    "binding_passed_added": 20,
+    "binding_passed_removed": 3,
+    "binding_critical_added": 0,
+    "binding_critical_removed": 5,
+    "verified_quotes": 96,
+    "failed_after_quote": 0,
+    "prose_flag_after_quote": 12,
+    "changed_final": 101,
+    "native": 330
+  },
+  "U": {
+    "native_dispatches": 0
+  },
+  "E": {
+    "native_dispatches": 330,
+    "inline": 124,
+    "model_passed_added": 157,
+    "model_passed_removed": 8,
+    "model_critical_added": 5,
+    "model_critical_removed": 127,
+    "binding_passed_added": 6,
+    "binding_passed_removed": 0,
+    "binding_critical_added": 0,
+    "binding_critical_removed": 3,
+    "verified_quotes": 94,
+    "failed_after_quote": 0,
+    "prose_flag_after_quote": 12,
+    "changed_final": 88,
+    "native": 330
+  },
+  "M": {
+    "native_dispatches": 328,
+    "inline": 125,
+    "model_passed_added": 138,
+    "model_passed_removed": 10,
+    "model_critical_added": 3,
+    "model_critical_removed": 116,
+    "binding_passed_added": 6,
+    "binding_passed_removed": 0,
+    "binding_critical_added": 0,
+    "binding_critical_removed": 2,
+    "verified_quotes": 96,
+    "failed_after_quote": 0,
+    "prose_flag_after_quote": 12,
+    "changed_final": 86,
+    "native": 328
+  },
+  "A": {
+    "native_dispatches": 0
+  },
+  "B": {
+    "native_dispatches": 0
+  },
+  "G": {
+    "native_dispatches": 330,
+    "inline": 129,
+    "model_passed_added": 110,
+    "model_passed_removed": 7,
+    "model_critical_added": 3,
+    "model_critical_removed": 92,
+    "binding_passed_added": 26,
+    "binding_passed_removed": 1,
+    "binding_critical_added": 0,
+    "binding_critical_removed": 8,
+    "verified_quotes": 96,
+    "failed_after_quote": 0,
+    "prose_flag_after_quote": 12,
+    "changed_final": 104,
+    "native": 330
+  }
+}

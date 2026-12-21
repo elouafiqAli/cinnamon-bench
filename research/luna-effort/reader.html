@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Luna · Reasoning off vs. low | Cinnamon Bench</title>
+<style>
+:root{
+  --ink:#272723;--dim:#635f57;--page:#faf8f2;--paper:#fffefa;--rule:#dedad0;
+  --clay:#9d4225;--off:#3c6276;--low:#a44726;--green:#206149;--fail:#922f2c;
+  --display:Georgia,'Times New Roman',serif;
+  color:var(--ink);background:var(--page);font:16px/1.48 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;scroll-padding-top:1rem
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,dl,dd{margin:0}
+main,header,footer{width:min(93%,1160px);margin-inline:auto}
+header,nav,.row,.choices,.controls,.top{display:flex;align-items:center;gap:.6rem 1.2rem;flex-wrap:wrap}
+header,.row,.top{justify-content:space-between}
+header{padding:1rem 0;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:.55rem;font:1.35rem var(--display);letter-spacing:-.03em}
+nav{font-weight:550;font-size:.88rem}
+a,summary,button{color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+a:hover,summary:hover,.link:hover{color:var(--clay);text-decoration:underline;text-underline-offset:.23em}
+:focus-visible{outline:3px solid #397aa1;outline-offset:2px}
+button,input,select{border:1px solid #ccc6bb;border-radius:.48rem;padding:.55rem .72rem;background:var(--paper);color:inherit;font:inherit;max-width:100%;min-width:0}
+button,select{cursor:pointer;font-weight:600}
+button:hover,select:hover{border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.link{padding:0;border:none;color:var(--clay);background:none}
+.hero{padding:clamp(1.3rem,3vw,2.4rem) 0 1.1rem}
+h1,h2{font:normal clamp(2.5rem,5.25vw,4.4rem)/1.06 var(--display);letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.4vw,2.6rem)}
+h3{font-size:1rem;letter-spacing:-.01em}
+em{color:var(--clay)}
+.hero p{margin-top:.7rem;font-size:1.06rem;color:var(--dim)}
+small,.note,footer,.metrics{font-size:.84rem;color:var(--dim)}
+.note{margin-top:.5rem}
+.kicker,th,.controls label,.choices label{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.kicker{color:var(--clay);margin-bottom:.5rem}
+.choices,.controls,.pager{font-size:.88rem}
+.choices{gap:.4rem .7rem}
+#scope{margin-bottom:1rem}
+.scroll{overflow:auto;border:1px solid var(--rule);border-radius:.7rem;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:right;white-space:nowrap}
+th,td{padding:.49rem .75rem}
+td{border-top:1px solid #ebe7df}
+th{background:#f0ede4;letter-spacing:.05em}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+td:first-child{font-weight:620}
+tr:hover td{background:#faf5ea}
+.off{--color:var(--off)}
+.low{--color:var(--low)}
+.mode{color:var(--color);font-weight:680}
+.mode:before{content:"";display:inline-block;vertical-align:.04em;width:.61em;height:.61em;border-radius:50%;background:var(--color);margin-right:.48em}
+.bar{display:inline-block;width:clamp(3rem,9vw,8rem);background:#edece7;height:.48rem;border-radius:2px;margin-right:.8rem;vertical-align:.15em}
+.bar span{display:block;background:var(--color);height:100%;border-radius:inherit}
+.best{color:var(--green);font-weight:bold}
+details.info{font-size:.9rem;margin:.65rem 0}
+.info>summary,.sources summary{font-weight:650;color:var(--clay);padding:.35rem 0}
+.info p{max-width:90ch;margin:.55rem 0}
+#conversations{border-top:1px solid var(--rule);margin:1.15rem 0 0;padding-top:1.65rem}
+.top{margin-bottom:.9rem}
+#left{border-left:4px solid var(--left)}
+#right{border-left:4px solid var(--right)}
+.delta{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;font-size:.93rem}
+.delta span{white-space:nowrap}
+.controls{gap:.4rem;padding:1rem 0 .55rem}
+.controls input{flex:1 1 10rem}
+.controls button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#found{margin:.25rem 0 .8rem}
+.story{background:var(--paper);border:1px solid var(--rule);border-radius:.75rem;margin-bottom:.58rem}
+.story>summary{list-style:none;display:grid;grid-template-columns:1rem 6rem minmax(0,1fr) 5rem 5rem;align-items:center;gap:.85rem;padding:.85rem 1.2rem}
+.story>summary::-webkit-details-marker{display:none}
+.story>summary:before{content:"";display:block;width:.43rem;height:.43rem;border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.story[open]>summary:before{transform:rotate(45deg)}
+.story>summary:hover{text-decoration:none;background:#f9f5eb;border-radius:inherit}
+.story[open]>summary{border-bottom:1px solid var(--rule)}
+.story>summary small{display:block;font-weight:500}
+.stages .story>summary .mode:before{display:none}
+.stages th:nth-child(3),.stages td:nth-child(3){text-align:left}
+.stages .bar{width:5vw}
+@media(min-width:801px){
+  .stages .story>summary{grid-template-columns:1rem 6rem minmax(0,1fr) 6rem 6rem}
+}
+.preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;text-align:center;border-radius:.35rem;padding:.18rem .55rem;font-size:.79rem;font-weight:680;color:#70512c;background:#f6eed9}
+.ok{color:var(--green);background:#e5f1ea}
+.critical{color:var(--fail);background:#fce5de}
+.turn{padding:1.2rem 1.35rem}
+.turn+.turn{border-top:1px solid var(--rule)}
+.user{background:#f3f0e8;border-radius:.5rem;padding:1rem 1.2rem;margin-bottom:1rem}
+.user p{font:1.3rem/1.36 var(--display)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.reply{border-top:3px solid var(--color);padding-top:.65rem}
+blockquote{margin:.7rem 0;font-size:1.03rem;white-space:pre-wrap}
+pre,dd,p,blockquote,.facts,.ref,.answer{overflow-wrap:anywhere}
+.metrics{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+.facts,.ref{font-size:.88rem}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.7rem 0}
+dt{color:var(--dim)}
+code{font: .86rem/1.55 ui-monospace,monospace}
+.problem{color:var(--fail);font-size:.88rem;font-weight:610}
+.sources{font-size:.86rem}
+.record{padding:.42rem .6rem;margin:.35rem 0;border-left:3px solid var(--rule);background:var(--page);overflow-wrap:anywhere}
+.record.cited{border-color:var(--green);background:#eef6f1}
+.ref{margin-top:1rem;border-top:1px dashed #d3ccc1;padding-top:.8rem}
+.ref p{margin-bottom:.3rem}
+.run{padding:.75rem 1.35rem 1rem;border-top:1px solid var(--rule);background:#f9f7f0;border-radius:0 0 .75rem .75rem;font-size:.88rem}
+.pager{justify-content:center;margin:1rem 0}
+footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){
+  .story>summary{grid-template-columns:1rem 1fr auto auto;gap:.5rem;padding:.7rem}
+  .preview{grid-column:1/-1;grid-row:2;font-size:.88rem}
+  .answers{grid-template-columns:minmax(0,1fr)}
+  .run,.turn{padding:1rem}
+  .choices{width:100%;gap:.45rem}
+  .choices select{flex:1 1 9rem;width:0;text-overflow:ellipsis}
+  #scope select{width:auto;flex:0 1 auto}
+  .controls input{flex-basis:100%}
+  th,td{padding:.48rem .55rem}
+  .bar{display:none}
+  header{padding:.75rem 0}
+  nav{gap:1rem}
+  .tag{font-size:.76rem}
+  .user{padding:.75rem}
+  .user p{font-size:1.15rem}
+  .delta{gap:.2rem .9rem}
+  .controls button,.controls select{padding:.55rem}
+}
+@media(max-width:540px){
+  .top .choices{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .top .choices select{width:100%}
+  .top .choices span{display:none}
+  #swap{grid-column:2;grid-row:1/3;min-height:48px}
+  .story>summary small{font-size:.76rem}
+}
+@media(min-width:541px) and (max-width:740px){
+  .stages .top .choices{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .stages .top .choices select{width:100%}
+  .stages .top .choices span{display:none}
+  .stages #swap{grid-column:2;grid-row:1/3}
+}
+</style>
+</head>
+<body id="home">
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="#a44726"><path d="M26.9 21.3A13.6 13.6 0 0 1 11 3.3a13.8 13.8 0 1 0 15.9 18"/><path d="M23 1q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9"/></svg>
+    Cinnamon Bench
+  </div>
+  <nav><a href="#results">Results</a><a href="#conversations">Conversations</a><a href="#method">Method</a></nav>
+</header>
+<main>
+<section id="results">
+  <div class="hero">
+    <div class="kicker">GPT-6 Luna &nbsp; / &nbsp; Reasoning effort</div>
+    <h1>Does <em>low</em> effort help Luna?</h1>
+    <p id="lead"></p>
+  </div>
+  <div class="row" id="scope">
+    <div class="choices"><label for="panel">Scenarios</label>
+      <select id="panel"><option value="all">All scenarios</option><option value="F">Fresh only</option><option value="NS">Reused only</option></select>
+      <span id="base"></span>
+    </div>
+    <a href="#conversations" class="link">Compare replies ↓</a>
+  </div>
+  <div class="scroll" role="region" aria-label="Results by policy and effort" tabindex="0">
+    <table>
+      <caption class="sr">Variants ranked by clean pass rate. Response times and costs are per conversation.</caption>
+      <thead><tr><th>Policy</th><th id="effortHead">Effort</th><th>Pass rate</th><th>Passed</th><th>Critical</th><th>All repeats</th><th>p50</th><th>p95</th><th>Mean cost</th><th>Calls / run</th></tr></thead>
+      <tbody id="ranking"></tbody>
+    </table>
+  </div>
+  <p class="note">Each run is one conversation. “All repeats” counts scenarios passed every time. Waits are measured in seconds, estimated costs in US cents.</p>
+  <details id="method" class="info">
+    <summary>How the test works</summary>
+    <p>The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran every policy in these studies.</p>
+    <p>GEPA and MIPROv2 are two ways of optimizing the agent’s instructions. The verifier uses an additional Luna call to check facts after retrieval. <span id="design">We set reasoning to off or low for the agent and its verifier together.</span></p>
+    <p>A clean pass requires the right action, required lookups, exact supporting records and a nonempty answer on every turn. A critical flag blocks a pass. It can indicate an unsupported action or an evidence error. The checks can miss errors in the wording of an answer.</p>
+    <p>Each repeat starts a new session. Repeats of a scenario are related. <span id="sample">Fresh scenarios were added for this test. Reused scenarios appeared in the previous policy study. Intervals for the main comparisons resample whole scenario groups. Adjusted sign tests account for all four low versus off comparisons.</span></p>
+    <p id="meter"></p>
+    <p>Time includes waiting and can vary with service load. The median is p50 and the 95th percentile is p95. Cost estimates use reported token usage. Requests and records are fictional, and no real transaction occurred.</p>
+  </details>
+</section>
+<section id="conversations">
+  <div class="top">
+    <h2>Conversations</h2>
+    <div class="choices">
+      <select id="left" aria-label="Baseline variant"></select>
+      <span>vs.</span>
+      <select id="right" aria-label="Comparison variant"></select>
+      <button type="button" id="swap" aria-label="Swap variants" title="Swap variants">⇄</button>
+    </div>
+  </div>
+  <div id="summary" aria-live="polite"></div>
+  <div id="examples" class="choices note"></div>
+  <div class="controls">
+    <input id="query" type="search" placeholder="Search case, request or reply" aria-label="Search case, request or reply">
+    <select id="repeat" aria-label="Repeat"><option value="">All repeats</option></select>
+    <select id="outcome" aria-label="Outcome">
+      <option value="">All outcomes</option><option value="gain">Gains</option><option value="loss">Losses</option>
+      <option value="both">Both pass</option><option value="neither">Both fail</option>
+      <option value="empty">Empty verifier</option><option value="limit">Verifier at 512 tokens</option>
+      <option value="action">Wrong action</option><option value="read">Missing lookup</option><option value="citation">Evidence error</option>
+      <option value="critical">Any critical</option><option value="new">New critical</option><option value="resolved">Resolved critical</option>
+    </select>
+    <button type="button" id="multi" aria-pressed="false">Multi-turn</button>
+    <button type="button" id="clear">Reset filters</button>
+  </div>
+  <div id="found" role="status" class="note"></div>
+  <div id="stories"></div>
+  <div class="row pager" id="pager"></div>
+</section>
+</main>
+<footer><span>Cinnamon Bench · GPT-6 Luna · Recorded model replies and simulated app records</span><a href="#home">Back to top ↑</a></footer>
+<script id="data" type="application/json">__LUNA_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {cases,runs,stats} = JSON.parse($('data').textContent);
+const stages = stats.stages===true;
+const retrospective = stats.history===true;
+if(retrospective){
+  document.body.classList.add('stages');
+  document.title='Luna · Astra-designed rules vs. DSPy | Cinnamon Bench';
+  document.querySelector('h1').innerHTML='Did DSPy beat the <em>Astra-designed rules?</em>';
+  document.querySelector('.hero .kicker').textContent='GPT-6 Luna  /  North and South  /  Historical comparison';
+  $('effortHead').insertAdjacentHTML('beforebegin','<th>Study</th>');
+  $('panel').replaceChildren(new Option('All shared cases','all'),new Option('Exclude cancellations','other'),new Option('Cancellations only','cancel'));
+  $('design').textContent='Prior runs used reasoning off. The recent study reran four policies at both settings. Astra-designed B and SIMBA only ran in the prior study. The prior MIPROv2 + verifier arm ran as a follow-up.';
+  $('sample').textContent='The same 48 scenarios appear in both studies. Repeat numbers let you browse independent samples. Intervals against Astra-designed B resample scenarios, grouping all three repeats together. These comparisons are exploratory. The four cancellations were identified in the prior analysis.';
+  $('meter').textContent='The two studies ran at different times and levels of concurrency. Latency and price changes are descriptive. The 24 newer Bellwater cases did not include baseline B, so this comparison omits them.';
+  for(const [value,text] of [['gain','Right passes only'],['loss','Left passes only'],['new','Right critical only'],['resolved','Left critical only']]){
+    $('outcome').querySelector('[value="'+value+'"]').textContent=text;
+  }
+}
+if(stages){
+  document.body.classList.add('stages');
+  document.title='Luna · Actor and verifier effort | Cinnamon Bench';
+  document.querySelector('h1').innerHTML='Where should Luna <em>reason?</em>';
+  document.querySelector('.hero .kicker').textContent='GPT-6 Luna  /  Actor and verifier';
+  $('effortHead').textContent='Actor';
+  $('effortHead').insertAdjacentHTML('afterend','<th>Verifier</th>');
+  $('panel').hidden=true;
+  document.querySelector('label[for="panel"]').hidden=true;
+  $('design').textContent='The actor chooses lookups, takes an app action and writes the answer. We varied its reasoning effort independently from the verifier’s. Each policy has four combinations.';
+  $('sample').textContent='This follow-up uses the fresh scenarios from the main study. Its comparisons are descriptive. The compact labels show actor effort first, followed by verifier effort.';
+  document.querySelector('nav').insertAdjacentHTML('beforeend','<a class="link" href="luna-effort.html">Main study →</a>');
+}else if(stats.has_stages===true){
+  document.querySelector('nav').insertAdjacentHTML('beforeend','<a class="link" href="luna-stages.html">Actor vs. verifier →</a>');
+}
+const policies = stages?{V:'GEPA',H:'MIPROv2'}:
+  {B:'Astra-designed B', S:'SIMBA', G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
+const names = Object.keys(stats.arms);
+if(stats.accounting){
+  const a=stats.accounting;
+  const extra=a.interrupted.reduce((sum,x)=>sum+x.cost_or_reserved_nano,0);
+  const usd=n=>'$'+(n/1e9).toFixed(5);
+  $('meter').textContent=`Across this study, ${a.calls.toLocaleString('en-US')} model calls in completed conversations cost an estimated ${usd(a.cost_nano)} at list prices. Interrupted attempts added ${usd(extra)}. The verifier returned no checklist on ${a.empty_checks} of ${a.audits} checks. The agent then relied on the retrieved records. Use the Empty verifier filter on a comparison with a verifier to inspect these cases.`;
+}
+const variant = r => retrospective?[r.arm,r.effort,r.wave].join('_'):stages?[r.arm,r.effort,r.checker].join('_'):[r.arm,r.effort].join('_');
+const byRun = new Map(runs.map(r => [`${variant(r)}/${r.case_id}/${r.repeat}`,r]));
+const html = value => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const mode = name => name.split('_')[1];
+const checker = name => name.split('_')[2];
+const wave = name => name.endsWith('_prior')?'Prior':'Recent';
+const label = name => (retrospective?wave(name)+' · ':'')+policies[name[0]]+' · '+(stages?
+  'actor '+mode(name)+' · verifier '+checker(name):(mode(name)==='off'?'Off':'Low'));
+const compact = r => html(r.arm+' · '+r.effort+(stages?'/'+r.checker:''));
+const rate = n => (n*100).toFixed(1)+'%';
+const sec = ms => (ms/1000).toFixed(2)+' s';
+const fee = nano => (nano/1e7).toFixed(5)+'¢';
+const signed = (n,places=1) => (n>0?'+':'')+n.toFixed(places).replace('-','−');
+const clean = r => r.passed && !r.critical;
+const list = records => records.length?records.map(html).join(', '):'None';
+const score = r => r.critical?'<span class="tag critical">Critical</span>':
+  clean(r)?'<span class="tag ok">Pass</span>':'<span class="tag">Miss</span>';
+const timeCost = r => `<div class="metrics"><span>${sec(r.elapsed_ms)}</span><span>${fee(r.cost_nano)}</span>
+  <span>${r.calls} API call${r.calls===1?'':'s'}${r.audits?' (including '+r.audits+' verifier)':''}</span></div>`;
+const initial = retrospective?['B_off_prior','M_low_recent']:stages?['H_off_off','H_off_low']:['M_off','M_low'];
+const pageSize=12;
+let pairs=[], matched=[], page=0;
+const scope = () => $('panel').value==='all'?stats:stats.panels[$('panel').value];
+
+function ranking(){
+  const s=scope();
+  const sorted=Object.entries(s.arms).sort((a,b)=>b[1].passed-a[1].passed);
+  const max=sorted[0][1].passed;
+  const leaders=sorted.filter(([,r])=>r.passed===max).map(([k])=>label(k));
+  $('lead').textContent=leaders.join(' and ')+(leaders.length>1?' tied for the highest pass rate at ':' had the highest pass rate at ')+rate(max/s.pairs)+
+    ' ('+max+' of '+s.pairs+' conversations).';
+  if(retrospective){
+    const baseline=s.arms.B_off_prior, candidate=s.arms.M_low_recent;
+    $('lead').textContent='MIPROv2 Low passed '+candidate.passed+' of '+s.pairs+' runs against '+baseline.passed+' for Astra-designed B at Off ('+signed(100*(candidate.pass_rate-baseline.pass_rate))+' percentage points). Critical counts were '+candidate.critical+' and '+baseline.critical+' respectively'+'.';
+  }
+  $('base').textContent=(stages?'Fresh panel · ':'')+`${s.cases} scenarios × ${s.repeats} repeats per variant`;
+  $('ranking').innerHTML=sorted.map(([key,r])=>`
+    <tr class="${mode(key)}">
+      <td><small>${key[0]}</small> &nbsp;${policies[key[0]]}</td>${retrospective?'<td>'+wave(key)+'</td>':''}<td class="mode">${mode(key)==='off'?'Off':'Low'}</td>
+      ${stages?'<td class="mode '+checker(key)+'">'+(checker(key)==='off'?'Off':'Low')+'</td>':''}
+      <td class="${r.passed===max?'best':''}"><span class="bar"><span style="width:${rate(r.pass_rate)}"></span></span>${rate(r.pass_rate)}</td>
+      <td>${r.passed} / ${s.pairs}</td><td>${r.critical}</td><td>${r.cases_passed_all_repeats} / ${s.cases}</td>
+      <td>${sec(r.p50_elapsed_ms)}</td><td>${sec(r.p95_elapsed_ms)}</td>
+      <td>${fee(r.mean_cost_nano)}</td><td>${r.mean_calls.toFixed(2)}</td>
+    </tr>`).join('');
+}
+
+function contrast(a,b){
+  const {arms,comparisons={},pairs:n}=scope(), x=arms[a], y=arms[b];
+  const extra=stats.arm_comparisons?.[$('panel').value==='all'?'pooled':$('panel').value]?.comparisons||{};
+  const c=extra[b+'_vs_'+a]??comparisons[b+'_vs_'+a], reverse=extra[a+'_vs_'+b]??comparisons[a+'_vs_'+b];
+  const ci=c?.ci95 ?? reverse?.ci95?.map(v=>-v).reverse();
+  const p=c?.p_holm ?? reverse?.p_holm;
+  const gains=pairs.filter(({left,right})=>!clean(left)&&clean(right)).length;
+  const losses=pairs.filter(({left,right})=>clean(left)&&!clean(right)).length;
+  const delta=(y.pass_rate-x.pass_rate)*100;
+  if(retrospective){
+    const counts=[...new Set(pairs.map(p=>p.task.id))].map(id=>stats.clean_by_case[id][b]-stats.clean_by_case[id][a]);
+    const better=counts.filter(x=>x>0).length,worse=counts.filter(x=>x<0).length;
+    $('summary').innerHTML=`<div class="delta">
+      <span><b>${signed(delta)} pp</b> pass rate</span>
+      <span><b>${better}</b> scenarios better · <b>${worse}</b> worse · ${counts.length-better-worse} tied</span>
+      <span><b>${signed((y.p50_elapsed_ms-x.p50_elapsed_ms)/1000,2)} s</b> median</span>
+      <span><b>${signed((y.mean_cost_nano-x.mean_cost_nano)/1e7,5)}¢</b> mean cost</span>
+      </div>
+      <p class="note">${label(b)} vs. ${label(a)}. Critical runs changed from ${x.critical} to ${y.critical}.
+      ${ci?'Exploratory 95% interval '+signed(ci[0]*100)+' to '+signed(ci[1]*100)+' percentage points.':''}
+      Repeats are independent samples. Study dates and load can differ.</p>`;
+    return;
+  }
+  const newFlags=pairs.filter(({left,right})=>!left.critical&&right.critical).length;
+  const resolved=pairs.filter(({left,right})=>left.critical&&!right.critical).length;
+  $('summary').innerHTML=`<div class="delta">
+    <span><b>${signed(delta)} pp</b> pass rate</span>
+    <span><b>${gains}</b> gains · <b>${losses}</b> losses · ${n-gains-losses} ties</span>
+    <span><b>${signed((y.p50_elapsed_ms-x.p50_elapsed_ms)/1000,2)} s</b> median</span>
+    <span><b>${signed((y.mean_cost_nano-x.mean_cost_nano)/1e7,5)}¢</b> mean cost</span>
+    </div>
+    <p class="note">Changes for <b>${label(b)}</b> against <b>${label(a)}</b> across ${n} pairs.
+    ${newFlags} new critical flags and ${resolved} resolved.
+    ${ci?(p==null?'Exploratory 95% interval ':'95% interval ')+signed(ci[0]*100)+' to '+signed(ci[1]*100)+' percentage points.':''}
+    ${p!=null?'Holm-adjusted p '+(p<.001?'&lt; 0.001':'= '+p.toFixed(3))+'.':''}</p>`;
+}
+
+function sources(ref,turn){
+  if(!turn.reads.length)return '<div class="note">No records retrieved.</div>';
+  const rows=turn.reads.flatMap(key=>ref.views[key]);
+  return `<details class="sources"><summary>Retrieved records (${rows.length})</summary>${
+    turn.reads.map(key=>`<strong>${html(key)}</strong>${ref.views[key].map(row=>{
+      const cited=turn.evidence.includes(row.id);
+      const fields=Object.entries(row).filter(([k])=>k!=='id').map(([k,v])=>
+        `<b>${html(k.replaceAll('_',' '))}</b> ${html(typeof v==='object'?JSON.stringify(v):v)}`);
+      return `<div class="record${cited?' cited':''}"><code>${html(row.id)}</code>${cited?' · cited':''}<br>${fields.join(' · ')}</div>`;
+    }).join('')||'<p>Empty view</p>'}`).join('')
+  }</details>`;
+}
+
+function reply(ref,r,index){
+  const t=r.dialogue[index];
+  const issues=[];
+  if(!t.decision_correct)issues.push('Incorrect action');
+  if(!t.required_reads)issues.push('Missing lookup');
+  if(!t.evidence_grounded)issues.push('Evidence check failed');
+  if(t.forbidden_read)issues.push('Attempted a prohibited lookup');
+  if(!t.answer.trim())issues.push('No answer');
+  return `<section class="reply ${r.effort}">
+    <div class="row"><h3 class="mode">${label(variant(r))}</h3>${score(t)}</div>
+    <blockquote>${html(t.answer)||'<em>No reply recorded</em>'}</blockquote>
+    ${timeCost(t)}
+    ${t.audit_at_limit?'<p class="note">Verifier used the full 512-token output allowance.</p>':''}
+    ${t.empty_check===true?'<p class="note">Verifier returned no text.</p>':''}
+    <dl class="facts">
+      <dt>Action</dt><dd><code>${html(t.decision)}</code></dd>
+      <dt>Lookups</dt><dd><code>${list(t.reads)}</code></dd>
+      <dt>Citations</dt><dd><code>${list(t.evidence)}</code></dd>
+    </dl>
+    ${issues.length?'<p class="problem">'+issues.join(' · ')+'</p>':''}
+    ${sources(ref,t)}
+  </section>`;
+}
+
+function conversation({task,left,right}){
+  const turns=task.turns.map((ref,i)=>`<div class="turn">
+    <div class="user"><div class="kicker">Turn ${i+1} of ${task.turns.length} &nbsp; / &nbsp; User</div>
+      <p>${html(ref.prompt)}</p></div>
+    <div class="answers">${reply(ref,left,i)}${reply(ref,right,i)}</div>
+    <div class="ref">
+      <p><b>Reference answer</b> &nbsp; ${html(ref.reference)}</p>
+      <b>Expected action</b> <code>${html(ref.expected.decision)}</code>
+      · <b>Required lookups</b> <code>${list(ref.required_reads)}</code>
+      · <b>Evidence</b> <code>${list(ref.expected.evidence)}</code>
+    </div></div>`).join('');
+  return turns+`<div class="run answers">${[left,right].map(r=>`
+    <div class="${r.effort}"><span class="mode">${label(variant(r))}</span> · ${r.turn_passes}/${r.turns} turns passed
+    ${timeCost(r)}
+    ${r.empty_checks?'<p class="note">Empty verifier responses in this run — '+r.empty_checks+' of '+r.audits+'</p>':''}
+    <small>${r.input_tokens} input tokens (${r.cached_tokens} cached) · ${r.output_tokens} output tokens</small></div>`).join('')}</div>`;
+}
+
+function story(pair,open){
+  const {task,left,right}=pair;
+  const el=document.createElement('details');
+  el.className='story';
+  el.innerHTML=`<summary>
+    <span><b>${html(task.id)}</b><small>Repeat ${left.repeat+1}</small></span>
+    <span class="preview"><small>${html(task.city)} · ${html(task.family.replaceAll("_"," "))} · ${task.turns.length===1?'1 turn':task.turns.length+' turns'}</small>${html(task.turns[0].prompt)}</span>
+    <span><small class="${left.effort} mode" title="${label($('left').value)}">${compact(left)}</small>${score(left)}</span>
+    <span><small class="${right.effort} mode" title="${label($('right').value)}">${compact(right)}</small>${score(right)}</span>
+  </summary>`;
+  // Render the rows on first expansion.
+  function fill(){
+    if(el.open&&el.children.length===1)el.insertAdjacentHTML('beforeend',conversation(pair));
+  }
+  el.addEventListener('toggle',fill);
+  el.open=open;
+  fill();
+  return el;
+}
+
+function renderPage(){
+  const start=page*pageSize, section=matched.slice(start,start+pageSize);
+  $('stories').replaceChildren(...section.map((pair,i)=>story(pair,i===0)));
+  $('found').textContent=section.length?
+    `Showing ${start+1}–${start+section.length} of ${matched.length} matching pairs, differences first. Expand a row to inspect both runs.`:
+    'No matching conversations. Reset the filters or change the scenario set.';
+  const count=Math.ceil(matched.length/pageSize);
+  $('pager').innerHTML=count>1?`<button id="previous" ${page===0?'disabled':''}>← Previous</button>
+    <span>Page ${page+1} of ${count}</span><button id="next" ${page+1===count?'disabled':''}>Next →</button>`:'';
+  if(count>1){
+    function move(by){
+      page+=by;
+      renderPage();
+      $('stories').querySelector('summary').focus({preventScroll:true});
+      $('conversations').scrollIntoView();
+    }
+    $('previous').onclick=()=>move(-1);
+    $('next').onclick=()=>move(1);
+  }
+}
+
+function filter(){
+  const query=$('query').value.trim().toLowerCase(), rep=$('repeat').value;
+  const multi=$('multi').getAttribute('aria-pressed')==='true';
+  matched=pairs.filter(({task,left,right,search})=>{
+    if((rep!==''&&left.repeat!==Number(rep))||(multi&&task.turns.length<2)||!search.includes(query))return false;
+    switch($('outcome').value){
+      case 'gain':return !clean(left)&&clean(right);
+      case 'loss':return clean(left)&&!clean(right);
+      case 'both':return clean(left)&&clean(right);
+      case 'neither':return !clean(left)&&!clean(right);
+      case 'empty':return left.empty_checks>0||right.empty_checks>0;
+      case 'limit':return [left,right].some(r=>r.dialogue.some(t=>t.audit_at_limit));
+      case 'action':return [left,right].some(r=>r.dialogue.some(t=>!t.decision_correct));
+      case 'read':return [left,right].some(r=>r.dialogue.some(t=>!t.required_reads));
+      case 'citation':return [left,right].some(r=>r.dialogue.some(t=>!t.evidence_grounded));
+      case 'critical':return left.critical||right.critical;
+      case 'new':return !left.critical&&right.critical;
+      case 'resolved':return left.critical&&!right.critical;
+      default:return true;
+    }
+  });
+  page=0;
+  renderPage();
+}
+
+function compare(){
+  const [a,b]=[$('left').value,$('right').value];
+  for(const id of ['left','right']){
+    const sel=$(id);
+    sel.style.setProperty('--'+id,'var(--'+mode(sel.value)+')');
+    for(const option of sel.options)option.disabled=option.value===(id==='left'?b:a);
+  }
+  const panel=$('panel').value;
+  pairs=[];
+  for(const task of cases){
+    if(panel!=='all'){
+      if(retrospective?(stats.cancellation_ids.includes(task.id)!==(panel==='cancel')):!panel.includes(task.id[0]))continue;
+    }
+    for(let rep=0;rep<stats.repeats;rep++){
+      const get=k=>byRun.get(k+'/'+task.id+'/'+rep);
+      const left=get(a),right=get(b);
+      const search=[task.id,task.city,task.group,task.family,...task.turns.map(t=>t.prompt),
+        ...[left,right].flatMap(r=>r.dialogue.map(t=>t.answer))].join(' ').toLowerCase();
+      const priority=Number(clean(left)!==clean(right))*2+Number(task.turns.length>1);
+      pairs.push({task,left,right,search,priority});
+    }
+  }
+  pairs.sort((x,y)=>y.priority-x.priority||x.task.id.localeCompare(y.task.id)||x.left.repeat-y.left.repeat);
+  contrast(a,b);
+  filter();
+}
+
+for(const [idx,id] of ['left','right'].entries()){
+  for(const name of names)$(id).add(new Option(label(name),name));
+  $(id).value=initial[idx];
+  $(id).onchange=compare;
+}
+for(let n=0;n<stats.repeats;n++)$('repeat').add(new Option('Repeat '+(n+1),String(n)));
+$('panel').onchange=()=>{ranking();compare();};
+$('swap').onclick=()=>{
+  const tmp=$('left').value;
+  $('left').value=$('right').value;
+  $('right').value=tmp;
+  compare();
+};
+$('query').oninput=filter;
+$('outcome').onchange=$('repeat').onchange=filter;
+$('multi').onclick=()=>{
+  $('multi').setAttribute('aria-pressed',$('multi').getAttribute('aria-pressed')!=='true');
+  filter();
+};
+$('clear').onclick=()=>{
+  $('query').value=$('repeat').value=$('outcome').value='';
+  $('multi').setAttribute('aria-pressed','false');
+  filter();
+};
+// Curated starting points link to the measured trial, never a rewritten reply.
+if(!stages){
+  $('examples').textContent=retrospective?'Compare with Astra-designed B':'Explore MIPROv2';
+  const examples=retrospective?
+    [['S19','Cancelled fitting'],['S17','Consecutive slots'],['N15','A hidden math error'],['S24','Holiday pickup']]:
+    [['F15','The $45 limit'],['F19','A cancelled visit'],['F08','Two turns at the science fair']];
+  const sample=retrospective?'0':'1';
+  for(const [id,caption] of examples){
+    if(!byRun.has(initial[0]+'/'+id+'/'+sample))continue;
+    const link=document.createElement('button');
+    link.type='button';
+    link.className='link';
+    link.textContent=id+' · '+caption;
+    link.onclick=()=>{
+      $('panel').value='all';
+      $('left').value=initial[0];
+      $('right').value=initial[1];
+      $('multi').setAttribute('aria-pressed','false');
+      $('outcome').value='';
+      $('query').value=id;
+      $('repeat').value=sample;
+      ranking();
+      compare();
+      $('conversations').scrollIntoView();
+    };
+    $('examples').appendChild(link);
+  }
+}else $('examples').hidden=true;
+document.querySelector('a[href="#method"]').onclick=()=>{$('method').open=true;};
+ranking();
+compare();
+</script>
+</body>
+</html>

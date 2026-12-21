@@ -1,0 +1,23 @@
+{
+  "phase": "stages",
+  "seed": 87109,
+  "repeats": 3,
+  "cap_nusd": 5000000000,
+  "models": [
+    "luna-stages-V-off-off",
+    "luna-stages-V-off-low",
+    "luna-stages-V-low-off",
+    "luna-stages-V-low-low",
+    "luna-stages-H-off-off",
+    "luna-stages-H-off-low",
+    "luna-stages-H-low-off",
+    "luna-stages-H-low-low"
+  ],
+  "cases": "c301300e0db30b073a90f85dc0d172dd9b2df8253c2c365cb0ad1d7b94a1b08f",
+  "runner": "0438af5fa2f6cac848e544e26b11fb220788fb258ac5863a517000f44d4c1193",
+  "host": {
+    "luna_stages.py": "39195961669a6275f798fce6bd7bc7850e0ca9905ebb8961f55d1b637f66ef41",
+    "luna_effort.py": "33e570cf38892e161171f7d921e1c37ca6bd74e3f1a0bf095dc9e49dfedf9739",
+    "measure_local.py": "a6d4926de066e12ecc20fdf531fe46323fd4023ff357dc4a6c1ab12d7965ac90"
+  }
+}

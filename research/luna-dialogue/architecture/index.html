@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Agent architecture · Cinnamon Bench</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap row">
+    <div class="brand"><svg viewBox="0 0 34 34" width="32" height="32" fill="none" stroke="#a33f21" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M24 29C11 36-2 22 5 10 13-4 35 4 30 20 27 31 9 29 9 17 9 7 24 6 25 16 25.5 23 14 24 15 17 15 15 17 14 19 15"/></svg>Cinnamon Bench</div>
+    <span class="bar"></span><span class="meta">NOOA research</span>
+    <span class="stretch"></span>
+    <span class="model"><span class="statusdot"></span>GPT-6 Luna <span>· Low</span></span>
+    <button class="quiet" data-do="guide" id="guide">Guide</button>
+    <button data-do="export" id="export">Export pair</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="headline row">
+    <div><h1>Agent architecture</h1><p id="dek">Compare what each agent sees, which tools it can use and how it reaches a decision.</p></div>
+    <button data-do="library" id="library">All 11 setups</button>
+  </div>
+  <div class="dock">
+    <div id="pickers"></div>
+    <div id="tabs" role="navigation" aria-label="Reader sections"></div>
+  </div>
+  <div id="stage"></div>
+  <footer class="row"><span id="foot"></span><button class="quiet" data-do="top">Back to top ↑</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="row dialoghead"><h2 id="modalTitle"></h2><button aria-label="Close" data-do="close">✕</button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script id="data" type="application/json">__LUNA_DATA__</script>
+<script>
+__JS__
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ In particular there are no case identifiers, reference answers or scores here.
 
 import json
 import os
+import re
 from dataclasses import asdict, dataclass
 
 import httpx
@@ -231,7 +232,15 @@ FOLLOW_UP = """Action checklist for this turn:
 CHECK_SOURCES = """After the permission check, inspect the relevant offered view(s) for every factual question, including follow-ups, even before reporting missing data or asking which record. If there is a single view, check it. With no permission decline immediately. Never request a view twice."""
 
 
-def revised(messages, tools, follow_up=False):
+@dataclass(frozen=True)
+class Policy:
+    """Static examples selected offline. Only the host determines the domain."""
+
+    city: str = ""
+    guided: str = ""
+
+
+def revised(messages, tools, follow_up=False, *, policy: Policy | None = None):
     # Infer the domain from the existing, host-written system prompt only.
     local = any(
         "local services" in m["content"] for m in messages if m["role"] == "system"
@@ -241,6 +250,10 @@ def revised(messages, tools, follow_up=False):
         rules += "\n" + FOLLOW_UP
         if not local:
             rules += "\n" + CHECK_SOURCES
+    if policy is not None:
+        examples = policy.guided if local else policy.city
+        if examples:
+            rules += "\n" + examples
     inputs = [
         {"role": "system", "content": rules},
         *(m for m in messages if m["role"] != "system"),
@@ -281,9 +294,9 @@ def normalize(reply):
     return reply
 
 
-def payload(key, messages, tools):
+def payload(key, messages, tools, *, policy: Policy | None = None):
     r = ROUTES[key]
-    inputs, offered = revised(messages, tools, key in FOLLOW_UP_KEYS)
+    inputs, offered = revised(messages, tools, key in FOLLOW_UP_KEYS, policy=policy)
     body = api.payload(r.adapter, inputs, offered, r.limit)
     if r.adapter == "haiku":
         body.pop("anthropic_version", None)
@@ -338,10 +351,31 @@ def endpoint(key):
     return url, {"Authorization": "Bearer " + token}
 
 
-def generate(key, messages, tools):
+def vertex_ember_endpoint(project):
+    """Google's global Meta Responses endpoint. Never fall back to a direct key."""
+    if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", project):
+        raise api.APIError("Missing or invalid GOOGLE_CLOUD_PROJECT")
+    url = (
+        f"https://aiplatform.googleapis.com/v1/projects/{project}"
+        "/locations/global/publishers/meta/v1/responses"
+    )
+    token = api._vertex_token(project)
+    if not token or not token.strip():
+        raise api.APIError("Missing Vertex credential")
+    return url, {"Authorization": "Bearer " + token.strip()}
+
+
+def generate(
+    key, messages, tools, *, policy: Policy | None = None, vertex_project=None
+):
     r = ROUTES[key]
-    body = payload(key, messages, tools)
-    url, headers = endpoint(key)
+    body = payload(key, messages, tools, policy=policy)
+    if vertex_project is None:
+        url, headers = endpoint(key)
+    elif key == "ember-v2":
+        url, headers = vertex_ember_endpoint(vertex_project)
+    else:
+        raise api.APIError("The Vertex Meta route requires Ember")
     try:
         response = api._CLIENT.post(
             url, json=body, headers=headers, follow_redirects=False

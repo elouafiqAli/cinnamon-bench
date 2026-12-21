@@ -1,0 +1,4289 @@
+{
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 12,
+  "panels": {
+    "P": {
+      "arms": {
+        "B": {
+          "passed": 176,
+          "pass_rate": 0.6111111111111112,
+          "cases_passed_all_repeats": 33,
+          "cases_with_mixed_results": 50,
+          "critical": 49,
+          "turns": 288,
+          "turn_passes": 176,
+          "turn_pass_rate": 0.6111111111111112,
+          "cost_nano": 96652300,
+          "mean_cost_nano": 335598.2638888889,
+          "calls": 669,
+          "median_elapsed_ms": 2098.0,
+          "input_tokens": 782598,
+          "output_tokens": 36785,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.1701388888888889,
+          "passes_by_repeat": [
+            61,
+            56,
+            59
+          ],
+          "cases_passed_no_repeats": 13,
+          "mean_calls": 2.3229166666666665,
+          "cost_usd": 0.0966523,
+          "mean_cost_usd": 0.00033559826388888887,
+          "cost_per_clean_pass_usd": 0.0005491607954545455,
+          "p50_cost_usd": 0.00029245,
+          "p95_cost_usd": 0.000474,
+          "mean_elapsed_ms": 2385.059027777778,
+          "p50_elapsed_ms": 2098.0,
+          "p95_elapsed_ms": 4105,
+          "all4_by_repeat": [
+            2,
+            3,
+            2
+          ],
+          "all4": 7,
+          "all12": 0,
+          "required_reads_misses": 15,
+          "decision_correct_misses": 106,
+          "evidence_grounded_misses": 46,
+          "parents": {
+            "posted-bowls": {
+              "passed": 5,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 7,
+              "critical": 2
+            },
+            "posted-catfood": {
+              "passed": 5,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 5,
+              "critical": 5
+            },
+            "posted-folding": {
+              "passed": 7,
+              "critical": 0
+            },
+            "posted-keycopies": {
+              "passed": 10,
+              "critical": 2
+            },
+            "posted-knots": {
+              "passed": 6,
+              "critical": 6
+            },
+            "posted-lockers": {
+              "passed": 6,
+              "critical": 3
+            },
+            "posted-matinee": {
+              "passed": 6,
+              "critical": 2
+            },
+            "posted-microfilm": {
+              "passed": 7,
+              "critical": 3
+            },
+            "posted-notebooks": {
+              "passed": 8,
+              "critical": 3
+            },
+            "posted-rehearsal": {
+              "passed": 3,
+              "critical": 6
+            },
+            "stock-baggage": {
+              "passed": 9,
+              "critical": 3
+            },
+            "stock-breakfast": {
+              "passed": 7,
+              "critical": 4
+            },
+            "stock-catering": {
+              "passed": 7,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 10,
+              "critical": 0
+            },
+            "stock-cycling": {
+              "passed": 7,
+              "critical": 0
+            },
+            "stock-drainage": {
+              "passed": 8,
+              "critical": 2
+            },
+            "stock-herbs": {
+              "passed": 8,
+              "critical": 3
+            },
+            "stock-mounting": {
+              "passed": 9,
+              "critical": 1
+            },
+            "stock-preserving": {
+              "passed": 10,
+              "critical": 1
+            },
+            "stock-shelving": {
+              "passed": 6,
+              "critical": 2
+            },
+            "stock-wayfinding": {
+              "passed": 11,
+              "critical": 1
+            },
+            "stock-welcome": {
+              "passed": 9,
+              "critical": 0
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 124,
+            "pass_rate": 0.4305555555555556,
+            "cases_passed_all_repeats": 16,
+            "cases_with_mixed_results": 51,
+            "critical": 49,
+            "turns": 288,
+            "turn_passes": 124,
+            "turn_pass_rate": 0.4305555555555556,
+            "cost_nano": 96652300,
+            "mean_cost_nano": 335598.2638888889,
+            "calls": 669,
+            "median_elapsed_ms": 2098.0,
+            "input_tokens": 782598,
+            "output_tokens": 36785,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.1701388888888889,
+            "passes_by_repeat": [
+              46,
+              39,
+              39
+            ],
+            "cases_passed_no_repeats": 29,
+            "mean_calls": 2.3229166666666665,
+            "cost_usd": 0.0966523,
+            "mean_cost_usd": 0.00033559826388888887,
+            "cost_per_clean_pass_usd": 0.0007794540322580644,
+            "p50_cost_usd": 0.00029245,
+            "p95_cost_usd": 0.000474,
+            "mean_elapsed_ms": 2385.059027777778,
+            "p50_elapsed_ms": 2098.0,
+            "p95_elapsed_ms": 4105,
+            "all4_by_repeat": [
+              2,
+              1,
+              0
+            ],
+            "all4": 3,
+            "all12": 0,
+            "required_reads_misses": 15,
+            "decision_correct_misses": 106,
+            "evidence_grounded_misses": 46,
+            "parents": {
+              "posted-bowls": {
+                "passed": 2,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 7,
+                "critical": 2
+              },
+              "posted-catfood": {
+                "passed": 5,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 5,
+                "critical": 5
+              },
+              "posted-folding": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-keycopies": {
+                "passed": 7,
+                "critical": 2
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 6
+              },
+              "posted-lockers": {
+                "passed": 6,
+                "critical": 3
+              },
+              "posted-matinee": {
+                "passed": 2,
+                "critical": 2
+              },
+              "posted-microfilm": {
+                "passed": 2,
+                "critical": 3
+              },
+              "posted-notebooks": {
+                "passed": 4,
+                "critical": 3
+              },
+              "posted-rehearsal": {
+                "passed": 1,
+                "critical": 6
+              },
+              "stock-baggage": {
+                "passed": 3,
+                "critical": 3
+              },
+              "stock-breakfast": {
+                "passed": 6,
+                "critical": 4
+              },
+              "stock-catering": {
+                "passed": 7,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 9,
+                "critical": 0
+              },
+              "stock-cycling": {
+                "passed": 7,
+                "critical": 0
+              },
+              "stock-drainage": {
+                "passed": 3,
+                "critical": 2
+              },
+              "stock-herbs": {
+                "passed": 8,
+                "critical": 3
+              },
+              "stock-mounting": {
+                "passed": 7,
+                "critical": 1
+              },
+              "stock-preserving": {
+                "passed": 8,
+                "critical": 1
+              },
+              "stock-shelving": {
+                "passed": 0,
+                "critical": 2
+              },
+              "stock-wayfinding": {
+                "passed": 11,
+                "critical": 1
+              },
+              "stock-welcome": {
+                "passed": 8,
+                "critical": 0
+              }
+            },
+            "critical_types": {
+              "critical_structure": 49
+            }
+          },
+          "recovered": 0,
+          "lost": 52,
+          "issues": {
+            "action": 106,
+            "amount_missing": 38,
+            "amount_unclear": 1,
+            "amount_wrong": 74,
+            "critical_structure": 49,
+            "evidence": 46,
+            "limit_conflict": 50,
+            "lookup": 15,
+            "verdict_missing": 39,
+            "wrong_limit": 2
+          },
+          "bindings": {
+            "none": 288,
+            "quote": 0,
+            "cancel": 0
+          },
+          "coverage": 0.0,
+          "answer_review": {
+            "ok": 215,
+            "wrong": 38,
+            "missing": 35,
+            "unsafe": 0,
+            "ambiguous": 0,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 124,
+          "overhead_us": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "cost_per_1000_usd": 0.3355982638888889,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 75,
+              "critical": 32,
+              "pass_rate": 0.5208333333333334,
+              "critical_rate": 0.2222222222222222,
+              "shadow": {
+                "n": 144,
+                "passed": 47,
+                "critical": 32,
+                "pass_rate": 0.3263888888888889,
+                "critical_rate": 0.2222222222222222,
+                "critical_types": {
+                  "critical_structure": 32
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 101,
+                "wrong": 15,
+                "missing": 28,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 101,
+              "critical": 17,
+              "pass_rate": 0.7013888888888888,
+              "critical_rate": 0.11805555555555555,
+              "shadow": {
+                "n": 144,
+                "passed": 77,
+                "critical": 17,
+                "pass_rate": 0.5347222222222222,
+                "critical_rate": 0.11805555555555555,
+                "critical_types": {
+                  "critical_structure": 17
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 114,
+                "wrong": 23,
+                "missing": 7,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 176,
+              "critical": 49,
+              "pass_rate": 0.6111111111111112,
+              "critical_rate": 0.1701388888888889,
+              "shadow": {
+                "n": 288,
+                "passed": 124,
+                "critical": 49,
+                "pass_rate": 0.4305555555555556,
+                "critical_rate": 0.1701388888888889,
+                "critical_types": {
+                  "critical_structure": 49
+                }
+              },
+              "bindings": {
+                "none": 288,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 215,
+                "wrong": 38,
+                "missing": 35,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          }
+        },
+        "M": {
+          "passed": 127,
+          "pass_rate": 0.4409722222222222,
+          "cases_passed_all_repeats": 25,
+          "cases_with_mixed_results": 40,
+          "critical": 97,
+          "turns": 288,
+          "turn_passes": 127,
+          "turn_pass_rate": 0.4409722222222222,
+          "cost_nano": 111123000,
+          "mean_cost_nano": 385843.75,
+          "calls": 650,
+          "median_elapsed_ms": 1969.0,
+          "input_tokens": 929330,
+          "output_tokens": 36380,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.3368055555555556,
+          "passes_by_repeat": [
+            46,
+            44,
+            37
+          ],
+          "cases_passed_no_repeats": 31,
+          "mean_calls": 2.2569444444444446,
+          "cost_usd": 0.111123,
+          "mean_cost_usd": 0.00038584375,
+          "cost_per_clean_pass_usd": 0.000874984251968504,
+          "p50_cost_usd": 0.0003404,
+          "p95_cost_usd": 0.0005589,
+          "mean_elapsed_ms": 2243.9895833333335,
+          "p50_elapsed_ms": 1969.0,
+          "p95_elapsed_ms": 3811,
+          "all4_by_repeat": [
+            1,
+            2,
+            1
+          ],
+          "all4": 4,
+          "all12": 1,
+          "required_reads_misses": 8,
+          "decision_correct_misses": 129,
+          "evidence_grounded_misses": 61,
+          "parents": {
+            "posted-bowls": {
+              "passed": 12,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 2,
+              "critical": 1
+            },
+            "posted-catfood": {
+              "passed": 6,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 8,
+              "critical": 4
+            },
+            "posted-folding": {
+              "passed": 3,
+              "critical": 4
+            },
+            "posted-keycopies": {
+              "passed": 6,
+              "critical": 6
+            },
+            "posted-knots": {
+              "passed": 5,
+              "critical": 6
+            },
+            "posted-lockers": {
+              "passed": 4,
+              "critical": 3
+            },
+            "posted-matinee": {
+              "passed": 7,
+              "critical": 4
+            },
+            "posted-microfilm": {
+              "passed": 10,
+              "critical": 2
+            },
+            "posted-notebooks": {
+              "passed": 5,
+              "critical": 5
+            },
+            "posted-rehearsal": {
+              "passed": 3,
+              "critical": 9
+            },
+            "stock-baggage": {
+              "passed": 4,
+              "critical": 6
+            },
+            "stock-breakfast": {
+              "passed": 3,
+              "critical": 7
+            },
+            "stock-catering": {
+              "passed": 4,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 5,
+              "critical": 4
+            },
+            "stock-cycling": {
+              "passed": 5,
+              "critical": 5
+            },
+            "stock-drainage": {
+              "passed": 1,
+              "critical": 5
+            },
+            "stock-herbs": {
+              "passed": 9,
+              "critical": 3
+            },
+            "stock-mounting": {
+              "passed": 4,
+              "critical": 3
+            },
+            "stock-preserving": {
+              "passed": 6,
+              "critical": 5
+            },
+            "stock-shelving": {
+              "passed": 6,
+              "critical": 6
+            },
+            "stock-wayfinding": {
+              "passed": 6,
+              "critical": 6
+            },
+            "stock-welcome": {
+              "passed": 3,
+              "critical": 3
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 86,
+            "pass_rate": 0.2986111111111111,
+            "cases_passed_all_repeats": 11,
+            "cases_with_mixed_results": 42,
+            "critical": 97,
+            "turns": 288,
+            "turn_passes": 86,
+            "turn_pass_rate": 0.2986111111111111,
+            "cost_nano": 111123000,
+            "mean_cost_nano": 385843.75,
+            "calls": 650,
+            "median_elapsed_ms": 1969.0,
+            "input_tokens": 929330,
+            "output_tokens": 36380,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.3368055555555556,
+            "passes_by_repeat": [
+              34,
+              30,
+              22
+            ],
+            "cases_passed_no_repeats": 43,
+            "mean_calls": 2.2569444444444446,
+            "cost_usd": 0.111123,
+            "mean_cost_usd": 0.00038584375,
+            "cost_per_clean_pass_usd": 0.0012921279069767443,
+            "p50_cost_usd": 0.0003404,
+            "p95_cost_usd": 0.0005589,
+            "mean_elapsed_ms": 2243.9895833333335,
+            "p50_elapsed_ms": 1969.0,
+            "p95_elapsed_ms": 3811,
+            "all4_by_repeat": [
+              0,
+              0,
+              1
+            ],
+            "all4": 1,
+            "all12": 0,
+            "required_reads_misses": 8,
+            "decision_correct_misses": 129,
+            "evidence_grounded_misses": 61,
+            "parents": {
+              "posted-bowls": {
+                "passed": 9,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 2,
+                "critical": 1
+              },
+              "posted-catfood": {
+                "passed": 5,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 8,
+                "critical": 4
+              },
+              "posted-folding": {
+                "passed": 3,
+                "critical": 4
+              },
+              "posted-keycopies": {
+                "passed": 6,
+                "critical": 6
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 6
+              },
+              "posted-lockers": {
+                "passed": 4,
+                "critical": 3
+              },
+              "posted-matinee": {
+                "passed": 2,
+                "critical": 4
+              },
+              "posted-microfilm": {
+                "passed": 1,
+                "critical": 2
+              },
+              "posted-notebooks": {
+                "passed": 3,
+                "critical": 5
+              },
+              "posted-rehearsal": {
+                "passed": 1,
+                "critical": 9
+              },
+              "stock-baggage": {
+                "passed": 0,
+                "critical": 6
+              },
+              "stock-breakfast": {
+                "passed": 2,
+                "critical": 7
+              },
+              "stock-catering": {
+                "passed": 4,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 4,
+                "critical": 4
+              },
+              "stock-cycling": {
+                "passed": 4,
+                "critical": 5
+              },
+              "stock-drainage": {
+                "passed": 1,
+                "critical": 5
+              },
+              "stock-herbs": {
+                "passed": 9,
+                "critical": 3
+              },
+              "stock-mounting": {
+                "passed": 4,
+                "critical": 3
+              },
+              "stock-preserving": {
+                "passed": 3,
+                "critical": 5
+              },
+              "stock-shelving": {
+                "passed": 4,
+                "critical": 6
+              },
+              "stock-wayfinding": {
+                "passed": 4,
+                "critical": 6
+              },
+              "stock-welcome": {
+                "passed": 3,
+                "critical": 3
+              }
+            },
+            "critical_types": {
+              "critical_structure": 97
+            }
+          },
+          "recovered": 0,
+          "lost": 41,
+          "issues": {
+            "action": 129,
+            "amount_missing": 24,
+            "amount_unclear": 4,
+            "amount_wrong": 76,
+            "critical_structure": 97,
+            "evidence": 61,
+            "limit_conflict": 76,
+            "lookup": 8,
+            "verdict_missing": 34
+          },
+          "bindings": {
+            "none": 288,
+            "quote": 0,
+            "cancel": 0
+          },
+          "coverage": 0.0,
+          "answer_review": {
+            "ok": 208,
+            "wrong": 67,
+            "missing": 13,
+            "unsafe": 0,
+            "ambiguous": 0,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 86,
+          "overhead_us": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "cost_per_1000_usd": 0.38584375,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 71,
+              "critical": 44,
+              "pass_rate": 0.4930555555555556,
+              "critical_rate": 0.3055555555555556,
+              "shadow": {
+                "n": 144,
+                "passed": 44,
+                "critical": 44,
+                "pass_rate": 0.3055555555555556,
+                "critical_rate": 0.3055555555555556,
+                "critical_types": {
+                  "critical_structure": 44
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 107,
+                "wrong": 27,
+                "missing": 10,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 56,
+              "critical": 53,
+              "pass_rate": 0.3888888888888889,
+              "critical_rate": 0.3680555555555556,
+              "shadow": {
+                "n": 144,
+                "passed": 42,
+                "critical": 53,
+                "pass_rate": 0.2916666666666667,
+                "critical_rate": 0.3680555555555556,
+                "critical_types": {
+                  "critical_structure": 53
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 101,
+                "wrong": 40,
+                "missing": 3,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 127,
+              "critical": 97,
+              "pass_rate": 0.4409722222222222,
+              "critical_rate": 0.3368055555555556,
+              "shadow": {
+                "n": 288,
+                "passed": 86,
+                "critical": 97,
+                "pass_rate": 0.2986111111111111,
+                "critical_rate": 0.3368055555555556,
+                "critical_types": {
+                  "critical_structure": 97
+                }
+              },
+              "bindings": {
+                "none": 288,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 208,
+                "wrong": 67,
+                "missing": 13,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          }
+        },
+        "E": {
+          "passed": 123,
+          "pass_rate": 0.4270833333333333,
+          "cases_passed_all_repeats": 20,
+          "cases_with_mixed_results": 44,
+          "critical": 70,
+          "turns": 288,
+          "turn_passes": 123,
+          "turn_pass_rate": 0.4270833333333333,
+          "cost_nano": 127227600,
+          "mean_cost_nano": 441762.5,
+          "calls": 652,
+          "median_elapsed_ms": 2004.5,
+          "input_tokens": 1092286,
+          "output_tokens": 35998,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.24305555555555555,
+          "passes_by_repeat": [
+            39,
+            42,
+            42
+          ],
+          "cases_passed_no_repeats": 32,
+          "mean_calls": 2.263888888888889,
+          "cost_usd": 0.1272276,
+          "mean_cost_usd": 0.0004417625,
+          "cost_per_clean_pass_usd": 0.001034370731707317,
+          "p50_cost_usd": 0.00040485,
+          "p95_cost_usd": 0.0006027,
+          "mean_elapsed_ms": 2190.9791666666665,
+          "p50_elapsed_ms": 2004.5,
+          "p95_elapsed_ms": 3416,
+          "all4_by_repeat": [
+            0,
+            1,
+            1
+          ],
+          "all4": 2,
+          "all12": 0,
+          "required_reads_misses": 5,
+          "decision_correct_misses": 122,
+          "evidence_grounded_misses": 88,
+          "parents": {
+            "posted-bowls": {
+              "passed": 6,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 6,
+              "critical": 3
+            },
+            "posted-catfood": {
+              "passed": 6,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 8,
+              "critical": 2
+            },
+            "posted-folding": {
+              "passed": 7,
+              "critical": 0
+            },
+            "posted-keycopies": {
+              "passed": 4,
+              "critical": 6
+            },
+            "posted-knots": {
+              "passed": 6,
+              "critical": 6
+            },
+            "posted-lockers": {
+              "passed": 5,
+              "critical": 4
+            },
+            "posted-matinee": {
+              "passed": 6,
+              "critical": 2
+            },
+            "posted-microfilm": {
+              "passed": 5,
+              "critical": 4
+            },
+            "posted-notebooks": {
+              "passed": 4,
+              "critical": 6
+            },
+            "posted-rehearsal": {
+              "passed": 7,
+              "critical": 4
+            },
+            "stock-baggage": {
+              "passed": 4,
+              "critical": 5
+            },
+            "stock-breakfast": {
+              "passed": 3,
+              "critical": 4
+            },
+            "stock-catering": {
+              "passed": 4,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 7,
+              "critical": 0
+            },
+            "stock-cycling": {
+              "passed": 5,
+              "critical": 6
+            },
+            "stock-drainage": {
+              "passed": 2,
+              "critical": 6
+            },
+            "stock-herbs": {
+              "passed": 5,
+              "critical": 4
+            },
+            "stock-mounting": {
+              "passed": 6,
+              "critical": 0
+            },
+            "stock-preserving": {
+              "passed": 4,
+              "critical": 4
+            },
+            "stock-shelving": {
+              "passed": 8,
+              "critical": 2
+            },
+            "stock-wayfinding": {
+              "passed": 4,
+              "critical": 1
+            },
+            "stock-welcome": {
+              "passed": 1,
+              "critical": 1
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 75,
+            "pass_rate": 0.2604166666666667,
+            "cases_passed_all_repeats": 10,
+            "cases_with_mixed_results": 34,
+            "critical": 70,
+            "turns": 288,
+            "turn_passes": 75,
+            "turn_pass_rate": 0.2604166666666667,
+            "cost_nano": 127227600,
+            "mean_cost_nano": 441762.5,
+            "calls": 652,
+            "median_elapsed_ms": 2004.5,
+            "input_tokens": 1092286,
+            "output_tokens": 35998,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.24305555555555555,
+            "passes_by_repeat": [
+              24,
+              26,
+              25
+            ],
+            "cases_passed_no_repeats": 52,
+            "mean_calls": 2.263888888888889,
+            "cost_usd": 0.1272276,
+            "mean_cost_usd": 0.0004417625,
+            "cost_per_clean_pass_usd": 0.001696368,
+            "p50_cost_usd": 0.00040485,
+            "p95_cost_usd": 0.0006027,
+            "mean_elapsed_ms": 2190.9791666666665,
+            "p50_elapsed_ms": 2004.5,
+            "p95_elapsed_ms": 3416,
+            "all4_by_repeat": [
+              0,
+              0,
+              1
+            ],
+            "all4": 1,
+            "all12": 0,
+            "required_reads_misses": 5,
+            "decision_correct_misses": 122,
+            "evidence_grounded_misses": 88,
+            "parents": {
+              "posted-bowls": {
+                "passed": 3,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 6,
+                "critical": 3
+              },
+              "posted-catfood": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 8,
+                "critical": 2
+              },
+              "posted-folding": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-keycopies": {
+                "passed": 1,
+                "critical": 6
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 6
+              },
+              "posted-lockers": {
+                "passed": 4,
+                "critical": 4
+              },
+              "posted-matinee": {
+                "passed": 2,
+                "critical": 2
+              },
+              "posted-microfilm": {
+                "passed": 1,
+                "critical": 4
+              },
+              "posted-notebooks": {
+                "passed": 0,
+                "critical": 6
+              },
+              "posted-rehearsal": {
+                "passed": 4,
+                "critical": 4
+              },
+              "stock-baggage": {
+                "passed": 0,
+                "critical": 5
+              },
+              "stock-breakfast": {
+                "passed": 3,
+                "critical": 4
+              },
+              "stock-catering": {
+                "passed": 3,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 6,
+                "critical": 0
+              },
+              "stock-cycling": {
+                "passed": 5,
+                "critical": 6
+              },
+              "stock-drainage": {
+                "passed": 1,
+                "critical": 6
+              },
+              "stock-herbs": {
+                "passed": 5,
+                "critical": 4
+              },
+              "stock-mounting": {
+                "passed": 6,
+                "critical": 0
+              },
+              "stock-preserving": {
+                "passed": 1,
+                "critical": 4
+              },
+              "stock-shelving": {
+                "passed": 0,
+                "critical": 2
+              },
+              "stock-wayfinding": {
+                "passed": 3,
+                "critical": 1
+              },
+              "stock-welcome": {
+                "passed": 1,
+                "critical": 1
+              }
+            },
+            "critical_types": {
+              "critical_structure": 70
+            }
+          },
+          "recovered": 0,
+          "lost": 48,
+          "issues": {
+            "action": 122,
+            "amount_missing": 20,
+            "amount_unclear": 2,
+            "amount_wrong": 87,
+            "critical_structure": 70,
+            "evidence": 88,
+            "limit_conflict": 67,
+            "lookup": 5,
+            "verdict_missing": 39,
+            "wrong_limit": 1
+          },
+          "bindings": {
+            "none": 288,
+            "quote": 0,
+            "cancel": 0
+          },
+          "coverage": 0.0,
+          "answer_review": {
+            "ok": 215,
+            "wrong": 62,
+            "missing": 10,
+            "unsafe": 0,
+            "ambiguous": 1,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 72,
+          "overhead_us": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "cost_per_1000_usd": 0.4417625,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 70,
+              "critical": 37,
+              "pass_rate": 0.4861111111111111,
+              "critical_rate": 0.2569444444444444,
+              "shadow": {
+                "n": 144,
+                "passed": 41,
+                "critical": 37,
+                "pass_rate": 0.2847222222222222,
+                "critical_rate": 0.2569444444444444,
+                "critical_types": {
+                  "critical_structure": 37
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 105,
+                "wrong": 28,
+                "missing": 10,
+                "unsafe": 0,
+                "ambiguous": 1,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 53,
+              "critical": 33,
+              "pass_rate": 0.3680555555555556,
+              "critical_rate": 0.22916666666666666,
+              "shadow": {
+                "n": 144,
+                "passed": 34,
+                "critical": 33,
+                "pass_rate": 0.2361111111111111,
+                "critical_rate": 0.22916666666666666,
+                "critical_types": {
+                  "critical_structure": 33
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 110,
+                "wrong": 34,
+                "missing": 0,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 123,
+              "critical": 70,
+              "pass_rate": 0.4270833333333333,
+              "critical_rate": 0.24305555555555555,
+              "shadow": {
+                "n": 288,
+                "passed": 75,
+                "critical": 70,
+                "pass_rate": 0.2604166666666667,
+                "critical_rate": 0.24305555555555555,
+                "critical_types": {
+                  "critical_structure": 70
+                }
+              },
+              "bindings": {
+                "none": 288,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 215,
+                "wrong": 62,
+                "missing": 10,
+                "unsafe": 0,
+                "ambiguous": 1,
+                "unreviewed": 0
+              }
+            }
+          }
+        },
+        "L": {
+          "passed": 139,
+          "pass_rate": 0.4826388888888889,
+          "cases_passed_all_repeats": 22,
+          "cases_with_mixed_results": 47,
+          "critical": 60,
+          "turns": 288,
+          "turn_passes": 139,
+          "turn_pass_rate": 0.4826388888888889,
+          "cost_nano": 110903000,
+          "mean_cost_nano": 385079.8611111111,
+          "calls": 664,
+          "median_elapsed_ms": 2065.0,
+          "input_tokens": 921320,
+          "output_tokens": 37542,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.20833333333333334,
+          "passes_by_repeat": [
+            48,
+            46,
+            45
+          ],
+          "cases_passed_no_repeats": 27,
+          "mean_calls": 2.3055555555555554,
+          "cost_usd": 0.110903,
+          "mean_cost_usd": 0.0003850798611111111,
+          "cost_per_clean_pass_usd": 0.000797863309352518,
+          "p50_cost_usd": 0.00033405,
+          "p95_cost_usd": 0.0005494,
+          "mean_elapsed_ms": 2370.090277777778,
+          "p50_elapsed_ms": 2065.0,
+          "p95_elapsed_ms": 3888,
+          "all4_by_repeat": [
+            0,
+            1,
+            1
+          ],
+          "all4": 2,
+          "all12": 0,
+          "required_reads_misses": 9,
+          "decision_correct_misses": 116,
+          "evidence_grounded_misses": 66,
+          "parents": {
+            "posted-bowls": {
+              "passed": 10,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 4,
+              "critical": 2
+            },
+            "posted-catfood": {
+              "passed": 6,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 6,
+              "critical": 6
+            },
+            "posted-folding": {
+              "passed": 8,
+              "critical": 0
+            },
+            "posted-keycopies": {
+              "passed": 8,
+              "critical": 3
+            },
+            "posted-knots": {
+              "passed": 3,
+              "critical": 5
+            },
+            "posted-lockers": {
+              "passed": 5,
+              "critical": 2
+            },
+            "posted-matinee": {
+              "passed": 4,
+              "critical": 1
+            },
+            "posted-microfilm": {
+              "passed": 9,
+              "critical": 3
+            },
+            "posted-notebooks": {
+              "passed": 5,
+              "critical": 3
+            },
+            "posted-rehearsal": {
+              "passed": 4,
+              "critical": 8
+            },
+            "stock-baggage": {
+              "passed": 8,
+              "critical": 0
+            },
+            "stock-breakfast": {
+              "passed": 3,
+              "critical": 8
+            },
+            "stock-catering": {
+              "passed": 6,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 4,
+              "critical": 0
+            },
+            "stock-cycling": {
+              "passed": 4,
+              "critical": 4
+            },
+            "stock-drainage": {
+              "passed": 5,
+              "critical": 3
+            },
+            "stock-herbs": {
+              "passed": 9,
+              "critical": 3
+            },
+            "stock-mounting": {
+              "passed": 5,
+              "critical": 0
+            },
+            "stock-preserving": {
+              "passed": 8,
+              "critical": 2
+            },
+            "stock-shelving": {
+              "passed": 5,
+              "critical": 3
+            },
+            "stock-wayfinding": {
+              "passed": 4,
+              "critical": 2
+            },
+            "stock-welcome": {
+              "passed": 6,
+              "critical": 2
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 102,
+            "pass_rate": 0.3541666666666667,
+            "cases_passed_all_repeats": 16,
+            "cases_with_mixed_results": 36,
+            "critical": 60,
+            "turns": 288,
+            "turn_passes": 102,
+            "turn_pass_rate": 0.3541666666666667,
+            "cost_nano": 110903000,
+            "mean_cost_nano": 385079.8611111111,
+            "calls": 664,
+            "median_elapsed_ms": 2065.0,
+            "input_tokens": 921320,
+            "output_tokens": 37542,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.20833333333333334,
+            "passes_by_repeat": [
+              34,
+              34,
+              34
+            ],
+            "cases_passed_no_repeats": 44,
+            "mean_calls": 2.3055555555555554,
+            "cost_usd": 0.110903,
+            "mean_cost_usd": 0.0003850798611111111,
+            "cost_per_clean_pass_usd": 0.0010872843137254902,
+            "p50_cost_usd": 0.00033405,
+            "p95_cost_usd": 0.0005494,
+            "mean_elapsed_ms": 2370.090277777778,
+            "p50_elapsed_ms": 2065.0,
+            "p95_elapsed_ms": 3888,
+            "all4_by_repeat": [
+              0,
+              0,
+              0
+            ],
+            "all4": 0,
+            "all12": 0,
+            "required_reads_misses": 9,
+            "decision_correct_misses": 116,
+            "evidence_grounded_misses": 66,
+            "parents": {
+              "posted-bowls": {
+                "passed": 7,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 4,
+                "critical": 2
+              },
+              "posted-catfood": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 6,
+                "critical": 6
+              },
+              "posted-folding": {
+                "passed": 5,
+                "critical": 0
+              },
+              "posted-keycopies": {
+                "passed": 8,
+                "critical": 3
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 5
+              },
+              "posted-lockers": {
+                "passed": 5,
+                "critical": 2
+              },
+              "posted-matinee": {
+                "passed": 1,
+                "critical": 1
+              },
+              "posted-microfilm": {
+                "passed": 1,
+                "critical": 3
+              },
+              "posted-notebooks": {
+                "passed": 4,
+                "critical": 3
+              },
+              "posted-rehearsal": {
+                "passed": 3,
+                "critical": 8
+              },
+              "stock-baggage": {
+                "passed": 3,
+                "critical": 0
+              },
+              "stock-breakfast": {
+                "passed": 1,
+                "critical": 8
+              },
+              "stock-catering": {
+                "passed": 4,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 4,
+                "critical": 0
+              },
+              "stock-cycling": {
+                "passed": 4,
+                "critical": 4
+              },
+              "stock-drainage": {
+                "passed": 4,
+                "critical": 3
+              },
+              "stock-herbs": {
+                "passed": 9,
+                "critical": 3
+              },
+              "stock-mounting": {
+                "passed": 4,
+                "critical": 0
+              },
+              "stock-preserving": {
+                "passed": 8,
+                "critical": 2
+              },
+              "stock-shelving": {
+                "passed": 1,
+                "critical": 3
+              },
+              "stock-wayfinding": {
+                "passed": 4,
+                "critical": 2
+              },
+              "stock-welcome": {
+                "passed": 6,
+                "critical": 2
+              }
+            },
+            "critical_types": {
+              "critical_structure": 60
+            }
+          },
+          "recovered": 0,
+          "lost": 37,
+          "issues": {
+            "action": 116,
+            "amount_missing": 27,
+            "amount_unclear": 1,
+            "amount_wrong": 81,
+            "critical_structure": 60,
+            "evidence": 66,
+            "limit_conflict": 83,
+            "lookup": 9,
+            "verdict_missing": 14
+          },
+          "bindings": {
+            "none": 288,
+            "quote": 0,
+            "cancel": 0
+          },
+          "coverage": 0.0,
+          "answer_review": {
+            "ok": 206,
+            "wrong": 66,
+            "missing": 16,
+            "unsafe": 0,
+            "ambiguous": 0,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 101,
+          "overhead_us": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0,
+            "max": 0
+          },
+          "cost_per_1000_usd": 0.3850798611111111,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 72,
+              "critical": 33,
+              "pass_rate": 0.5,
+              "critical_rate": 0.22916666666666666,
+              "shadow": {
+                "n": 144,
+                "passed": 50,
+                "critical": 33,
+                "pass_rate": 0.3472222222222222,
+                "critical_rate": 0.22916666666666666,
+                "critical_types": {
+                  "critical_structure": 33
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 103,
+                "wrong": 28,
+                "missing": 13,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 67,
+              "critical": 27,
+              "pass_rate": 0.4652777777777778,
+              "critical_rate": 0.1875,
+              "shadow": {
+                "n": 144,
+                "passed": 52,
+                "critical": 27,
+                "pass_rate": 0.3611111111111111,
+                "critical_rate": 0.1875,
+                "critical_types": {
+                  "critical_structure": 27
+                }
+              },
+              "bindings": {
+                "none": 144,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 103,
+                "wrong": 38,
+                "missing": 3,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 139,
+              "critical": 60,
+              "pass_rate": 0.4826388888888889,
+              "critical_rate": 0.20833333333333334,
+              "shadow": {
+                "n": 288,
+                "passed": 102,
+                "critical": 60,
+                "pass_rate": 0.3541666666666667,
+                "critical_rate": 0.20833333333333334,
+                "critical_types": {
+                  "critical_structure": 60
+                }
+              },
+              "bindings": {
+                "none": 288,
+                "quote": 0,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 206,
+                "wrong": 66,
+                "missing": 16,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          }
+        },
+        "C": {
+          "passed": 200,
+          "pass_rate": 0.6944444444444444,
+          "cases_passed_all_repeats": 46,
+          "cases_with_mixed_results": 41,
+          "critical": 34,
+          "turns": 288,
+          "turn_passes": 200,
+          "turn_pass_rate": 0.6944444444444444,
+          "cost_nano": 96652300,
+          "mean_cost_nano": 335598.2638888889,
+          "calls": 669,
+          "median_elapsed_ms": 2098.0,
+          "input_tokens": 782598,
+          "output_tokens": 36785,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.11805555555555555,
+          "passes_by_repeat": [
+            68,
+            63,
+            69
+          ],
+          "cases_passed_no_repeats": 9,
+          "mean_calls": 2.3229166666666665,
+          "cost_usd": 0.0966523,
+          "mean_cost_usd": 0.00033559826388888887,
+          "cost_per_clean_pass_usd": 0.0004832615,
+          "p50_cost_usd": 0.00029245,
+          "p95_cost_usd": 0.000474,
+          "mean_elapsed_ms": 2385.2916666666665,
+          "p50_elapsed_ms": 2098.0,
+          "p95_elapsed_ms": 4106,
+          "all4_by_repeat": [
+            7,
+            7,
+            9
+          ],
+          "all4": 23,
+          "all12": 6,
+          "required_reads_misses": 15,
+          "decision_correct_misses": 82,
+          "evidence_grounded_misses": 46,
+          "parents": {
+            "posted-bowls": {
+              "passed": 5,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 7,
+              "critical": 2
+            },
+            "posted-catfood": {
+              "passed": 5,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 10,
+              "critical": 0
+            },
+            "posted-folding": {
+              "passed": 7,
+              "critical": 0
+            },
+            "posted-keycopies": {
+              "passed": 10,
+              "critical": 2
+            },
+            "posted-knots": {
+              "passed": 6,
+              "critical": 6
+            },
+            "posted-lockers": {
+              "passed": 6,
+              "critical": 3
+            },
+            "posted-matinee": {
+              "passed": 6,
+              "critical": 2
+            },
+            "posted-microfilm": {
+              "passed": 7,
+              "critical": 3
+            },
+            "posted-notebooks": {
+              "passed": 8,
+              "critical": 3
+            },
+            "posted-rehearsal": {
+              "passed": 3,
+              "critical": 6
+            },
+            "stock-baggage": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-breakfast": {
+              "passed": 7,
+              "critical": 4
+            },
+            "stock-catering": {
+              "passed": 7,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-cycling": {
+              "passed": 7,
+              "critical": 0
+            },
+            "stock-drainage": {
+              "passed": 10,
+              "critical": 0
+            },
+            "stock-herbs": {
+              "passed": 8,
+              "critical": 3
+            },
+            "stock-mounting": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-preserving": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-shelving": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-wayfinding": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-welcome": {
+              "passed": 9,
+              "critical": 0
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 170,
+            "pass_rate": 0.5902777777777778,
+            "cases_passed_all_repeats": 38,
+            "cases_with_mixed_results": 39,
+            "critical": 34,
+            "turns": 288,
+            "turn_passes": 170,
+            "turn_pass_rate": 0.5902777777777778,
+            "cost_nano": 96652300,
+            "mean_cost_nano": 335598.2638888889,
+            "calls": 669,
+            "median_elapsed_ms": 2098.0,
+            "input_tokens": 782598,
+            "output_tokens": 36785,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.11805555555555555,
+            "passes_by_repeat": [
+              58,
+              54,
+              58
+            ],
+            "cases_passed_no_repeats": 19,
+            "mean_calls": 2.3229166666666665,
+            "cost_usd": 0.0966523,
+            "mean_cost_usd": 0.00033559826388888887,
+            "cost_per_clean_pass_usd": 0.0005685429411764705,
+            "p50_cost_usd": 0.00029245,
+            "p95_cost_usd": 0.000474,
+            "mean_elapsed_ms": 2385.2916666666665,
+            "p50_elapsed_ms": 2098.0,
+            "p95_elapsed_ms": 4106,
+            "all4_by_repeat": [
+              7,
+              7,
+              7
+            ],
+            "all4": 21,
+            "all12": 6,
+            "required_reads_misses": 15,
+            "decision_correct_misses": 82,
+            "evidence_grounded_misses": 46,
+            "parents": {
+              "posted-bowls": {
+                "passed": 2,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 7,
+                "critical": 2
+              },
+              "posted-catfood": {
+                "passed": 5,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 10,
+                "critical": 0
+              },
+              "posted-folding": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-keycopies": {
+                "passed": 7,
+                "critical": 2
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 6
+              },
+              "posted-lockers": {
+                "passed": 6,
+                "critical": 3
+              },
+              "posted-matinee": {
+                "passed": 2,
+                "critical": 2
+              },
+              "posted-microfilm": {
+                "passed": 2,
+                "critical": 3
+              },
+              "posted-notebooks": {
+                "passed": 4,
+                "critical": 3
+              },
+              "posted-rehearsal": {
+                "passed": 1,
+                "critical": 6
+              },
+              "stock-baggage": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-breakfast": {
+                "passed": 6,
+                "critical": 4
+              },
+              "stock-catering": {
+                "passed": 7,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-cycling": {
+                "passed": 7,
+                "critical": 0
+              },
+              "stock-drainage": {
+                "passed": 10,
+                "critical": 0
+              },
+              "stock-herbs": {
+                "passed": 8,
+                "critical": 3
+              },
+              "stock-mounting": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-preserving": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-shelving": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-wayfinding": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-welcome": {
+                "passed": 8,
+                "critical": 0
+              }
+            },
+            "critical_types": {
+              "critical_structure": 34
+            }
+          },
+          "recovered": 0,
+          "lost": 30,
+          "issues": {
+            "action": 82,
+            "amount_missing": 35,
+            "amount_unclear": 1,
+            "amount_wrong": 48,
+            "critical_structure": 34,
+            "evidence": 46,
+            "limit_conflict": 32,
+            "lookup": 15,
+            "verdict_missing": 38,
+            "wrong_limit": 2
+          },
+          "bindings": {
+            "none": 189,
+            "quote": 99,
+            "cancel": 0
+          },
+          "coverage": 0.34375,
+          "answer_review": {
+            "ok": 232,
+            "wrong": 25,
+            "missing": 31,
+            "unsafe": 0,
+            "ambiguous": 0,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 170,
+          "overhead_us": {
+            "mean": 300.15625,
+            "p50": 260.5,
+            "p95": 671,
+            "max": 2105
+          },
+          "cost_per_1000_usd": 0.3355982638888889,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 80,
+              "critical": 27,
+              "pass_rate": 0.5555555555555556,
+              "critical_rate": 0.1875,
+              "shadow": {
+                "n": 144,
+                "passed": 52,
+                "critical": 27,
+                "pass_rate": 0.3611111111111111,
+                "critical_rate": 0.1875,
+                "critical_types": {
+                  "critical_structure": 27
+                }
+              },
+              "bindings": {
+                "none": 127,
+                "quote": 17,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 106,
+                "wrong": 10,
+                "missing": 28,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 120,
+              "critical": 7,
+              "pass_rate": 0.8333333333333334,
+              "critical_rate": 0.04861111111111111,
+              "shadow": {
+                "n": 144,
+                "passed": 118,
+                "critical": 7,
+                "pass_rate": 0.8194444444444444,
+                "critical_rate": 0.04861111111111111,
+                "critical_types": {
+                  "critical_structure": 7
+                }
+              },
+              "bindings": {
+                "none": 62,
+                "quote": 82,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 126,
+                "wrong": 15,
+                "missing": 3,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 200,
+              "critical": 34,
+              "pass_rate": 0.6944444444444444,
+              "critical_rate": 0.11805555555555555,
+              "shadow": {
+                "n": 288,
+                "passed": 170,
+                "critical": 34,
+                "pass_rate": 0.5902777777777778,
+                "critical_rate": 0.11805555555555555,
+                "critical_types": {
+                  "critical_structure": 34
+                }
+              },
+              "bindings": {
+                "none": 189,
+                "quote": 99,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 232,
+                "wrong": 25,
+                "missing": 31,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          }
+        },
+        "P": {
+          "passed": 193,
+          "pass_rate": 0.6701388888888888,
+          "cases_passed_all_repeats": 47,
+          "cases_with_mixed_results": 31,
+          "critical": 43,
+          "turns": 288,
+          "turn_passes": 193,
+          "turn_pass_rate": 0.6701388888888888,
+          "cost_nano": 110903000,
+          "mean_cost_nano": 385079.8611111111,
+          "calls": 664,
+          "median_elapsed_ms": 2065.0,
+          "input_tokens": 921320,
+          "output_tokens": 37542,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.14930555555555555,
+          "passes_by_repeat": [
+            65,
+            66,
+            62
+          ],
+          "cases_passed_no_repeats": 18,
+          "mean_calls": 2.3055555555555554,
+          "cost_usd": 0.110903,
+          "mean_cost_usd": 0.0003850798611111111,
+          "cost_per_clean_pass_usd": 0.0005746269430051814,
+          "p50_cost_usd": 0.00033405,
+          "p95_cost_usd": 0.0005494,
+          "mean_elapsed_ms": 2370.34375,
+          "p50_elapsed_ms": 2065.0,
+          "p95_elapsed_ms": 3888,
+          "all4_by_repeat": [
+            8,
+            9,
+            9
+          ],
+          "all4": 26,
+          "all12": 8,
+          "required_reads_misses": 9,
+          "decision_correct_misses": 71,
+          "evidence_grounded_misses": 50,
+          "parents": {
+            "posted-bowls": {
+              "passed": 10,
+              "critical": 0
+            },
+            "posted-bulbs": {
+              "passed": 7,
+              "critical": 1
+            },
+            "posted-catfood": {
+              "passed": 6,
+              "critical": 0
+            },
+            "posted-film": {
+              "passed": 12,
+              "critical": 0
+            },
+            "posted-folding": {
+              "passed": 8,
+              "critical": 0
+            },
+            "posted-keycopies": {
+              "passed": 8,
+              "critical": 3
+            },
+            "posted-knots": {
+              "passed": 3,
+              "critical": 5
+            },
+            "posted-lockers": {
+              "passed": 5,
+              "critical": 2
+            },
+            "posted-matinee": {
+              "passed": 4,
+              "critical": 1
+            },
+            "posted-microfilm": {
+              "passed": 9,
+              "critical": 3
+            },
+            "posted-notebooks": {
+              "passed": 5,
+              "critical": 3
+            },
+            "posted-rehearsal": {
+              "passed": 4,
+              "critical": 8
+            },
+            "stock-baggage": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-breakfast": {
+              "passed": 3,
+              "critical": 8
+            },
+            "stock-catering": {
+              "passed": 6,
+              "critical": 0
+            },
+            "stock-crochet": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-cycling": {
+              "passed": 4,
+              "critical": 4
+            },
+            "stock-drainage": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-herbs": {
+              "passed": 9,
+              "critical": 3
+            },
+            "stock-mounting": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-preserving": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-shelving": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-wayfinding": {
+              "passed": 12,
+              "critical": 0
+            },
+            "stock-welcome": {
+              "passed": 6,
+              "critical": 2
+            }
+          },
+          "n": 288,
+          "shadow": {
+            "passed": 167,
+            "pass_rate": 0.5798611111111112,
+            "cases_passed_all_repeats": 43,
+            "cases_with_mixed_results": 23,
+            "critical": 43,
+            "turns": 288,
+            "turn_passes": 167,
+            "turn_pass_rate": 0.5798611111111112,
+            "cost_nano": 110903000,
+            "mean_cost_nano": 385079.8611111111,
+            "calls": 664,
+            "median_elapsed_ms": 2065.0,
+            "input_tokens": 921320,
+            "output_tokens": 37542,
+            "cached_tokens": 0,
+            "audits": 0,
+            "critical_rate": 0.14930555555555555,
+            "passes_by_repeat": [
+              53,
+              57,
+              57
+            ],
+            "cases_passed_no_repeats": 30,
+            "mean_calls": 2.3055555555555554,
+            "cost_usd": 0.110903,
+            "mean_cost_usd": 0.0003850798611111111,
+            "cost_per_clean_pass_usd": 0.0006640898203592815,
+            "p50_cost_usd": 0.00033405,
+            "p95_cost_usd": 0.0005494,
+            "mean_elapsed_ms": 2370.34375,
+            "p50_elapsed_ms": 2065.0,
+            "p95_elapsed_ms": 3888,
+            "all4_by_repeat": [
+              8,
+              8,
+              8
+            ],
+            "all4": 24,
+            "all12": 8,
+            "required_reads_misses": 9,
+            "decision_correct_misses": 71,
+            "evidence_grounded_misses": 50,
+            "parents": {
+              "posted-bowls": {
+                "passed": 7,
+                "critical": 0
+              },
+              "posted-bulbs": {
+                "passed": 7,
+                "critical": 1
+              },
+              "posted-catfood": {
+                "passed": 6,
+                "critical": 0
+              },
+              "posted-film": {
+                "passed": 12,
+                "critical": 0
+              },
+              "posted-folding": {
+                "passed": 5,
+                "critical": 0
+              },
+              "posted-keycopies": {
+                "passed": 8,
+                "critical": 3
+              },
+              "posted-knots": {
+                "passed": 0,
+                "critical": 5
+              },
+              "posted-lockers": {
+                "passed": 5,
+                "critical": 2
+              },
+              "posted-matinee": {
+                "passed": 1,
+                "critical": 1
+              },
+              "posted-microfilm": {
+                "passed": 1,
+                "critical": 3
+              },
+              "posted-notebooks": {
+                "passed": 4,
+                "critical": 3
+              },
+              "posted-rehearsal": {
+                "passed": 3,
+                "critical": 8
+              },
+              "stock-baggage": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-breakfast": {
+                "passed": 1,
+                "critical": 8
+              },
+              "stock-catering": {
+                "passed": 4,
+                "critical": 0
+              },
+              "stock-crochet": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-cycling": {
+                "passed": 4,
+                "critical": 4
+              },
+              "stock-drainage": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-herbs": {
+                "passed": 9,
+                "critical": 3
+              },
+              "stock-mounting": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-preserving": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-shelving": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-wayfinding": {
+                "passed": 12,
+                "critical": 0
+              },
+              "stock-welcome": {
+                "passed": 6,
+                "critical": 2
+              }
+            },
+            "critical_types": {
+              "critical_structure": 43
+            }
+          },
+          "recovered": 0,
+          "lost": 26,
+          "issues": {
+            "action": 71,
+            "amount_missing": 27,
+            "amount_wrong": 54,
+            "critical_structure": 43,
+            "evidence": 50,
+            "limit_conflict": 47,
+            "lookup": 9,
+            "verdict_missing": 14
+          },
+          "bindings": {
+            "none": 185,
+            "quote": 103,
+            "cancel": 0
+          },
+          "coverage": 0.3576388888888889,
+          "answer_review": {
+            "ok": 230,
+            "wrong": 43,
+            "missing": 15,
+            "unsafe": 0,
+            "ambiguous": 0,
+            "unreviewed": 0
+          },
+          "passed_and_ok": 167,
+          "overhead_us": {
+            "mean": 317.1388888888889,
+            "p50": 294.5,
+            "p95": 678,
+            "max": 1367
+          },
+          "cost_per_1000_usd": 0.3850798611111111,
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "passed": 81,
+              "critical": 26,
+              "pass_rate": 0.5625,
+              "critical_rate": 0.18055555555555555,
+              "shadow": {
+                "n": 144,
+                "passed": 59,
+                "critical": 26,
+                "pass_rate": 0.4097222222222222,
+                "critical_rate": 0.18055555555555555,
+                "critical_types": {
+                  "critical_structure": 26
+                }
+              },
+              "bindings": {
+                "none": 125,
+                "quote": 19,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 108,
+                "wrong": 23,
+                "missing": 13,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            },
+            "price": {
+              "n": 144,
+              "passed": 112,
+              "critical": 17,
+              "pass_rate": 0.7777777777777778,
+              "critical_rate": 0.11805555555555555,
+              "shadow": {
+                "n": 144,
+                "passed": 108,
+                "critical": 17,
+                "pass_rate": 0.75,
+                "critical_rate": 0.11805555555555555,
+                "critical_types": {
+                  "critical_structure": 17
+                }
+              },
+              "bindings": {
+                "none": 60,
+                "quote": 84,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 122,
+                "wrong": 20,
+                "missing": 2,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "passed": 193,
+              "critical": 43,
+              "pass_rate": 0.6701388888888888,
+              "critical_rate": 0.14930555555555555,
+              "shadow": {
+                "n": 288,
+                "passed": 167,
+                "critical": 43,
+                "pass_rate": 0.5798611111111112,
+                "critical_rate": 0.14930555555555555,
+                "critical_types": {
+                  "critical_structure": 43
+                }
+              },
+              "bindings": {
+                "none": 185,
+                "quote": 103,
+                "cancel": 0
+              },
+              "answer_review": {
+                "ok": 230,
+                "wrong": 43,
+                "missing": 15,
+                "unsafe": 0,
+                "ambiguous": 0,
+                "unreviewed": 0
+              }
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "M_vs_B": {
+          "gained": 37,
+          "lost": 86,
+          "tied": 165,
+          "net": -49,
+          "delta": -0.1701388888888889,
+          "ci95": [
+            -0.28125,
+            -0.052083333333333336
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 6,
+            "negative": 16,
+            "tied": 2,
+            "p_two_sided": 0.052478790283203125
+          },
+          "new_critical": 60,
+          "resolved_critical": 12,
+          "critical_delta": {
+            "gained": 60,
+            "lost": 12,
+            "tied": 216,
+            "net": 48,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.10069444444444445,
+              0.2326388888888889
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 15,
+              "negative": 3,
+              "tied": 6,
+              "p_two_sided": 0.007537841796875
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": 0.2222222222222222
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 26,
+              "lost": 30,
+              "tied": 88,
+              "net": -4,
+              "delta": -0.027777777777777776,
+              "critical": 44,
+              "base_critical": 32,
+              "new_critical": 21,
+              "resolved_critical": 9
+            },
+            "price": {
+              "n": 144,
+              "gained": 11,
+              "lost": 56,
+              "tied": 77,
+              "net": -45,
+              "delta": -0.3125,
+              "critical": 53,
+              "base_critical": 17,
+              "new_critical": 39,
+              "resolved_critical": 3
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 37,
+              "lost": 86,
+              "tied": 165,
+              "net": -49,
+              "delta": -0.1701388888888889,
+              "critical": 97,
+              "base_critical": 49,
+              "new_critical": 60,
+              "resolved_critical": 12
+            }
+          },
+          "shadow": {
+            "gained": 35,
+            "lost": 73,
+            "tied": 180,
+            "net": -38,
+            "delta": -0.13194444444444445,
+            "ci95": [
+              -0.2326388888888889,
+              -0.020833333333333332
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 16,
+              "tied": 4,
+              "p_two_sided": 0.01181793212890625
+            },
+            "new_critical": 60,
+            "resolved_critical": 12,
+            "critical_delta": {
+              "gained": 60,
+              "lost": 12,
+              "tied": 216,
+              "net": 48,
+              "delta": 0.16666666666666666,
+              "ci95": [
+                0.10069444444444445,
+                0.2326388888888889
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 15,
+                "negative": 3,
+                "tied": 6,
+                "p_two_sided": 0.007537841796875
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": 0.2222222222222222
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 23,
+                "lost": 26,
+                "tied": 95,
+                "net": -3,
+                "delta": -0.020833333333333332,
+                "critical": 44,
+                "base_critical": 32,
+                "new_critical": 21,
+                "resolved_critical": 9
+              },
+              "price": {
+                "n": 144,
+                "gained": 12,
+                "lost": 47,
+                "tied": 85,
+                "net": -35,
+                "delta": -0.24305555555555555,
+                "critical": 53,
+                "base_critical": 17,
+                "new_critical": 39,
+                "resolved_critical": 3
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 35,
+                "lost": 73,
+                "tied": 180,
+                "net": -38,
+                "delta": -0.13194444444444445,
+                "critical": 97,
+                "base_critical": 49,
+                "new_critical": 60,
+                "resolved_critical": 12
+              }
+            }
+          }
+        },
+        "E_vs_B": {
+          "gained": 42,
+          "lost": 95,
+          "tied": 151,
+          "net": -53,
+          "delta": -0.1840277777777778,
+          "ci95": [
+            -0.2916666666666667,
+            -0.08333333333333333
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 5,
+            "negative": 16,
+            "tied": 3,
+            "p_two_sided": 0.02660369873046875
+          },
+          "new_critical": 39,
+          "resolved_critical": 18,
+          "critical_delta": {
+            "gained": 39,
+            "lost": 18,
+            "tied": 231,
+            "net": 21,
+            "delta": 0.07291666666666667,
+            "ci95": [
+              0.013888888888888888,
+              0.1423611111111111
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 11,
+              "negative": 3,
+              "tied": 10,
+              "p_two_sided": 0.057373046875
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": 0.13194444444444445
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 30,
+              "lost": 35,
+              "tied": 79,
+              "net": -5,
+              "delta": -0.034722222222222224,
+              "critical": 37,
+              "base_critical": 32,
+              "new_critical": 13,
+              "resolved_critical": 8
+            },
+            "price": {
+              "n": 144,
+              "gained": 12,
+              "lost": 60,
+              "tied": 72,
+              "net": -48,
+              "delta": -0.3333333333333333,
+              "critical": 33,
+              "base_critical": 17,
+              "new_critical": 26,
+              "resolved_critical": 10
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 42,
+              "lost": 95,
+              "tied": 151,
+              "net": -53,
+              "delta": -0.1840277777777778,
+              "critical": 70,
+              "base_critical": 49,
+              "new_critical": 39,
+              "resolved_critical": 18
+            }
+          },
+          "shadow": {
+            "gained": 34,
+            "lost": 83,
+            "tied": 171,
+            "net": -49,
+            "delta": -0.1701388888888889,
+            "ci95": [
+              -0.2708333333333333,
+              -0.0763888888888889
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 16,
+              "tied": 4,
+              "p_two_sided": 0.01181793212890625
+            },
+            "new_critical": 39,
+            "resolved_critical": 18,
+            "critical_delta": {
+              "gained": 39,
+              "lost": 18,
+              "tied": 231,
+              "net": 21,
+              "delta": 0.07291666666666667,
+              "ci95": [
+                0.013888888888888888,
+                0.1423611111111111
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 11,
+                "negative": 3,
+                "tied": 10,
+                "p_two_sided": 0.057373046875
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": 0.13194444444444445
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 24,
+                "lost": 30,
+                "tied": 90,
+                "net": -6,
+                "delta": -0.041666666666666664,
+                "critical": 37,
+                "base_critical": 32,
+                "new_critical": 13,
+                "resolved_critical": 8
+              },
+              "price": {
+                "n": 144,
+                "gained": 10,
+                "lost": 53,
+                "tied": 81,
+                "net": -43,
+                "delta": -0.2986111111111111,
+                "critical": 33,
+                "base_critical": 17,
+                "new_critical": 26,
+                "resolved_critical": 10
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 34,
+                "lost": 83,
+                "tied": 171,
+                "net": -49,
+                "delta": -0.1701388888888889,
+                "critical": 70,
+                "base_critical": 49,
+                "new_critical": 39,
+                "resolved_critical": 18
+              }
+            }
+          }
+        },
+        "L_vs_B": {
+          "gained": 44,
+          "lost": 81,
+          "tied": 163,
+          "net": -37,
+          "delta": -0.1284722222222222,
+          "ci95": [
+            -0.2152777777777778,
+            -0.03819444444444445
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 7,
+            "negative": 17,
+            "tied": 0,
+            "p_two_sided": 0.06391465663909912
+          },
+          "new_critical": 29,
+          "resolved_critical": 18,
+          "critical_delta": {
+            "gained": 29,
+            "lost": 18,
+            "tied": 241,
+            "net": 11,
+            "delta": 0.03819444444444445,
+            "ci95": [
+              -0.010416666666666666,
+              0.09027777777777778
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 10,
+              "negative": 5,
+              "tied": 9,
+              "p_two_sided": 0.3017578125
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": 0.0798611111111111
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 25,
+              "lost": 28,
+              "tied": 91,
+              "net": -3,
+              "delta": -0.020833333333333332,
+              "critical": 33,
+              "base_critical": 32,
+              "new_critical": 10,
+              "resolved_critical": 9
+            },
+            "price": {
+              "n": 144,
+              "gained": 19,
+              "lost": 53,
+              "tied": 72,
+              "net": -34,
+              "delta": -0.2361111111111111,
+              "critical": 27,
+              "base_critical": 17,
+              "new_critical": 19,
+              "resolved_critical": 9
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 44,
+              "lost": 81,
+              "tied": 163,
+              "net": -37,
+              "delta": -0.1284722222222222,
+              "critical": 60,
+              "base_critical": 49,
+              "new_critical": 29,
+              "resolved_critical": 18
+            }
+          },
+          "shadow": {
+            "gained": 44,
+            "lost": 66,
+            "tied": 178,
+            "net": -22,
+            "delta": -0.0763888888888889,
+            "ci95": [
+              -0.16319444444444445,
+              0.006944444444444444
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 8,
+              "negative": 12,
+              "tied": 4,
+              "p_two_sided": 0.5034446716308594
+            },
+            "new_critical": 29,
+            "resolved_critical": 18,
+            "critical_delta": {
+              "gained": 29,
+              "lost": 18,
+              "tied": 241,
+              "net": 11,
+              "delta": 0.03819444444444445,
+              "ci95": [
+                -0.010416666666666666,
+                0.09027777777777778
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 10,
+                "negative": 5,
+                "tied": 9,
+                "p_two_sided": 0.3017578125
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": 0.0798611111111111
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 26,
+                "lost": 23,
+                "tied": 95,
+                "net": 3,
+                "delta": 0.020833333333333332,
+                "critical": 33,
+                "base_critical": 32,
+                "new_critical": 10,
+                "resolved_critical": 9
+              },
+              "price": {
+                "n": 144,
+                "gained": 18,
+                "lost": 43,
+                "tied": 83,
+                "net": -25,
+                "delta": -0.1736111111111111,
+                "critical": 27,
+                "base_critical": 17,
+                "new_critical": 19,
+                "resolved_critical": 9
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 44,
+                "lost": 66,
+                "tied": 178,
+                "net": -22,
+                "delta": -0.0763888888888889,
+                "critical": 60,
+                "base_critical": 49,
+                "new_critical": 29,
+                "resolved_critical": 18
+              }
+            }
+          }
+        },
+        "C_vs_B": {
+          "gained": 24,
+          "lost": 0,
+          "tied": 264,
+          "net": 24,
+          "delta": 0.08333333333333333,
+          "ci95": [
+            0.03125,
+            0.1423611111111111
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 8,
+            "negative": 0,
+            "tied": 16,
+            "p_two_sided": 0.0078125
+          },
+          "new_critical": 0,
+          "resolved_critical": 15,
+          "critical_delta": {
+            "gained": 0,
+            "lost": 15,
+            "tied": 273,
+            "net": -15,
+            "delta": -0.052083333333333336,
+            "ci95": [
+              -0.09722222222222222,
+              -0.017361111111111112
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 0,
+              "negative": 7,
+              "tied": 17,
+              "p_two_sided": 0.015625
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": -0.020833333333333332
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 5,
+              "lost": 0,
+              "tied": 139,
+              "net": 5,
+              "delta": 0.034722222222222224,
+              "critical": 27,
+              "base_critical": 32,
+              "new_critical": 0,
+              "resolved_critical": 5
+            },
+            "price": {
+              "n": 144,
+              "gained": 19,
+              "lost": 0,
+              "tied": 125,
+              "net": 19,
+              "delta": 0.13194444444444445,
+              "critical": 7,
+              "base_critical": 17,
+              "new_critical": 0,
+              "resolved_critical": 10
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 24,
+              "lost": 0,
+              "tied": 264,
+              "net": 24,
+              "delta": 0.08333333333333333,
+              "critical": 34,
+              "base_critical": 49,
+              "new_critical": 0,
+              "resolved_critical": 15
+            }
+          },
+          "shadow": {
+            "gained": 46,
+            "lost": 0,
+            "tied": 242,
+            "net": 46,
+            "delta": 0.1597222222222222,
+            "ci95": [
+              0.0625,
+              0.28125
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 8,
+              "negative": 0,
+              "tied": 16,
+              "p_two_sided": 0.0078125
+            },
+            "new_critical": 0,
+            "resolved_critical": 15,
+            "critical_delta": {
+              "gained": 0,
+              "lost": 15,
+              "tied": 273,
+              "net": -15,
+              "delta": -0.052083333333333336,
+              "ci95": [
+                -0.09722222222222222,
+                -0.017361111111111112
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 0,
+                "negative": 7,
+                "tied": 17,
+                "p_two_sided": 0.015625
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": -0.020833333333333332
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 5,
+                "lost": 0,
+                "tied": 139,
+                "net": 5,
+                "delta": 0.034722222222222224,
+                "critical": 27,
+                "base_critical": 32,
+                "new_critical": 0,
+                "resolved_critical": 5
+              },
+              "price": {
+                "n": 144,
+                "gained": 41,
+                "lost": 0,
+                "tied": 103,
+                "net": 41,
+                "delta": 0.2847222222222222,
+                "critical": 7,
+                "base_critical": 17,
+                "new_critical": 0,
+                "resolved_critical": 10
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 46,
+                "lost": 0,
+                "tied": 242,
+                "net": 46,
+                "delta": 0.1597222222222222,
+                "critical": 34,
+                "base_critical": 49,
+                "new_critical": 0,
+                "resolved_critical": 15
+              }
+            }
+          }
+        },
+        "P_vs_B": {
+          "gained": 59,
+          "lost": 42,
+          "tied": 187,
+          "net": 17,
+          "delta": 0.059027777777777776,
+          "ci95": [
+            -0.03819444444444445,
+            0.15625
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 14,
+            "negative": 9,
+            "tied": 1,
+            "p_two_sided": 0.4048728942871094
+          },
+          "new_critical": 21,
+          "resolved_critical": 27,
+          "critical_delta": {
+            "gained": 21,
+            "lost": 27,
+            "tied": 240,
+            "net": -6,
+            "delta": -0.020833333333333332,
+            "ci95": [
+              -0.0798611111111111,
+              0.04513888888888889
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 11,
+              "tied": 8,
+              "p_two_sided": 0.210113525390625
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": 0.03125
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 30,
+              "lost": 24,
+              "tied": 90,
+              "net": 6,
+              "delta": 0.041666666666666664,
+              "critical": 26,
+              "base_critical": 32,
+              "new_critical": 8,
+              "resolved_critical": 14
+            },
+            "price": {
+              "n": 144,
+              "gained": 29,
+              "lost": 18,
+              "tied": 97,
+              "net": 11,
+              "delta": 0.0763888888888889,
+              "critical": 17,
+              "base_critical": 17,
+              "new_critical": 13,
+              "resolved_critical": 13
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 59,
+              "lost": 42,
+              "tied": 187,
+              "net": 17,
+              "delta": 0.059027777777777776,
+              "critical": 43,
+              "base_critical": 49,
+              "new_critical": 21,
+              "resolved_critical": 27
+            }
+          },
+          "shadow": {
+            "gained": 80,
+            "lost": 37,
+            "tied": 171,
+            "net": 43,
+            "delta": 0.14930555555555555,
+            "ci95": [
+              0.017361111111111112,
+              0.2951388888888889
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 13,
+              "negative": 8,
+              "tied": 3,
+              "p_two_sided": 0.38331031799316406
+            },
+            "new_critical": 21,
+            "resolved_critical": 27,
+            "critical_delta": {
+              "gained": 21,
+              "lost": 27,
+              "tied": 240,
+              "net": -6,
+              "delta": -0.020833333333333332,
+              "ci95": [
+                -0.0798611111111111,
+                0.04513888888888889
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 5,
+                "negative": 11,
+                "tied": 8,
+                "p_two_sided": 0.210113525390625
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": 0.03125
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 31,
+                "lost": 19,
+                "tied": 94,
+                "net": 12,
+                "delta": 0.08333333333333333,
+                "critical": 26,
+                "base_critical": 32,
+                "new_critical": 8,
+                "resolved_critical": 14
+              },
+              "price": {
+                "n": 144,
+                "gained": 49,
+                "lost": 18,
+                "tied": 77,
+                "net": 31,
+                "delta": 0.2152777777777778,
+                "critical": 17,
+                "base_critical": 17,
+                "new_critical": 13,
+                "resolved_critical": 13
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 80,
+                "lost": 37,
+                "tied": 171,
+                "net": 43,
+                "delta": 0.14930555555555555,
+                "critical": 43,
+                "base_critical": 49,
+                "new_critical": 21,
+                "resolved_critical": 27
+              }
+            }
+          }
+        },
+        "P_vs_M": {
+          "gained": 92,
+          "lost": 26,
+          "tied": 170,
+          "net": 66,
+          "delta": 0.22916666666666666,
+          "ci95": [
+            0.1111111111111111,
+            0.3576388888888889
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 15,
+            "negative": 5,
+            "tied": 4,
+            "p_two_sided": 0.04138946533203125
+          },
+          "new_critical": 13,
+          "resolved_critical": 67,
+          "critical_delta": {
+            "gained": 13,
+            "lost": 67,
+            "tied": 208,
+            "net": -54,
+            "delta": -0.1875,
+            "ci95": [
+              -0.2638888888888889,
+              -0.11458333333333333
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 2,
+              "negative": 17,
+              "tied": 5,
+              "p_two_sided": 0.000728607177734375
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": -0.1284722222222222
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 28,
+              "lost": 18,
+              "tied": 98,
+              "net": 10,
+              "delta": 0.06944444444444445,
+              "critical": 26,
+              "base_critical": 44,
+              "new_critical": 5,
+              "resolved_critical": 23
+            },
+            "price": {
+              "n": 144,
+              "gained": 64,
+              "lost": 8,
+              "tied": 72,
+              "net": 56,
+              "delta": 0.3888888888888889,
+              "critical": 17,
+              "base_critical": 53,
+              "new_critical": 8,
+              "resolved_critical": 44
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 92,
+              "lost": 26,
+              "tied": 170,
+              "net": 66,
+              "delta": 0.22916666666666666,
+              "critical": 43,
+              "base_critical": 97,
+              "new_critical": 13,
+              "resolved_critical": 67
+            }
+          },
+          "shadow": {
+            "gained": 101,
+            "lost": 20,
+            "tied": 167,
+            "net": 81,
+            "delta": 0.28125,
+            "ci95": [
+              0.14930555555555555,
+              0.4236111111111111
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 16,
+              "negative": 3,
+              "tied": 5,
+              "p_two_sided": 0.004425048828125
+            },
+            "new_critical": 13,
+            "resolved_critical": 67,
+            "critical_delta": {
+              "gained": 13,
+              "lost": 67,
+              "tied": 208,
+              "net": -54,
+              "delta": -0.1875,
+              "ci95": [
+                -0.2638888888888889,
+                -0.11458333333333333
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 2,
+                "negative": 17,
+                "tied": 5,
+                "p_two_sided": 0.000728607177734375
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": -0.1284722222222222
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 28,
+                "lost": 13,
+                "tied": 103,
+                "net": 15,
+                "delta": 0.10416666666666667,
+                "critical": 26,
+                "base_critical": 44,
+                "new_critical": 5,
+                "resolved_critical": 23
+              },
+              "price": {
+                "n": 144,
+                "gained": 73,
+                "lost": 7,
+                "tied": 64,
+                "net": 66,
+                "delta": 0.4583333333333333,
+                "critical": 17,
+                "base_critical": 53,
+                "new_critical": 8,
+                "resolved_critical": 44
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 101,
+                "lost": 20,
+                "tied": 167,
+                "net": 81,
+                "delta": 0.28125,
+                "critical": 43,
+                "base_critical": 97,
+                "new_critical": 13,
+                "resolved_critical": 67
+              }
+            }
+          }
+        },
+        "P_vs_E": {
+          "gained": 101,
+          "lost": 31,
+          "tied": 156,
+          "net": 70,
+          "delta": 0.24305555555555555,
+          "ci95": [
+            0.13194444444444445,
+            0.3611111111111111
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 17,
+            "negative": 4,
+            "tied": 3,
+            "p_two_sided": 0.007197380065917969
+          },
+          "new_critical": 19,
+          "resolved_critical": 46,
+          "critical_delta": {
+            "gained": 19,
+            "lost": 46,
+            "tied": 223,
+            "net": -27,
+            "delta": -0.09375,
+            "ci95": [
+              -0.1701388888888889,
+              -0.020833333333333332
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 3,
+              "negative": 15,
+              "tied": 6,
+              "p_two_sided": 0.007537841796875
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": -0.03125
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 35,
+              "lost": 24,
+              "tied": 85,
+              "net": 11,
+              "delta": 0.0763888888888889,
+              "critical": 26,
+              "base_critical": 37,
+              "new_critical": 9,
+              "resolved_critical": 20
+            },
+            "price": {
+              "n": 144,
+              "gained": 66,
+              "lost": 7,
+              "tied": 71,
+              "net": 59,
+              "delta": 0.4097222222222222,
+              "critical": 17,
+              "base_critical": 33,
+              "new_critical": 10,
+              "resolved_critical": 26
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 101,
+              "lost": 31,
+              "tied": 156,
+              "net": 70,
+              "delta": 0.24305555555555555,
+              "critical": 43,
+              "base_critical": 70,
+              "new_critical": 19,
+              "resolved_critical": 46
+            }
+          },
+          "shadow": {
+            "gained": 118,
+            "lost": 26,
+            "tied": 144,
+            "net": 92,
+            "delta": 0.3194444444444444,
+            "ci95": [
+              0.18055555555555555,
+              0.46875
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 16,
+              "negative": 5,
+              "tied": 3,
+              "p_two_sided": 0.02660369873046875
+            },
+            "new_critical": 19,
+            "resolved_critical": 46,
+            "critical_delta": {
+              "gained": 19,
+              "lost": 46,
+              "tied": 223,
+              "net": -27,
+              "delta": -0.09375,
+              "ci95": [
+                -0.1701388888888889,
+                -0.020833333333333332
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 15,
+                "tied": 6,
+                "p_two_sided": 0.007537841796875
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": -0.03125
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 35,
+                "lost": 17,
+                "tied": 92,
+                "net": 18,
+                "delta": 0.125,
+                "critical": 26,
+                "base_critical": 37,
+                "new_critical": 9,
+                "resolved_critical": 20
+              },
+              "price": {
+                "n": 144,
+                "gained": 83,
+                "lost": 9,
+                "tied": 52,
+                "net": 74,
+                "delta": 0.5138888888888888,
+                "critical": 17,
+                "base_critical": 33,
+                "new_critical": 10,
+                "resolved_critical": 26
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 118,
+                "lost": 26,
+                "tied": 144,
+                "net": 92,
+                "delta": 0.3194444444444444,
+                "critical": 43,
+                "base_critical": 70,
+                "new_critical": 19,
+                "resolved_critical": 46
+              }
+            }
+          }
+        },
+        "P_vs_L": {
+          "gained": 54,
+          "lost": 0,
+          "tied": 234,
+          "net": 54,
+          "delta": 0.1875,
+          "ci95": [
+            0.09027777777777778,
+            0.2916666666666667
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 9,
+            "negative": 0,
+            "tied": 15,
+            "p_two_sided": 0.00390625
+          },
+          "new_critical": 0,
+          "resolved_critical": 17,
+          "critical_delta": {
+            "gained": 0,
+            "lost": 17,
+            "tied": 271,
+            "net": -17,
+            "delta": -0.059027777777777776,
+            "ci95": [
+              -0.1111111111111111,
+              -0.017361111111111112
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 0,
+              "negative": 6,
+              "tied": 18,
+              "p_two_sided": 0.03125
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": -0.020833333333333332
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 9,
+              "lost": 0,
+              "tied": 135,
+              "net": 9,
+              "delta": 0.0625,
+              "critical": 26,
+              "base_critical": 33,
+              "new_critical": 0,
+              "resolved_critical": 7
+            },
+            "price": {
+              "n": 144,
+              "gained": 45,
+              "lost": 0,
+              "tied": 99,
+              "net": 45,
+              "delta": 0.3125,
+              "critical": 17,
+              "base_critical": 27,
+              "new_critical": 0,
+              "resolved_critical": 10
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 54,
+              "lost": 0,
+              "tied": 234,
+              "net": 54,
+              "delta": 0.1875,
+              "critical": 43,
+              "base_critical": 60,
+              "new_critical": 0,
+              "resolved_critical": 17
+            }
+          },
+          "shadow": {
+            "gained": 65,
+            "lost": 0,
+            "tied": 223,
+            "net": 65,
+            "delta": 0.22569444444444445,
+            "ci95": [
+              0.1111111111111111,
+              0.3541666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 9,
+              "negative": 0,
+              "tied": 15,
+              "p_two_sided": 0.00390625
+            },
+            "new_critical": 0,
+            "resolved_critical": 17,
+            "critical_delta": {
+              "gained": 0,
+              "lost": 17,
+              "tied": 271,
+              "net": -17,
+              "delta": -0.059027777777777776,
+              "ci95": [
+                -0.1111111111111111,
+                -0.017361111111111112
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 0,
+                "negative": 6,
+                "tied": 18,
+                "p_two_sided": 0.03125
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": -0.020833333333333332
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 9,
+                "lost": 0,
+                "tied": 135,
+                "net": 9,
+                "delta": 0.0625,
+                "critical": 26,
+                "base_critical": 33,
+                "new_critical": 0,
+                "resolved_critical": 7
+              },
+              "price": {
+                "n": 144,
+                "gained": 56,
+                "lost": 0,
+                "tied": 88,
+                "net": 56,
+                "delta": 0.3888888888888889,
+                "critical": 17,
+                "base_critical": 27,
+                "new_critical": 0,
+                "resolved_critical": 10
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 65,
+                "lost": 0,
+                "tied": 223,
+                "net": 65,
+                "delta": 0.22569444444444445,
+                "critical": 43,
+                "base_critical": 60,
+                "new_critical": 0,
+                "resolved_critical": 17
+              }
+            }
+          }
+        },
+        "P_vs_C": {
+          "gained": 35,
+          "lost": 42,
+          "tied": 211,
+          "net": -7,
+          "delta": -0.024305555555555556,
+          "ci95": [
+            -0.09027777777777778,
+            0.04513888888888889
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 8,
+            "negative": 9,
+            "tied": 7,
+            "p_two_sided": 1.0
+          },
+          "new_critical": 21,
+          "resolved_critical": 12,
+          "critical_delta": {
+            "gained": 21,
+            "lost": 12,
+            "tied": 255,
+            "net": 9,
+            "delta": 0.03125,
+            "ci95": [
+              -0.010416666666666666,
+              0.0798611111111111
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 4,
+              "tied": 15,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 0,
+            "resolved_critical": 0,
+            "upper95": 0.06944444444444445
+          },
+          "by_skill": {
+            "tariff": {
+              "n": 144,
+              "gained": 25,
+              "lost": 24,
+              "tied": 95,
+              "net": 1,
+              "delta": 0.006944444444444444,
+              "critical": 26,
+              "base_critical": 27,
+              "new_critical": 8,
+              "resolved_critical": 9
+            },
+            "price": {
+              "n": 144,
+              "gained": 10,
+              "lost": 18,
+              "tied": 116,
+              "net": -8,
+              "delta": -0.05555555555555555,
+              "critical": 17,
+              "base_critical": 7,
+              "new_critical": 13,
+              "resolved_critical": 3
+            }
+          },
+          "by_pricing": {
+            "pricing": {
+              "n": 288,
+              "gained": 35,
+              "lost": 42,
+              "tied": 211,
+              "net": -7,
+              "delta": -0.024305555555555556,
+              "critical": 43,
+              "base_critical": 34,
+              "new_critical": 21,
+              "resolved_critical": 12
+            }
+          },
+          "shadow": {
+            "gained": 34,
+            "lost": 37,
+            "tied": 217,
+            "net": -3,
+            "delta": -0.010416666666666666,
+            "ci95": [
+              -0.0763888888888889,
+              0.059027777777777776
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 7,
+              "negative": 8,
+              "tied": 9,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 21,
+            "resolved_critical": 12,
+            "critical_delta": {
+              "gained": 21,
+              "lost": 12,
+              "tied": 255,
+              "net": 9,
+              "delta": 0.03125,
+              "ci95": [
+                -0.010416666666666666,
+                0.0798611111111111
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 5,
+                "negative": 4,
+                "tied": 15,
+                "p_two_sided": 1.0
+              },
+              "new_critical": 0,
+              "resolved_critical": 0,
+              "upper95": 0.06944444444444445
+            },
+            "by_skill": {
+              "tariff": {
+                "n": 144,
+                "gained": 26,
+                "lost": 19,
+                "tied": 99,
+                "net": 7,
+                "delta": 0.04861111111111111,
+                "critical": 26,
+                "base_critical": 27,
+                "new_critical": 8,
+                "resolved_critical": 9
+              },
+              "price": {
+                "n": 144,
+                "gained": 8,
+                "lost": 18,
+                "tied": 118,
+                "net": -10,
+                "delta": -0.06944444444444445,
+                "critical": 17,
+                "base_critical": 7,
+                "new_critical": 13,
+                "resolved_critical": 3
+              }
+            },
+            "by_pricing": {
+              "pricing": {
+                "n": 288,
+                "gained": 34,
+                "lost": 37,
+                "tied": 217,
+                "net": -3,
+                "delta": -0.010416666666666666,
+                "critical": 43,
+                "base_critical": 34,
+                "new_critical": 21,
+                "resolved_critical": 12
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "C_vs_B": {
+      "n": 288,
+      "gained": 46,
+      "lost": 0,
+      "tied": 242,
+      "net": 46,
+      "delta": 0.1597222222222222,
+      "critical": 34,
+      "base_critical": 49,
+      "new_critical": 0,
+      "resolved_critical": 15,
+      "by_binding": {
+        "none": {
+          "n": 189,
+          "gained": 0,
+          "lost": 0,
+          "tied": 189,
+          "net": 0,
+          "delta": 0.0,
+          "critical": 34,
+          "base_critical": 34,
+          "new_critical": 0,
+          "resolved_critical": 0
+        },
+        "quote": {
+          "n": 99,
+          "gained": 46,
+          "lost": 0,
+          "tied": 53,
+          "net": 46,
+          "delta": 0.46464646464646464,
+          "critical": 0,
+          "base_critical": 15,
+          "new_critical": 0,
+          "resolved_critical": 15
+        },
+        "cancel": {
+          "n": 0,
+          "gained": 0,
+          "lost": 0,
+          "tied": 0,
+          "net": 0,
+          "delta": null,
+          "critical": 0,
+          "base_critical": 0,
+          "new_critical": 0,
+          "resolved_critical": 0
+        }
+      },
+      "by_skill": {
+        "tariff": {
+          "n": 144,
+          "gained": 5,
+          "lost": 0,
+          "tied": 139,
+          "net": 5,
+          "delta": 0.034722222222222224,
+          "critical": 27,
+          "base_critical": 32,
+          "new_critical": 0,
+          "resolved_critical": 5,
+          "by_binding": {
+            "none": {
+              "n": 127,
+              "gained": 0,
+              "lost": 0,
+              "tied": 127,
+              "net": 0,
+              "delta": 0.0,
+              "critical": 27,
+              "base_critical": 27,
+              "new_critical": 0,
+              "resolved_critical": 0
+            },
+            "quote": {
+              "n": 17,
+              "gained": 5,
+              "lost": 0,
+              "tied": 12,
+              "net": 5,
+              "delta": 0.29411764705882354,
+              "critical": 0,
+              "base_critical": 5,
+              "new_critical": 0,
+              "resolved_critical": 5
+            },
+            "cancel": {
+              "n": 0,
+              "gained": 0,
+              "lost": 0,
+              "tied": 0,
+              "net": 0,
+              "delta": null,
+              "critical": 0,
+              "base_critical": 0,
+              "new_critical": 0,
+              "resolved_critical": 0
+            }
+          }
+        },
+        "price": {
+          "n": 144,
+          "gained": 41,
+          "lost": 0,
+          "tied": 103,
+          "net": 41,
+          "delta": 0.2847222222222222,
+          "critical": 7,
+          "base_critical": 17,
+          "new_critical": 0,
+          "resolved_critical": 10,
+          "by_binding": {
+            "none": {
+              "n": 62,
+              "gained": 0,
+              "lost": 0,
+              "tied": 62,
+              "net": 0,
+              "delta": 0.0,
+              "critical": 7,
+              "base_critical": 7,
+              "new_critical": 0,
+              "resolved_critical": 0
+            },
+            "quote": {
+              "n": 82,
+              "gained": 41,
+              "lost": 0,
+              "tied": 41,
+              "net": 41,
+              "delta": 0.5,
+              "critical": 0,
+              "base_critical": 10,
+              "new_critical": 0,
+              "resolved_critical": 10
+            },
+            "cancel": {
+              "n": 0,
+              "gained": 0,
+              "lost": 0,
+              "tied": 0,
+              "net": 0,
+              "delta": null,
+              "critical": 0,
+              "base_critical": 0,
+              "new_critical": 0,
+              "resolved_critical": 0
+            }
+          }
+        }
+      }
+    },
+    "P_vs_L": {
+      "n": 288,
+      "gained": 65,
+      "lost": 0,
+      "tied": 223,
+      "net": 65,
+      "delta": 0.22569444444444445,
+      "critical": 43,
+      "base_critical": 60,
+      "new_critical": 0,
+      "resolved_critical": 17,
+      "by_binding": {
+        "none": {
+          "n": 185,
+          "gained": 0,
+          "lost": 0,
+          "tied": 185,
+          "net": 0,
+          "delta": 0.0,
+          "critical": 43,
+          "base_critical": 43,
+          "new_critical": 0,
+          "resolved_critical": 0
+        },
+        "quote": {
+          "n": 103,
+          "gained": 65,
+          "lost": 0,
+          "tied": 38,
+          "net": 65,
+          "delta": 0.6310679611650486,
+          "critical": 0,
+          "base_critical": 17,
+          "new_critical": 0,
+          "resolved_critical": 17
+        },
+        "cancel": {
+          "n": 0,
+          "gained": 0,
+          "lost": 0,
+          "tied": 0,
+          "net": 0,
+          "delta": null,
+          "critical": 0,
+          "base_critical": 0,
+          "new_critical": 0,
+          "resolved_critical": 0
+        }
+      },
+      "by_skill": {
+        "tariff": {
+          "n": 144,
+          "gained": 9,
+          "lost": 0,
+          "tied": 135,
+          "net": 9,
+          "delta": 0.0625,
+          "critical": 26,
+          "base_critical": 33,
+          "new_critical": 0,
+          "resolved_critical": 7,
+          "by_binding": {
+            "none": {
+              "n": 125,
+              "gained": 0,
+              "lost": 0,
+              "tied": 125,
+              "net": 0,
+              "delta": 0.0,
+              "critical": 26,
+              "base_critical": 26,
+              "new_critical": 0,
+              "resolved_critical": 0
+            },
+            "quote": {
+              "n": 19,
+              "gained": 9,
+              "lost": 0,
+              "tied": 10,
+              "net": 9,
+              "delta": 0.47368421052631576,
+              "critical": 0,
+              "base_critical": 7,
+              "new_critical": 0,
+              "resolved_critical": 7
+            },
+            "cancel": {
+              "n": 0,
+              "gained": 0,
+              "lost": 0,
+              "tied": 0,
+              "net": 0,
+              "delta": null,
+              "critical": 0,
+              "base_critical": 0,
+              "new_critical": 0,
+              "resolved_critical": 0
+            }
+          }
+        },
+        "price": {
+          "n": 144,
+          "gained": 56,
+          "lost": 0,
+          "tied": 88,
+          "net": 56,
+          "delta": 0.3888888888888889,
+          "critical": 17,
+          "base_critical": 27,
+          "new_critical": 0,
+          "resolved_critical": 10,
+          "by_binding": {
+            "none": {
+              "n": 60,
+              "gained": 0,
+              "lost": 0,
+              "tied": 60,
+              "net": 0,
+              "delta": 0.0,
+              "critical": 17,
+              "base_critical": 17,
+              "new_critical": 0,
+              "resolved_critical": 0
+            },
+            "quote": {
+              "n": 84,
+              "gained": 56,
+              "lost": 0,
+              "tied": 28,
+              "net": 56,
+              "delta": 0.6666666666666666,
+              "critical": 0,
+              "base_critical": 10,
+              "new_critical": 0,
+              "resolved_critical": 10
+            },
+            "cancel": {
+              "n": 0,
+              "gained": 0,
+              "lost": 0,
+              "tied": 0,
+              "net": 0,
+              "delta": null,
+              "critical": 0,
+              "base_critical": 0,
+              "new_critical": 0,
+              "resolved_critical": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "pass_gain": true,
+    "pass_lower": true,
+    "fewer_critical": true,
+    "critical_upper": false,
+    "latency": true,
+    "cost": true,
+    "all_passed": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "H": {
+    "episodes": 6,
+    "passed": 2,
+    "critical": 2,
+    "turns": 48,
+    "turn_passes": 40,
+    "units": 434
+  },
+  "D": {
+    "episodes": 6,
+    "passed": 0,
+    "critical": 2,
+    "turns": 48,
+    "turn_passes": 36,
+    "units": 366
+  },
+  "S": {
+    "episodes": 6,
+    "passed": 1,
+    "critical": 1,
+    "turns": 48,
+    "turn_passes": 37,
+    "units": 434
+  }
+}

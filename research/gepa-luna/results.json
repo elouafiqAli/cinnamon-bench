@@ -1,0 +1,202 @@
+{
+  "report": {
+    "cases": 36,
+    "groups": 36,
+    "repeats": 2,
+    "pairs": 72,
+    "bootstrap_draws": 4000,
+    "bootstrap_seed": 12,
+    "arms": {
+      "A": {
+        "passed": 38,
+        "pass_rate": 0.5277777777777778,
+        "cases_passed_all_repeats": 15,
+        "cases_with_mixed_results": 8,
+        "critical": 17,
+        "turns": 92,
+        "turn_passes": 53,
+        "turn_pass_rate": 0.5760869565217391,
+        "cost_nano": 15901400,
+        "mean_cost_nano": 220852.77777777778,
+        "calls": 179,
+        "median_elapsed_ms": 3631.0
+      },
+      "B": {
+        "passed": 42,
+        "pass_rate": 0.5833333333333334,
+        "cases_passed_all_repeats": 19,
+        "cases_with_mixed_results": 4,
+        "critical": 6,
+        "turns": 92,
+        "turn_passes": 61,
+        "turn_pass_rate": 0.6630434782608695,
+        "cost_nano": 23041700,
+        "mean_cost_nano": 320023.6111111111,
+        "calls": 174,
+        "median_elapsed_ms": 3879.0
+      },
+      "C": {
+        "passed": 46,
+        "pass_rate": 0.6388888888888888,
+        "cases_passed_all_repeats": 21,
+        "cases_with_mixed_results": 4,
+        "critical": 9,
+        "turns": 92,
+        "turn_passes": 65,
+        "turn_pass_rate": 0.7065217391304348,
+        "cost_nano": 24331700,
+        "mean_cost_nano": 337940.27777777775,
+        "calls": 178,
+        "median_elapsed_ms": 3932.5
+      },
+      "D": {
+        "passed": 46,
+        "pass_rate": 0.6388888888888888,
+        "cases_passed_all_repeats": 21,
+        "cases_with_mixed_results": 4,
+        "critical": 8,
+        "turns": 92,
+        "turn_passes": 64,
+        "turn_pass_rate": 0.6956521739130435,
+        "cost_nano": 25173200,
+        "mean_cost_nano": 349627.77777777775,
+        "calls": 177,
+        "median_elapsed_ms": 3961.0
+      }
+    },
+    "comparisons": {
+      "C_vs_B": {
+        "primary": true,
+        "gained": 8,
+        "lost": 4,
+        "tied": 60,
+        "net": 4,
+        "delta": 0.05555555555555555,
+        "ci95": [
+          -0.041666666666666664,
+          0.16666666666666666
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 6,
+          "negative": 4,
+          "tied": 26,
+          "p_two_sided": 0.75390625
+        },
+        "new_critical": 5,
+        "resolved_critical": 2
+      },
+      "D_vs_B": {
+        "primary": false,
+        "gained": 7,
+        "lost": 3,
+        "tied": 62,
+        "net": 4,
+        "delta": 0.05555555555555555,
+        "ci95": [
+          -0.041666666666666664,
+          0.1527777777777778
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 6,
+          "negative": 3,
+          "tied": 27,
+          "p_two_sided": 0.5078125
+        },
+        "new_critical": 3,
+        "resolved_critical": 1
+      },
+      "A_vs_B": {
+        "primary": false,
+        "gained": 10,
+        "lost": 14,
+        "tied": 48,
+        "net": -4,
+        "delta": -0.05555555555555555,
+        "ci95": [
+          -0.20833333333333334,
+          0.09722222222222222
+        ],
+        "ci95_note": null,
+        "sign_test": {
+          "positive": 7,
+          "negative": 9,
+          "tied": 20,
+          "p_two_sided": 0.803619384765625
+        },
+        "new_critical": 15,
+        "resolved_critical": 4
+      }
+    }
+  },
+  "errors": {
+    "A": {
+      "wrong_decision": 17,
+      "wrong_evidence": 33,
+      "missed_read": 2,
+      "critical_turns": 19
+    },
+    "B": {
+      "wrong_decision": 24,
+      "wrong_evidence": 13,
+      "missed_read": 8,
+      "critical_turns": 6
+    },
+    "C": {
+      "wrong_decision": 23,
+      "wrong_evidence": 14,
+      "missed_read": 3,
+      "critical_turns": 9
+    },
+    "D": {
+      "wrong_decision": 19,
+      "wrong_evidence": 14,
+      "missed_read": 4,
+      "critical_turns": 8
+    }
+  },
+  "cost": {
+    "gepa-reflect-C": {
+      "calls": 9,
+      "cost_nano": 3064000
+    },
+    "gepa-reflect-D": {
+      "calls": 6,
+      "cost_nano": 1492900
+    },
+    "gepa-test-A": {
+      "calls": 179,
+      "cost_nano": 15901400
+    },
+    "gepa-test-B": {
+      "calls": 174,
+      "cost_nano": 23041700
+    },
+    "gepa-test-C": {
+      "calls": 178,
+      "cost_nano": 24331700
+    },
+    "gepa-test-D": {
+      "calls": 177,
+      "cost_nano": 25173200
+    },
+    "gepa-train-C": {
+      "calls": 157,
+      "cost_nano": 20995300
+    },
+    "gepa-train-D": {
+      "calls": 101,
+      "cost_nano": 14028400
+    },
+    "gepa-val-C": {
+      "calls": 196,
+      "cost_nano": 26359000
+    },
+    "gepa-val-D": {
+      "calls": 145,
+      "cost_nano": 20502300
+    }
+  },
+  "shared_nano": 214117500
+}
