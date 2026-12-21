@@ -98,7 +98,7 @@ def contract():
         result = scorer.score(
             c,
             a,
-            lambda text: (
+            lambda text, oracle=oracle: (
                 "CLEAR" if text in oracle else first.prior.score.safety.classify(text)
             ),
             oracle,
