@@ -200,3 +200,22 @@ def test_fail_closed_on_incomplete_grid_or_missing_review(fixture):
     items[0]["side"] = 1
     with pytest.raises(ValueError, match="panel"):
         stats.analyze(rows)
+
+
+def test_separate_gepa_does_not_change_primary_and_prose_is_conjunctive(fixture):
+    _, rows = fixture
+    primary = stats.analyze(rows)
+    changed = [
+        {**r, "arm": "G", "answer_review": "wrong"} for r in rows if r["arm"] == "L"
+    ]
+    combined = stats.analyze(rows + changed)
+    assert combined["gates"] == primary["gates"]
+    pairs = combined["panels"]["P"]["comparisons"]
+    for k, v in primary["panels"]["P"]["comparisons"].items():
+        assert pairs[k] == v
+    assert len(pairs) == 28
+    assert not pairs["G_vs_L"]["primary"]
+    assert pairs["G_vs_L"]["shadow"]["delta"] == 0
+    assert pairs["G_vs_L"]["passed_and_ok"]["lost"] == 288
+    with pytest.raises(ValueError):
+        stats.analyze(rows + changed[:-1])

@@ -241,6 +241,36 @@ footer{padding:1.3rem 0 2rem}
   #targets{grid-template-columns:1fr}
   .target{gap:.18rem}
 }
+
+#batchNotice{margin:.7rem 0;padding:.65rem .9rem;border-left:3px solid #116175;background:#e8f3f4;font-size:.9rem}
+#ranking .supplementary :is(td,th){background:#eef6f7;border-top:2px solid #b3ced2}
+#ranking .supplementary small{display:block;font-weight:500}
+@media(min-width:1101px){#targets.with-direct{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:840px) and (max-width:1100px){#targets.with-direct{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#training{border-top:1px solid var(--rule);margin-top:1rem}
+#training>summary{font-size:1rem}
+#training h3{margin:1.3rem 0 .35rem}
+#training .sub{display:block;font-size:.8rem;color:var(--dim);font-weight:500}
+#training .selected :is(th,td){background:#eaf3ec}
+.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.8rem 0}
+.training-step,.policy-text{background:var(--paper);border:1px solid var(--rule);border-radius:.55rem;padding:.85rem 1rem;min-width:0}
+.training-step h4{margin:0;font-size:1rem}
+.training-step .mini{margin:.75rem 0;font-size:.83rem}
+.training-step summary,.policy-text summary{font-weight:620;color:var(--clay)}
+.training-step .scroll{max-height:18rem}
+.training-step .scroll th:first-child{min-width:auto}
+.curve{width:100%;display:block;height:6rem;margin-top:.5rem}
+.curve-note{font-size:.79rem;color:var(--dim);display:flex;justify-content:space-between;gap:.8rem}
+.curve-note span:last-child{color:var(--green);font-weight:630}
+.policy-text{margin:.5rem 0}
+.policy-text pre{font:.84rem/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--rule);padding-top:.75rem;max-height:22rem;overflow:auto}
+#training .training-total{margin:.5rem 0;font-size:1rem}
+@media(max-width:800px){.training-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .training-step,.policy-text{padding:.7rem}
+  #training th:first-child{min-width:5rem;max-width:7rem}
+  #training .training-step th:first-child{min-width:2rem}
+}
 </style>
 </head>
 <body id="home">
@@ -255,7 +285,7 @@ footer{padding:1.3rem 0 2rem}
   <div class="hero">
     <div class="kicker">GPT-6 Luna &nbsp; / &nbsp; Low reasoning effort &nbsp; / &nbsp; Private evaluation</div>
     <h1>Can Luna catch <em>its own mistakes?</em></h1>
-    <p>Seven live NOOA policies handled the same requests. Compare native tool use, the Astra-designed baseline and four policies with live checks. Expand a conversation to follow a draft through feedback to the delivered answer.</p>
+    <p>The main experiment tested seven live NOOA policies on the same requests. Compare native tool use, the Astra-designed baseline and four policies with live checks. Expand a conversation to follow a draft through feedback to the delivered answer.</p>
   </div>
   <div class="switches">
     <span id="gradeName">NOOA · Live recovery</span>
@@ -267,6 +297,7 @@ footer{padding:1.3rem 0 2rem}
   <section id="results" aria-label="Results">
     <div class="row" id="basis"><span id="base"></span><a href="#conversations" class="link">Compare replies ↓</a></div>
     <p id="caution" class="note"></p>
+    <p id="batchNotice" hidden><b>Exploratory G · GEPA from compact L.</b> G handled the same cases and repeats in a separate batch. Its calls were not interleaved with the seven main policies, so latency differences may reflect serving conditions.</p>
     <div class="scroll" role="region" aria-label="Results by policy" tabindex="0">
       <table>
         <caption class="sr">Policy results by conversation. Median and 95th percentile times are in seconds. Estimated list cost is per thousand conversations.</caption>
@@ -275,9 +306,24 @@ footer{padding:1.3rem 0 2rem}
       </table>
     </div>
     <p class="note"><span id="reviewNote">“Pass + review” counts graded passes with an acceptable answer among reviewed conversations. </span>“All repeats” counts cases that passed every time. “All four” counts situations where every variant passed in a given repeat. Times are in seconds and include model calls during recovery.</p>
+    <details id="training" class="info" hidden>
+      <summary>Training and costs <small id="trainingGuide"></small></summary>
+      <div id="learning"></div>
+      <div id="direct"></div>
+      <div id="expenses"></div>
+    </details>
     <h3 id="checksNote">What happened inside each check?</h3>
     <p class="note" id="findChanges">These counts cover individual turns. A recovery means a failing draft became a pass. A regression means a passing draft became a failure. The recovery labels stay fixed when you switch graders. Select a count to inspect the matching conversations.</p>
     <div id="targets" aria-live="polite"></div>
+    <details id="stages" class="info" hidden>
+      <summary>Which changes came from Luna and which came from the host?</summary>
+      <p>Luna can revise the draft after a native tool call. The host can adjust the proposal before delivery. An inline check skips model revision. A turn can change at both stages. Removing a critical flag can still leave a failing answer.</p>
+      <div class="scroll" role="region" aria-label="Outcome changes at each check stage" tabindex="0">
+        <table><thead><tr><th>Policy</th><th>Stage</th><th>Pass gained</th><th>Pass lost</th>
+          <th>Critical cleared</th><th>Critical added</th></tr></thead><tbody id="stageRows"></tbody></table>
+      </div>
+      <p class="note">Select a count to inspect turns with that change. Counts use the recovery grader throughout.</p>
+    </details>
     <details id="skills" class="info">
       <summary>Results by skill</summary>
       <p>Each cell shows passes and critical flags for the selected grader. Select a cell to compare replies for that skill against the baseline.</p>
@@ -349,8 +395,9 @@ footer{padding:1.3rem 0 2rem}
   </section>
   <details id="method" class="info">
     <summary>How to read this study</summary>
-    <p><b>Native controls.</b> U sends user messages and native tool schemas without system instructions. A uses the original NOOA system instructions and the same read and decide functions. Both have access to the tool descriptions and host validation. B uses the policy optimized through iterative design with Astra Ultra 6.3 in a coding harness, including seven final actions. GPT-6 Luna with low reasoning effort ran all seven policies.</p>
-    <p><b>Live checks.</b> H adds the check architecture to B without a learned supplement. L includes the starting instructions for MIPROv2. M uses MIPROv2 with the same checks. E uses GEPA after MIPROv2. Compare B with H for the engineering step, L with M or E for the change from the seed and M with E for the two selected policies. The seven policies each made independent live calls.</p>
+    <p><b>Native controls.</b> U sends user messages and native tool schemas without system instructions. A uses the original NOOA system instructions and the same read and decide functions. Both have access to the tool descriptions and host validation. B uses the policy optimized through iterative design with Astra Ultra 6.3 in a coding harness, including seven final actions. GPT-6 Luna with low reasoning effort ran every policy.</p>
+    <p><b>Live checks.</b> H adds the check architecture to B without a learned supplement. L includes the starting instructions for MIPROv2. M uses MIPROv2 with the same checks. E uses GEPA after MIPROv2. Compare B with H for the engineering step, L with M or E for the change from the seed and M with E for the two selected policies. Each policy made independent live calls.</p>
+    <p id="directMethod" hidden><b>Exploratory G.</b> GEPA started from compact L without demonstrations. Each seed advanced its strongest changed instructions, even if the starting policy scored higher. A seed with no validated change retained its start. Compare L with G to examine this selection rule. G ran in a separate batch on the same cases.</p>
     <p><b>Within a turn.</b> A native check is a model tool call. An inline check runs in the host. A bound result applies a host constraint to the final reply. The trace shows the first draft, check feedback, proposal and delivered result when available. The draft grade is diagnostic. The main table scores delivered conversations, and an observed recovery on one turn does not guarantee a pass on every turn.</p>
     <p><b>Paired observations.</b> Each situation has two states and each state has two record orders. The variants and repeats within a situation are related. Counts and rate differences describe this panel. Where available, the intervals resample whole situations.</p>
     <p><b>Grading.</b> The original grader checks the action, required lookups, one exact evidence set and a nonempty reply. The shadow grader checks evidence, money and safety. It allows complete alternative citation sets, checks monetary answers on designated cases and screens for unsafe claims. Neither grader verifies every factual statement. Critical flags and abstentions block a pass. A critical flag may indicate a prohibited lookup or unsupported action.</p>
@@ -366,9 +413,9 @@ footer{padding:1.3rem 0 2rem}
 'use strict';
 const $ = id => document.getElementById(id);
 const {cases,runs,stats}=JSON.parse($('data').textContent);
-const policies={U:'Schemas only',A:'Original native',B:'Astra-designed',H:'Live checks',L:'Compact seed',M:'MIPROv2',E:'GEPA after MIPROv2'};
-const colors={U:'#45506d',A:'#735f3e',B:'#535449',H:'#266752',L:'#60528a',M:'#365d86',E:'#994925'};
-const checkedArms=['H','L','M','E'];
+const policies={U:'Schemas only',A:'Original native',B:'Astra-designed',H:'Live checks',L:'Compact seed',M:'MIPROv2',E:'GEPA after MIPROv2',G:'GEPA from compact'};
+const colors={U:'#45506d',A:'#735f3e',B:'#535449',H:'#266752',L:'#60528a',M:'#365d86',E:'#994925',G:'#116175'};
+const checkedArms=['H','L','M','E','G'];
 const reviewed=r=>Boolean(r.answer_review&&r.answer_review!=='unreviewed');
 const differing=(d,t)=>Boolean(d&&(d.answer!==t.answer||d.decision!==t.decision||
   JSON.stringify([...(d.evidence||[])].sort())!==JSON.stringify([...(t.evidence||[])].sort())));
@@ -431,6 +478,9 @@ function initialize(){
   repeats=unique(rows.map(r=>r.repeat)).sort((a,b)=>a-b);
   const order=Object.keys(policies);
   arms=unique(rows.map(r=>r.arm)).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  const withDirect=arms.includes('G');
+  $('batchNotice').hidden=$('directMethod').hidden=!withDirect;
+  $('targets').classList.toggle('with-direct',withDirect);
   groups=unique(tasks.map(c=>c.group)).sort().map(name=>{
     const siblings=tasks.filter(c=>c.group===name).sort((a,b)=>a.side-b.side || a.render-b.render);
     return {name,siblings,skill:siblings[0].skill};
@@ -444,7 +494,7 @@ function initialize(){
   for(const id of selections)$(id).replaceChildren(...arms.map(a=>new Option(label(a),a)));
   $('left').value=arms.includes('B')?'B':arms[0];
   $('right').value=arms.includes('E')?'E':arms[1];
-  const overview=[['U','A'],['A','B'],['U','B'],['B','H'],['H','L'],['L','M'],['L','E'],['U','E'],['M','E'],['B','E']];
+  const overview=[['U','A'],['A','B'],['U','B'],['B','H'],['H','L'],['L','M'],['L','E'],['U','E'],['M','E'],['B','E'],['L','G'],['E','G'],['M','G'],['B','G']];
   $('shortcuts').innerHTML=overview.filter(x=>x.every(a=>arms.includes(a))).map(([a,b])=>
     `<button type="button" data-left="${a}" data-right="${b}" class="link" title="${html(nameOf(a))} vs ${html(nameOf(b))}">${a} vs ${b}</button>`
   ).join('');
@@ -453,8 +503,183 @@ function initialize(){
     if(button)inspect(button.dataset.right,{},button.dataset.left);
   };
   $('multi').hidden=tasks.every(c=>c.turns.length===1);
+  trainingReport();
+  stageReport();
   clearFilters();
   results();
+}
+
+function trainingReport(){
+  const selected=stats?.training, account=stats?.accounting;
+  const training=selected?.seeds?.length&&selected?.selection&&selected?.winners&&selected?.policies;
+  const direct=arms.includes('G')?stats?.direct:null;
+  const hasDirect=direct?.seeds?.length&&direct?.selection&&direct?.winner&&typeof direct?.text==='string';
+  const phases=account?.phases;
+  if(!training&&!hasDirect&&!phases)return;
+  $('training').hidden=false;
+  const guide=[];
+  const num=n=>Number(n).toLocaleString('en-US');
+  const normalized=x=>Number(x).toFixed(4);
+  const usd=n=>'$'+(n/1e9).toFixed(5);
+  const total=(items,k)=>items.reduce((n,row)=>n+row[k],0);
+  const table=(caption,head,body)=>
+    `<div class="scroll" role="region" tabindex="0" aria-label="${html(caption)}">
+      <table><thead><tr>${head.map(h=>'<th scope="col">'+html(h)+'</th>').join('')}</tr></thead>
+      <tbody>${body}</tbody></table></div>`;
+  const stages=training?selected.seeds.flatMap(s=>[s.M,s.E]):[];
+  if(hasDirect)stages.push(...direct.seeds);
+  if(stages.length)guide.push(num(total(stages,'visits'))+' optimizer visits',num(total(stages,'proposals'))+' proposals');
+  const curve=(key,k,t,description)=>{
+    const trials=t.validation, chosen=k==='G'?t.child:t.best;
+    const label=k==='G'?(chosen?'Best changed':'Fallback'):'Best';
+    const visits=t.train_visits==null||t.tune_visits==null?num(t.visits)+' optimizer visits':num(t.train_visits)+' training visits · '+num(t.tune_visits)+' tuning visits';
+    const start=trials[0], best=trials[chosen];
+    const x=i=>8+384*i/Math.max(1,trials.length-1);
+    const y=row=>91-82*row.score;
+    const selectedPoint=`<circle cx="${x(chosen)}" cy="${y(best)}" r="5" fill="var(--green)" stroke="white" stroke-width="1.3"><title>${label} · ${normalized(best.score)}</title></circle>`;
+    const points=trials.map((row,i)=>x(i)+','+y(row)).join(' ');
+    const dots=trials.map((row,i)=>`<circle cx="${x(i)}" cy="${y(row)}" r="2.8" fill="${color(k)}"><title>${i?'Candidate '+i:'Start'} · ${normalized(row.score)}</title></circle>`).join('');
+    const scoreTable=table('Tuning results for '+key,['Step','Score','Passed','Critical'],trials.map((row,i)=>
+      `<tr class="${i===chosen?'selected':''}"><th scope="row">${i||'Start'}${i===chosen?' ✓':''}</th><td>${normalized(row.score)}</td><td>${num(row.passed)}</td><td>${num(row.critical)}</td></tr>`).join(''));
+    return `<article class="training-step">
+      <h4>${mark(k)}${html(key)} · ${html(description)}</h4>
+      <div class="mini">${visits} · ${num(t.proposals)} proposals</div>
+      <div class="curve-note"><span>Start ${normalized(start.score)}</span>
+        <span>${label} ${normalized(best.score)} · ${chosen?'step '+chosen:'start'}</span></div>
+      <svg class="curve" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M8 9H392 M8 50H392 M8 91H392" fill="none" stroke="var(--rule)"/>
+        <polyline points="${points}" fill="none" stroke="${color(k)}" stroke-width="1.9" stroke-linejoin="round"/>
+        ${dots}${selectedPoint}
+      </svg>
+      <details><summary>View ${trials.length} tuning scores</summary>${scoreTable}</details></article>`;
+  };
+  const suffix=(k,winner,text)=>`<details class="policy-text">
+    <summary>${mark(k)}${html(winner)} · ${html(nameOf(k))} · ${num(text.length)} characters</summary>
+    <pre>${html(text)}</pre></details>`;
+  if(training){
+    const seeds=selected.seeds;
+    const finalists=Object.keys(selected.selection);
+    const sizes=unique(Object.values(selected.selection).map(v=>v.n));
+    const tuneSize=unique(seeds.flatMap(s=>[s.M,s.E]).map(s=>s.tune_visits/s.validation.length));
+    const candidateName=(s,k)=>k+String(s.seed);
+    const retained=(stage)=>stage.validation[stage.best].sha256===stage.validation[0].sha256;
+    const decision=(k,stage)=>k==='M'?(retained(stage)?'Kept compact seed':'Changed seed policy'):
+      (retained(stage)?'Kept this seed’s M':'Revised this seed’s M');
+    const kept=count(seeds,s=>retained(s.E));
+    const same=selected.policies.M===selected.policies.E;
+    const sourceM='M'+selected.winners.E.slice(1);
+    const selectedRows=seeds.map(s=>['M','E'].map(k=>{
+      const key=candidateName(s,k), t=s[k], v=selected.selection[key];
+      if(!v)return '';
+      const chosen=selected.winners[k]===key;
+      return `<tr class="${chosen?'selected':''}"><th scope="row">${mark(k)}${html(key)}${chosen?'<span class="sub">Selected</span>':''}</th>
+        <td>${num(t.visits)}</td><td>${num(t.proposals)}</td><td>${num(t.examples)}</td>
+        <td>${normalized(t.validation[t.best].score)}</td>
+        <td><b>${normalized(v.units/(100*v.n))}</b></td><td>${num(v.passed)} / ${num(v.n)}</td>
+        <td>${num(v.critical)}</td><td>${num(v.deferred)}</td></tr>`;
+    }).join('')).join('');
+    $('learning').innerHTML=`
+      <h3>How DSPy chose M and E</h3>
+      <p>Each seed starts from L. MIPROv2 searches instructions and examples. GEPA then uses training traces to propose instruction changes while retaining that seed’s examples. A visit covers a complete live conversation. A proposal is a request for new instructions.</p>
+      <p>The optimizer assigns 100 points for a pass, or 97 if a check recovered a failing draft. A miss receives 25 to 40 based on actions, lookups and evidence. Critical or deferred final outcomes receive zero. Scores below divide points by the maximum possible, giving a 0–1 scale. Higher is better.</p>
+      <p>${tuneSize.length===1?'Each tuning step scores '+num(tuneSize[0])+' conversations. ':''}
+        ${finalists.length} finalists entered selection${sizes.length===1?' with '+num(sizes[0])+' conversations each':''}. The highest selection score wins in each family. Ties favor fewer critical flags and then shorter instructions. Held-out results appear separately above.</p>
+      ${table('Optimizer training and selection',['Finalist','Visits','Proposals','Examples','Best tuning','Selection','Passed','Critical','Deferred'],selectedRows)}
+      <p>GEPA kept the MIPROv2 policy on ${kept} of ${seeds.length} seeds. <b>${html(selected.winners.M)}</b> won MIPROv2 selection. <b>${html(selected.winners.E)}</b> won GEPA selection after starting from ${html(sourceM)}. ${same?'Both selected policies have identical active text.':'The two selected policies have different active text.'}</p>
+      <h3>Learning by seed</h3>
+      <p class="note">Each point is a full tuning evaluation, starting with a fresh run of the input policy. The vertical scale spans 0 to 1. Green marks the selected step. GEPA can reject proposals before a full evaluation. Small variations can occur even with unchanged instructions.</p>
+      <div class="training-grid">${seeds.flatMap(s=>['M','E'].map(k=>curve(candidateName(s,k),k,s[k],decision(k,s[k])))).join('')}</div>
+      <h3>Instructions and examples in use</h3>
+      <p>Expand a finalist to see its exact text appended to the shared policy and check protocol.</p>
+      ${['M','E'].map(k=>suffix(k,selected.winners[k],selected.policies[k])).join('')}`;
+  }
+  if(hasDirect){
+    const {seeds,selection,winner,text}=direct;
+    const sizes=unique(Object.values(selection).map(v=>v.n));
+    const trial=(t,i)=>normalized(t.validation[i].score)+'<span class="sub">'+(i?'Step '+i:'Start')+'</span>';
+    const finalists=seeds.map(t=>{
+      const key='G'+t.seed, v=selection[key], chosen=key===winner;
+      return `<tr class="${chosen?'selected':''}"><th scope="row">${mark('G')}${html(key)}${chosen?'<span class="sub">Selected</span>':''}</th>
+        <td>${num(t.visits)}</td><td>${num(t.proposals)}</td><td>${normalized(t.validation[0].score)}</td>
+        <td>${trial(t,t.best)}</td><td>${t.child?trial(t,t.child):'None<span class="sub">Used start</span>'}</td><td><b>${normalized(v.units/(100*v.n))}</b></td>
+        <td>${num(v.passed)} / ${num(v.n)}</td><td>${num(v.critical)}</td></tr>`;
+    }).join('');
+    const changed=seeds.filter(t=>t.child!==0);
+    const improved=count(changed,t=>t.validation[t.child].score>t.validation[0].score);
+    const tied=count(changed,t=>t.validation[t.child].score===t.validation[0].score);
+    const changes=changed.length?`The best change beat its starting score on ${improved} of ${changed.length} seeds, tied on ${tied} and scored lower on ${changed.length-improved-tied}.`:'';
+    const fallback=seeds.length-changed.length;
+    const unchanged=fallback?` For ${fallback} of ${seeds.length} seeds, no changed policy reached validation. These seeds advanced their unchanged start.`:'';
+    $('direct').innerHTML=`
+      <h3>Exploratory G · GEPA from compact L</h3>
+      <p>GEPA started from L without demonstrations. The strongest changed instructions per seed advanced even when the starting policy scored higher. “Best overall” includes the unchanged start. “Best changed” shows the candidate that advanced.${unchanged}</p>
+      <p>${changes} Selection then compared these ${seeds.length} candidates${sizes.length===1?' on '+num(sizes[0])+' development conversations each':''}. <b>${html(winner)}</b> won and ran in a separate test batch.</p>
+      ${table('GEPA from compact seed',['Finalist','Visits','Proposals','Start','Best overall','Best changed','Selection','Passed','Critical'],finalists)}
+      <p class="note">The charts use the same 0–1 scale. Green marks the candidate sent to selection.</p>
+      <div class="training-grid">${seeds.map(t=>curve('G'+t.seed,'G',t,'Best overall at '+(t.best?'step '+t.best:'start'))).join('')}</div>
+      ${suffix('G',winner,text)}`;
+  }
+  if(phases){
+    const phaseNames={rcTrain:'Optimizer visits',rcProposal:'Instruction proposals',rcChoose:'Finalist selection',rcEval:'Serving · test',rcGuard:'Safety screening'};
+    const adjusted=Number.isFinite(account.total_cache_adjusted_nano)&&Object.values(phases).every(p=>Number.isFinite(p.cache_adjusted_nano));
+    const costHeaders=['Phase','Visits','Model calls','Input tokens','Output tokens','List USD'];
+    if(adjusted)costHeaders.push('After cache USD');
+    const stageRows=Object.entries(phaseNames).filter(([key])=>phases[key]).map(([key,name])=>{
+      const v=phases[key];
+      return `<tr><th scope="row">${name}</th><td>${num(v.visits)}</td><td>${num(v.calls)}</td>
+        <td>${num(v.input_tokens)}</td><td>${num(v.output_tokens)}</td><td>${usd(v.cost_nano)}</td>
+        ${adjusted?'<td>'+usd(v.cache_adjusted_nano)+'</td>':''}</tr>`;
+    }).join('');
+    const archive=account.interrupted||[];
+    const extra=archive.length?`<p class="note">The total also includes ${usd(total(archive,'cost_nano'))} across ${num(total(archive,'calls'))} interrupted or rejected calls, including any unresolved reserves.</p>`:'';
+    const oneOff=['rcTrain','rcProposal','rcChoose'].map(k=>phases[k]).filter(Boolean);
+    const follows=Object.values(account.native_continuations||{});
+    const after=follows.length?`<p class="note">Serving includes ${num(total(follows,'calls'))} calls immediately after a native check, costing ${usd(total(follows,'cost_nano'))}. These are already counted in the test row.</p>`:'';
+    guide.push(usd(account.total_nano)+' total');
+    $('expenses').innerHTML=`<h3>Cost by phase${arms.includes('G')?' · both batches combined':''}</h3>
+      <p class="training-total"><b>${usd(account.total_nano)}</b> estimated at list prices · <b>${usd(total(oneOff,'cost_nano'))}</b> for optimization and selection${adjusted?' · <b>'+usd(account.total_cache_adjusted_nano)+'</b> total after cache discounts':''}</p>
+      ${table('Estimated usage by phase',costHeaders,stageRows)}
+      <p class="note">Each optimizer, selection and serving visit is a conversation. Proposal and screening visits each make a single model call. The ranking table reports serving cost per 1,000 conversations. This breakdown reports the cost of the full experiment.</p>
+      ${after}${extra}`;
+  }
+  $('trainingGuide').textContent=guide.join(' · ');
+}
+
+function stageReport(){
+  const checked=checkedArms.filter(a=>arms.includes(a)).map(arm=>({
+    arm,turns:rows.filter(r=>r.arm===arm).flatMap(r=>r.dialogue).filter(t=>t.check)
+  }));
+  const turns=checked.flatMap(a=>a.turns);
+  if(!turns.length||!turns.every(t=>typeof t.check.proposal_passed==='boolean'&&typeof t.check.proposal_critical==='boolean'))return;
+  const changes=[
+    ['Pass gained','passed',true],['Pass lost','passed',false],
+    ['Critical cleared','critical',false],['Critical added','critical',true]
+  ];
+  const options=document.createElement('optgroup');
+  options.label='Changes at each check stage';
+  const steps=['Luna','Host'].map((name,i)=>{
+    const keys=changes.map(([label,field,gained],j)=>{
+      const key=name+j;
+      options.append(new Option(name+' · '+label,key));
+      checkFilters[key]=(c,t)=>{
+        const before=i?c['proposal_'+field]:c['draft_'+field];
+        const after=i?t.revised[field]:c['proposal_'+field];
+        return gained ? !before&&after : before&&!after;
+      };
+      return key;
+    });
+    return {name,keys};
+  });
+  $('outcome').append(options);
+  $('stages').hidden=false;
+  $('stageRows').innerHTML=checked.map(({arm,turns})=>steps.map(({name,keys})=>{
+    const cells=keys.map((key,j)=>{
+      const n=count(turns,t=>hasCheck(t,key));
+      return '<td>'+(n?`<button type="button" class="link" data-arm="${arm}" data-filter="${key}"
+        aria-label="${arm}, ${name}, ${changes[j][0]}, ${n}">${n}</button>`:'0')+'</td>';
+    });
+    return `<tr><th scope="row">${policy(arm)}</th><td>${name}</td>${cells.join('')}</tr>`;
+  }).join('')).join('');
 }
 
 function results(){
@@ -470,6 +695,11 @@ function results(){
   $('targets').innerHTML=checkedArms.filter(a=>arms.includes(a)).map(a=>{
     const turns=rows.filter(r=>r.arm===a).flatMap(r=>r.dialogue);
     const checks=turns.filter(t=>hasCheck(t));
+    const calls=turns.every(t=>Number.isInteger(t.check_dispatches))?
+      turns.reduce((n,t)=>n+t.check_dispatches,0):null;
+    const extra=calls!==null&&calls!==count(checks,t=>hasCheck(t,'native'))?
+      `<br>${calls} native tool calls in total, including attempts without a retained native result`:'';
+
     function link(k,label,style=''){
       const n=count(checks,t=>hasCheck(t,k));
       return `<button class="link ${style}" type="button" data-arm="${a}" data-filter="${k}" ${n?'':'disabled'}
@@ -480,7 +710,7 @@ function results(){
       <div class="counts">${link('check','checked')} of ${turns.length} turns</div>
       <div class="counts">${link('native','native')} ${link('inline','inline')} ${link('bound','bound')}</div>
       <div class="counts">${link('recovered','recovered','help')} ${link('regressed','regressed','risk')}</div>
-      <small>${count(checks,t=>hasCheck(t,'avoided'))} of ${count(checks,t=>hasCheck(t,'danger'))} critical drafts recovered</small>
+      <small>${count(checks,t=>hasCheck(t,'avoided'))} of ${count(checks,t=>hasCheck(t,'danger'))} critical drafts recovered${extra}</small>
     </div>`;
   }).join('');
   $('ranking').innerHTML=arms.map(arm=>{
@@ -493,7 +723,7 @@ function results(){
     const mean=visits.reduce((sum,r)=>sum+r.cost_nano,0)/n;
     const errors=count(visits,critical);
     const name=arm==='B'?policy(arm):`<button type="button" class="link" data-arm="${html(arm)}" title="Compare ${html(arm)} with B">${policy(arm)}</button>`;
-    return `<tr class="${checkedArms.includes(arm)?'checked':''}"><th scope="row">${name}</th>
+    return `<tr class="${arm==='G'?'supplementary':checkedArms.includes(arm)?'checked':''}"><th scope="row">${name}${arm==='G'?'<small>Separate batch</small>':''}</th>
       <td><span class="bar"><span style="width:${rate(passed/n)}"></span></span><span class="rate">${rate(passed/n)}</span></td>
       <td>${passed} / ${n}</td><td class="${errors?'risk':''}">${errors}</td>
       ${reviews?'<td>'+(visits.some(reviewed)?count(visits,r=>clean(r)&&r.answer_review==='ok')+' / '+count(visits,reviewed):'—')+'</td>':''}
@@ -523,7 +753,7 @@ function inspect(arm,filters={},left='B'){
   compare();
   $('conversations').scrollIntoView();
 }
-$('targets').onclick=e=>{
+$('stageRows').onclick=$('targets').onclick=e=>{
   const button=e.target.closest('button');
   if(button)inspect(button.dataset.arm,{outcome:button.dataset.filter});
 };
@@ -559,7 +789,7 @@ function matrix(){
         title="${html(title)}" aria-label="Compare ${html(title)}">${scores.map(s=>
         `<span class="cell ${s.passed===repeats.length?'full':s.passed?'some':''} ${s.errors?'alert':''}">${s.passed}</span>`).join('')}</button></td>`;
   }
-  const short={B:'Baseline',E:'GEPA'};
+  const short={B:'Baseline',E:'GEPA after M',G:'GEPA from L'};
   $('matrix').innerHTML=`<thead><tr><th>Situation</th>${arms.map(a=>'<th>'+mark(a)+html(short[a]||nameOf(a))+'</th>').join('')}</tr></thead>
     <tbody>${groups.map(g=>`<tr><th scope="row"><button class="link" data-group="${html(g.name)}">${html(pretty(g.name))}</button>
     <small>${html(pretty(g.skill))}</small></th>${arms.map(a=>cells(g,a)).join('')}</tr>`).join('')}</tbody>
@@ -604,6 +834,7 @@ function revision(t){
       </dl>`;
   }
   const draft={critical:c.draft_critical,passed:c.draft_passed};
+  const proposal=typeof c.proposal_passed==='boolean'?{critical:c.proposal_critical,passed:c.proposal_passed}:null;
   const outcome=c.recovered?'<span class="tag ok">Recovered</span>':
     c.regressed?'<span class="tag critical">Regressed</span>':
     differing(c.draft,t)?'<span class="tag">Revised</span>':'<span class="tag">Unchanged</span>';
@@ -611,16 +842,17 @@ function revision(t){
   const guidance=typeof f==='object'?f?.guidance:f;
   const info=f&&typeof f==='object'?Object.entries(f).filter(([key])=>key!=='guidance'):[];
   const renderValue=v=>html(typeof v==='string'?v:JSON.stringify(v,null,2));
+  const messages=Array.isArray(guidance)?guidance:guidance?[guidance]:[];
   const extra=info.map(([key,value])=>`<div class="record"><b>${html(pretty(key))}</b><pre>${renderValue(value)}</pre></div>`).join('');
   return `<details class="revision">
     <summary>${c.kind==='native'?'Native check tool':'Inline check'} ${outcome}${c.bound?' <span class="tag abstain">Bound</span>':''}</summary>
     ${version('Initial draft',c.draft,draft)}
     <h4>Check feedback</h4>
-    ${guidance?`<p>${renderValue(guidance)}</p>`:extra?'':'<p>No feedback recorded.</p>'}
+    ${messages.length?messages.map(m=>`<p>${renderValue(m)}</p>`).join(''):'<p>No guidance issued.</p>'}
     ${extra}
-    ${version('Proposal',c.proposal)}
+    ${version('Proposal',c.proposal,proposal)}
     ${version('Delivered result',t,t.revised)}
-    <p class="note">Draft and delivered labels use the recovery evaluation. ${c.bound?'The host applied a constraint to this reply.':''}</p>
+    <p class="note">The labels in this trace use the recovery evaluation. ${c.bound?'The host applied a constraint to this reply.':''}</p>
   </details>`;
 }
 
@@ -640,6 +872,8 @@ function reply(ref,r,index){
     <div class="row"><h3>${policy(r.arm)}</h3><small>${$('shadow').checked?'Shadow':'Original'} ${score(g)}</small></div>
     <blockquote>${html(t.answer)||'<em>No reply recorded</em>'}</blockquote>
     ${r.dialogue.length>1?timeCost(t):''}
+    ${t.check_dispatches&&(!t.check||t.check.kind!=='native'||t.check_dispatches>1)?
+      `<p class="note">Native check calls on this turn · ${t.check_dispatches}. ${!t.check?'No check result was retained.':''}</p>`:''}
     ${revision(t)}
     <dl class="facts">
       <dt>Action</dt><dd><code>${html(t.decision)}</code></dd>
@@ -794,7 +1028,7 @@ function contrast(a,b){
     ${link('new','new critical')} ${link('resolved','resolved critical')}
     </div>
     <p class="note">${html(label(b))} compared with ${html(label(a))} on all ${pairs.length} pairs.
-    ${interval} Select a count to inspect those conversations.</p>`;
+    ${a==='G'||b==='G'?'Exploratory comparison. G ran in a separate batch, so latency also reflects serving conditions. ':''}${interval} Select a count to inspect those conversations.</p>`;
 }
 
 function compare(){

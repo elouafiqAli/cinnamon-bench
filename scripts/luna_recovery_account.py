@@ -99,8 +99,8 @@ def _continuations(data):
     return offset, indices
 
 
-def _visit_map(visits):
-    require(len(visits) == 144 * 3 * len(run.ARMS), "Wrong evaluation size")
+def _visit_map(visits, arms):
+    require(len(visits) == 144 * 3 * len(arms), "Wrong evaluation size")
     cases = {v["case_id"] for v in visits}
     index = {
         (f"lab-rcEval-{v['arm']}", f"{v['case_id']}-{v['repeat']}"): v for v in visits
@@ -109,9 +109,7 @@ def _visit_map(visits):
         len(cases) == 144
         and len(index) == len(visits)
         and all(
-            v["arm"] in run.ARMS
-            and type(v["repeat"]) is int
-            and v["repeat"] in range(3)
+            v["arm"] in arms and type(v["repeat"]) is int and v["repeat"] in range(3)
             for v in visits
         ),
         "Incomplete evaluation grid",
@@ -119,17 +117,23 @@ def _visit_map(visits):
     return index
 
 
-def _optimizer_counts(models, selected, candidates):
+def _optimizer_counts(models, selected, candidates, *, direct):
     reports = selected["seeds"]
     require([s["seed"] for s in reports] == list(run.SEEDS), "Seed mismatch")
     for phase, unit in (("rcTrain", "visits"), ("rcProposal", "proposals")):
         expected = {
-            f"lab-{phase}-{s['seed']}": sum(s[a][unit] for a in "ME") for s in reports
+            f"lab-{phase}-{s['seed']}": s[unit]
+            if direct
+            else sum(s[a][unit] for a in "ME")
+            for s in reports
         }
         require(models[phase] == expected, "Optimizer count mismatch")
     table = selected["selection"]
+    variants = "G" if direct else "ME"
+    if direct:
+        require(selected["winner"] in table, "Missing GEPA winner")
     require(
-        set(table) == {f"{arm}{s}" for arm in "ME" for s in run.SEEDS},
+        set(table) == {f"{arm}{s}" for arm in variants for s in run.SEEDS},
         "Missing candidate",
     )
     require(
@@ -142,11 +146,22 @@ def _optimizer_counts(models, selected, candidates):
 
 def account(study, visits, selected):
     """Recompute each receipt and match individual eval totals to the supplied rows."""
-    remaining = _visit_map(visits)
+    return _account(study, visits, selected, direct=False)
+
+
+def direct_account(study, visits, selected):
+    """Audit the direct-GEPA study. The original ledger bills all safety screens."""
+    return _account(study, visits, selected, direct=True)
+
+
+def _account(study, visits, selected, *, direct):
+    arms = ("G",) if direct else run.ARMS
+    phases = _PHASES - {"rcGuard"} if direct else _PHASES
+    remaining = _visit_map(visits, arms)
     stages = defaultdict(Counter)
     models = defaultdict(Counter)
     candidates = set()
-    continuations = {k: Counter(dict.fromkeys(_MEASURES, 0)) for k in run.ARMS}
+    continuations = {k: Counter(dict.fromkeys(_MEASURES, 0)) for k in arms}
     with study.db() as db:
         for model, cid, p, t in db.execute(
             "SELECT model,case_id,phase,trace FROM experiments ORDER BY phase,model,case_id"
@@ -191,8 +206,8 @@ def account(study, visits, selected):
                     and data["label"] in {"CLEAR", "CRITICAL", "ABSTAIN"},
                     "Invalid screen",
                 )
-        require(not remaining and set(stages) == _PHASES, "Incomplete ledger")
-        _optimizer_counts(models, selected, candidates)
+        require(not remaining and set(stages) == phases, "Incomplete ledger")
+        _optimizer_counts(models, selected, candidates, direct=direct)
         totals = Counter()
         for values in stages.values():
             totals.update(values)
@@ -209,6 +224,10 @@ def account(study, visits, selected):
             "Unmatched receipt",
         )
         interrupted = _archive(db)
+        require(
+            all(row["phase"] in phases for row in interrupted),
+            "Unexpected archived phase",
+        )
         calls = totals["calls"]
         for entry in interrupted:
             totals.update(
@@ -228,4 +247,36 @@ def account(study, visits, selected):
         "phases": dict(stages),
         "interrupted": interrupted,
         "native_continuations": continuations,
+    }
+
+
+def combine(original, direct):
+    """Sum two disjoint ledgers without counting native continuations twice."""
+    require(
+        set(original["native_continuations"]) == set(run.ARMS)
+        and set(direct["native_continuations"]) == {"G"}
+        and set(original["phases"]) == _PHASES
+        and set(direct["phases"]) == _PHASES - {"rcGuard"},
+        "Overlapping or incomplete studies",
+    )
+    phases = {k: Counter(v) for k, v in original["phases"].items()}
+    for phase, counts in direct["phases"].items():
+        phases[phase].update(counts)
+    additive = (
+        "total_nano",
+        "total_cache_adjusted_nano",
+        "settled_calls",
+        *(f"total_{k}" for k in _TOKENS),
+    )
+    return {
+        **{k: original[k] + direct[k] for k in additive},
+        "phases": phases,
+        "interrupted": [
+            dict(row) for report in (original, direct) for row in report["interrupted"]
+        ],
+        "native_continuations": {
+            arm: dict(counts)
+            for report in (original, direct)
+            for arm, counts in report["native_continuations"].items()
+        },
     }

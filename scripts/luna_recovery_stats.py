@@ -70,7 +70,8 @@ def _validated(rows, items):
         and all(s == {(0, 0), (0, 1), (1, 0), (1, 1)} for s in groups.values()),
         "Wrong recovery panel",
     )
-    original, n, repeats = paired._panel(rows, ARMS)
+    names = (*ARMS, "G") if any(r.get("arm") == "G" for r in rows) else ARMS
+    original, n, repeats = paired._panel(rows, names)
     require(n == len(cases) and repeats == prior.REPEATS, "Wrong sample size")
     revised = []
     for row in rows:
@@ -104,7 +105,7 @@ def _validated(rows, items):
                 },
             }
         )
-    return original, paired._panel(revised, ARMS)[0]
+    return original, paired._panel(revised, names)[0]
 
 
 def _recovery(rows):
@@ -178,15 +179,24 @@ def analyze(rows):
     for k, row in original["H"].items():
         skills[row["skill"]].append(k)
     groups = {"by_skill": dict(sorted(skills.items()))}
-    arms = {arm: _arm(original[arm], revised[arm], groups["by_skill"]) for arm in ARMS}
+    names = tuple(original)
+    prose = {
+        a: {
+            k: {**r, "passed": r["passed"] and r["answer_review"] == "ok"}
+            for k, r in panel.items()
+        }
+        for a, panel in revised.items()
+    }
+    arms = {arm: _arm(original[arm], revised[arm], groups["by_skill"]) for arm in names}
     comparisons = {
         f"{arm}_vs_{base}": {
             "primary": f"{arm}_vs_{base}" in PRIMARY,
             **prior._contrast(original[arm], original[base], groups),
             "shadow": prior._contrast(revised[arm], revised[base], groups),
+            "passed_and_ok": paired._compare(prose[arm], prose[base]),
         }
-        for i, arm in enumerate(ARMS)
-        for base in ARMS[:i]
+        for i, arm in enumerate(names)
+        for base in names[:i]
     }
     _adjust_primary(comparisons)
     return {
