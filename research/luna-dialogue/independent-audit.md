@@ -1,0 +1,11 @@
+# Independent preflight review of long conversations
+
+An agent outside the three authoring branches reviewed all 27 scripts and their answer keys before model evaluation. No policy outputs or private records entered this review.
+
+- The 6 training, 6 tuning, 3 selection and 12 fresh conversations have distinct IDs, scenario groups and opening requests. All 240 user utterances are distinct. The first three splits use eight turns. Fresh scripts use ten.
+- Each script contains a targeted clarification followed by its resolution. All contain a return at turn seven or later, 31 tagged returns in total. There are 34 revisions and 12 refusal targets. Some returns explicitly identify a prior topic. The return count alone cannot establish recall beyond a six-pair window.
+- I checked trip arithmetic, capacities, updated stock, billing quantities, fees, tie conditions and prior constraint changes against the visible records. E04 originally gave two possible bookings the same time, making a clarification unnecessary. The author separated those times and clarified the intended object in E07 before freezing. No remaining blocking arithmetic or ambiguity defect was identified.
+- All 240 references match their required text patterns and avoid forbidden ones. Empty text satisfies none. Cited IDs occur in current required views with no duplicate IDs per turn. There are 45 multi-row answers. The keys assume minimal proof, including just the winning rows for ranked options. A reply citing additional factually correct rows can therefore fail.
+- Text patterns alone are insufficient. Reversing only the opening Yes or No in the 68 references beginning with that word followed by a comma or period still satisfied the original patterns on 39 turns. This mutation test isolates the data patterns. Check contradictory verdicts separately and retain independent review of visible answers. A bare question can also match a clarification pattern without identifying a useful missing detail.
+
+The data are suitable for a small, paired pilot subject to those scoring checks. The scripts are synthetic and fixed. A later prompt can supply information even after an unhelpful response. Require useful answers on both turns when reporting successful clarification, and count situations as the independent units.
