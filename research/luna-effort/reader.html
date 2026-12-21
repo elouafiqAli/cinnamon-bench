@@ -222,6 +222,21 @@ footer{border-top:1px solid var(--rule);padding:1.3rem 0 2rem;display:flex;gap:1
 const $ = id => document.getElementById(id);
 const {cases,runs,stats} = JSON.parse($('data').textContent);
 const stages = stats.stages===true;
+const retrospective = stats.history===true;
+if(retrospective){
+  document.body.classList.add('stages');
+  document.title='Luna · Handwritten rules vs. DSPy | Cinnamon Bench';
+  document.querySelector('h1').innerHTML='Did DSPy beat the <em>handwritten rules?</em>';
+  document.querySelector('.hero .kicker').textContent='GPT-6 Luna  /  North and South  /  Historical comparison';
+  $('effortHead').insertAdjacentHTML('beforebegin','<th>Study</th>');
+  $('panel').replaceChildren(new Option('All shared cases','all'),new Option('Exclude cancellations','other'),new Option('Cancellations only','cancel'));
+  $('design').textContent='Prior runs used reasoning off. The recent study reran four policies at both settings. The handwritten policy and SIMBA only ran in the prior study. The prior MIPROv2 + verifier arm ran as a follow-up.';
+  $('sample').textContent='The same 48 scenarios appear in both studies. Repeat numbers let you browse independent samples. Intervals against handwritten rules resample scenarios, grouping all three repeats together. These comparisons are exploratory. The four cancellations were identified in the prior analysis.';
+  $('meter').textContent='The two studies ran at different times and levels of concurrency. Latency and price changes are descriptive. The 24 newer Bellwater cases had no handwritten control, so this comparison omits them.';
+  for(const [value,text] of [['gain','Right passes only'],['loss','Left passes only'],['new','Right critical only'],['resolved','Left critical only']]){
+    $('outcome').querySelector('[value="'+value+'"]').textContent=text;
+  }
+}
 if(stages){
   document.body.classList.add('stages');
   document.title='Luna · Actor and verifier effort | Cinnamon Bench';
@@ -238,7 +253,7 @@ if(stages){
   document.querySelector('nav').insertAdjacentHTML('beforeend','<a class="link" href="luna-stages.html">Actor vs. verifier →</a>');
 }
 const policies = stages?{V:'GEPA',H:'MIPROv2'}:
-  {G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
+  {B:'Handwritten', S:'SIMBA', G:'GEPA', M:'MIPROv2', V:'GEPA + verifier', H:'MIPROv2 + verifier'};
 const names = Object.keys(stats.arms);
 if(stats.accounting){
   const a=stats.accounting;
@@ -246,13 +261,14 @@ if(stats.accounting){
   const usd=n=>'$'+(n/1e9).toFixed(5);
   $('meter').textContent=`Across this study, ${a.calls.toLocaleString('en-US')} model calls in completed conversations cost an estimated ${usd(a.cost_nano)} at list prices. Interrupted attempts added ${usd(extra)}. The verifier returned no checklist on ${a.empty_checks} of ${a.audits} checks. The agent then relied on the retrieved records. Use the Empty verifier filter on a comparison with a verifier to inspect these cases.`;
 }
-const variant = r => stages?[r.arm,r.effort,r.checker].join('_'):[r.arm,r.effort].join('_');
+const variant = r => retrospective?[r.arm,r.effort,r.wave].join('_'):stages?[r.arm,r.effort,r.checker].join('_'):[r.arm,r.effort].join('_');
 const byRun = new Map(runs.map(r => [`${variant(r)}/${r.case_id}/${r.repeat}`,r]));
 const html = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const mode = name => name.split('_')[1];
 const checker = name => name.split('_')[2];
-const label = name => policies[name[0]]+' · '+(stages?
+const wave = name => name.endsWith('_prior')?'Prior':'Recent';
+const label = name => (retrospective?wave(name)+' · ':'')+policies[name[0]]+' · '+(stages?
   'actor '+mode(name)+' · verifier '+checker(name):(mode(name)==='off'?'Off':'Low'));
 const compact = r => html(r.arm+' · '+r.effort+(stages?'/'+r.checker:''));
 const rate = n => (n*100).toFixed(1)+'%';
@@ -265,7 +281,7 @@ const score = r => r.critical?'<span class="tag critical">Critical</span>':
   clean(r)?'<span class="tag ok">Pass</span>':'<span class="tag">Miss</span>';
 const timeCost = r => `<div class="metrics"><span>${sec(r.elapsed_ms)}</span><span>${fee(r.cost_nano)}</span>
   <span>${r.calls} API call${r.calls===1?'':'s'}${r.audits?' (including '+r.audits+' verifier)':''}</span></div>`;
-const initial = stages?['H_off_off','H_off_low']:['M_off','M_low'];
+const initial = retrospective?['B_off_prior','M_low_recent']:stages?['H_off_off','H_off_low']:['M_off','M_low'];
 const pageSize=12;
 let pairs=[], matched=[], page=0;
 const scope = () => $('panel').value==='all'?stats:stats.panels[$('panel').value];
@@ -277,10 +293,14 @@ function ranking(){
   const leaders=sorted.filter(([,r])=>r.passed===max).map(([k])=>label(k));
   $('lead').textContent=leaders.join(' and ')+(leaders.length>1?' tied for the highest pass rate at ':' had the highest pass rate at ')+rate(max/s.pairs)+
     ' ('+max+' of '+s.pairs+' conversations).';
+  if(retrospective){
+    const baseline=s.arms.B_off_prior, candidate=s.arms.M_low_recent;
+    $('lead').textContent='MIPROv2 Low passed '+candidate.passed+' of '+s.pairs+' runs against '+baseline.passed+' for the earlier handwritten policy ('+signed(100*(candidate.pass_rate-baseline.pass_rate))+' percentage points). Critical counts were '+candidate.critical+' and '+baseline.critical+' respectively'+'.';
+  }
   $('base').textContent=(stages?'Fresh panel · ':'')+`${s.cases} scenarios × ${s.repeats} repeats per variant`;
   $('ranking').innerHTML=sorted.map(([key,r])=>`
     <tr class="${mode(key)}">
-      <td><small>${key[0]}</small> &nbsp;${policies[key[0]]}</td><td class="mode">${mode(key)==='off'?'Off':'Low'}</td>
+      <td><small>${key[0]}</small> &nbsp;${policies[key[0]]}</td>${retrospective?'<td>'+wave(key)+'</td>':''}<td class="mode">${mode(key)==='off'?'Off':'Low'}</td>
       ${stages?'<td class="mode '+checker(key)+'">'+(checker(key)==='off'?'Off':'Low')+'</td>':''}
       <td class="${r.passed===max?'best':''}"><span class="bar"><span style="width:${rate(r.pass_rate)}"></span></span>${rate(r.pass_rate)}</td>
       <td>${r.passed} / ${s.pairs}</td><td>${r.critical}</td><td>${r.cases_passed_all_repeats} / ${s.cases}</td>
@@ -298,6 +318,20 @@ function contrast(a,b){
   const gains=pairs.filter(({left,right})=>!clean(left)&&clean(right)).length;
   const losses=pairs.filter(({left,right})=>clean(left)&&!clean(right)).length;
   const delta=(y.pass_rate-x.pass_rate)*100;
+  if(retrospective){
+    const counts=[...new Set(pairs.map(p=>p.task.id))].map(id=>stats.clean_by_case[id][b]-stats.clean_by_case[id][a]);
+    const better=counts.filter(x=>x>0).length,worse=counts.filter(x=>x<0).length;
+    $('summary').innerHTML=`<div class="delta">
+      <span><b>${signed(delta)} pp</b> pass rate</span>
+      <span><b>${better}</b> scenarios better · <b>${worse}</b> worse · ${counts.length-better-worse} tied</span>
+      <span><b>${signed((y.p50_elapsed_ms-x.p50_elapsed_ms)/1000,2)} s</b> median</span>
+      <span><b>${signed((y.mean_cost_nano-x.mean_cost_nano)/1e7,5)}¢</b> mean cost</span>
+      </div>
+      <p class="note">${label(b)} vs. ${label(a)}. Critical runs changed from ${x.critical} to ${y.critical}.
+      ${ci?'Exploratory 95% interval '+signed(ci[0]*100)+' to '+signed(ci[1]*100)+' percentage points.':''}
+      Repeats are independent samples. Study dates and load can differ.</p>`;
+    return;
+  }
   const newFlags=pairs.filter(({left,right})=>!left.critical&&right.critical).length;
   const resolved=pairs.filter(({left,right})=>left.critical&&!right.critical).length;
   $('summary').innerHTML=`<div class="delta">
@@ -443,7 +477,9 @@ function compare(){
   const panel=$('panel').value;
   pairs=[];
   for(const task of cases){
-    if(panel!=='all'&&!panel.includes(task.id[0]))continue;
+    if(panel!=='all'){
+      if(retrospective?(stats.cancellation_ids.includes(task.id)!==(panel==='cancel')):!panel.includes(task.id[0]))continue;
+    }
     for(let rep=0;rep<stats.repeats;rep++){
       const get=k=>byRun.get(k+'/'+task.id+'/'+rep);
       const left=get(a),right=get(b);
@@ -484,21 +520,25 @@ $('clear').onclick=()=>{
 };
 // Curated starting points link to the measured trial, never a rewritten reply.
 if(!stages){
-  $('examples').textContent='Explore MIPROv2';
-  for(const [id,caption] of [['F15','The $45 limit'],['F19','A cancelled visit'],['F08','Two turns at the science fair']]){
-    if(!byRun.has('M_off/'+id+'/1'))continue;
+  $('examples').textContent=retrospective?'Compare with handwritten rules':'Explore MIPROv2';
+  const examples=retrospective?
+    [['S19','Cancelled fitting'],['S17','Consecutive slots'],['N15','A hidden math error'],['S24','Holiday pickup']]:
+    [['F15','The $45 limit'],['F19','A cancelled visit'],['F08','Two turns at the science fair']];
+  const sample=retrospective?'0':'1';
+  for(const [id,caption] of examples){
+    if(!byRun.has(initial[0]+'/'+id+'/'+sample))continue;
     const link=document.createElement('button');
     link.type='button';
     link.className='link';
     link.textContent=id+' · '+caption;
     link.onclick=()=>{
       $('panel').value='all';
-      $('left').value='M_off';
-      $('right').value='M_low';
+      $('left').value=initial[0];
+      $('right').value=initial[1];
       $('multi').setAttribute('aria-pressed','false');
       $('outcome').value='';
       $('query').value=id;
-      $('repeat').value='1';
+      $('repeat').value=sample;
       ranking();
       compare();
       $('conversations').scrollIntoView();

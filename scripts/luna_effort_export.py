@@ -117,6 +117,15 @@ def export_case(case, trace, receipts, arm, effort, repeat, *, checker=None):
         phase = "stages"
         model = f"luna-stages-{arm}-{effort}-{checker}"
     cid = f"{case['id']}-{repeat}"
+    return project_visit(
+        case, trace, receipts, arm, effort, repeat, phase, model, cid, checker
+    )
+
+
+def project_visit(
+    case, trace, receipts, arm, effort, repeat, phase, model, cid, checker=None
+):
+    """Validate the receipt identity for a study and retain only the scored conversation."""
     route = experiment.ROUTES[f"luna-{effort}"]
     _check(trace.get("model", model) == model)
     for seq, row in enumerate(receipts, 1):
