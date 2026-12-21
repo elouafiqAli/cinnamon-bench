@@ -284,8 +284,10 @@ def prices(route, usage):
     return (*counts, total, total - cached * (ir - cr))
 
 
-def archive_throttle(db, model, rid):
+def archive_throttle(db, model, rid, *, status=429):
     """Move a rejected request to its own unbilled, one-dispatch attempt."""
+    if status not in (400, 429):
+        raise StopRun("invalid_rejection")
     db.execute(
         "CREATE TABLE IF NOT EXISTS interrupted AS SELECT *, 0 AS attempt FROM receipts WHERE 0"
     )
@@ -294,11 +296,11 @@ def archive_throttle(db, model, rid):
     ).fetchone()[0]
     archived = db.execute(
         """INSERT INTO interrupted SELECT r.*,? FROM receipts r WHERE rowid=?
-        AND model=? AND status='rejected' AND http_status=429
+        AND model=? AND status='rejected' AND http_status=?
         AND cost_nusd=0 AND cache_adjusted_nusd=0
         AND input_tokens IS NULL AND output_tokens IS NULL
         AND cached_tokens IS NULL AND cache_write_tokens IS NULL""",
-        (number, rid, model),
+        (number, rid, model, status),
     ).rowcount
     if archived != 1:
         raise StopRun("throttle_archive_failed")
@@ -353,7 +355,10 @@ def dispatch(
         if type(code) is not int or not 400 <= code <= 599:
             code = None
         rejected = code in (400, 401, 403, 404, 429)
-        retry = code == 429 and retries > 0
+        # Some Luna requests have received isolated 400s. Only an opted-in
+        # study may replay the identical request once after a clean rejection.
+        retry_400 = code == 400 and getattr(provider, "retry_clean_400", False)
+        retry = (code == 429 or retry_400) and retries > 0
         if not retry:
             stop.set()
         cost = 0 if rejected else None
@@ -371,7 +376,7 @@ def dispatch(
                 ),
             )
             if retry:
-                archive_throttle(db, model, rid)
+                archive_throttle(db, model, rid, status=code)
         if retry:
             if stop.wait(delay):
                 raise StopRun("route_stopped") from None
@@ -385,7 +390,7 @@ def dispatch(
                 stop,
                 messages,
                 tools,
-                retries - 1,
+                0 if retry_400 else retries - 1,
                 min(delay * 2, 32),
             )
         raise StopRun(f"http_{code}" if code else "uncertain_usage") from None
