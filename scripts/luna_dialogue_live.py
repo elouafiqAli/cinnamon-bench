@@ -1,5 +1,6 @@
 """Opt-in transport for transient failures. Keep each unknown request reserved in full."""
 
+import math
 import time
 
 from scripts import luna_dialogue_run as run
@@ -8,6 +9,10 @@ from scripts import luna_lab as lab
 
 def book_retry(db, model, cid, phase, route, ms):
     """Current pending receipt covers the retry. Preserve the failed attempt separately."""
+    run.require(
+        type(ms) in (int, float) and math.isfinite(ms) and ms > 0,
+        "Invalid hold latency",
+    )
     amount = lab.meter.maximum_cost(route)
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -22,7 +27,10 @@ def book_retry(db, model, cid, phase, route, ms):
         ).fetchone()[0]
         n = db.execute(
             """INSERT INTO interrupted SELECT *,? FROM receipts
-            WHERE model=? AND phase=? AND case_id=? AND status='pending' AND reserved_nusd=?""",
+            WHERE model=? AND phase=? AND case_id=? AND status='pending' AND reserved_nusd=?
+              AND http_status IS NULL AND latency_ms IS NULL AND input_tokens IS NULL
+              AND output_tokens IS NULL AND cached_tokens IS NULL AND cache_write_tokens IS NULL
+              AND cost_nusd IS NULL AND cache_adjusted_nusd IS NULL""",
             (index, model, phase, cid, amount),
         ).rowcount
         run.require(n == 1, "Unknown dispatch")
@@ -51,18 +59,20 @@ class ResilientStudy(run.Study):
                     ):
                         raise
                     ms = max(0.001, (time.perf_counter() - started) * 1000)
-                    with self.db() as db:
-                        book_retry(db, model, cid, phase, route, ms)
+                    # If cancelled during backoff, the outer meter marks this
+                    # request held. Do not reserve a second, unsent request.
+                    if self.stop.wait(2**attempt):
+                        raise
                     print(
-                        "HELD",
+                        "RETRY",
                         phase,
                         key,
                         type(exc).__name__,
                         type(exc.__cause__).__name__,
                         flush=True,
                     )
-                    if self.stop.wait(2**attempt):
-                        raise
+                    with self.db() as db:
+                        book_retry(db, model, cid, phase, route, ms)
             raise RuntimeError("Retry limit")
 
         return super().transaction(phase, key, cid, perform, route, generate)
