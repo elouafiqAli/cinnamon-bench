@@ -2,6 +2,8 @@
 
 The architecture reader is a self-contained offline HTML file. It compares the 11 Luna Low setups in the [long conversation study](../README.md). It makes no model requests. The underlying agents and experiment remain unchanged.
 
+For the training decisions, scoring tradeoffs and proposed next experiments, read the [DSPy engineering lessons](../lessons.md).
+
 ## Where to start
 
 Use the two setup selectors or **All 11 setups**. The swap button reverses the comparison. The selections carry across all six sections. Open the guide for a list of shortcuts. **Export pair** downloads the two setup definitions, exact instructions, tool catalog, training settings and fresh metrics as JSON. It excludes evaluation transcripts and writer feedback.

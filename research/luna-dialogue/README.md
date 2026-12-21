@@ -4,7 +4,7 @@
 
 **The second round produced two different leads.** MIPROv2 N completed the most conversations, 4 of 24. GEPA G gave useful answers throughout 11 conversations and handled 24 of 30 returns to an earlier topic. It tied the engineering revision for fewest critical conversations, 7 of 24. Only one of G's conversations passed every technical requirement. Neither result supports promotion. Both comparisons are exploratory.
 
-[Compare the 11 architectures](architecture/README.md) · [What the engineer and DSPy each changed](design.md) · [Full system instructions](policies.json) · [Decision rule](protocol.md) · [Review rubric](review.md) · [Reproduce](reproduce.md)
+[Engineering lessons and next experiments](lessons.md) · [Compare the 11 architectures](architecture/README.md) · [What the engineer and DSPy each changed](design.md) · [Full system instructions](policies.json) · [Decision rule](protocol.md) · [Review rubric](review.md) · [Reproduce](reproduce.md)
 
 ## What ran
 
