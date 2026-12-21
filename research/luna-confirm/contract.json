@@ -1,0 +1,54 @@
+{
+  "panel": "confirmation",
+  "cases": "a601a77585a19a35bfbf6b0c115e9295f787a9067ce29a382fc32d085acce327",
+  "policies": {
+    "B": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "M": "05120d84a2aef2187932c4769eb72d1d14d612861400503262d99bdb90d5b3a4",
+    "E": "8a8e3a1f1cdfa9f53d38793ded7ef80327de8212fb2d8d3e9c42b839e4850367",
+    "L": "3caac4b3d138f4820476cb88fb3c7286dac5fbe31950eb3c563b1588293a42e9"
+  },
+  "order": [
+    "B",
+    "M",
+    "E",
+    "L"
+  ],
+  "repeats": 3,
+  "host": {
+    "previous": {
+      "seed": 83177,
+      "repeats": 3,
+      "cases": "b15cc4359155235b5ec19b41e07853bc9c302bb0be71eb88222cfc4c3597f1e6",
+      "policies": {
+        "G": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+        "M": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8",
+        "V": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+        "H": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8"
+      },
+      "host": {
+        "luna_effort.py": "33e570cf38892e161171f7d921e1c37ca6bd74e3f1a0bf095dc9e49dfedf9739",
+        "luna_effort_transport.py": "49919a616a8962cfabada7dd5fcf2796f103159d3e2be36b46f83898d8bbf645",
+        "run_experiment.py": "a0dc7ecb5940df0b6e689955bf4f73d573221ff0ee402d1b7ba15ba51f67cbc3",
+        "beyond_port.py": "e79f4e470d244d1d4cc59a3adc65a81f93df9e7963a5fff1ae3160356100bb33",
+        "gepa_luna.py": "a559ee6dad5585048cd294ded7e447031797599e6925523b368e8239a8143f9a",
+        "agent.py": "feb97dcb80e3c0499f95322f18cc5b44043bd2f194547557b4f54bc606877dbd",
+        "cases.py": "7c8a2f64c918f1aad12de7016d701039172173184cb3ddd1035585dec8005f7c",
+        "experiment.py": "a77d758303a49e539488f5a49791d1992b216a41d43626f2bed2a763746bae56",
+        "providers.py": "2eac4b5c46b3dea71a6590f8b8e3ce553381787506e34dd5f20eba36570e4070",
+        "beyond_verify_arm.py": "e1bc4fcb8f56d77ee9ea384aeaf8a15042af52dc783e256ab69baa500b080d2b"
+      }
+    },
+    "route": [
+      "gpt-6-luna",
+      "low",
+      512
+    ],
+    "runner": "003945a8db7d98dc29e0dd3298fc2f53fa7177a31e0a0c4efac9d86054ca1a70"
+  },
+  "first": "ce1702e68f87253c5c059fefcb613998f39d334c6477ce7524fccdbf94c8d564",
+  "code": {
+    "luna_confirm_run.py": "ced538532c2c4246c2aaecdb109cb53bcfa618f149168a16a3a524d665a888a2",
+    "luna_confirm_policy.py": "1948a8f4215d832e8f866058efe55cb41ad291096d758275c9f863fda2884d38",
+    "protocol.md": "e93df1c9ef730f689898173a6014630280ea585ba8f9cb1ab8b779e5a7be884a"
+  }
+}
