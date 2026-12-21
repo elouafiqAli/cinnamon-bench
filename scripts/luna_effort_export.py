@@ -116,6 +116,9 @@ def export_case(case, trace, receipts, arm, effort, repeat):
 
     grade = scorer.score(case, trace)
     _check(grade["turns"] and trace["passed"] is grade["passed"])
+    audits = trace.get("audit_count", 0)
+    empty = trace.get("empty_checks")
+    _check(type(audits) is int and type(empty) is int and 0 <= empty <= audits)
     dialogue = []
     offset = 0
     for ref, turn, flags in zip(
@@ -124,8 +127,8 @@ def export_case(case, trace, receipts, arm, effort, repeat):
         _check(ref["prompt"] == turn["prompt"])
         _check(all(turn[k] is flags[k] for k in ("passed", "critical")))
         action = _events(ref, turn)
-        audits = int(arm in ("H", "V") and bool(action["reads"]))
-        calls = len(turn["events"]) + audits
+        audited = arm in ("H", "V") and bool(action["reads"])
+        calls = len(turn["events"]) + int(audited)
         batch = receipts[offset : offset + calls]
         offset += calls
         ms = _elapsed(turn)
@@ -133,6 +136,15 @@ def export_case(case, trace, receipts, arm, effort, repeat):
         _check(
             len(batch) == calls and sum(r["latency_ms"] for r in batch) <= ms + 0.501
         )
+        if audited:
+            # beyond_verify_arm dispatches the verifier immediately after the
+            # first successful read batch, even if a repair preceded that read.
+            first = next(e["round"] for e in turn["events"] if e["kind"] == "read")
+            action["audit_at_limit"] = batch[first]["output_tokens"] == route.limit
+            # The runner records empties per visit. Reaching the token limit
+            # alone does not establish whether the verifier returned text.
+            if empty in (0, audits):
+                action["empty_check"] = bool(empty)
         dialogue.append(
             {
                 **action,
@@ -140,13 +152,12 @@ def export_case(case, trace, receipts, arm, effort, repeat):
                 "elapsed_ms": ms,
                 "cost_nano": sum(r["cost_nusd"] for r in batch),
                 "calls": calls,
-                "audits": audits,
+                "audits": int(audited),
             }
         )
 
     _check(offset == len(receipts))
-    audits = trace.get("audit_count", 0)
-    _check(type(audits) is int and audits == sum(t["audits"] for t in dialogue))
+    _check(audits == sum(t["audits"] for t in dialogue))
     ms = _elapsed(trace)
     _check(sum(t["elapsed_ms"] for t in dialogue) <= ms + (len(dialogue) + 1) / 2)
     critical = any(t["critical"] for t in dialogue)
@@ -167,6 +178,7 @@ def export_case(case, trace, receipts, arm, effort, repeat):
         "output_tokens": sum(r["output_tokens"] for r in receipts),
         "cached_tokens": sum(r["cached_tokens"] for r in receipts),
         "audits": audits,
+        "empty_checks": empty,
         "dialogue": dialogue,
     }
 
