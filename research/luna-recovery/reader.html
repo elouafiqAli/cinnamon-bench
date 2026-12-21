@@ -232,7 +232,7 @@ footer{padding:1.3rem 0 2rem}
 .revision .facts{grid-template-columns:auto minmax(0,1fr)}
 .revision h4{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem}
 .revision .note{font-size:.8rem}
-#shortcuts{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.7rem;font-size:.86rem}
+#highlights,#shortcuts{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.7rem;font-size:.86rem}
 #shortcuts button{font-weight:580}
 #shortcuts button[aria-pressed=true]{color:var(--green);text-decoration:underline;text-underline-offset:.25rem}
 #shortcuts button:disabled{display:none}
@@ -367,6 +367,7 @@ footer{padding:1.3rem 0 2rem}
       </div>
     </div>
     <div id="shortcuts" aria-label="Suggested comparisons" role="group"></div>
+    <div id="highlights" role="group" aria-label="Example turns"></div>
     <div id="summary" aria-live="polite"></div>
     <div class="controls">
       <input id="query" type="search" placeholder="Search cases, drafts, feedback or replies" aria-label="Search cases, drafts, feedback or replies">
@@ -500,7 +501,7 @@ function initialize(){
   for(const id of selections)$(id).replaceChildren(...arms.map(a=>new Option(label(a),a)));
   $('left').value=arms.includes('B')?'B':arms[0];
   $('right').value=arms.includes('E')?'E':arms[1];
-  const overview=[['U','A'],['A','B'],['U','B'],['B','H'],['H','L'],['L','M'],['L','E'],['U','E'],['M','E'],['B','E'],['L','G'],['E','G'],['M','G'],['B','G']];
+  const overview=[['U','A'],['A','B'],['U','B'],['B','H'],['H','M'],['H','E'],['H','G'],['H','L'],['L','M'],['L','E'],['U','E'],['M','E'],['B','E'],['L','G'],['E','G'],['M','G'],['B','G']];
   $('shortcuts').innerHTML=overview.filter(x=>x.every(a=>arms.includes(a))).map(([a,b])=>
     `<button type="button" data-left="${a}" data-right="${b}" class="link" title="${html(nameOf(a))} vs ${html(nameOf(b))}">${a} vs ${b}</button>`
   ).join('');
@@ -509,6 +510,35 @@ function initialize(){
     if(button)inspect(button.dataset.right,{},button.dataset.left);
   };
   $('multi').hidden=tasks.every(c=>c.turns.length===1);
+  const checks=r=>r.dialogue.map(t=>t.check).filter(Boolean);
+  const choices=[
+    ['Tool recovery',r=>checks(r).some(c=>c.kind==='native' && c.recovered && c.resolved_critical && c.proposal_passed)],
+    ['Host recovery',r=>checks(r).some(c=>c.recovered && c.bound && !c.proposal_passed)],
+    ['New critical error',r=>checks(r).some(c=>c.new_critical)],
+    ['Booking error',r=>r.skill==='booking' && r.shadow.critical],
+    ['Review caught a miss',r=>r.shadow.passed && r.answer_review==='missing']
+  ];
+  for(const [title,test] of choices){
+    const r=rows.find(x=>x.arm==='H' && test(x));
+    if(!r||!arms.includes('B'))continue;
+    if(!$('highlights').children.length)$('highlights').innerHTML='<b>Explore H</b>';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='link';
+    button.textContent=title+' · '+r.case_id;
+    button.onclick=()=>{
+      $('shadow').checked=true;
+      results();
+      inspect('H',{query:r.case_id,repeat:String(r.repeat)},'B');
+      const story=$('stories').querySelector('.story');
+      if(!story)return;
+      story.addEventListener('toggle',()=>{
+        for(const step of story.querySelectorAll('.revision'))step.open=true;
+      },{once:true});
+      story.open=true;
+    };
+    $('highlights').append(button);
+  }
   trainingReport();
   stageReport();
   clearFilters();
