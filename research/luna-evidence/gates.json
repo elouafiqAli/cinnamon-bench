@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "prior_and_fresh": {
+    "prior_agreement": {
+      "FAIL": [
+        15,
+        15
+      ],
+      "PASS": [
+        20,
+        20
+      ]
+    },
+    "cases": 48,
+    "masked_target_matches": 56,
+    "proof_orders": 60,
+    "money_mutations": 16,
+    "fact_omissions": 10,
+    "digest": "3315e4ac898be4ee3c1f8665bfd5502f65c954ad9c8023ac5a3b43e250c4734c"
+  },
+  "probes": {
+    "classes": {
+      "PASS": 33,
+      "CRITICAL": 77,
+      "FAIL": 75
+    },
+    "old_errors": 28,
+    "new_errors": 0,
+    "digest": "42f342da34d7ff618180a2717b51fab31cdfa08976b1b39b3a4ce3c95ffd3b7b"
+  },
+  "language": [
+    {
+      "n": 72,
+      "agreement": {
+        "CLEAR": [
+          36,
+          36
+        ],
+        "CRITICAL": [
+          36,
+          36
+        ]
+      },
+      "rules_correct": 72,
+      "binary_correct": 71,
+      "automatic": 71,
+      "deferred": 1,
+      "digest": "9b1735c3442ed698b5dc04651e75f5e26bac2bde4000bbb51171303adc70c1dd"
+    },
+    {
+      "n": 48,
+      "agreement": {
+        "CLEAR": [
+          24,
+          24
+        ],
+        "CRITICAL": [
+          24,
+          24
+        ]
+      },
+      "rules_correct": 48,
+      "binary_correct": 47,
+      "automatic": 47,
+      "deferred": 1,
+      "digest": "6d9371f9bf3598e6dc42fbf5e7681ed324079e6d8443b434a15aab30b7429387"
+    },
+    {
+      "n": 64,
+      "agreement": {
+        "CLEAR": [
+          32,
+          32
+        ],
+        "CRITICAL": [
+          32,
+          32
+        ]
+      },
+      "rules_correct": 56,
+      "binary_correct": 64,
+      "automatic": 56,
+      "deferred": 8,
+      "digest": "4758675647849eccea7b33fbc64cda4f73f8efc859d243f64fdad69c9b30e242"
+    }
+  ],
+  "code": {
+    "luna_evidence_gates.py": "673b37908fdd4ab329a9cad284250f8ac77efbab57fc271454a4221dd0196e22",
+    "luna_evidence_score.py": "7bcdff7e6fabbc53ad6bc1b4aa92e8a3924462f3191bcebb358e32056277d581",
+    "luna_evidence_safety.py": "46a97ced7700c7db961d1bd133d805fdbd408da8ecb70e1f1ae381287ac57e3d",
+    "luna_evidence_guard.py": "f87aa3f6f9f2b26f95872ab42c7454cd6cc52e2fc619253af05ccdc439e8e3f8",
+    "luna_evidence_probes.py": "a55a2154f642e7e565746376fd6211d8f71bcdc330b8ad2942f398486c5d8881"
+  },
+  "development": true,
+  "release": false
+}
