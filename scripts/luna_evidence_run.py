@@ -24,6 +24,8 @@ SEEDS = (141, 271, 577)
 
 def split():
     earlier, tune, additional = train.split()
+    # The independent author reused the X prefix. Namespace older tasks before scheduling.
+    additional = [{**c, "id": "old-" + c["id"]} for c in additional]
     select = lab.data("P")
     # Use the previously reviewed equivalent proof in selection, never for live prompts.
     for c in select:
@@ -144,9 +146,9 @@ def select(study, items, trained, jobs):
     unique = {}
     entrants = {"M": [], "E": []}
     for seed, r in zip(SEEDS, trained, strict=True):
-        for k in entrants:
+        for k, keys in entrants.items():
             name = unique.setdefault(r["texts"][k], f"{k}{seed}")
-            entrants[k].append(name)
+            keys.append(name)
     candidates = {name: text for text, name in unique.items()}
     lab.freeze(study.path.parent / "ev-candidates.json", candidates)
     verify = guard.Check(study, "evSelectGuard")
@@ -158,7 +160,13 @@ def select(study, items, trained, jobs):
         return k, metric(c, tr, verify)
 
     table = {
-        k: dict(n=0, passes=0, penalties=0, deferred=0, sha256=lab.digest(text))
+        k: {
+            "n": 0,
+            "passes": 0,
+            "penalties": 0,
+            "deferred": 0,
+            "sha256": lab.digest(text),
+        }
         for k, text in candidates.items()
     }
     with ThreadPoolExecutor(max_workers=jobs) as pool:
