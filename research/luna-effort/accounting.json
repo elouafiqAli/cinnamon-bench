@@ -1,0 +1,29 @@
+{
+  "calls": 5212,
+  "cost_nano": 766849600,
+  "cache_adjusted_nano": 766849600,
+  "output_at_limit": 28,
+  "interrupted": [
+    {
+      "status": "rejected",
+      "http": 400,
+      "count": 3,
+      "cost_or_reserved_nano": 0
+    },
+    {
+      "status": "rejected",
+      "http": 429,
+      "count": 56,
+      "cost_or_reserved_nano": 0
+    },
+    {
+      "status": "settled",
+      "http": 200,
+      "count": 45,
+      "cost_or_reserved_nano": 6038700
+    }
+  ],
+  "checks_at_limit": 27,
+  "empty_checks": 26,
+  "audits": 957
+}
