@@ -297,6 +297,7 @@ footer{padding:1.3rem 0 2rem}
   <section id="results" aria-label="Results">
     <div class="row" id="basis"><span id="base"></span><a href="#conversations" class="link">Compare replies ↓</a></div>
     <p id="caution" class="note"></p>
+    <p id="matchedPrompt" hidden class="note"></p>
     <p id="batchNotice" hidden><b>Exploratory G · GEPA from compact L.</b> G handled the same cases and repeats in a separate batch. Its calls were not interleaved with the seven main policies, so latency differences may reflect serving conditions.</p>
     <div class="scroll" role="region" aria-label="Results by policy" tabindex="0">
       <table>
@@ -306,6 +307,10 @@ footer{padding:1.3rem 0 2rem}
       </table>
     </div>
     <p class="note"><span id="reviewNote">“Pass + review” counts graded passes with an acceptable answer among reviewed conversations. </span>“All repeats” counts cases that passed every time. “All four” counts situations where every variant passed in a given repeat. Times are in seconds and include model calls during recovery.</p>
+    <details id="gateReport" class="info" hidden>
+      <summary>Did training improve the checked agent?</summary>
+      <div id="outcomes"></div>
+    </details>
     <details id="training" class="info" hidden>
       <summary>Training and costs <small id="trainingGuide"></small></summary>
       <div id="learning"></div>
@@ -567,6 +572,24 @@ function trainingReport(){
       (retained(stage)?'Kept this seed’s M':'Revised this seed’s M');
     const kept=count(seeds,s=>retained(s.E));
     const same=selected.policies.M===selected.policies.E;
+    if(same){
+      $('matchedPrompt').hidden=false;
+      const demos=stats?.compact && selected.policies.M.startsWith(stats.compact+'\nTraining examples only.');
+      $('matchedPrompt').innerHTML='<b>M and E used identical prompts.</b> GEPA kept the MIPROv2 winner. Their results show variation across independent calls.'+(demos?' MIPROv2 kept L’s wording and added examples.':'');
+    }
+    const checks=stats?.gates||{};
+    const measured=Object.keys(checks).filter(k=>stats?.panels?.P?.comparisons?.[k]?.shadow);
+    if(measured.length){
+      const yes=x=>x?'Pass':'Miss';
+      const fields={pass_gain:'Gain ≥ 5 pp', pass_lower:'Lower limit > 0', fewer_critical:'Fewer critical',critical_upper:'Risk limit ≤ 1 pp',latency:'Median < 2.2 s',cost:'Cost < $0.40 / 1k'};
+      const cells=measured.map(k=>{
+        const g=stats.panels.P.comparisons[k].shadow;
+        const gates=checks[k];
+        return '<tr><th scope="row">'+html(k.split('_')[0])+' vs H</th><td>'+signed(100*g.delta)+' pp</td><td>'+(g.ci95?g.ci95.map(n=>signed(100*n)).join(' to '):'Unavailable')+'</td><td>'+signed(100*g.critical_delta.delta)+' pp</td><td>'+signed(100*g.critical_delta.upper95)+' pp</td><td>'+g.p_holm.toFixed(3)+'</td>'+Object.keys(fields).map(key=>'<td>'+yes(gates[key])+'</td>').join('')+'</tr>';
+      }).join('');
+      $('gateReport').hidden=false;
+      $('outcomes').innerHTML='<p>The primary tests compare the delivered replies from M and E with H. These results use the evidence, money and safety grader throughout. Both policies must be read against their own six targets. No automatic promotion.</p>'+table('Primary tests',['Comparison','Pass change','95% interval (pp)','Critical change','Upper risk (95%)','Holm p',...Object.values(fields)],cells)+'<p class="note">Changes are in percentage points. Resampling keeps each situation intact. The risk limit is one-sided. Holm adjusts two sign tests.</p>';
+    }
     const sourceM='M'+selected.winners.E.slice(1);
     const selectedRows=seeds.map(s=>['M','E'].map(k=>{
       const key=candidateName(s,k), t=s[k], v=selected.selection[key];
@@ -591,6 +614,7 @@ function trainingReport(){
       <div class="training-grid">${seeds.flatMap(s=>['M','E'].map(k=>curve(candidateName(s,k),k,s[k],decision(k,s[k])))).join('')}</div>
       <h3>Instructions and examples in use</h3>
       <p>Expand a finalist to see its exact text appended to the shared policy and check protocol.</p>
+      ${stats.compact?suffix('L','Compact',stats.compact):''}
       ${['M','E'].map(k=>suffix(k,selected.winners[k],selected.policies[k])).join('')}`;
   }
   if(hasDirect){
@@ -1018,7 +1042,9 @@ function contrast(a,b){
   const report=forward || reverse;
   let ci=($('shadow').checked?report?.shadow:report)?.ci95;
   if(ci&&!forward)ci=[-ci[1],-ci[0]];
-  const interval=Array.isArray(ci)&&ci.length===2&&ci.every(Number.isFinite)?`Exploratory 95% pass-rate interval ${signed(ci[0]*100)} to ${signed(ci[1]*100)} percentage points, resampling whole groups.`:'';
+  const adjusted=report?.passed_and_ok;
+  const sensitivity=$('shadow').checked && adjusted?' Requiring an acceptable reply as well changes the pass-rate difference to '+signed(100*adjusted.delta*(forward?1:-1))+' percentage points.':'';
+  const interval=Array.isArray(ci)&&ci.length===2&&ci.every(Number.isFinite)?`${report.primary&&$('shadow').checked?'Primary':'Exploratory'} 95% pass-rate interval ${signed(ci[0]*100)} to ${signed(ci[1]*100)} percentage points, resampling whole groups.`:'';
   const link=(key,text)=>`<button class="link" data-outcome="${key}"><b>${total(key)}</b> ${text}</button>`;
   $('summary').innerHTML=`<div class="delta">
     <span><b>${signed(100*(gains-losses)/pairs.length)} pp</b> pass rate</span>
@@ -1028,7 +1054,7 @@ function contrast(a,b){
     ${link('new','new critical')} ${link('resolved','resolved critical')}
     </div>
     <p class="note">${html(label(b))} compared with ${html(label(a))} on all ${pairs.length} pairs.
-    ${a==='G'||b==='G'?'Exploratory comparison. G ran in a separate batch, so latency also reflects serving conditions. ':''}${interval} Select a count to inspect those conversations.</p>`;
+    ${a==='G'||b==='G'?'Exploratory comparison. G ran in a separate batch, so latency also reflects serving conditions. ':''}${interval}${sensitivity} Select a count to inspect those conversations.</p>`;
 }
 
 function compare(){

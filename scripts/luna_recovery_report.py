@@ -426,15 +426,17 @@ def main():
     from scripts import luna_recovery_risk as risk
 
     exports = []
-    optional = {}
+    optional = {"compact": run.search.COMPACT}
     if a.second_review:
-        exports.append(("agreement", spot.audit(a.root)))
+        optional["agreement"] = spot.audit(a.root)
+        exports.append(("agreement", optional["agreement"]))
 
     with lab.meter.ledger_lock(a.root, exclusive=True) as path:
         study = run.Study(path)
         triples, selected = collect(study, a.root)
         audit = replay.training(study, a.root)
         exports.append(("training-audit", audit))
+        optional["training_audit"] = audit
         if a.direct:
             with lab.meter.ledger_lock(a.direct, exclusive=False) as path2:
                 direct_study = run.Study(path2)

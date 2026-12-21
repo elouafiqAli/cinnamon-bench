@@ -72,6 +72,13 @@ def training(study, root: Path, *, direct=False):
                 if direct
                 else texts["M"] == texts["E"],
             }
+            if not direct:
+                result["compact_instruction_retained"] = (
+                    texts["M"].split(
+                        "\nTraining examples only. Never reuse these facts.\n"
+                    )[0]
+                    == run.search.COMPACT
+                )
             for arm in texts:
                 stage = saved["report"] if direct else saved["report"][arm]
                 blocks = []
