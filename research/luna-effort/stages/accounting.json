@@ -1,0 +1,10 @@
+{
+  "calls": 2192,
+  "cost_nano": 334951300,
+  "cache_adjusted_nano": 334951300,
+  "output_at_limit": 31,
+  "interrupted": [],
+  "checks_at_limit": 31,
+  "empty_checks": 31,
+  "audits": 694
+}
