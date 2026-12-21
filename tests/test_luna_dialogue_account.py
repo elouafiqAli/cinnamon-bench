@@ -172,7 +172,7 @@ def test_interrupted(ledger):
     assert fees["total_nano"] == meter.spent(db) > before
     assert sum(stage["cost_nano"] for stage in fees["phases"].values()) == before
     db.execute("UPDATE interrupted SET status='held' WHERE status='rejected'")
-    with pytest.raises(ValueError, match="archived rejection"):
+    with pytest.raises(ValueError, match="Unverified reserve"):
         audit.account(study, rows)
 
 
@@ -195,3 +195,26 @@ def test_actor_elapsed_cannot_be_less_than_dispatch_time(ledger):
     db.execute("UPDATE receipts SET latency_ms=500 WHERE phase='dlgEval'")
     with pytest.raises(ValueError, match="Projection usage"):
         audit.account(study, rows)
+
+
+def test_interruption_retains_reserve_and_completed_visits(ledger):
+    from scripts import luna_dialogue_resume as resume
+
+    study, rows, db = ledger
+    before = meter.spent(db)
+    amount = meter.maximum_cost(audit.lab.LOW)
+    db.execute(
+        "INSERT INTO experiments VALUES('lab-dlgTrain-M','unknown','dlgTrain',NULL)"
+    )
+    db.execute(
+        """INSERT INTO receipts(model,case_id,phase,status,latency_ms,reserved_nusd,seq)
+              VALUES('lab-dlgTrain-M','unknown','dlgTrain','held',2000,?,1)""",
+        (amount,),
+    )
+    db.commit()
+    assert resume.archive(db) == (1, 1, before + amount)
+    a = audit.account(study, rows)
+    assert a["held_usd"] == amount / 1e9 and a["settled_usd"] == before / 1e9
+    assert a["total_nano"] == before + amount
+    with pytest.raises(ValueError, match="No incomplete"):
+        resume.archive(db)

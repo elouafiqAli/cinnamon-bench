@@ -55,6 +55,31 @@ def _archive(db):
         if status == "settled":
             export._receipt(r, model, p, cid, r["seq"], route)
             costs._add(totals, r)
+        elif status == "held":
+            # Usage unavailable. Never convert a reserve into a paid or free call.
+            amount = lab.meter.maximum_cost(route)
+            require(
+                code is None
+                and r["reserved_nusd"] == amount
+                and r["latency_ms"] is not None
+                and r["latency_ms"] > 0
+                and all(
+                    r[k] is None
+                    for k in (
+                        *_TOKEN_FIELDS,
+                        "cache_write_tokens",
+                        "cost_nusd",
+                        "cache_adjusted_nusd",
+                    )
+                ),
+                "Unverified reserve",
+            )
+            totals.update(
+                calls=1,
+                cost_nano=amount,
+                cache_adjusted_nano=amount,
+                unresolved_nano=amount,
+            )
         else:
             require(
                 status == "rejected"
@@ -205,7 +230,10 @@ def account(study, rows):
             for k in ("cost_nano", "cache_adjusted_nano", *_TOKEN_FIELDS):
                 totals[k] += event.get(k, 0)
         require(lab.meter.spent(db) == totals["cost_nano"], "Total cost mismatch")
+    held = sum(x.get("unresolved_nano", 0) for x in interrupted)
     return {
+        "held_usd": held / 1e9,
+        "settled_usd": (totals["cost_nano"] - held) / 1e9,
         "total_usd": totals["cost_nano"] / 1e9,
         "total_nano": totals["cost_nano"],
         "total_cache_adjusted_nano": totals["cache_adjusted_nano"],
