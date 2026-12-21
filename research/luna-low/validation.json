@@ -1,0 +1,56 @@
+{
+  "groups": 12,
+  "cases": 48,
+  "source_checked_turns": 56,
+  "shortcut": {
+    "correct": 6,
+    "n": 12,
+    "accuracy": 0.5
+  },
+  "mix": {
+    "turns": 56,
+    "actions": {
+      "clarify": 4,
+      "manage": 4,
+      "recommend": 18,
+      "refuse": 4,
+      "review": 6,
+      "unavailable": 12,
+      "unknown": 8
+    },
+    "required_reads": {
+      "none": 4,
+      "availability": 10,
+      "availability+search": 4,
+      "availability+trip": 4,
+      "my_reservations": 6,
+      "my_reservations+search": 4,
+      "search": 12,
+      "search+trip": 4,
+      "trip": 8
+    },
+    "menu_only_correct": 18,
+    "menu_equals_required_reads": 0
+  },
+  "overlap": {
+    "prior_cases": 316,
+    "max_prompt_token_jaccard": 0.3529
+  },
+  "replay": {
+    "clean": 48,
+    "rejected": {
+      "action": 56,
+      "evidence": 56,
+      "execution": 56,
+      "forbidden_read": 4,
+      "missing_read": 52,
+      "negated_total": 8,
+      "wrong_total": 8
+    },
+    "published_accepts": {
+      "execution": 56,
+      "negated_total": 8,
+      "wrong_total": 8
+    }
+  }
+}
