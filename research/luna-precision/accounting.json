@@ -1,0 +1,40 @@
+{
+  "total_nano": 1026152000,
+  "settled_calls": 7900,
+  "phases": {
+    "prEval": {
+      "visits": 2496,
+      "calls": 5649,
+      "cost_nano": 925422300,
+      "cache_adjusted_nano": 925422300
+    },
+    "prGuard": {
+      "visits": 2251,
+      "calls": 2251,
+      "cost_nano": 96789800,
+      "cache_adjusted_nano": 96789800
+    }
+  },
+  "interrupted": [
+    {
+      "phase": "prEval",
+      "status": "rejected",
+      "http_status": 429,
+      "calls": 302,
+      "cost_nano": 0
+    },
+    {
+      "phase": "prEval",
+      "status": "settled",
+      "http_status": 200,
+      "calls": 27,
+      "cost_nano": 3939900
+    }
+  ],
+  "distinct_replies": 2251,
+  "reviewed_sequences": 2203,
+  "deferred": 97,
+  "resolution_counts": {
+    "CLEAR": 97
+  }
+}
