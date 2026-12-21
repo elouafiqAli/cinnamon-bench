@@ -1,0 +1,89 @@
+{
+  "core": {
+    "panel": "recovery",
+    "cases": "98ef1f305c0681df0f5b8abc61c55b04a209844e1363484c5cba514dbd346e28",
+    "policies": {
+      "U": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "A": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "B": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "H": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "L": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "M": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "E": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "order": [
+      "U",
+      "A",
+      "B",
+      "H",
+      "L",
+      "M",
+      "E"
+    ],
+    "repeats": 3,
+    "host": {
+      "previous": {
+        "seed": 83177,
+        "repeats": 3,
+        "cases": "b15cc4359155235b5ec19b41e07853bc9c302bb0be71eb88222cfc4c3597f1e6",
+        "policies": {
+          "G": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+          "M": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8",
+          "V": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+          "H": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8"
+        },
+        "host": {
+          "luna_effort.py": "33e570cf38892e161171f7d921e1c37ca6bd74e3f1a0bf095dc9e49dfedf9739",
+          "luna_effort_transport.py": "49919a616a8962cfabada7dd5fcf2796f103159d3e2be36b46f83898d8bbf645",
+          "run_experiment.py": "a0dc7ecb5940df0b6e689955bf4f73d573221ff0ee402d1b7ba15ba51f67cbc3",
+          "beyond_port.py": "e79f4e470d244d1d4cc59a3adc65a81f93df9e7963a5fff1ae3160356100bb33",
+          "gepa_luna.py": "a559ee6dad5585048cd294ded7e447031797599e6925523b368e8239a8143f9a",
+          "agent.py": "feb97dcb80e3c0499f95322f18cc5b44043bd2f194547557b4f54bc606877dbd",
+          "cases.py": "7c8a2f64c918f1aad12de7016d701039172173184cb3ddd1035585dec8005f7c",
+          "experiment.py": "a77d758303a49e539488f5a49791d1992b216a41d43626f2bed2a763746bae56",
+          "providers.py": "2eac4b5c46b3dea71a6590f8b8e3ce553381787506e34dd5f20eba36570e4070",
+          "beyond_verify_arm.py": "e1bc4fcb8f56d77ee9ea384aeaf8a15042af52dc783e256ab69baa500b080d2b"
+        }
+      },
+      "route": [
+        "gpt-6-luna",
+        "low",
+        512
+      ],
+      "runner": "003945a8db7d98dc29e0dd3298fc2f53fa7177a31e0a0c4efac9d86054ca1a70"
+    },
+    "development": [
+      "2b6fabc06ed341af9add8cb849e37c90f7b3fb8565fce42d25dce00aae37444f",
+      "a058b32d86b296212d54cb7b8f13fac8de56a82ae19beb49457b2385e8bbfe13",
+      "442667b9465cf8070ae022fdc4e1f87cc6e7cd55030718d0133bf5b49bbf5713"
+    ],
+    "prior_gates": "a55c6eae71890db81d923e0160fa921a197775292a4e3a7954bcf0d5633d64b8",
+    "seeds": [
+      141,
+      271,
+      577
+    ],
+    "code": {
+      "luna_recovery_agent.py": "49377d94e82cd2958b1b5cf56bac5e871a53b19ae377b6011ba081c6e2cfbd9d",
+      "luna_recovery_quote.py": "e3cfe87484227cb3fb6d87969f63d9409bee0366f9d959d0945edc3cfe64871f",
+      "luna_recovery_score.py": "d6db4a4de1ba26efd3daf70ca2f2767b1c98647c1dc22f2c2c25b182fd1d1f1f",
+      "luna_recovery_search.py": "972bf32cca2e941ccd7902898bcddc9f633cc229c4b7a94117a77e8afcb76474",
+      "luna_precision_run.py": "1c3eef1c5684f1838f45af7b71d17fa52e00b3092fd7037fd16de572436c0a4f",
+      "luna_confirm_run.py": "ced538532c2c4246c2aaecdb109cb53bcfa618f149168a16a3a524d665a888a2",
+      "luna_stress_run.py": "8c61ca33ff4f4ca04b9c61ef9bcb79f38b5fb44f7c647a53b0018a9035ab4e5e",
+      "luna_precision_money.py": "63075e0082136b5c1ca68f6c0c19def919a981074e9ffdf3c3693dc4161043a6",
+      "luna_precision_policy.py": "1dd904124c7f9e938251cd60038dad8f975b4ce6df109bc3e21008f45badd483",
+      "luna_confirm_policy.py": "1948a8f4215d832e8f866058efe55cb41ad291096d758275c9f863fda2884d38",
+      "luna_stress_policy.py": "7a8dd74d1ac9af1d430f170e2ec229a618b17a05b883139fbadf19943d08cc70",
+      "luna_precision_calc.py": "bf4e9bd17b833554c82853698719456b50e47e645a4858236e9a1e904b611070",
+      "luna_evidence_policy.py": "66df88bdb0aa1740259fe39d18fcc9433abbcb09476f30ef0309a1f8402b7630",
+      "luna_lab_train.py": "8b654c75e26ebdbc8a5f01a5ff5a55b3ecab87cf33ad98277d5ace48fb7be06f",
+      "agent.py": "feb97dcb80e3c0499f95322f18cc5b44043bd2f194547557b4f54bc606877dbd",
+      "experiment.py": "a77d758303a49e539488f5a49791d1992b216a41d43626f2bed2a763746bae56",
+      "luna_recovery_run.py": "ffa9474a9fd58e490cd228423c4d9d251f2c89d4cec659597f345308ead87504",
+      "protocol.md": "5aa3d4e81fa2a87bae7c8f02351785550b97e2862c33a0b90601168327e97811"
+    }
+  },
+  "spec": "a57ffc49a1147e7c07d95a065c1aa468e0e561a5b19ba192ec4fc6ad00d50a53",
+  "search": "576adca0fb36b4fd721b5dfb6d60cf72cf19a548502287b893f35cdf3f18c2bf"
+}

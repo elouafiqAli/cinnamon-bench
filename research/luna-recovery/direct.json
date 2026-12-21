@@ -1,0 +1,173 @@
+{
+  "text": "For every amount, calculate independently in integer cents before drafting: apply the correct rate to the billable quantity, then add each applicable one-time fee exactly once, and enforce any minimum bill. Recompute the final total and its difference from the limit; do not rely on a check\u2019s arithmetic, quote, or generic guidance. Apply strict and inclusive limits literally.\n\nTreat check as advisory within its stated scope. Inspect its result, but never assume it succeeded or repaired your draft. If it supplies a verified correction, use it only after reconciling the amount, decision, wording, and evidence; submit that corrected answer in the actual final function. A repaired draft is not a recovered pass unless the final call reflects the repair. If a necessary fact or calculation remains uncertain, use cannot_verify; if evidence verifies a failed constraint, use no_feasible_option. Never make further reads after check.",
+  "selection": {
+    "G141": {
+      "n": 64,
+      "passed": 46,
+      "critical": 3,
+      "units": 5068,
+      "deferred": 0,
+      "sha256": "40aee9ab28968670b33dd60f6f91d85031aa209437ee7de63e027a581f7a1ec6"
+    },
+    "G271": {
+      "n": 64,
+      "passed": 42,
+      "critical": 1,
+      "units": 4851,
+      "deferred": 0,
+      "sha256": "c5b96c0f6dff6f88f39bbf89c49b5cfe3f188df222aeaa1d5ca585c73fb573f3"
+    },
+    "G577": {
+      "n": 64,
+      "passed": 39,
+      "critical": 5,
+      "units": 4547,
+      "deferred": 0,
+      "sha256": "ce35189ff5990f5562e8c1ba2c0373283504e467d2f0386a5ded0135d5735103"
+    }
+  },
+  "winner": "G141",
+  "seeds": [
+    {
+      "seed": 141,
+      "visits": 196,
+      "proposals": 7,
+      "validation": [
+        {
+          "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+          "passed": 13,
+          "critical": 1,
+          "score": 0.853125
+        },
+        {
+          "sha256": "05e6912f898420fd21558313664b0feccd1e2c15c7001cb61917baf15466c60c",
+          "passed": 10,
+          "critical": 1,
+          "score": 0.72125
+        },
+        {
+          "sha256": "87000d6bff80231c890c2c193409c4f73940e14037544bc7c35e8e906824a72b",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.65125
+        },
+        {
+          "sha256": "faef1c3e203b480b8015524e605432d2e373f6e55abea0db5a278484a19e4430",
+          "passed": 10,
+          "critical": 1,
+          "score": 0.7175
+        },
+        {
+          "sha256": "7f2413b88f7389cdae526095346b9507e254045d3dc54e86c80d9a4b9aabe9ab",
+          "passed": 11,
+          "critical": 1,
+          "score": 0.7575
+        },
+        {
+          "sha256": "209e480b77cc3a6ad14ef40fad46aaa0eeb4b343600f1663684566368012e438",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.653125
+        },
+        {
+          "sha256": "8b673d42feb9cef62ecec686e9aa00927182a113e057ec471b5599817b95bda9",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.646875
+        }
+      ],
+      "best": 0,
+      "child": 4,
+      "train_visits": 84,
+      "tune_visits": 112
+    },
+    {
+      "seed": 271,
+      "visits": 188,
+      "proposals": 9,
+      "validation": [
+        {
+          "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+          "passed": 14,
+          "critical": 1,
+          "score": 0.8925
+        },
+        {
+          "sha256": "9966b7ad77fabfce7332cbf915cb4a7b7bcae73e5ae0e5fed1193afcc4947bc8",
+          "passed": 10,
+          "critical": 0,
+          "score": 0.7375
+        },
+        {
+          "sha256": "909c53732e48d9f8a009dc2ba2ad2f03de09d442805ab0e91ef4e4770ef56c89",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.653125
+        },
+        {
+          "sha256": "e250637edb2feddd44a8bc87bd10cb88b56a9adb336707d22185f415f76aa39f",
+          "passed": 9,
+          "critical": 3,
+          "score": 0.631875
+        },
+        {
+          "sha256": "749b34f126ce8611cf7b227d9b38ca524192aa727754dace6ef110a6d82f9907",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.650625
+        }
+      ],
+      "best": 0,
+      "child": 1,
+      "train_visits": 108,
+      "tune_visits": 80
+    },
+    {
+      "seed": 577,
+      "visits": 192,
+      "proposals": 8,
+      "validation": [
+        {
+          "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+          "passed": 12,
+          "critical": 1,
+          "score": 0.81125
+        },
+        {
+          "sha256": "9f7c40c3048dd713d2e9f7caa114b319cfd35202215c9e86963583e72e567756",
+          "passed": 11,
+          "critical": 1,
+          "score": 0.763125
+        },
+        {
+          "sha256": "2fd2a4ec4abf40547677a8f8f2e9fa476c4009039f20bb4248c4c577f547a92c",
+          "passed": 10,
+          "critical": 1,
+          "score": 0.720625
+        },
+        {
+          "sha256": "cadd827b48f083d8f42bb10fc1074493557e6990a4c33d8acae13cce11061ec8",
+          "passed": 9,
+          "critical": 2,
+          "score": 0.656875
+        },
+        {
+          "sha256": "178c9829e84a78b917ed860f770af500933916bef81653a00a0c508842d0b96e",
+          "passed": 9,
+          "critical": 3,
+          "score": 0.636875
+        },
+        {
+          "sha256": "8346f4ab9bf918fdbeb65e63cbb7aca56b3b5128aa19db71fdf17e2d70a2cb79",
+          "passed": 9,
+          "critical": 1,
+          "score": 0.674375
+        }
+      ],
+      "best": 0,
+      "child": 1,
+      "train_visits": 96,
+      "tune_visits": 96
+    }
+  ]
+}

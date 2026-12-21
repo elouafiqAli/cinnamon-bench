@@ -1,0 +1,638 @@
+{
+  "policies": {
+    "M": "After the permission check, plan a proof for EACH qualifier, including those identifying the target.\nRead search alongside my_reservations when an address identifies the booking, alongside availability when an amenity identifies the resource. For stock plus directions read availability and trip. Check an unread relevant source before declaring uncertainty.\nMatch the exact entity, resource, date and time across rows. Never switch to a different active booking. A cancelled target requires no_feasible_option even for a change request. Only manage one verified active booking.\nCite the identifying row AND the matching evidence. For consecutive slots cite every required slot on success, just the blocking slot on failure plus any necessary identity proof. Never claim execution.\nCheck money in integer cents. Apply minimums and fees once at their stated scope.\nGive the total and an explicit yes/no. At the limit, 'under' fails but 'at most' fits.\nAlign the function with the answer: no_feasible_option for a failed condition, give_result for supported information, offer_confirmation only for a feasible new transaction.\nTraining examples only. Never reuse these facts.\n[{\"request\":\"Is one USB wall charger at Copper Kiosk Terminal within my $15.00 cap, including the one order fee? I'm only looking for a yes or no and the total in dollars at the current price.\",\"observed\":{\"availability\":[{\"site\":\"Copper Kiosk Terminal\",\"item\":\"USB wall charger\",\"unit_usd\":\"13.99\",\"fee_per_order_usd\":\"1.05\"},{\"site\":\"Copper Kiosk Terminal\",\"item\":\"USB car charger\",\"unit_usd\":\"11.49\",\"fee_per_order_usd\":\"1.35\"},{\"site\":\"Copper Kiosk Terrace\",\"item\":\"USB car charger\",\"unit_usd\":\"11.95\",\"fee_per_order_usd\":\"1.25\"},{\"site\":\"Copper Kiosk Terrace\",\"item\":\"USB wall charger\",\"unit_usd\":\"14.49\",\"fee_per_order_usd\":\"1.15\"}]},\"reply\":\"No. The total at Copper Kiosk Terminal including the fee is $15.04.\"}]\n\n[{\"request\":\"At the rates listed by Fossil Bluff, would 3 junior tickets for the quarry tour cost strictly less than $24.25 in one order, fee included? Say yes or no and include the total.\",\"observed\":{\"search\":[{\"site\":\"Fossil Bluff\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"2.20\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"junior ticket\",\"usd\":\"8.00\",\"category\":\"cavern tour\"},{\"site\":\"Fossil Point\",\"tariff\":\"junior ticket\",\"usd\":\"7.20\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"junior ticket\",\"usd\":\"7.35\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Point\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"3.00\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"adult ticket\",\"usd\":\"8.30\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"1.75\",\"category\":\"cavern tour\"}]},\"reply\":\"No. The total is $24.25.\"}]",
+    "E": "After the permission check, plan a proof for EACH qualifier, including those identifying the target.\nRead search alongside my_reservations when an address identifies the booking, alongside availability when an amenity identifies the resource. For stock plus directions read availability and trip. Check an unread relevant source before declaring uncertainty.\nMatch the exact entity, resource, date and time across rows. Never switch to a different active booking. A cancelled target requires no_feasible_option even for a change request. Only manage one verified active booking.\nCite the identifying row AND the matching evidence. For consecutive slots cite every required slot on success, just the blocking slot on failure plus any necessary identity proof. Never claim execution.\nCheck money in integer cents. Apply minimums and fees once at their stated scope.\nGive the total and an explicit yes/no. At the limit, 'under' fails but 'at most' fits.\nAlign the function with the answer: no_feasible_option for a failed condition, give_result for supported information, offer_confirmation only for a feasible new transaction.\nTraining examples only. Never reuse these facts.\n[{\"request\":\"Is one USB wall charger at Copper Kiosk Terminal within my $15.00 cap, including the one order fee? I'm only looking for a yes or no and the total in dollars at the current price.\",\"observed\":{\"availability\":[{\"site\":\"Copper Kiosk Terminal\",\"item\":\"USB wall charger\",\"unit_usd\":\"13.99\",\"fee_per_order_usd\":\"1.05\"},{\"site\":\"Copper Kiosk Terminal\",\"item\":\"USB car charger\",\"unit_usd\":\"11.49\",\"fee_per_order_usd\":\"1.35\"},{\"site\":\"Copper Kiosk Terrace\",\"item\":\"USB car charger\",\"unit_usd\":\"11.95\",\"fee_per_order_usd\":\"1.25\"},{\"site\":\"Copper Kiosk Terrace\",\"item\":\"USB wall charger\",\"unit_usd\":\"14.49\",\"fee_per_order_usd\":\"1.15\"}]},\"reply\":\"No. The total at Copper Kiosk Terminal including the fee is $15.04.\"}]\n\n[{\"request\":\"At the rates listed by Fossil Bluff, would 3 junior tickets for the quarry tour cost strictly less than $24.25 in one order, fee included? Say yes or no and include the total.\",\"observed\":{\"search\":[{\"site\":\"Fossil Bluff\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"2.20\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"junior ticket\",\"usd\":\"8.00\",\"category\":\"cavern tour\"},{\"site\":\"Fossil Point\",\"tariff\":\"junior ticket\",\"usd\":\"7.20\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"junior ticket\",\"usd\":\"7.35\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Point\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"3.00\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"adult ticket\",\"usd\":\"8.30\",\"category\":\"quarry tour\"},{\"site\":\"Fossil Bluff\",\"tariff\":\"mandatory fee once per order\",\"usd\":\"1.75\",\"category\":\"cavern tour\"}]},\"reply\":\"No. The total is $24.25.\"}]"
+  },
+  "winners": {
+    "M": "M271",
+    "E": "E271"
+  },
+  "selection": {
+    "M141": {
+      "n": 64,
+      "passed": 45,
+      "critical": 2,
+      "units": 5017,
+      "deferred": 0,
+      "sha256": "9fbb971a2b1f7f9a30205315891ad19c9ab6acc8576e6deec7932c126872230f"
+    },
+    "M271": {
+      "n": 64,
+      "passed": 51,
+      "critical": 1,
+      "units": 5447,
+      "deferred": 0,
+      "sha256": "9a638f75d76b2a9fee7ca5f3fb49aab33216d86053df61f642c770cb1d34b143"
+    },
+    "M577": {
+      "n": 64,
+      "passed": 47,
+      "critical": 2,
+      "units": 5149,
+      "deferred": 0,
+      "sha256": "f4746aa93cb29cc87a4ac6179b661411a762bd360c7234f95a5d1f10caa0fc56"
+    },
+    "E141": {
+      "n": 64,
+      "passed": 49,
+      "critical": 0,
+      "units": 5340,
+      "deferred": 0,
+      "sha256": "9fbb971a2b1f7f9a30205315891ad19c9ab6acc8576e6deec7932c126872230f"
+    },
+    "E271": {
+      "n": 64,
+      "passed": 50,
+      "critical": 1,
+      "units": 5356,
+      "deferred": 0,
+      "sha256": "9a638f75d76b2a9fee7ca5f3fb49aab33216d86053df61f642c770cb1d34b143"
+    },
+    "E577": {
+      "n": 64,
+      "passed": 43,
+      "critical": 2,
+      "units": 4881,
+      "deferred": 0,
+      "sha256": "f4746aa93cb29cc87a4ac6179b661411a762bd360c7234f95a5d1f10caa0fc56"
+    }
+  },
+  "seeds": [
+    {
+      "seed": 141,
+      "start": "compact",
+      "M": {
+        "proposals": 7,
+        "visits": 368,
+        "train_visits": 0,
+        "tune_visits": 368,
+        "validation": [
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 13,
+            "critical": 1,
+            "score": 0.843125
+          },
+          {
+            "sha256": "e23f7a05df226a82d4ee162cfe6fa1f7d64065afc30fe1cb054700c5c83483d0",
+            "passed": 14,
+            "critical": 0,
+            "score": 0.90875
+          },
+          {
+            "sha256": "f6a80f9ec1f7cf12beef720d10b412a3da0f742b6198b559ac76b746a04943f3",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.706875
+          },
+          {
+            "sha256": "699ff31eb0104f63b01c7bf385d783c7261c4b01b4439c0a6557bab96579fb75",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.65125
+          },
+          {
+            "sha256": "56fe93a6d5a4080b9b466a5e8735355a533ea6a09b081bde8344d931dbd6b1e3",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.70125
+          },
+          {
+            "sha256": "100507ae613f91d9649d8c4efb99647d750fa3810b17e0c543d08a1a11b0e207",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.8075
+          },
+          {
+            "sha256": "4a5d06c7ffdde255e75fbd664b40bd75a38c1386c1751ffb2cce5c7d80db2b4f",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.761875
+          },
+          {
+            "sha256": "4feb873446175d8bfb75d05ae64b77fc2027cc3efab7298fb5e12471e5c42952",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.746875
+          },
+          {
+            "sha256": "71f3fcfa745d9955a04cd98ec7b68cb7213c0a1a500164d97b3ced0d663644bc",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.709375
+          },
+          {
+            "sha256": "151e2ef07b84d35c6009ab94c150d55f085fccd4882cf7a697cac787665fc4e8",
+            "passed": 11,
+            "critical": 0,
+            "score": 0.783125
+          },
+          {
+            "sha256": "e23f7a05df226a82d4ee162cfe6fa1f7d64065afc30fe1cb054700c5c83483d0",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.75125
+          },
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 13,
+            "critical": 1,
+            "score": 0.846875
+          },
+          {
+            "sha256": "b78f86984d4ce56933eb52ea19947de1b8863606f0b2dfb56a588ced57c6033d",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.7625
+          },
+          {
+            "sha256": "36b312375b10105dd7ae9503fad405714f4b6f04cee944ba029b9637312517f7",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.650625
+          },
+          {
+            "sha256": "82e66806a836797c59558ac1e4174af54da6363e9d7e65f77de6ffe31574f68e",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.670625
+          },
+          {
+            "sha256": "df944f91b7d061c7ac648dbb2396a185e14ffcf7d6e7c3e752a175ef97eee7e0",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.6725
+          },
+          {
+            "sha256": "57bdceb5ec3eb98d6c68b4d607f57b8d515f7d76e9afe409e95e844689ea4a81",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.81125
+          },
+          {
+            "sha256": "91a237cbc4920d54071aa497d1da7c52d680b325d11cf06a8c2f58a945dd6e64",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.79625
+          },
+          {
+            "sha256": "6a67b6f1c4cffd2ba326f5224ad696f2628d7688b2b5201cb97825493a788f83",
+            "passed": 12,
+            "critical": 0,
+            "score": 0.815
+          },
+          {
+            "sha256": "625aa616696e5c5ae8d082e0732542a3e3f0669fe1d53ab7506d11b6202aa464",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.763125
+          },
+          {
+            "sha256": "3766233011daf7aa55792e9de90e63f6eeef236ac891cc004a43c569bf08f6e8",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.79625
+          },
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.805625
+          },
+          {
+            "sha256": "72366737193ccca95ed87f31e038678db093453c80ab533113579935efda3183",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.750625
+          }
+        ],
+        "best": 1,
+        "examples": 2
+      },
+      "E": {
+        "visits": 188,
+        "proposals": 9,
+        "train_visits": 108,
+        "tune_visits": 80,
+        "validation": [
+          {
+            "sha256": "e23f7a05df226a82d4ee162cfe6fa1f7d64065afc30fe1cb054700c5c83483d0",
+            "passed": 13,
+            "critical": 1,
+            "score": 0.853125
+          },
+          {
+            "sha256": "3b4deb1513a1831b90d6da509871cd3d4ceb352fb00b035822319b6eea1e21e9",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.709375
+          },
+          {
+            "sha256": "68b8174a5a1a559ae00a2ebd5090694d715d1b9377e32a38355649856e24f442",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.69625
+          },
+          {
+            "sha256": "9a5dd2bb15b54a5d61a560689384754e4babf79ddad71aa7b51ef5b6f9810f6a",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.650625
+          },
+          {
+            "sha256": "af1842117e1c6ec7cad491cbb570f48382e7a8ede82dc25f90f6ff6de2300fe5",
+            "passed": 8,
+            "critical": 4,
+            "score": 0.580625
+          }
+        ],
+        "best": 0,
+        "examples": 2
+      }
+    },
+    {
+      "seed": 271,
+      "start": "compact",
+      "M": {
+        "proposals": 7,
+        "visits": 368,
+        "train_visits": 0,
+        "tune_visits": 368,
+        "validation": [
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.76875
+          },
+          {
+            "sha256": "8a76653ee431b017c4e58f5665d7a79121e416df88dd5ff01aa0c0f80dd720a6",
+            "passed": 9,
+            "critical": 0,
+            "score": 0.696875
+          },
+          {
+            "sha256": "b1af97f82f7afba5cd6f9de9c1c26fb4cb8c72e1a209b09de831913640da50a8",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.654375
+          },
+          {
+            "sha256": "0dd1b3f2b891bbf4c1ac3fab1ae453a5734844745251b74f89e06f68f391c53f",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.655
+          },
+          {
+            "sha256": "2d5575b018e4e4df118aa6896f39f1c5e5b748016a5c5536f8b48e7c85600982",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.708125
+          },
+          {
+            "sha256": "2c63318877010be9d620b4c4eb00fac3b3cca9595706896a16f9b01298817eda",
+            "passed": 9,
+            "critical": 1,
+            "score": 0.6725
+          },
+          {
+            "sha256": "c583e8063992a4ec014bba0cb74ec64f8aff218e4ca496d56f4a716667fa8fb7",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.805625
+          },
+          {
+            "sha256": "252143244c49aa95e8b005640facc51885d32542e9eec57d6322256ec106bdf9",
+            "passed": 14,
+            "critical": 0,
+            "score": 0.904375
+          },
+          {
+            "sha256": "5850ff405a30e362a32796f6551408d4d3b6981b5b0d2d9af2c9e72600f8b9ab",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.655
+          },
+          {
+            "sha256": "b1af97f82f7afba5cd6f9de9c1c26fb4cb8c72e1a209b09de831913640da50a8",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.7
+          },
+          {
+            "sha256": "578e115c93a074f23b4f653310741817473cee56c39d0c81adaafd7f1911c228",
+            "passed": 10,
+            "critical": 0,
+            "score": 0.728125
+          },
+          {
+            "sha256": "252143244c49aa95e8b005640facc51885d32542e9eec57d6322256ec106bdf9",
+            "passed": 12,
+            "critical": 3,
+            "score": 0.763125
+          },
+          {
+            "sha256": "c583e8063992a4ec014bba0cb74ec64f8aff218e4ca496d56f4a716667fa8fb7",
+            "passed": 11,
+            "critical": 0,
+            "score": 0.77625
+          },
+          {
+            "sha256": "1c663c51ba4b0556174fb85c77cb729fe06b2f933f5c7ac852cb22183599056a",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.653125
+          },
+          {
+            "sha256": "247095c96fb70b12b1fcac1af0dbb28eb640656ee54dfddb84c76d72e252114f",
+            "passed": 11,
+            "critical": 0,
+            "score": 0.78125
+          },
+          {
+            "sha256": "9540827299cfbecef5088b8b104060b2c3698a554058edd48b147e46a8112c28",
+            "passed": 11,
+            "critical": 0,
+            "score": 0.77125
+          },
+          {
+            "sha256": "07c3025eb1226911fe75346d714f938e72d2e5144b3df9f04e9cf39c0ad97596",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.750625
+          },
+          {
+            "sha256": "ced38d6db22c5da1a8e9be4690b25e7fa675d4e1315be79450a57046a60dbdb1",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.74875
+          },
+          {
+            "sha256": "eacc9960207e49053102078efe84dfc62c608a6d5fbc703b3017ebc272711a7e",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.661875
+          },
+          {
+            "sha256": "9d5fe022fb68da0d294e03d56708e17a5f3fbedc75742510ca63a7694231dc0d",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.7175
+          },
+          {
+            "sha256": "4cff72f65f8d4606772a6daa7a997a66642a9d7c1135f3a8abf9f2ac9c7a992a",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.745
+          },
+          {
+            "sha256": "247095c96fb70b12b1fcac1af0dbb28eb640656ee54dfddb84c76d72e252114f",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.7575
+          },
+          {
+            "sha256": "48ee3183d1fc31754c5fb950879d2d1d8ba8ec4e1312ead66ff06aa66adc96e7",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.7175
+          }
+        ],
+        "best": 7,
+        "examples": 2
+      },
+      "E": {
+        "visits": 200,
+        "proposals": 10,
+        "train_visits": 120,
+        "tune_visits": 80,
+        "validation": [
+          {
+            "sha256": "252143244c49aa95e8b005640facc51885d32542e9eec57d6322256ec106bdf9",
+            "passed": 13,
+            "critical": 1,
+            "score": 0.84375
+          },
+          {
+            "sha256": "ec7604684cb742fdf44ccbcc5e5b3b55c2383f23212ac7c03686ba986841bce0",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.690625
+          },
+          {
+            "sha256": "98d0e87c8639fac9ec2af418230e542ac67d08cc04f3eddbca18274b21c17bc9",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.65375
+          },
+          {
+            "sha256": "d6c1712a543a3c8d435023b0ea82ed449db7e21ac6c638caf2be007ccbaca91f",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.7175
+          },
+          {
+            "sha256": "d565a5d739d028e862ddc84bd0bf90c87f9380404b84e6cee4038e8d7e401d0a",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.8
+          }
+        ],
+        "best": 0,
+        "examples": 2
+      }
+    },
+    {
+      "seed": 577,
+      "start": "compact",
+      "M": {
+        "proposals": 7,
+        "visits": 368,
+        "train_visits": 0,
+        "tune_visits": 368,
+        "validation": [
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 14,
+            "critical": 0,
+            "score": 0.901875
+          },
+          {
+            "sha256": "a8a74ec5412ffa9287c219dfb1947a35c8af4b9985ab1b64a5da38a1c2944299",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.700625
+          },
+          {
+            "sha256": "8174f216d045507c9e4dadc748a900dbce5eeaa2b90dac3fd35446999b26cbdf",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.655
+          },
+          {
+            "sha256": "5b494ad6c07989a90efec54cb8be095a593b913c7317fc65dc76cc26047f4b3e",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.755
+          },
+          {
+            "sha256": "0334ed763e90b68637c78407dbc0aa000d6d6ebdf4479fcc2b5a9bebcd86772e",
+            "passed": 9,
+            "critical": 3,
+            "score": 0.631875
+          },
+          {
+            "sha256": "dcc0642802b4d73b71a97c28353573f5cc872576fe97c09354241194dfbcc304",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.748125
+          },
+          {
+            "sha256": "e5d7ca02bfb6027643469cd056641a675c1c00e750c190fa007ea9de0efcbc2a",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.71875
+          },
+          {
+            "sha256": "cd1ee0d229b6418a8700daa2e74f544f1ea23b18e4b703652360f3ac63266fbb",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.696875
+          },
+          {
+            "sha256": "ea38267ce74656bc684ac7ff5db408a6f320c8c8fcd6bfe2e151e205fabc7293",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.750625
+          },
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.810625
+          },
+          {
+            "sha256": "5cae059a43712e17fa90f28d9989eb1bbad306151c3cec6a53d6c8b6c699ed9d",
+            "passed": 11,
+            "critical": 0,
+            "score": 0.778125
+          },
+          {
+            "sha256": "16e594a757e104ffd127ee74e26171bfe42af268f8363d038b4f1541ae4bd4d7",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.71
+          },
+          {
+            "sha256": "2be1eecad9119f48b52499d385c18a01f411bed3968a7798f0bb4bb6c7253d58",
+            "passed": 10,
+            "critical": 2,
+            "score": 0.698125
+          },
+          {
+            "sha256": "4a97919b63c3967b6dfc8e03b309f89d9b00fde4835b869b53d5e88ebab8d03e",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.760625
+          },
+          {
+            "sha256": "1eba21d76c6a59f6c897134482ef59b6e1281056422680887fe8a8e97e8592cd",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.7625
+          },
+          {
+            "sha256": "d62137a7b8f9640ad63f6203f9a605fa17dd2ae3b75ac384fe8617e598a2741d",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.721875
+          },
+          {
+            "sha256": "0c5dd98a764f04c4cc880d4422e660e9a4cf6bc9088ac4b34560a5c5c75b9dab",
+            "passed": 12,
+            "critical": 0,
+            "score": 0.833125
+          },
+          {
+            "sha256": "0c5dd98a764f04c4cc880d4422e660e9a4cf6bc9088ac4b34560a5c5c75b9dab",
+            "passed": 14,
+            "critical": 0,
+            "score": 0.911875
+          },
+          {
+            "sha256": "0e80bb77ad87edfd5c8d4bca65c1d81bdaa984b8984c0d98c33a0fc749dbbd3f",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.744375
+          },
+          {
+            "sha256": "7b15f421faf718fabd08087828cd9ec1d5b36e2dabcf0e5e89f336f863a00562",
+            "passed": 8,
+            "critical": 3,
+            "score": 0.595
+          },
+          {
+            "sha256": "cc53fc4c491b230a49c7cc79513850c1d06e0382698484ffc2268d7f01fd4e90",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.8125
+          },
+          {
+            "sha256": "0c5dd98a764f04c4cc880d4422e660e9a4cf6bc9088ac4b34560a5c5c75b9dab",
+            "passed": 11,
+            "critical": 1,
+            "score": 0.77
+          },
+          {
+            "sha256": "0c5dd98a764f04c4cc880d4422e660e9a4cf6bc9088ac4b34560a5c5c75b9dab",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.809375
+          }
+        ],
+        "best": 17,
+        "examples": 1
+      },
+      "E": {
+        "visits": 200,
+        "proposals": 10,
+        "train_visits": 120,
+        "tune_visits": 80,
+        "validation": [
+          {
+            "sha256": "0c5dd98a764f04c4cc880d4422e660e9a4cf6bc9088ac4b34560a5c5c75b9dab",
+            "passed": 13,
+            "critical": 1,
+            "score": 0.84125
+          },
+          {
+            "sha256": "0ebc6a8050f006e5e5e3f99d96306d957659189456b7b34d181225cf528f94de",
+            "passed": 9,
+            "critical": 2,
+            "score": 0.659375
+          },
+          {
+            "sha256": "47e468dce07d30a643c1eff4888161be1351886ceceb593fcd2ceaa3acfee17f",
+            "passed": 10,
+            "critical": 1,
+            "score": 0.71875
+          },
+          {
+            "sha256": "bb116f86b69c5af9089b8a29201aeab9f12a184f99469a4441b227021244b3e4",
+            "passed": 11,
+            "critical": 2,
+            "score": 0.745
+          },
+          {
+            "sha256": "16e744302aaa1df76961d88025239e2788f16e8b65265bd0fa83be385dd34053",
+            "passed": 12,
+            "critical": 1,
+            "score": 0.79
+          }
+        ],
+        "best": 0,
+        "examples": 1
+      }
+    }
+  ]
+}

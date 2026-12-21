@@ -1,0 +1,47 @@
+{
+  "seeds": {
+    "141": {
+      "proposal_example_cases": 0,
+      "gepa_retained_start": true,
+      "G": {
+        "native_followed_by": {
+          "decide": 192
+        },
+        "reflection_cases": 42,
+        "reflection_groups": 37,
+        "validation_blocks": 7,
+        "distinct_validated_policies": 7
+      }
+    },
+    "271": {
+      "proposal_example_cases": 0,
+      "gepa_retained_start": true,
+      "G": {
+        "native_followed_by": {
+          "decide": 178
+        },
+        "reflection_cases": 54,
+        "reflection_groups": 41,
+        "validation_blocks": 5,
+        "distinct_validated_policies": 5
+      }
+    },
+    "577": {
+      "proposal_example_cases": 0,
+      "gepa_retained_start": true,
+      "G": {
+        "native_followed_by": {
+          "decide": 184
+        },
+        "reflection_cases": 48,
+        "reflection_groups": 37,
+        "validation_blocks": 6,
+        "distinct_validated_policies": 6
+      }
+    }
+  },
+  "proposal_example_cases": 0,
+  "reflection_cases": 117,
+  "reflection_groups": 67,
+  "training_pool": 304
+}

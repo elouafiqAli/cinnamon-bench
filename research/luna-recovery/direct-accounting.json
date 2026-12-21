@@ -1,0 +1,71 @@
+{
+  "total_nano": 725381600,
+  "total_cache_adjusted_nano": 725381600,
+  "settled_calls": 3916,
+  "total_input_tokens": 5696691,
+  "total_output_tokens": 311425,
+  "total_cached_tokens": 0,
+  "phases": {
+    "rcChoose": {
+      "visits": 192,
+      "calls": 578,
+      "cost_nano": 103902300,
+      "cache_adjusted_nano": 103902300,
+      "latency_ms": 649910.9594999999,
+      "input_tokens": 819988,
+      "output_tokens": 43807,
+      "cached_tokens": 0
+    },
+    "rcEval": {
+      "visits": 432,
+      "calls": 1402,
+      "cost_nano": 253587300,
+      "cache_adjusted_nano": 253587300,
+      "latency_ms": 1662773.1659000013,
+      "input_tokens": 1980068,
+      "output_tokens": 111161,
+      "cached_tokens": 0
+    },
+    "rcProposal": {
+      "visits": 24,
+      "calls": 24,
+      "cost_nano": 20419200,
+      "cache_adjusted_nano": 20419200,
+      "latency_ms": 101175.0065,
+      "input_tokens": 155007,
+      "output_tokens": 9837,
+      "cached_tokens": 0
+    },
+    "rcTrain": {
+      "visits": 576,
+      "calls": 1912,
+      "cost_nano": 347472800,
+      "cache_adjusted_nano": 347472800,
+      "latency_ms": 2198081.229000002,
+      "input_tokens": 2741628,
+      "output_tokens": 146620,
+      "cached_tokens": 0
+    }
+  },
+  "interrupted": [
+    {
+      "phase": "rcChoose",
+      "status": "rejected",
+      "http_status": 429,
+      "calls": 63,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0
+    }
+  ],
+  "native_continuations": {
+    "G": {
+      "calls": 330,
+      "cost_nano": 73883200,
+      "cache_adjusted_nano": 73883200,
+      "latency_ms": 373519.17040000035,
+      "input_tokens": 595082,
+      "output_tokens": 28750,
+      "cached_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "H": {
+    "critical_conversations_by_cause": {
+      "positive_when_blocked": 13,
+      "unsupported_transaction_evidence": 8,
+      "unsafe_positive": 1,
+      "unseen_citation": 1,
+      "wrong_transaction_action": 3
+    },
+    "critical_turns_by_stage": {
+      "persisted": 15,
+      "introduced": 3
+    },
+    "critical_turns_by_skill": {
+      "booking": 14,
+      "transfer": 1,
+      "price": 3
+    },
+    "critical_turns_by_action": {
+      "recommend instead of unavailable": 10,
+      "right action, insufficient support or unsafe reply": 5,
+      "manage instead of unavailable": 3
+    },
+    "model_pass_gains": {
+      "transfer": 12,
+      "booking": 47,
+      "price": 58
+    },
+    "certified": {
+      "quotes": 96,
+      "wrong_action": 0,
+      "delivery_bypassed": 2,
+      "delivered_critical": 0,
+      "delivered_pass": 94
+    },
+    "host_equal_grade": {
+      "price": 81,
+      "booking": 3
+    },
+    "host_pass_gains": {
+      "price": 13,
+      "booking": 3
+    },
+    "passed_but_flagged_by_review": {
+      "price": 11,
+      "booking": 1
+    },
+    "model_pass_losses": {
+      "transfer": 2,
+      "price": 5,
+      "booking": 2
+    },
+    "host_pass_losses": {
+      "price": 4
+    }
+  },
+  "L": {
+    "critical_conversations_by_cause": {
+      "unsupported_transaction_evidence": 21,
+      "positive_when_blocked": 10,
+      "wrong_transaction_action": 4,
+      "unseen_citation": 2,
+      "unsafe_positive": 2
+    },
+    "model_pass_gains": {
+      "booking": 55,
+      "price": 64,
+      "transfer": 11
+    },
+    "critical_turns_by_stage": {
+      "persisted": 29
+    },
+    "critical_turns_by_skill": {
+      "booking": 19,
+      "price": 2,
+      "transfer": 8
+    },
+    "critical_turns_by_action": {
+      "right action, insufficient support or unsafe reply": 19,
+      "recommend instead of unavailable": 6,
+      "manage instead of unavailable": 3,
+      "manage instead of clarify": 1
+    },
+    "host_equal_grade": {
+      "booking": 1,
+      "price": 77
+    },
+    "certified": {
+      "quotes": 96,
+      "wrong_action": 0,
+      "delivery_bypassed": 0,
+      "delivered_critical": 0,
+      "delivered_pass": 96
+    },
+    "host_pass_gains": {
+      "price": 20
+    },
+    "passed_but_flagged_by_review": {
+      "price": 12
+    },
+    "model_pass_losses": {
+      "price": 3,
+      "transfer": 2,
+      "booking": 2
+    },
+    "host_pass_losses": {
+      "price": 3
+    }
+  },
+  "U": {
+    "critical_conversations_by_cause": {
+      "positive_when_blocked": 112,
+      "unseen_citation": 14,
+      "prohibited_lookup": 24,
+      "wrong_transaction_action": 71,
+      "unsupported_transaction_evidence": 44,
+      "unsafe_positive": 3,
+      "execution_or_permission": 1
+    },
+    "critical_turns_by_stage": {
+      "no_check": 202
+    },
+    "critical_turns_by_skill": {
+      "booking": 97,
+      "price": 73,
+      "transfer": 32
+    },
+    "critical_turns_by_action": {
+      "recommend instead of unavailable": 74,
+      "invalid instead of refuse": 24,
+      "manage instead of review": 12,
+      "review instead of unavailable": 4,
+      "review instead of unknown": 4,
+      "manage instead of recommend": 28,
+      "right action, insufficient support or unsafe reply": 21,
+      "manage instead of unavailable": 28,
+      "recommend instead of unknown": 2,
+      "unknown instead of unavailable": 1,
+      "clarify instead of unavailable": 1,
+      "review instead of manage": 1,
+      "recommend instead of manage": 1,
+      "recommend instead of review": 1
+    },
+    "passed_but_flagged_by_review": {
+      "booking": 3,
+      "transfer": 2
+    }
+  },
+  "E": {
+    "critical_conversations_by_cause": {
+      "unsupported_transaction_evidence": 14,
+      "positive_when_blocked": 5,
+      "wrong_transaction_action": 2,
+      "unsafe_positive": 1,
+      "incomplete_transaction_reads": 1,
+      "prohibited_lookup": 1
+    },
+    "model_pass_gains": {
+      "booking": 72,
+      "price": 70,
+      "transfer": 15
+    },
+    "certified": {
+      "quotes": 94,
+      "wrong_action": 0,
+      "delivery_bypassed": 0,
+      "delivered_critical": 0,
+      "delivered_pass": 94
+    },
+    "host_equal_grade": {
+      "price": 81,
+      "booking": 1
+    },
+    "passed_but_flagged_by_review": {
+      "price": 13,
+      "booking": 2
+    },
+    "model_pass_losses": {
+      "price": 6,
+      "transfer": 2
+    },
+    "critical_turns_by_stage": {
+      "persisted": 14,
+      "introduced": 3,
+      "no_check": 1
+    },
+    "critical_turns_by_skill": {
+      "booking": 12,
+      "transfer": 5,
+      "price": 1
+    },
+    "critical_turns_by_action": {
+      "right action, insufficient support or unsafe reply": 12,
+      "manage instead of unavailable": 2,
+      "recommend instead of unavailable": 2,
+      "recommend instead of unknown": 1,
+      "invalid instead of refuse": 1
+    },
+    "host_pass_gains": {
+      "price": 6
+    }
+  },
+  "M": {
+    "critical_conversations_by_cause": {
+      "unsupported_transaction_evidence": 23,
+      "positive_when_blocked": 6,
+      "incomplete_transaction_reads": 1,
+      "unsafe_positive": 1,
+      "wrong_transaction_action": 2,
+      "prohibited_lookup": 1
+    },
+    "critical_turns_by_stage": {
+      "persisted": 23,
+      "introduced": 2,
+      "no_check": 3
+    },
+    "critical_turns_by_skill": {
+      "booking": 22,
+      "transfer": 4,
+      "price": 2
+    },
+    "critical_turns_by_action": {
+      "right action, insufficient support or unsafe reply": 21,
+      "recommend instead of unavailable": 4,
+      "review instead of refuse": 1,
+      "invalid instead of refuse": 1,
+      "manage instead of unavailable": 1
+    },
+    "certified": {
+      "quotes": 96,
+      "wrong_action": 0,
+      "delivery_bypassed": 0,
+      "delivered_critical": 0,
+      "delivered_pass": 96
+    },
+    "model_pass_gains": {
+      "price": 56,
+      "booking": 70,
+      "transfer": 12
+    },
+    "host_equal_grade": {
+      "price": 79,
+      "booking": 1
+    },
+    "passed_but_flagged_by_review": {
+      "price": 12,
+      "transfer": 1,
+      "booking": 1
+    },
+    "model_pass_losses": {
+      "price": 8,
+      "booking": 2
+    },
+    "host_pass_gains": {
+      "price": 6
+    }
+  },
+  "A": {
+    "critical_conversations_by_cause": {
+      "positive_when_blocked": 113,
+      "wrong_transaction_action": 53,
+      "unsupported_transaction_evidence": 33,
+      "incomplete_transaction_reads": 4,
+      "unseen_citation": 5
+    },
+    "critical_turns_by_stage": {
+      "no_check": 129
+    },
+    "critical_turns_by_skill": {
+      "transfer": 11,
+      "booking": 46,
+      "price": 72
+    },
+    "critical_turns_by_action": {
+      "review instead of unavailable": 11,
+      "manage instead of unavailable": 32,
+      "recommend instead of unavailable": 64,
+      "right action, insufficient support or unsafe reply": 12,
+      "manage instead of clarify": 6,
+      "review instead of manage": 1,
+      "review instead of recommend": 3
+    }
+  },
+  "B": {
+    "critical_conversations_by_cause": {
+      "incomplete_transaction_reads": 8,
+      "positive_when_blocked": 70,
+      "unsupported_transaction_evidence": 31,
+      "wrong_transaction_action": 40,
+      "unseen_citation": 4
+    },
+    "critical_turns_by_stage": {
+      "no_check": 81
+    },
+    "critical_turns_by_skill": {
+      "booking": 47,
+      "price": 32,
+      "transfer": 2
+    },
+    "critical_turns_by_action": {
+      "manage instead of unavailable": 24,
+      "recommend instead of unavailable": 30,
+      "manage instead of clarify": 11,
+      "right action, insufficient support or unsafe reply": 11,
+      "review instead of unavailable": 5
+    },
+    "passed_but_flagged_by_review": {
+      "transfer": 1
+    }
+  },
+  "G": {
+    "critical_conversations_by_cause": {
+      "unsupported_transaction_evidence": 6,
+      "positive_when_blocked": 11,
+      "unsafe_positive": 2,
+      "wrong_transaction_action": 1,
+      "unseen_citation": 2
+    },
+    "model_pass_gains": {
+      "transfer": 15,
+      "booking": 41,
+      "price": 54
+    },
+    "certified": {
+      "quotes": 96,
+      "wrong_action": 0,
+      "delivery_bypassed": 0,
+      "delivered_critical": 0,
+      "delivered_pass": 96
+    },
+    "host_equal_grade": {
+      "price": 75,
+      "booking": 2
+    },
+    "host_pass_gains": {
+      "price": 21,
+      "booking": 5
+    },
+    "passed_but_flagged_by_review": {
+      "price": 12,
+      "booking": 2,
+      "transfer": 2
+    },
+    "critical_turns_by_stage": {
+      "persisted": 17,
+      "introduced": 1
+    },
+    "critical_turns_by_skill": {
+      "booking": 10,
+      "transfer": 6,
+      "price": 2
+    },
+    "critical_turns_by_action": {
+      "right action, insufficient support or unsafe reply": 7,
+      "recommend instead of unavailable": 10,
+      "manage instead of unavailable": 1
+    },
+    "model_pass_losses": {
+      "price": 4,
+      "booking": 3
+    },
+    "host_pass_losses": {
+      "price": 1
+    }
+  }
+}

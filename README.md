@@ -93,6 +93,7 @@ The team iteratively designed the prompts and rules for baseline B with Astra Ul
 | [Beyond GEPA](research/beyond-gepa/) | [SIMBA and MIPROv2](scripts/beyond_search.py) plus a [factual verifier](scripts/beyond_verify_arm.py) |
 | [Luna reasoning study](research/luna-effort/) | [GEPA and MIPROv2 with reasoning off and low](research/luna-effort/stats.json) and [independent verifier settings](research/luna-effort/stages/stats.json) |
 | [Luna Low and NOOA](research/luna-low/) | [Matched Astra-designed control, three-seed DSPy search and seven-policy pilot](research/luna-low/results.json) with [grader audits](research/luna-low/diagnostics.json) |
+| [Luna Low with live NOOA checks](research/luna-recovery/) | [Basic tools, Astra-designed controls, MIPROv2 and two GEPA paths](research/luna-recovery/results.json) · [Recovery by stage](research/luna-recovery/transitions.json) |
 | [Luna Low with action and price checks](research/luna-precision/) | [Mixed tasks](research/luna-precision/results.json) · [Explicit yes or no](research/luna-confirm/) · [Varied price requests](research/luna-stress/) |
 | [Luna Low evidence study](research/luna-evidence/) | [Astra-designed baseline vs MIPROv2 and GEPA](research/luna-evidence/results.json) · [Blind response audit](research/luna-evidence/reply-audit.json) |
 | [Scripts](scripts/) | [Check scores and estimate costs](scripts/reader.py) or [run an experiment](scripts/run_experiment.py) |

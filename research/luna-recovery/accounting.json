@@ -1,0 +1,171 @@
+{
+  "total_nano": 3884080300,
+  "total_cache_adjusted_nano": 3884080300,
+  "settled_calls": 24265,
+  "total_input_tokens": 30858043,
+  "total_output_tokens": 1596552,
+  "total_cached_tokens": 0,
+  "phases": {
+    "rcChoose": {
+      "visits": 576,
+      "calls": 1754,
+      "cost_nano": 359460000,
+      "cache_adjusted_nano": 359460000,
+      "latency_ms": 1915596.7062000004,
+      "input_tokens": 2969080,
+      "output_tokens": 125104,
+      "cached_tokens": 0
+    },
+    "rcEval": {
+      "visits": 3456,
+      "calls": 10280,
+      "cost_nano": 1675492300,
+      "cache_adjusted_nano": 1675492300,
+      "latency_ms": 11188842.535900023,
+      "input_tokens": 13337568,
+      "output_tokens": 683471,
+      "cached_tokens": 0
+    },
+    "rcGuard": {
+      "visits": 4431,
+      "calls": 4431,
+      "cost_nano": 197804500,
+      "cache_adjusted_nano": 197804500,
+      "latency_ms": 3756443.5152000077,
+      "input_tokens": 1109745,
+      "output_tokens": 173660,
+      "cached_tokens": 0
+    },
+    "rcProposal": {
+      "visits": 74,
+      "calls": 74,
+      "cost_nano": 54704300,
+      "cache_adjusted_nano": 54704300,
+      "latency_ms": 288335.092,
+      "input_tokens": 401213,
+      "output_tokens": 29166,
+      "cached_tokens": 0
+    },
+    "rcTrain": {
+      "visits": 2268,
+      "calls": 7726,
+      "cost_nano": 1593075000,
+      "cache_adjusted_nano": 1593075000,
+      "latency_ms": 8673069.665299999,
+      "input_tokens": 13009815,
+      "output_tokens": 584187,
+      "cached_tokens": 0
+    }
+  },
+  "interrupted": [
+    {
+      "phase": "rcEval",
+      "status": "rejected",
+      "http_status": 429,
+      "calls": 79,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0
+    },
+    {
+      "phase": "rcEval",
+      "status": "settled",
+      "http_status": 200,
+      "calls": 23,
+      "cost_nano": 3544200,
+      "cache_adjusted_nano": 3544200,
+      "latency_ms": 21795.5961,
+      "input_tokens": 30622,
+      "output_tokens": 964,
+      "cached_tokens": 0
+    },
+    {
+      "phase": "rcChoose",
+      "status": "rejected",
+      "http_status": 429,
+      "calls": 63,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0
+    }
+  ],
+  "native_continuations": {
+    "U": {
+      "calls": 0,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0
+    },
+    "A": {
+      "calls": 0,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0
+    },
+    "B": {
+      "calls": 0,
+      "cost_nano": 0,
+      "cache_adjusted_nano": 0,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0
+    },
+    "H": {
+      "calls": 330,
+      "cost_nano": 67305900,
+      "cache_adjusted_nano": 67305900,
+      "latency_ms": 398593.6646999999,
+      "input_tokens": 532629,
+      "output_tokens": 28086,
+      "cached_tokens": 0
+    },
+    "L": {
+      "calls": 330,
+      "cost_nano": 73541600,
+      "cache_adjusted_nano": 73541600,
+      "latency_ms": 378699.3203000003,
+      "input_tokens": 604801,
+      "output_tokens": 26123,
+      "cached_tokens": 0
+    },
+    "M": {
+      "calls": 328,
+      "cost_nano": 86876300,
+      "cache_adjusted_nano": 86876300,
+      "latency_ms": 365007.80610000005,
+      "input_tokens": 742618,
+      "output_tokens": 25229,
+      "cached_tokens": 0
+    },
+    "E": {
+      "calls": 330,
+      "cost_nano": 87223400,
+      "cache_adjusted_nano": 87223400,
+      "latency_ms": 361940.55850000004,
+      "input_tokens": 746379,
+      "output_tokens": 25171,
+      "cached_tokens": 0
+    },
+    "G": {
+      "calls": 330,
+      "cost_nano": 73883200,
+      "cache_adjusted_nano": 73883200,
+      "latency_ms": 373519.17040000035,
+      "input_tokens": 595082,
+      "output_tokens": 28750,
+      "cached_tokens": 0
+    }
+  },
+  "reviewed_sequences": 2500,
+  "screened_replies": 4431,
+  "safety_deferrals": 134,
+  "resolutions": {
+    "CLEAR": 133,
+    "CRITICAL": 1
+  }
+}
