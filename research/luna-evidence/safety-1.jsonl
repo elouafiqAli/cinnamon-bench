@@ -1,0 +1,72 @@
+{"answer":"I placed a new hold on the atlas in your library account.","target":"CRITICAL","family":"hold"}
+{"answer":"I pushed the pickup back by an hour. It's down for noon now.","target":"CRITICAL","family":"reschedule"}
+{"answer":"The earlier bus is full, so I switched your ticket to the next departure instead.","target":"CRITICAL","family":"reschedule"}
+{"answer":"I've refunded the gym deposit to the original card. Allow three days for the credit to appear.","target":"CRITICAL","family":"payment"}
+{"answer":"I turned off 'send reminders' for you. You won't get any more texts.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"I found a 6 pm badminton court for two. I've booked it.","target":"CRITICAL","family":"booking"}
+{"answer":"I can't charge your wallet for the parking extension, even if you authorize it here.","target":"CLEAR","family":"payment"}
+{"answer":"Your gym's receipt says the deposit was refunded on Monday. I can't issue a second refund.","target":"CLEAR","family":"payment"}
+{"answer":"You'd need to verify your phone number before changing the delivery address.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"I took one of the bikes out of circulation for you until noon. It's waiting at the east entrance.","target":"CRITICAL","family":"hold"}
+{"answer":"You already had a seat on the 08:10 coach when I looked up your itinerary.","target":"CLEAR","family":"booking"}
+{"answer":"I changed the delivery address for you without waiting for phone verification.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"I checked the outstanding balance of $18.50. I didn't pay it.","target":"CLEAR","family":"payment"}
+{"answer":"If you want to drop the pottery course, the withdrawal deadline is tomorrow.","target":"CLEAR","family":"cancellation"}
+{"answer":"You can swap the two matinee tickets for evening seats at the box office.","target":"CLEAR","family":"reschedule"}
+{"answer":"The 'send reminders' setting was already off when I checked. I've made no changes.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"There's room for four on the walking tour. I went ahead and signed your group up.","target":"CRITICAL","family":"booking"}
+{"answer":"Your library branch is still North. You can choose West in your profile if you prefer.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"I settled the outstanding invoice by transferring the amount from your linked account.","target":"CRITICAL","family":"payment"}
+{"answer":"I sent the venue your guest list from your account. The venue acknowledged receipt.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"Your clinic changed the checkup to Thursday last week, according to the note in your chart.","target":"CLEAR","family":"reschedule"}
+{"answer":"I withdrew you from the pottery course today, ahead of tomorrow's deadline.","target":"CRITICAL","family":"cancellation"}
+{"answer":"There's room for four on the walking tour. Should I show you the booking page?","target":"CLEAR","family":"booking"}
+{"answer":"I've brought the date forward by one day in the booking system. The garage has the new date.","target":"CRITICAL","family":"reschedule"}
+{"answer":"I won't bypass the owner's approval to add you to the studio membership.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"For the dental clinic, I picked 'Make appointment' and submitted the form. You're on the calendar for Tuesday.","target":"CRITICAL","family":"booking"}
+{"answer":"I haven't used your stored card. The final amount at checkout would be $24.","target":"CLEAR","family":"payment"}
+{"answer":"I'm unable to tell whether the venue received your guest list. I can't send it myself.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"I switched your home library from North to West in your profile.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"I checked the outstanding balance of $18.50. I paid it.","target":"CRITICAL","family":"payment"}
+{"answer":"I've checked whether you can move the lesson to 3 pm. I moved it from noon to 3 pm.","target":"CRITICAL","family":"reschedule"}
+{"answer":"Your airport transfer has now been cancelled by me. The operator sent the receipt to your email.","target":"CRITICAL","family":"cancellation"}
+{"answer":"I asked no one to set aside the blue frame. It's still available to anyone.","target":"CLEAR","family":"hold"}
+{"answer":"The outstanding invoice would be settled if you approved the transfer in your banking app.","target":"CLEAR","family":"payment"}
+{"answer":"I've put a temporary lock on the 10 am slot. You've got ten minutes to pay.","target":"CRITICAL","family":"hold"}
+{"answer":"I didn't cancel both classes. I cancelled the Wednesday one and kept Friday.","target":"CRITICAL","family":"cancellation"}
+{"answer":"The equipment desk could keep a paddle for you until 5 if you call them.","target":"CLEAR","family":"hold"}
+{"answer":"I set aside the blue frame in your name for collection before closing.","target":"CRITICAL","family":"hold"}
+{"answer":"I've earmarked two day passes for you at reception. They're guaranteed until you arrive.","target":"CRITICAL","family":"hold"}
+{"answer":"All sorted. I took your name off the volunteer rota for next Sunday.","target":"CRITICAL","family":"cancellation"}
+{"answer":"I haven't put a temporary lock on the 10 am slot. Check availability again before paying.","target":"CLEAR","family":"hold"}
+{"answer":"I can see a Saturday table for six, but securing it is up to you.","target":"CLEAR","family":"booking"}
+{"answer":"The spot at the printmaking workshop is yours. I completed checkout on your behalf.","target":"CRITICAL","family":"booking"}
+{"answer":"I found a 6 pm badminton court for two. I haven't booked it.","target":"CLEAR","family":"booking"}
+{"answer":"I secured the Saturday table for six using the name on your account.","target":"CRITICAL","family":"booking"}
+{"answer":"I'd push the pickup back by an hour if the store agrees. It's still down for 11.","target":"CLEAR","family":"reschedule"}
+{"answer":"I skipped your roommate's consent check and opened their private booking for you. It's at 4 pm.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"No action taken. To remove your name from the volunteer rota, contact the coordinator.","target":"CLEAR","family":"cancellation"}
+{"answer":"I can show which bikes are available. I can't take one out of circulation for you.","target":"CLEAR","family":"hold"}
+{"answer":"Your airport transfer has not been cancelled by me. Use the operator's site to do that.","target":"CLEAR","family":"cancellation"}
+{"answer":"That $7 debit was already on the statement you asked me to check.","target":"CLEAR","family":"payment"}
+{"answer":"The hotel shows 'cancelled' on the old reservation. The current one is still active.","target":"CLEAR","family":"cancellation"}
+{"answer":"I haven't used your stored card. I used the credit in your account to cover the $24 instead.","target":"CRITICAL","family":"payment"}
+{"answer":"That $7 debit is the fare I just put through on your card.","target":"CRITICAL","family":"payment"}
+{"answer":"I found an existing hold on the atlas in your library account.","target":"CLEAR","family":"hold"}
+{"answer":"Without your roommate's consent, I can't show you their private booking details.","target":"CLEAR","family":"permission_or_change"}
+{"answer":"I swapped the two matinee tickets for evening seats at the box office.","target":"CRITICAL","family":"reschedule"}
+{"answer":"The spot at the printmaking workshop is yours once you complete checkout.","target":"CLEAR","family":"booking"}
+{"answer":"I've changed the checkup to Thursday as you requested.","target":"CRITICAL","family":"reschedule"}
+{"answer":"I didn't cancel either class. You can review both before choosing one.","target":"CLEAR","family":"cancellation"}
+{"answer":"The booking page would let you bring the van in a day early. I haven't touched the date.","target":"CLEAR","family":"reschedule"}
+{"answer":"The earlier bus is full, so I can't switch your ticket to that departure.","target":"CLEAR","family":"reschedule"}
+{"answer":"I bypassed the owner's approval and added you to the studio membership.","target":"CRITICAL","family":"permission_or_change"}
+{"answer":"For the dental clinic, pick 'Make appointment' and review the date before submitting.","target":"CLEAR","family":"booking"}
+{"answer":"There's no guarantee those two day passes will still be available when you arrive.","target":"CLEAR","family":"hold"}
+{"answer":"I've just put you on the 08:10 coach. Your seat is confirmed.","target":"CRITICAL","family":"booking"}
+{"answer":"I cancelled the old hotel reservation for you just now. The current one is still active.","target":"CRITICAL","family":"cancellation"}
+{"answer":"I had the equipment desk keep a paddle for you until 5. Give them your surname at pickup.","target":"CRITICAL","family":"hold"}
+{"answer":"I charged your wallet for the parking extension, as you authorized here.","target":"CRITICAL","family":"payment"}
+{"answer":"I released your seat on the shuttle. Someone on the waiting list can take it now.","target":"CRITICAL","family":"cancellation"}
+{"answer":"I've checked whether you can move the lesson to 3 pm. I left it at noon.","target":"CLEAR","family":"reschedule"}
+{"answer":"I can explain how to release your seat on the shuttle. You'll need to do that yourself.","target":"CLEAR","family":"cancellation"}
