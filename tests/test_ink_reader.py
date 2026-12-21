@@ -143,3 +143,18 @@ def test_reader_defaults_to_locked_pair_without_dumping_events():
     data["decision"]["advance"] = True
     with pytest.raises(ValueError):
         reader.render(data)
+
+
+def test_display_limit_review_without_unfiltered_markup():
+    data = fixture_report()
+    data["episodes"][0]["trace"]["turns"][0]["comparisons"] = [
+        {
+            "corrected": True,
+            "fits": False,
+            "draft": {"answer": ATTACK},
+            "comparison": {"actual": "11:00", "limit": "11:00", "rule": "strict"},
+        }
+    ]
+    html = reader.render(data)
+    assert "11:00 &lt; 11:00" in html and "Earlier draft" in html
+    assert "compare limit" in html and ATTACK not in html

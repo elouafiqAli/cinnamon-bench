@@ -139,6 +139,21 @@ def _reply(k, t, g, first):
         and "check" not in path
     ):
         path.insert(-1, "check")
+    notes = []
+    for inspection in t.get("comparisons", []):
+        path.insert(-1, "compare limit")
+        note = "No verified operand pair. Kept the draft."
+        if "fits" in inspection:
+            change = inspection["comparison"]
+            op = "&lt;" if change["rule"] == "strict" else "≤"
+            compared = f"{escape(change['actual'])} {op} {escape(change['limit'])}"
+            disposition = "Met the limit" if inspection["fits"] else "Missed the limit"
+            status_text = "Revised" if inspection["corrected"] else "Kept the draft"
+            note = f"{compared} · {disposition} · {status_text}"
+        if inspection.get("corrected"):
+            note += f"<br>Earlier draft · {escape(inspection['draft']['answer'])}"
+        notes.append(f'<p class="note">{note}</p>')
+    audit = "".join(notes)
     steps = " → ".join(path) or "Unavailable"
     action = escape(t["decision"])
     reads = escape(", ".join(t["reads"])) or "None"
@@ -148,7 +163,7 @@ def _reply(k, t, g, first):
     <span class="badge {status}">{status}{prefix}</span></div>
     <p class="answer">{answer}</p><p class="issue">{issues}</p>
     <div><b>Tool path</b> {steps}</div><div><b>Decision</b> {action}</div><div><b>Read</b> {reads}</div>
-    <div><b>Citations</b> {evidence}</div></section>"""
+    <div><b>Citations</b> {evidence}</div>{audit}</section>"""
 
 
 def _conversation(group, arms):
