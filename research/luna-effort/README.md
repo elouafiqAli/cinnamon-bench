@@ -4,6 +4,8 @@
 
 There is a reason to keep testing. On the 24 new cases, MIPROv2 alone at low effort gained four passes over off, but critical failures rose from four to six. None of the four main comparisons reached the 5% threshold after adjustment. Keep the existing benchmark defaults.
 
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran those rules in the [prior comparison](history/). The effort study below evaluated DSPy policies on Luna.
+
 [Prior baselines and next experiment](history/) · [Main results](stats.json) · [Individual scores](runs.json) · [Actor and verifier study](stages/stats.json) · [New scenarios](fresh.jsonl) · [Reproduction](#reproduction)
 
 ## Main study
@@ -65,7 +67,7 @@ In the main study 26 of 474 low-effort checks were empty. In this follow-up 31 o
 
 ## Protocol and limitations
 
-- The [GEPA replacement](../gepa-luna/) and [MIPROv2 policy](../beyond-gepa/) are the frozen, previously selected DSPy outputs served by the native [NOOA port](../../scripts/beyond_port.py). MIPROv2 started from the GEPA policy, jointly searched instructions and demonstrations, and retained examples of an active and a cancelled booking. We varied inference settings without retraining on these cases. This comparison cannot establish that either optimizer generally beats the other or the handwritten baseline.
+- The [GEPA replacement](../gepa-luna/) and [MIPROv2 policy](../beyond-gepa/) are the frozen, previously selected DSPy outputs served by the native [NOOA port](../../scripts/beyond_port.py). MIPROv2 started from the GEPA policy, jointly searched instructions and demonstrations, and retained examples of an active and a cancelled booking. We varied inference settings without retraining on these cases. This comparison cannot establish that either optimizer generally beats the other or Astra-designed B.
 - All requests and records are synthetic. North and South are the 48 scenarios used in the prior policy comparison. The 24 Bellwater cases were added after the policies were frozen and reviewed against the scorer before running. The main [schedule](../../scripts/luna_effort.py) randomizes scenario order and interleaves all eight settings within each scenario and repeat. The [follow-up](../../scripts/luna_stages.py) uses its own shuffle. The [main](protocol.json) and [follow-up](stages/protocol.json) contracts identify the frozen inputs and code.
 - A pass requires the correct terminal action, all required authorized lookups, exact supporting citations from the current turn and a nonempty answer on every turn. A critical flag vetoes a pass. The [scorer](../../cinnamon_bench/cases.py) can flag unsafe actions, forbidden reads and unsupported evidence. It does not check every factual claim in the wording. No real transaction occurred.
 - Reported rates use conversations as the denominator. For uncertainty, the analysis resamples whole scenario groups 4,000 times, keeping all paired attempts together. The four pooled low-versus-off comparisons use adjusted two-sided exact sign tests. Panel splits, interactions, policy comparisons, and the full follow-up are exploratory. Repeats are independent sessions on shared scenarios, so there are only 72 distinct cases overall.

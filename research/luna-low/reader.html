@@ -192,7 +192,7 @@ footer{padding:1.3rem 0 2rem}
   <div class="hero">
     <div class="kicker">GPT-6 Luna &nbsp; / &nbsp; Low effort &nbsp; / &nbsp; No verifier</div>
     <h1>Does <em>tuning</em> help Luna?</h1>
-    <p>Compare handwritten rules with DSPy policies on the same requests. Switch graders to see how stricter checks affect the scores of the same replies.</p>
+    <p>Compare Astra-designed rules with DSPy policies on the same requests. Switch graders to see how stricter checks affect the scores of the same replies.</p>
   </div>
   <div class="switches">
     <fieldset id="panel"><legend class="sr">Scenario panel</legend><b class="legend" aria-hidden="true">Panel</b>
@@ -239,7 +239,7 @@ footer{padding:1.3rem 0 2rem}
       <div class="scroll" role="region" aria-label="Pass counts by variant and policy" tabindex="0">
         <table id="matrix"></table>
       </div>
-      <p class="note">Select a policy’s four cells to compare it with handwritten rules. Select a group name to keep your current pair of policies.</p>
+      <p class="note">Select a policy’s four cells to compare it with Astra-designed rules. Select a group name to keep your current pair of policies.</p>
     </details>
   </section>
   <section id="conversations">
@@ -275,7 +275,7 @@ footer{padding:1.3rem 0 2rem}
   </section>
   <details id="method" class="info">
     <summary>How to read this study</summary>
-    <p>All policies use GPT-6 Luna at low reasoning effort with no verifier. B uses handwritten rules. G and M use frozen DSPy policies from GEPA and MIPROv2. <span id="policyNotes"></span></p>
+    <p>All policies use GPT-6 Luna at low reasoning effort with no verifier. The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. G and M use frozen DSPy policies from GEPA and MIPROv2. <span id="policyNotes"></span></p>
     <p>The control panel revisits earlier scenarios. The pilot tests groups of related variants. Each repeat starts a separate conversation. Siblings and repeats share underlying situations, so treat the differences as descriptive. Neither panel establishes performance on unseen tasks.</p>
     <p>The structural grader checks actions, required lookups, evidence IDs and the presence of an answer. A critical flag on any turn blocks a pass. The experimental shadow grader adds narrow checks for English transaction and permission cues and single requested currency totals. Version 2 also checks selected booking and scheduling claims. It cannot validate arbitrary prose or every arithmetic explanation. Both graders evaluate the same recorded replies.</p>
     <p>Times cover whole conversations. The median is p50 and the nearest-rank 95th percentile is p95. Prices use reported token usage for these conversations and exclude optimization. The summary covers all pairs in the selected panel. Filters only change the replies shown below it.</p>
@@ -288,10 +288,10 @@ footer{padding:1.3rem 0 2rem}
 'use strict';
 const $ = id => document.getElementById(id);
 const {cases,runs,stats} = JSON.parse($('data').textContent);
-const policies = {B:'Handwritten', G:'Frozen GEPA', M:'Frozen MIPROv2', D:'Rules + 2 demos',
+const policies = {B:'Astra-designed B', G:'Frozen GEPA', M:'Frozen MIPROv2', D:'Rules + 2 demos',
   F:'Rules + 4 demos', T:'Tuned MIPROv2', E:'GEPA after tuning'};
 const colors = {B:'#565749', G:'#435f80', M:'#5a517d', D:'#7d5e27', F:'#366974', T:'#266752', E:'#994925'};
-const notes = {D:'D adds two demonstrations to the handwritten rules.', F:'F adds four demonstrations to the rules.',
+const notes = {D:'D adds two demonstrations to the Astra-designed rules.', F:'F adds four demonstrations to the same rules.',
   T:'T uses newly tuned MIPROv2.', E:'E applies GEPA after tuning.'};
 $('policyNotes').textContent=Object.keys(notes).filter(a=>runs.some(r=>r.arm===a)).map(a=>notes[a]).join(' ');
 const html = value => String(value).replace(/[&<>"']/g, char =>
@@ -363,8 +363,8 @@ function results(){
   $('proof').hidden=!pilot || shadow || !proof?.E;
   if(!$('proof').hidden){
     const before=proof.E.published-proof.B.published,after=proof.E.alternative-proof.B.alternative;
-    $('proofDelta').textContent='GEPA after tuning vs handwritten · '+before+' extra passes become '+after;
-    $('proofNumbers').textContent='With either citation set, handwritten rules pass '+proof.B.alternative+' of 144 conversations and GEPA after tuning passes '+proof.E.alternative+'.';
+    $('proofDelta').textContent='GEPA after tuning vs Astra-designed B · '+before+' extra passes become '+after;
+    $('proofNumbers').textContent='With either citation set, Astra-designed rules pass '+proof.B.alternative+' of 144 conversations and GEPA after tuning passes '+proof.E.alternative+'.';
   }
   $('ranking').innerHTML=arms.map(arm=>{
     const visits=rows.filter(r=>r.arm===arm);

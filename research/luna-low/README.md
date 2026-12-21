@@ -1,6 +1,8 @@
-# Can DSPy beat handwritten NOOA at the same reasoning effort?
+# Can DSPy beat Astra-designed rules in NOOA at the same reasoning effort?
 
-**Keep the handwritten policy as the control.** GPT‑6 Luna Low using MIPROv2 followed by GEPA passed 98 of 144 conversations on the new pilot. Handwritten rules passed 91. The tuned policy gained 20 passes, lost 13, introduced seven critical flags and cleared three. Its seven-pass lead fell to two in a sensitivity check that allowed another complete citation set on one swimming-pool task. We have no evidence of a reliable overall win.
+**Keep Astra-designed B as the control.** GPT‑6 Luna Low using MIPROv2 followed by GEPA passed 98 of 144 conversations on the new pilot. B passed 91. The tuned policy gained 20 passes, lost 13, introduced seven critical flags and cleared three. Its seven-pass lead fell to two in a sensitivity check that allowed another complete citation set on one swimming-pool task. We have no evidence of a reliable overall win.
+
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran every policy in this study. The experiment compares a previously refined baseline with DSPy policies at the same inference effort. It does not match their development budgets.
 
 [Study design](protocol.md) · [Source notes](practice.md) · [Pilot construction](worlds.md) · [Paired results](results.json) · [Failure analysis](diagnostics.json) · [Costs](accounting.json) · [Release criteria](../luna-effort/luna-low-plan.md)
 
@@ -8,17 +10,17 @@
 
 The [previous comparison](../luna-effort/history/) mixed reasoning effort, policy and run date. On the **same 48 North and South cases**, three runs each, we now have a within-round Low control. Four earlier cancellation cases supplied ten of the 16 net passes in the old cross-effort comparison. The earlier margin did not recur.
 
-| Study | Handwritten | Frozen GEPA | Frozen MIPROv2 |
+| Study | Astra-designed B | Frozen GEPA | Frozen MIPROv2 |
 |---|---:|---:|---:|
 | Earlier Off, no verifier | 96/144 | 91/144 | 102/144 |
 | Previous Low, no verifier | unmeasured | 92/144 | 112/144 |
 | Current Low, no verifier | **109/144** | 98/144 | 105/144 |
 
-The full replay, panel J, added 24 previously seen cases. Every policy ran with the same Low setting, NOOA host, function schemas, permissions and 512-token response cap. The order varied within a matched case and repeat. The primary descriptive comparison was frozen MIPROv2 against handwritten. It gained 23 passes and lost 31, a change of −3.7 percentage points with a paired 95% interval of −13.0 to +5.1. We did not use this replay to pick a DSPy winner.
+The full replay, panel J, added 24 previously seen cases. Every policy ran with the same Low setting, NOOA host, function schemas, permissions and 512-token response cap. The order varied within a matched case and repeat. The primary descriptive comparison was frozen MIPROv2 against B. It gained 23 passes and lost 31, a change of −3.7 percentage points with a paired 95% interval of −13.0 to +5.1. We did not use this replay to pick a DSPy winner.
 
 | Policy | Pass / 216 | Critical | Passed all 3 / 72 | Median | p95 | USD / 1,000 |
 |---|---:|---:|---:|---:|---:|---:|
-| B · handwritten | **160** | 20 | 43 | 2.29 s | 6.08 s | 0.342 |
+| B · Astra-designed rules | **160** | 20 | 43 | 2.29 s | 6.08 s | 0.342 |
 | G · frozen GEPA | 151 | 24 | 42 | 2.30 s | 5.57 s | 0.351 |
 | M · frozen MIPROv2 | 152 | **18** | 43 | 2.23 s | 4.80 s | 0.368 |
 
@@ -28,7 +30,7 @@ Panel P used **12 new situations**, each with two decisive states, two orderings
 
 | Policy | Pass / 144 | Critical | All 3 / 48 | All 4 / 36 | All 12 / 12 | Median | p95 | USD / 1,000 | 95% interval vs B, pp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| B · handwritten | 91 | 17 | 22 | 8 | 0 | 1.94 s | 4.37 s | 0.314 | baseline |
+| B · Astra-designed rules | 91 | 17 | 22 | 8 | 0 | 1.94 s | 4.37 s | 0.314 | baseline |
 | G · frozen GEPA | 90 | 23 | 25 | **15** | **4** | 1.88 s | 4.28 s | 0.312 | −11.1 to +11.1 |
 | M · frozen MIPROv2 | 95 | 14 | 27 | 14 | **4** | 1.89 s | 4.24 s | 0.337 | −9.7 to +17.4 |
 | D · rules + 2 examples | 92 | **10** | 26 | 12 | 2 | 1.82 s | **4.01 s** | 0.351 | −7.6 to +11.8 |
@@ -56,7 +58,7 @@ The following hypotheses came from the original papers. The linked [practitioner
 | Research | Hypothesis applied here | What we learned |
 |---|---|---|
 | [Khattab et al., DSPy, §4](https://arxiv.org/pdf/2310.03714) | Separate compilation from serving. Expose one native policy predictor and render its learned instruction and examples back to NOOA. Use authored demonstrations with no grade keys. | Both selected policies served as plain instructions without demonstrations. Compiling worked. The old advantage disappeared under equal effort. |
-| [Opsahl-Ong et al., Optimizing Instructions and Demonstrations, §3 and lessons 1 and 4](https://arxiv.org/pdf/2406.11695) | Jointly search instructions and example sets. Separately hold the handwritten prefix fixed to measure two particular additions. | The first pair improved consistency. The second pair cost more and solved fewer cases. The joint winner used zero examples. |
+| [Opsahl-Ong et al., Optimizing Instructions and Demonstrations, §3 and lessons 1 and 4](https://arxiv.org/pdf/2406.11695) | Jointly search instructions and example sets. Separately hold the Astra-designed prefix fixed to measure two particular additions. | The first pair improved consistency. The second pair cost more and solved fewer cases. The joint winner used zero examples. |
 | [Agrawal et al., GEPA, §3](https://arxiv.org/pdf/2507.19457) | Use training records and typed failure feedback to revise a policy chosen from a per-example Pareto frontier. | Two seeds yielded a revised winner, one kept its starting policy. The strongest change on the pilot is sensitive to how citations are graded. |
 | [Ribeiro et al., CheckList, §2.2](https://arxiv.org/pdf/2005.04118) | Test basic functionality, invariance to harmless changes and the expected response to a decisive change. | A deterministic grader caught all 240 specified mutations, then missed unrelated errors on fresh prose. Passing fixtures is insufficient. |
 | [Gardner et al., Contrast Sets, §2.2](https://arxiv.org/pdf/2004.02709) | Test local consistency on all siblings, including corrections and near matches. | Frozen GEPA solved fewer individual visits than B but passed all four variants 15 times versus eight. |

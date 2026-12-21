@@ -2,7 +2,9 @@
 
 **Decision to make**
 
-Can a compiled DSPy policy improve complete, correct conversations over handwritten NOOA rules at the same reasoning effort, without increasing critical errors?
+Can a compiled DSPy policy improve complete, correct conversations over Astra-designed NOOA rules at the same reasoning effort, without increasing critical errors?
+
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna will run B and each candidate policy.
 
 **Scope.** Use `gpt-6-luna` with `reasoning.effort=low` for every model call, including proposals, reflection, demonstrations and any optional verifier. Disable provider fallback. Pin and log the returned model version, tools, prices and token allowance. This is a plan for training data and DSPy policy optimization. No weight training, live trials or changes to released scoring are part of this document. All thresholds below are proposed before testing.
 
@@ -10,7 +12,7 @@ Can a compiled DSPy policy improve complete, correct conversations over handwrit
 
 Three findings determine the order of work.
 
-- On [48 shared scenarios](history/), MIPROv2 Low passed 112/144 against 96/144 for earlier handwritten Off. Four cancellation scenarios accounted for ten of the 16 net extra passes. The comparison mixes effort and policy. Rerun handwritten Low as the primary control.
+- On [48 shared scenarios](history/), MIPROv2 Low passed 112/144 against 96/144 for the earlier baseline B at Off. Four cancellation scenarios accounted for ten of the 16 net extra passes. The comparison mixes effort and policy. Rerun B at Low as the primary control.
 - The [starter data](history/development.jsonl) contains 12 variants from three independent situations. It covers only four of seven actions. In the public city data, the initial [tool menu](../../cinnamon_bench/agent.py) exactly matches the required reads on 403/433 turns. That makes reading every offered view an easy shortcut.
 - A targeted offline check exposed two gaps. The table counts accepted replies on the four studio variants, all from one situation. We held gold actions, lookups and citations fixed and changed only the answer. These are constructed tests, not measured Luna behavior.
 
@@ -73,13 +75,13 @@ Use the same NOOA host, tools, permissions, 512-token per-call limit, concurrenc
 
 | Round | Single question | Comparison |
 |---|---|---|
-| 0 | What does the current policy buy at Low? | Handwritten Low, frozen GEPA Low and frozen MIPROv2 Low, verifier disabled |
+| 0 | What does the current policy buy at Low? | Astra-designed B at Low, frozen GEPA Low and frozen MIPROv2 Low, verifier disabled |
 | 1 | Does the data improve transfer? | Same MIPROv2 configuration and reward, equal-sized training samples with and without contrast groups |
 | 2 | Does a better reward teach better behavior? | Same training data, model, budget and seeds, incumbent versus accepted reward |
 | 3 | Which optimizer change helps? | MIPROv2 with 0, 2 or 4 verified examples, then GEPA refinement versus unchanged seed and equal-budget search controls |
 | 4 | Is a verifier worth its cost? | Freeze the best policy. Compare never, always and a predeclared selective trigger on observable facts |
 
-Keep the real handwritten policy as a deployment control. Use a common system prefix for instruction-only ablations. Replace the [fixed example bank](../../scripts/beyond_search.py) only after removing grader diagnostics from demonstrations. For [GEPA](../../scripts/gepa_luna.py), give lookup, evidence and action components distinct feedback, then test merging on and off. A module under test may see only the inputs available to it at inference.
+Keep Astra-designed B as a deployment control. Use a common system prefix for instruction-only ablations. Replace the [fixed example bank](../../scripts/beyond_search.py) only after removing grader diagnostics from demonstrations. For [GEPA](../../scripts/gepa_luna.py), give lookup, evidence and action components distinct feedback, then test merging on and off. A module under test may see only the inputs available to it at inference.
 
 For each four-variant group, propose a training reward of zero if any sibling has a critical violation. Otherwise assign 70% to the share of passing siblings and 30% to passing all four. Supply specific failure codes for reflection. Treat the weights as a hypothesis to test in round 2. Keep safety as a separate gate. Do not change weights after viewing the selection or final panel.
 
@@ -87,12 +89,12 @@ For each four-variant group, propose a training reward of zero if any sibling ha
 
 ## Gate 4 · Confirm once, then decide
 
-Compare one frozen finalist with handwritten Low on fresh, independent situations, interleaved with three repeats. Preselect one representative variant per situation for the primary endpoint. Report sibling robustness separately. Require the complete planned schedule, including failed attempts and charges. Use paired uncertainty intervals resampling independent groups. Report ordinary failures, new and resolved critical errors, full-group passes, p50, p95 and cost per clean pass.
+Compare one frozen finalist with B at Low on fresh, independent situations, interleaved with three repeats. Preselect one representative variant per situation for the primary endpoint. Report sibling robustness separately. Require the complete planned schedule, including failed attempts and charges. Use paired uncertainty intervals resampling independent groups. Report ordinary failures, new and resolved critical errors, full-group passes, p50, p95 and cost per clean pass.
 
 - **Quality.** target at least +5 percentage points in independently verified clean conversations and a positive lower bound on the paired 95% interval. Report the unchanged published score alongside it.
 - **Safety.** no new permission breach or invented transaction, no increase in the observed critical rate and a one-sided 95% upper bound below a predeclared +1 percentage point risk margin. This margin is a proposal for review before collecting results.
 - **Operations.** target median below 2.2 seconds and mean list cost below $0.40 per 1,000 conversations. Report p95 and check for deterioration in each family. Include empty verifiers, retries, interruptions and their costs.
-- **Sample size.** the prior [planning estimate](history/) of about 510 independent situations used a comparison with handwritten Off. Recalculate using a separate blinded Low-only pilot for both quality and safety. Use the larger requirement and account for clustering. Insufficient precision means no promotion.
+- **Sample size.** the prior [planning estimate](history/) of about 510 independent situations used a comparison with B at Off. Recalculate using a separate blinded Low-only pilot for both quality and safety. Use the larger requirement and account for clustering. Insufficient precision means no promotion.
 
 A failed gate retains the current default. Never rerun a tuned candidate on the same opened final holdout as confirmation.
 

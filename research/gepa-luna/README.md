@@ -1,6 +1,8 @@
-# Can GEPA replace the handwritten Luna decision list?
+# Can GEPA replace the Astra-designed decision list for Luna?
 
-**Keep B, the handwritten Luna policy, as the default.** The GEPA replacement C passed four more runs, but also produced three more runs with critical flags. The observed advantage depends on two scenarios. D tied C using the first supplement Luna wrote, before any GEPA revision.
+**Keep Astra-designed B as the default.** The GEPA replacement C passed four more runs, but also produced three more runs with critical flags. The observed advantage depends on two scenarios. D tied C using the first supplement Luna wrote, before any GEPA revision.
+
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran every policy in this study.
 
 [Protocol](#protocol) · [Selected prompts](policies.json) · [Individual outcomes](runs.json) · [Analysis](results.json) · [Reproduction](#reproduction)
 
@@ -11,9 +13,9 @@ All arms ran GPT-6 Luna with reasoning off. Each of 36 held-out scenarios ran tw
 | Policy | First / 36 | Repeat / 36 | Clean passes / 72 | Passed both times / 36 | Runs with critical flags | Mean fee per run |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A · original | 19 | 19 | 38 (52.8%) | 15 | 17 | 0.0221¢ |
-| B · handwritten | 20 | 22 | 42 (58.3%) | 19 | 6 | 0.0320¢ |
+| B · Astra-designed rules | 20 | 22 | 42 (58.3%) | 19 | 6 | 0.0320¢ |
 | C · GEPA replacement | 23 | 23 | 46 (63.9%) | 21 | 9 | 0.0338¢ |
-| D · handwritten plus supplement | 23 | 23 | 46 (63.9%) | 21 | 8 | 0.0350¢ |
+| D · Astra-designed rules plus supplement | 23 | 23 | 46 (63.9%) | 21 | 8 | 0.0350¢ |
 
 **C versus B.** C gained eight runs, lost four and tied 60. The difference was +5.6 percentage points, with a paired 95% bootstrap interval from −4.2 to +16.7 points. Six scenarios favored C, four favored B and 26 tied when repeats were combined. The exact two-sided sign test gave p = 0.754. The evidence is too weak to establish that C will outperform B on new work. C cost 5.6% more per test run. C introduced five critical flags on previously unflagged runs and resolved two. D gained seven and lost three against B and introduced three critical flags while resolving one.
 
@@ -40,7 +42,7 @@ The primary comparison is C against B. Keep B as the default unless C gains clea
 | C | Same as B | Fixed protocol, privacy and transaction restrictions, city glossary, and a GEPA-selected replacement for the decision guidance |
 | D | Same as B | B verbatim followed by a separately optimized supplement |
 
-B is the released `luna-off` route. The additional follow-up checklist from the earlier study was never enabled for that route. C still benefits from human-written tool descriptions, exact-evidence schemas, the source glossary and the host guardrails. The optimizer for C never receives B's decision list. The [request adapter](../../scripts/gepa_luna.py) changes the system message and final tool interface. NOOA continues to render history, restrict reads, execute tools and handle invalid batches. All calls use GPT-6 Luna with reasoning effort `none`, no sampling overrides, explicit caching without breakpoints, no storage and a 512-token output ceiling. Agent calls require native tools. Policy writing uses plain text on the same model.
+B is the released `luna-off` route. The additional follow-up checklist from the earlier study was never enabled for that route. C still benefits from the shared tool descriptions, exact-evidence schemas, the source glossary and the host guardrails. The optimizer for C never receives B's decision list. The [request adapter](../../scripts/gepa_luna.py) changes the system message and final tool interface. NOOA continues to render history, restrict reads, execute tools and handle invalid batches. All calls use GPT-6 Luna with reasoning effort `none`, no sampling overrides, explicit caching without breakpoints, no storage and a 512-token output ceiling. Agent calls require native tools. Policy writing uses plain text on the same model.
 
 ### Fresh tasks
 

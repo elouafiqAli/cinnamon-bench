@@ -4,11 +4,13 @@
 
 This study compares five policies on the same NVIDIA NOOA city agent using GPT-6 Luna, reasoning off. It tests two ways to improve a frozen prompt and one way to spend more compute at inference. All scenarios, records, requests and references are fictional. This experiment leaves the released Cinnamon Bench scores and defaults unchanged.
 
+The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness.
+
 ## Results on 48 new scenarios
 
 | Policy | First / 48 | Second / 48 | Third / 48 | Passed / 144 | Critical runs | Passed all 3 / 48 | Median per run | Fee per run |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| B · handwritten | 34 | 33 | 29 | 96 (66.7%) | 18 | 29 | 1.57 s | 0.0311¢ |
+| B · Astra-designed rules | 34 | 33 | 29 | 96 (66.7%) | 18 | 29 | 1.57 s | 0.0311¢ |
 | G · GEPA | 31 | 31 | 29 | 91 (63.2%) | 20 | 26 | 1.66 s | 0.0328¢ |
 | S · SIMBA | 31 | 29 | 30 | 90 (62.5%) | 25 | 27 | 1.66 s | 0.0337¢ |
 | M · MIPROv2 | 33 | 32 | 37 | 102 (70.8%) | 10 | 28 | 1.66 s | 0.0353¢ |
@@ -24,7 +26,7 @@ The [paired report](results.json) uses the [individual scored runs](runs.json). 
 
 Four scenarios asked about already cancelled reservations. On N02, N17, N20 and S19, M passed 8/12 runs while G, V and B passed none. S passed one. On the other 132 runs, B passed 96, G passed 91, S passed 89, M passed 94 and V passed 107. That split was examined after scoring. It suggests that cancellation handling is central to M's gains. The study does not separate the effect of the demonstrations from that of the new instruction.
 
-In S01, only the verifier recognized the qualifying observatory visit on all three runs. Arriving ten minutes before the start met the exact minimum. In S17, G and M missed all three consecutive lane requests while B, S and V passed all three. A separate prose check found examples of correct structured outcomes with wrong explanations. In N15 the handwritten agent counted a cleaning fee twice on its first run, yet still chose the correct action and citations.
+In S01, only the verifier recognized the qualifying observatory visit on all three runs. Arriving ten minutes before the start met the exact minimum. In S17, G and M missed all three consecutive lane requests while B, S and V passed all three. A separate prose check found examples of correct structured outcomes with wrong explanations. In N15 Luna with policy B counted a cleaning fee twice on its first run, yet still chose the correct action and citations.
 
 ### Exploratory follow-up H
 
@@ -44,7 +46,7 @@ H used 491 calls for $0.067886. The whole new experiment cost **$0.728007** acro
 
 | Arm | What changes | Question |
 | --- | --- | --- |
-| B | Shared handwritten rules with seven final actions | How strong is the released baseline? |
+| B | Shared Astra-designed rules with seven final actions | How strong is the released baseline? |
 | G | Frozen [GEPA replacement C](../gepa-luna/policies.json) | Does the previous result transfer? |
 | S | DSPy SIMBA starts from G and appends rules | Do rules learned from contrasting attempts reduce mistakes? |
 | M | DSPy MIPROv2 starts from G and jointly searches instructions and synthetic example sets | Does a different prompt and example combination help? |
