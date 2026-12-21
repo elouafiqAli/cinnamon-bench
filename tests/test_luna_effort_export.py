@@ -58,6 +58,7 @@ def test_verifier_and_read_free_turn(visit, arm):
     for r in rows:
         r["model"] = f"luna-round-{arm}-off"
     result = export_case(case, trace, rows, arm, "off", 2)
+    assert "checker" not in result
     assert result["passed"] and not result["critical"]
     assert result["turn_passes"] == result["turns"] == 2
     assert result["calls"] == len(rows)
@@ -77,6 +78,38 @@ def test_verifier_and_read_free_turn(visit, arm):
     assert "audit_at_limit" not in second and "empty_check" not in second
     assert second["answer"] == case["turns"][1]["reference"]
     assert "do not publish" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("arm", ["H", "V"])
+@pytest.mark.parametrize("effort", ["off", "low"])
+@pytest.mark.parametrize("checker", ["off", "low"])
+def test_independent_checker_effort(visit, arm, effort, checker):
+    case, trace, rows = visit
+    for row in rows:
+        row.update(model=f"luna-stages-{arm}-{effort}-{checker}", phase="stages")
+    trace["empty_checks"] = 1
+    result = export_case(case, trace, rows, arm, effort, 2, checker=checker)
+    assert result["arm"] == arm and result["effort"] == effort
+    assert result["checker"] == checker
+    assert result["dialogue"][0]["empty_check"] is True
+    assert result["cost_nano"] == sum(r["cost_nusd"] for r in rows)
+    with pytest.raises(ValueError):
+        export_case(case, trace, rows, arm, effort, 2)
+    rows[1]["phase"] = "effort"
+    with pytest.raises(ValueError):
+        export_case(case, trace, rows, arm, effort, 2, checker=checker)
+    rows[1].update(phase="stages", model="luna-round-H-low")
+    with pytest.raises(ValueError):
+        export_case(case, trace, rows, arm, effort, 2, checker=checker)
+
+
+@pytest.mark.parametrize("arm,checker", [("G", "off"), ("M", "low"), ("H", "high")])
+def test_invalid_checker(visit, arm, checker):
+    case, trace, rows = visit
+    for row in rows:
+        row.update(model=f"luna-stages-{arm}-low-{checker}", phase="stages")
+    with pytest.raises(ValueError):
+        export_case(case, trace, rows, arm, "low", 2, checker=checker)
 
 
 def test_verifier_limit_after_repair_and_ambiguous_empty_count(visit):
