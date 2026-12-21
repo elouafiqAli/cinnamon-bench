@@ -93,7 +93,10 @@ td strong{font-weight:660}
 .miss{background:#f5e7c7;color:#684609}
 .bad{background:#f5dad9;color:#852924}
 .code{background:#e2ecf4;color:#2c526e}
-.money{font-weight:640;color:var(--ink)}
+#ledger .paired{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+#ledger .paired>div:last-child{border-color:var(--clay)}
+#ledger h3{margin:1.1rem 0 .7rem}
+#ledger p{max-width:105ch}
 .choices,.controls,.toolrow{font-size:.875rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .choices{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.6rem;width:min(100%,45rem)}
 .choices select{min-width:0;width:100%;border-left:4px solid var(--accent)}
@@ -237,7 +240,8 @@ footer{border-top:1px solid var(--rule);margin-top:1rem;padding:1.2rem 0 2rem}
     <details id="costs" class="info">
       <summary>Calls, latency and costs</summary>
       <div id="costTable"></div>
-      <p id="costNote"></p>
+      <p id="costNote">The policy estimates cover completed fresh conversations. The median and 95th percentile include all turns in the conversation.</p>
+      <div id="ledger"></div>
     </details>
     <details id="training" class="info">
       <summary>What changed during training?</summary>
@@ -434,10 +438,9 @@ function overview(){
     return [sec(median),sec(p95),sec(total(rs,'elapsed_ms')/ts.length),(total(rs,'calls')/rs.length).toFixed(1),usd(nano/rs.length/1e6),usd(nano/ts.length/1e6),usd(nano/1e9,5)];
   });
   if(['B','H','K','D','S','M','E','C','R','N','G'].every(k=>arms.includes(k))){
-    $('design').innerHTML='<b>Separate the changes.</b> B to H adds checks to the prior Astra design. H to K changes the history window. D and S are independently designed instructions. D to M and S to E test the first MIPROv2 and GEPA searches. C and R compare history windows for the revision. R to N and R to G test the second searches from a shared starting point.';
+    $('design').innerHTML='<b>Separate the changes.</b> B uses the prior instructions designed by Astra Ultra 6.3 in a coding harness. H adds the evidence index, check protocol and final enforcement. K gives H the full history. Engineers designed D for continuity and S for evidence selection. MIPROv2 started from D and produced M. GEPA started from S and produced E. C and R compare the engineering revision with bounded and full history. The second searches both started from R, with N from MIPROv2 and G from GEPA. Every path ran on Luna Low.';
   }
-  const cost=stats.accounting?.total_usd;
-  $('costNote').textContent='These estimates cover the fresh test conversations. The median and 95th percentile include all turns in the conversation.'+(Number.isFinite(cost)?' Estimated cost across the study was '+usd(cost,5)+'.':'');
+  accounting(stats.accounting);
   const training=Array.isArray(stats.training)?stats.training:[];
   $('training').hidden=!training.length;
   if(training.length){
@@ -447,6 +450,29 @@ function overview(){
     }).join(''));
     $('trainingNotes').innerHTML='<p>Search scores measure the development objective. The results above come from fresh conversations.</p>'+training.filter(t=>t.description).map(t=>'<p><b>'+safe(t.method)+' · '+safe(t.seed)+'</b> '+safe(t.description)+'</p>').join('');
   }
+}
+
+function accounting(book){
+  if(!book)return;
+  const {settled_usd:settled,held_usd:held,total_usd:maximum}=book;
+  const phaseNames={dialProbe:'Writer probe',dlgPilot:'Pilot',dlgWrite:'Policy proposals',dlgTrain:'Optimizer visits',dlgSelect:'Selection',dlgEval:'Fresh evaluation'};
+  const item=(title,value)=>'<div><small>'+title+'</small><b>'+usd(value,6)+'</b></div>';
+  const items=[];
+  if(Number.isFinite(settled))items.push(item('Settled usage',settled));
+  if(Number.isFinite(held))items.push(item('Held for unknown usage',held));
+  if(Number.isFinite(maximum))items.push(item('Maximum total',maximum));
+  if(!items.length)return;
+  const notes=[];
+  if(Number.isFinite(settled))notes.push('Settled cost uses recorded usage at list prices, including paid calls from interrupted attempts.');
+  if(held>0)notes.push('The held amount is the most that requests with unknown usage could cost. Whether those requests were charged is unresolved. The maximum total includes the full reserve once.');
+  else if(held===0)notes.push('There are no outstanding reserves for requests with unknown usage.');
+  const phases=Object.entries(phaseNames).filter(([key])=>book.phases?.[key]);
+  const phaseTable=phases.length?table('Estimated cost by phase',['Completed work','Visits','Model calls','Settled USD'],
+    phases.map(([k,label])=>{
+      const v=book.phases[k];
+      return row(label,[num(v.visits),num(v.calls),usd(v.cost_nano/1e9,6)]);
+    }).join(''))+'<p class="note">Phase totals cover completed visits only. A model call after a native check is included in that visit’s cost.</p>':'';
+  $('ledger').innerHTML='<h3>Across the study</h3><div class="paired">'+items.join('')+'</div><p>'+notes.join(' ')+'</p>'+phaseTable;
 }
 
 function showPair(a,b){
