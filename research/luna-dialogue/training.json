@@ -1,0 +1,42 @@
+[
+  {
+    "method": "M \u00b7 MIPROv2 from D",
+    "seed": 137,
+    "visits": 78,
+    "proposals": 5,
+    "start_score": 0.6283333333333333,
+    "best_score": 0.6483333333333333,
+    "changed": true,
+    "description": "Changed instructions and example. Complete passes 1 \u2192 0 of 6. Critical conversations 2 \u2192 2 of 6 on validation. This exact text ran 2 times on validation. Scores ranged from 59.00% to 64.83%, averaging 61.92%."
+  },
+  {
+    "method": "E \u00b7 GEPA from S",
+    "seed": 431,
+    "visits": 46,
+    "proposals": 4,
+    "start_score": 0.5683333333333334,
+    "best_score": 0.6416666666666667,
+    "changed": true,
+    "description": "Changed instructions. Complete passes 1 \u2192 0 of 6. Critical conversations 3 \u2192 2 of 6 on validation."
+  },
+  {
+    "method": "N \u00b7 MIPROv2 from R",
+    "seed": 811,
+    "visits": 78,
+    "proposals": 5,
+    "start_score": 0.6416666666666667,
+    "best_score": 0.765,
+    "changed": true,
+    "description": "Changed instructions and example. Complete passes 1 \u2192 2 of 6. Critical conversations 1 \u2192 0 of 6 on validation. This exact text ran 2 times on validation. Scores ranged from 67.17% to 76.50%, averaging 71.83%."
+  },
+  {
+    "method": "G \u00b7 GEPA from R",
+    "seed": 953,
+    "visits": 46,
+    "proposals": 4,
+    "start_score": 0.375,
+    "best_score": 0.77,
+    "changed": true,
+    "description": "Changed instructions. Complete passes 0 \u2192 3 of 6. Critical conversations 3 \u2192 0 of 6 on validation."
+  }
+]

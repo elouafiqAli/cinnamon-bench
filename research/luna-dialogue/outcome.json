@@ -1,0 +1,12 @@
+{
+  "challenger": "S",
+  "baseline": "H",
+  "checks": {
+    "higher_full_pass": false,
+    "positive_lower_bound": false,
+    "fewer_critical": true,
+    "no_lost_quality": false,
+    "no_lost_clarification": true
+  },
+  "clear_win": false
+}

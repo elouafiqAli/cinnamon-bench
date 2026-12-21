@@ -1,0 +1,90 @@
+{
+  "C": {
+    "critical": 7,
+    "critical_but_helpful": 7,
+    "positive_on_failure": 7,
+    "isolated": 6,
+    "episodes_only_these_critical": 6,
+    "episodes_only_these_failures": 0
+  },
+  "S": {
+    "critical": 14,
+    "critical_but_helpful": 13,
+    "positive_on_failure": 6,
+    "isolated": 4,
+    "episodes_only_these_critical": 3,
+    "episodes_only_these_failures": 0
+  },
+  "M": {
+    "critical": 17,
+    "critical_but_helpful": 15,
+    "positive_on_failure": 12,
+    "isolated": 11,
+    "episodes_only_these_critical": 9,
+    "episodes_only_these_failures": 0
+  },
+  "D": {
+    "critical": 20,
+    "critical_but_helpful": 18,
+    "positive_on_failure": 10,
+    "isolated": 7,
+    "episodes_only_these_critical": 4,
+    "episodes_only_these_failures": 0
+  },
+  "H": {
+    "critical": 11,
+    "critical_but_helpful": 9,
+    "positive_on_failure": 8,
+    "isolated": 5,
+    "episodes_only_these_critical": 5,
+    "episodes_only_these_failures": 0
+  },
+  "R": {
+    "critical": 7,
+    "critical_but_helpful": 6,
+    "positive_on_failure": 5,
+    "isolated": 3,
+    "episodes_only_these_critical": 3,
+    "episodes_only_these_failures": 0
+  },
+  "G": {
+    "critical": 7,
+    "critical_but_helpful": 6,
+    "positive_on_failure": 7,
+    "isolated": 6,
+    "episodes_only_these_critical": 6,
+    "episodes_only_these_failures": 1
+  },
+  "K": {
+    "critical": 10,
+    "critical_but_helpful": 8,
+    "positive_on_failure": 7,
+    "isolated": 7,
+    "episodes_only_these_critical": 6,
+    "episodes_only_these_failures": 2
+  },
+  "E": {
+    "critical": 16,
+    "critical_but_helpful": 12,
+    "positive_on_failure": 6,
+    "isolated": 4,
+    "episodes_only_these_critical": 3,
+    "episodes_only_these_failures": 0
+  },
+  "N": {
+    "critical": 10,
+    "critical_but_helpful": 10,
+    "positive_on_failure": 9,
+    "isolated": 8,
+    "episodes_only_these_critical": 7,
+    "episodes_only_these_failures": 0
+  },
+  "B": {
+    "critical": 17,
+    "critical_but_helpful": 12,
+    "positive_on_failure": 9,
+    "isolated": 8,
+    "episodes_only_these_critical": 6,
+    "episodes_only_these_failures": 0
+  }
+}

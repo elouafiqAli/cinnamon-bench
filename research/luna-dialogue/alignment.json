@@ -1,0 +1,219 @@
+{
+  "M": {
+    "optimizer_winner": 3,
+    "same_text": {
+      "indices": [
+        3,
+        11
+      ],
+      "critical": 2,
+      "passed": 0,
+      "score": 0.6191666666666666,
+      "range": [
+        0.59,
+        0.6483333333333333
+      ]
+    },
+    "priority_by_block": {
+      "indices": [
+        6
+      ],
+      "critical": 1,
+      "passed": 1,
+      "score": 0.63,
+      "range": [
+        0.63,
+        0.63
+      ]
+    },
+    "priority_by_text": {
+      "indices": [
+        8
+      ],
+      "critical": 1,
+      "passed": 0,
+      "score": 0.6216666666666667,
+      "range": [
+        0.6216666666666667,
+        0.6216666666666667
+      ]
+    },
+    "duplicates": [
+      {
+        "indices": [
+          3,
+          11
+        ],
+        "critical": 2,
+        "passed": 0,
+        "score": 0.6191666666666666,
+        "range": [
+          0.59,
+          0.6483333333333333
+        ]
+      },
+      {
+        "indices": [
+          6,
+          12
+        ],
+        "critical": 1.5,
+        "passed": 0.5,
+        "score": 0.5708333333333333,
+        "range": [
+          0.5116666666666667,
+          0.63
+        ]
+      }
+    ]
+  },
+  "E": {
+    "optimizer_winner": 1,
+    "same_text": {
+      "indices": [
+        1
+      ],
+      "critical": 2,
+      "passed": 0,
+      "score": 0.6416666666666667,
+      "range": [
+        0.6416666666666667,
+        0.6416666666666667
+      ]
+    },
+    "priority_by_block": {
+      "indices": [
+        4
+      ],
+      "critical": 2,
+      "passed": 1,
+      "score": 0.615,
+      "range": [
+        0.615,
+        0.615
+      ]
+    },
+    "priority_by_text": {
+      "indices": [
+        4
+      ],
+      "critical": 2,
+      "passed": 1,
+      "score": 0.615,
+      "range": [
+        0.615,
+        0.615
+      ]
+    },
+    "duplicates": []
+  },
+  "N": {
+    "optimizer_winner": 2,
+    "same_text": {
+      "indices": [
+        2,
+        3
+      ],
+      "critical": 0.5,
+      "passed": 1.5,
+      "score": 0.7183333333333333,
+      "range": [
+        0.6716666666666666,
+        0.765
+      ]
+    },
+    "priority_by_block": {
+      "indices": [
+        2
+      ],
+      "critical": 0,
+      "passed": 2,
+      "score": 0.765,
+      "range": [
+        0.765,
+        0.765
+      ]
+    },
+    "priority_by_text": {
+      "indices": [
+        2,
+        3
+      ],
+      "critical": 0.5,
+      "passed": 1.5,
+      "score": 0.7183333333333333,
+      "range": [
+        0.6716666666666666,
+        0.765
+      ]
+    },
+    "duplicates": [
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "critical": 0.5,
+        "passed": 1.5,
+        "score": 0.7183333333333333,
+        "range": [
+          0.6716666666666666,
+          0.765
+        ]
+      },
+      {
+        "indices": [
+          10,
+          11
+        ],
+        "critical": 1.5,
+        "passed": 2,
+        "score": 0.6225,
+        "range": [
+          0.5233333333333333,
+          0.7216666666666667
+        ]
+      }
+    ]
+  },
+  "G": {
+    "optimizer_winner": 2,
+    "same_text": {
+      "indices": [
+        2
+      ],
+      "critical": 0,
+      "passed": 3,
+      "score": 0.77,
+      "range": [
+        0.77,
+        0.77
+      ]
+    },
+    "priority_by_block": {
+      "indices": [
+        2
+      ],
+      "critical": 0,
+      "passed": 3,
+      "score": 0.77,
+      "range": [
+        0.77,
+        0.77
+      ]
+    },
+    "priority_by_text": {
+      "indices": [
+        2
+      ],
+      "critical": 0,
+      "passed": 3,
+      "score": 0.77,
+      "range": [
+        0.77,
+        0.77
+      ]
+    },
+    "duplicates": []
+  }
+}
