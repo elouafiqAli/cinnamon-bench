@@ -84,3 +84,22 @@ run_study replay
 ```
 
 The replay stage verifies the pilot, selection and evaluation from local request checkpoints. The reader requires a new output path and rejects Git directories. Never publish the output by default. A pending receipt stops resumption to avoid silently repeating a possibly billed request. Keep partial runs available for reconciliation.
+
+## Isolate a comparison tool from conversation planning
+
+The [transfer panel](transfer.jsonl) contains six additional five-turn situations, J01–J06. Reserve them for a separately locked test. The [review step](../../scripts/ink_boundary.py) operates only on proposed informational positives with a current proof set, a visible clock time or dollar amount and a possible upper bound. It sees the user requests, cited current records and provisional answer. It has no read or transaction capability.
+
+Mini proposes a result, limit and strict or inclusive relation. The host checks that the operands occur in the visible inputs, share units and agree with the latest explicit upper limit it recognizes. It compares minutes or decimal amounts. On a failed comparison, the assistant can revise its own reply. A revision must specify the negative outcome, retain exactly the same evidence set, start with a negative answer and include the compared result. Other actions stay with the original agent. The existing checks and authorization rules still apply.
+
+The model can pick the wrong numbers or misunderstand which issue is decisive. A matching visible number is insufficient to establish its meaning. The method covers same-day clock times and dollar ceilings. It does not recompute a route or bill. Record how often the reviewer runs, how often it computes a relation and how often a revision reaches the host. Additional calls carry their own latency and cost.
+
+Compare H with CG, which uses the previously selected guide **only during review**. C performs the same checks without the guide. C is diagnostic. Use the same advancement criteria and report the new six-case panel separately. The executable requires a completed first study in the same checkout and the same sampler.
+
+```sh
+NEXT=$(mktemp -d)
+run_transfer() { "$ROOT/env/bin/python" -m scripts.ink_transfer "$ROOT" "$NEXT" "$@" ; }
+run_transfer lock
+run_transfer run
+run_transfer replay
+"$ROOT/env/bin/python" -m scripts.ink_reader "$NEXT" "$NEXT/comparison.html"
+```
