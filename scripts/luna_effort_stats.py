@@ -8,17 +8,29 @@ Positive pass-rate changes favor the first named setting. The 95% percentile
 interval resamples scenario groups intact, preserving case/repeat weights.
 Exact two-sided sign tests count each group's net direction once, ignoring
 ties. Holm adjustment covers the four pooled low vs off tests only. Within
-effort comparisons are secondary. F and combined N/S panels are descriptive.
+effort comparisons are secondary. The arm_comparisons section is exploratory:
+its unadjusted intervals describe within-effort effects and how those effects
+change from off to low. Pareto frontiers describe observed tradeoffs only.
 """
 
 import argparse
 import json
+from collections import defaultdict
 from math import ceil
 from pathlib import Path
 from statistics import median
 
 from cinnamon_bench.cases import unique_fields
-from scripts.analyze_gepa import DRAWS, SEED, _compare, _panel, _passed, _summary
+from scripts.analyze_gepa import (
+    DRAWS,
+    SEED,
+    _compare,
+    _interval,
+    _panel,
+    _passed,
+    _sign_test,
+    _summary,
+)
 
 ARMS = ("G", "M", "V", "H")
 EFFORTS = ("off", "low")
@@ -30,6 +42,7 @@ SECONDARY = tuple(
     for e in EFFORTS
     for a, b in (("V", "G"), ("H", "M"), ("M", "G"))
 )
+ARM_PAIRS = (("V", "G"), ("H", "M"), ("M", "G"), ("H", "V"))
 USAGE = ("input_tokens", "output_tokens", "cached_tokens", "audits")
 NANO = 1_000_000_000
 
@@ -99,10 +112,10 @@ def _arm(runs):
     }
 
 
-def _contrast(panel, arms, a, b, pooled):
+def _contrast(panel, arms, a, b, infer):
     x, y = arms[a], arms[b]
     n = len(panel[a])
-    if pooled:
+    if infer:
         changes = _compare(panel[a], panel[b])
     else:
         # Keep only descriptive matched counts for the individual panels.
@@ -122,7 +135,7 @@ def _contrast(panel, arms, a, b, pooled):
         }
     return {
         **changes,
-        "primary": pooled and (a, b) in PRIMARY,
+        "primary": infer and (a, b) in PRIMARY,
         "delta_mean_cost_usd": (x["cost_nano"] - y["cost_nano"]) / (n * NANO),
         "delta_mean_calls": (x["calls"] - y["calls"]) / n,
         "delta_critical_rate": (x["critical"] - y["critical"]) / n,
@@ -155,9 +168,85 @@ def _report(panel, *, pooled):
     }
 
 
+def _interaction(panel, a, b, low, off):
+    """Subtract the off arm difference from the low one on each matched run."""
+    a_low, b_low = panel[f"{a}_low"], panel[f"{b}_low"]
+    a_off, b_off = panel[f"{a}_off"], panel[f"{b}_off"]
+    changes = defaultdict(list)
+    for key, row in a_low.items():
+        low_net = _passed(row) - _passed(b_low[key])
+        off_net = _passed(a_off[key]) - _passed(b_off[key])
+        changes[row["group"]].append(low_net - off_net)
+    blocks = [(sum(ds), len(ds)) for _, ds in sorted(changes.items())]
+    interval, note = _interval(blocks)
+    net = sum(change for change, _ in blocks)
+    return {
+        "net": net,
+        "delta": net / len(a_low),
+        "ci95": interval,
+        "ci95_note": note,
+        "sign_test": _sign_test(blocks),
+        **{key: low[key] - off[key] for key in low if key.startswith("delta_")},
+    }
+
+
+def _pareto(arms):
+    """Keep ties. Dominance requires strictly improving at least one objective."""
+    objectives = {
+        "pass_rate": "max",
+        "critical_rate": "min",
+        "mean_cost_usd": "min",
+        "p50_elapsed_ms": "min",
+    }
+    losses = {
+        name: tuple(
+            -arm[k] if goal == "max" else arm[k] for k, goal in objectives.items()
+        )
+        for name, arm in arms.items()
+    }
+    frontier = [
+        name
+        for name, values in losses.items()
+        if not any(
+            other != values and all(x <= y for x, y in zip(other, values, strict=True))
+            for other in losses.values()
+        )
+    ]
+    return {"objectives": objectives, "frontier": frontier}
+
+
+def _arm_comparisons(panel, report):
+    """Within-effort comparisons and paired interactions for one split."""
+    arms = report["arms"]
+    comparisons = {}
+    interactions = {}
+    for a, b in ARM_PAIRS:
+        by_effort = {}
+        for effort in EFFORTS:
+            left, right = f"{a}_{effort}", f"{b}_{effort}"
+            key = f"{left}_vs_{right}"
+            # Reuse pooled intervals. Descriptive panel rows need inference.
+            existing = report["comparisons"].get(key, {})
+            if "ci95" not in existing:
+                existing = _contrast(panel, arms, left, right, infer=True)
+            comparisons[key] = by_effort[effort] = {
+                **existing,
+                "delta_mean_elapsed_ms": arms[left]["mean_elapsed_ms"]
+                - arms[right]["mean_elapsed_ms"],
+            }
+        interactions[f"{a}_vs_{b}"] = _interaction(panel, a, b, **by_effort)
+    return {
+        "comparisons": comparisons,
+        "interactions": interactions,
+        "pareto": _pareto(arms),
+    }
+
+
 def analyze(rows):
     """Return aggregate measurements only, excluding model output and case IDs."""
     panel = _validated(rows)
+    pooled = _report(panel, pooled=True)
+    arm_comparisons = {"pooled": _arm_comparisons(panel, pooled)}
     panels = {}
     for name in ("F", "NS"):
         subset = {
@@ -166,8 +255,10 @@ def analyze(rows):
         }
         if subset[SETTINGS[0]]:
             panels[name] = _report(subset, pooled=False)
+            arm_comparisons[name] = _arm_comparisons(subset, panels[name])
     return {
-        **_report(panel, pooled=True),
+        **pooled,
+        "arm_comparisons": arm_comparisons,
         "bootstrap_draws": DRAWS,
         "bootstrap_seed": SEED,
         "panels": panels,

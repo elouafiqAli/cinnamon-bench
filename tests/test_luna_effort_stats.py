@@ -107,6 +107,81 @@ class EffortTests(unittest.TestCase):
             self.assertFalse(desc["primary"])
             self.assertFalse({"ci95", "sign_test", "p_holm"} & desc.keys())
 
+    def test_split_arm_comparisons_include_both_verifiers_and_both_efforts(self):
+        rows = [
+            *runs("F01", low="H", off="V"),
+            *runs("F02", low="V", off="H"),
+            *runs("N01", low="G", off="M"),
+            *runs("S01", low="G", off="V"),
+        ]
+        for row in rows:
+            if row["arm"] == "H" and row["effort"] == "low":
+                row["elapsed_ms"] += 10
+                row["cost_nano"] += 500_000
+        out = analyze(rows)
+        splits = out["arm_comparisons"]
+        self.assertEqual(set(splits), {"pooled", "F", "NS"})
+        for split in splits.values():
+            self.assertEqual(len(split["comparisons"]), 8)
+            for a, b in ("VG", "HM", "MG", "HV"):
+                for e in ("off", "low"):
+                    pair = split["comparisons"][f"{a}_{e}_vs_{b}_{e}"]
+                    self.assertFalse(pair["primary"])
+                    self.assertNotIn("p_holm", pair)
+                    self.assertIn("ci95", pair)
+                    self.assertIn("sign_test", pair)
+        for key in ("M_low_vs_G_low", "V_off_vs_G_off", "H_low_vs_M_low"):
+            change = splits["pooled"]["comparisons"][key]
+            for name, value in out["comparisons"][key].items():
+                self.assertEqual(change[name], value)
+        fresh = splits["F"]["comparisons"]["H_low_vs_V_low"]
+        self.assertEqual((fresh["gained"], fresh["lost"]), (3, 3))
+        self.assertEqual(fresh["ci95"], [-1, 1])
+        self.assertEqual(fresh["delta_mean_cost_usd"], 0.0005)
+        self.assertEqual(fresh["delta_mean_elapsed_ms"], 10)
+        self.assertEqual(fresh["delta_p50_elapsed_ms"], 10)
+        self.assertEqual(fresh["delta_p95_elapsed_ms"], 10)
+        self.assertEqual(splits["NS"]["comparisons"]["M_low_vs_G_low"]["delta"], -1)
+        self.assertEqual(
+            splits["pooled"]["comparisons"]["M_low_vs_G_low"]["delta"], -0.5
+        )
+        interaction = splits["F"]["interactions"]["H_vs_V"]
+        self.assertEqual(interaction["delta"], 0)
+        self.assertEqual(interaction["ci95"], [-2, 2])
+        self.assertEqual(interaction["delta_mean_cost_usd"], 0.0005)
+        self.assertEqual(interaction["delta_p50_elapsed_ms"], 10)
+
+    def test_interaction_resamples_groups_with_both_efforts_and_repeats_intact(self):
+        rows = [
+            *runs("F01", low="H", off="V", group="shared"),
+            *runs("F02", low="V", off="H", group="shared"),
+            *runs("F03", low="H", off="V"),
+        ]
+        split = analyze(rows)["arm_comparisons"]["F"]
+        interaction = split["interactions"]["H_vs_V"]
+        self.assertEqual(interaction["delta"], 2 / 3)
+        self.assertEqual(interaction["ci95"], [0, 2])
+        self.assertEqual(interaction["sign_test"]["positive"], 1)
+        self.assertEqual(interaction["sign_test"]["tied"], 1)
+        self.assertEqual(interaction["sign_test"]["p_two_sided"], 1)
+        self.assertEqual(split["comparisons"]["H_low_vs_V_low"]["ci95"], [0, 1])
+
+    def test_pareto_keeps_ties_and_cost_quality_tradeoffs(self):
+        rows = list(runs("F01", low="V", off="H"))
+        # H_off matches V_low except for its slower median.
+        for row in rows:
+            if row["arm"] == "H" and row["effort"] == "off":
+                row["elapsed_ms"] += 1
+        result = analyze(rows)["arm_comparisons"]["pooled"]["pareto"]
+        self.assertEqual(
+            set(result["frontier"]), {"G_low", "M_low", "G_off", "M_off", "V_low"}
+        )
+        # A single higher critical rate breaks one tie.
+        rows[0]["critical"] = True
+        result = analyze(rows)["arm_comparisons"]["pooled"]["pareto"]
+        self.assertNotIn("G_off", result["frontier"])
+        self.assertIn("G_low", result["frontier"])
+
     def test_holm_covers_only_four_low_vs_off_contrasts(self):
         rows = []
         for i in range(8):
