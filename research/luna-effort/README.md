@@ -4,7 +4,7 @@
 
 There is a reason to keep testing. On the 24 new cases, MIPROv2 alone at low effort gained four passes over off, but critical failures rose from four to six. None of the four main comparisons reached the 5% threshold after adjustment. Keep the existing benchmark defaults.
 
-[Main results](stats.json) · [Individual scores](runs.json) · [Actor and verifier study](stages/stats.json) · [New scenarios](fresh.jsonl) · [Reproduction](#reproduction)
+[Prior baselines and next experiment](history/) · [Main results](stats.json) · [Individual scores](runs.json) · [Actor and verifier study](stages/stats.json) · [New scenarios](fresh.jsonl) · [Reproduction](#reproduction)
 
 ## Main study
 
