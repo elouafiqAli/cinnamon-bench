@@ -8,3 +8,9 @@ All inference and DSPy optimization requests use GPT-6 Luna at low effort, with 
 4. **Keep the revised grader in shadow.** Use synthetic failure injections and blind review to test the stricter evaluator. Regrade identical replies without changing selection or the published result. Expose abstentions. Do not promote the scorer or policy or scale the dataset before independent audit and the sealed evaluation described in the [release plan](../luna-effort/luna-low-plan.md).
 
 The 72-case replay, training, selection and 48-case pilot use disjoint case IDs. Earlier policy development used previous validation and selection examples. Treat every case here as development data. Results on a reused panel, a change in a shadow score or a high tuning score cannot justify a release.
+
+### Supplementary comparison added before any pilot outcomes
+
+The handwritten control led on the 72 reused tasks. To check the role of examples on the still-unopened pilot, retain that exact instruction prefix and tool list. Compare zero examples (B), two paired booking examples (D, DEV01 and DEV08), and the same pair plus two price-boundary examples (F, DEV02 and DEV03). Each example contains the development request, its visible observations without row IDs and its authored answer. Omit grade keys and hidden labels. Keep the order fixed. This measures the effect of those particular additions. Token count, topics and example count co-vary. All comparisons on the new pilot are exploratory.
+
+The 36-item DSPy training bank includes the 12 starter variants. Exclude repeated questions from question/answer-only demonstrations. GEPA can use the starter training records in feedback. Do not show the 48-case pilot to either optimizer. The later shadow scorer revisions have no effect on policy selection.
