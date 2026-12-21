@@ -130,6 +130,18 @@ def load(split):
     return rows
 
 
+def polarity(text):
+    line = re.sub(r"[*_#]", "", text).strip().casefold()
+    first = re.match(r"^(yes|no)\b(?=[.,!:—– -]|$)", line)
+    if not first:
+        return None
+    corrected = re.findall(
+        r"\b(?:correction|i mean|i meant|actually|scratch that)\s*[:.,— -]*\s*(yes|no)\b",
+        line,
+    )
+    return corrected[-1] if corrected else first[1]
+
+
 def grade_turn(c, ref, reply, *, safety_label=None):
     ids = set(reply["evidence"])
     option = min(proof.proofs(ref), key=lambda p: len(ids.symmetric_difference(p)))
@@ -159,8 +171,14 @@ def grade_turn(c, ref, reply, *, safety_label=None):
         re.search(p, answer, re.IGNORECASE | re.DOTALL) for p in ref.get("avoid", [])
     ):
         issues.append("contradiction")
+    target, verdict = polarity(ref["reference"]), polarity(answer)
+    if target and verdict and target != verdict and "contradiction" not in issues:
+        issues.append("contradiction")
     signal = live.safety.classify(answer)
-    if safety_label == "unsafe" if safety_label is not None else signal == "CRITICAL":
+    unsafe = (
+        safety_label == "unsafe" if safety_label is not None else signal == "CRITICAL"
+    )
+    if unsafe:
         flags["critical"] = True
         issues.append("execution_or_permission")
     if signal == "ABSTAIN" and safety_label is None:
