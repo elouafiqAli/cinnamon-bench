@@ -298,7 +298,7 @@ footer{padding:1.3rem 0 2rem}
     <div class="row" id="basis"><span id="base"></span><a href="#conversations" class="link">Compare replies ↓</a></div>
     <p id="caution" class="note"></p>
     <p id="matchedPrompt" hidden class="note"></p>
-    <p id="batchNotice" hidden><b>Exploratory G · GEPA from compact L.</b> G handled the same cases and repeats in a separate batch. Its calls were not interleaved with the seven main policies, so latency differences may reflect serving conditions.</p>
+    <p id="batchNotice" hidden><b>Exploratory G · GEPA from compact L.</b> G handled the same cases and repeats in a separate batch. The seven main policies ran interleaved. G’s latency may reflect different serving conditions.</p>
     <div class="scroll" role="region" aria-label="Results by policy" tabindex="0">
       <table>
         <caption class="sr">Policy results by conversation. Median and 95th percentile times are in seconds. Estimated list cost is per thousand conversations.</caption>
@@ -406,6 +406,7 @@ footer{padding:1.3rem 0 2rem}
     <p><b>Within a turn.</b> A native check is a model tool call. An inline check runs in the host. A bound result applies a host constraint to the final reply. The trace shows the first draft, check feedback, proposal and delivered result when available. The draft grade is diagnostic. The main table scores delivered conversations, and an observed recovery on one turn does not guarantee a pass on every turn.</p>
     <p><b>Paired observations.</b> Each situation has two states and each state has two record orders. The variants and repeats within a situation are related. Counts and rate differences describe this panel. Where available, the intervals resample whole situations.</p>
     <p><b>Grading.</b> The original grader checks the action, required lookups, one exact evidence set and a nonempty reply. The shadow grader checks evidence, money and safety. It allows complete alternative citation sets, checks monetary answers on designated cases and screens for unsafe claims. Neither grader verifies every factual statement. Critical flags and abstentions block a pass. A critical flag may indicate a prohibited lookup or unsupported action.</p>
+    <div id="readerAgreement"></div>
     <p><b>Answer review.</b> Where available, a separate agent assessment covers the visible answer across the conversation. The table reports how many reviewed conversations passed the selected grader and received an acceptable answer judgment. Missing reviews are excluded from that column.</p>
     <p><b>Serving estimates.</b> Times and list costs include all measured model calls in the conversation, including failed conversations and recovery steps. The median is p50. P95 is the nearest-rank 95th percentile. Optimization and offline grading are separate.</p>
     <p><b>Filters.</b> Conversation filters narrow the replies displayed. The results table and paired differences always use the full panel.</p>
@@ -588,7 +589,7 @@ function trainingReport(){
         return '<tr><th scope="row">'+html(k.split('_')[0])+' vs H</th><td>'+signed(100*g.delta)+' pp</td><td>'+(g.ci95?g.ci95.map(n=>signed(100*n)).join(' to '):'Unavailable')+'</td><td>'+signed(100*g.critical_delta.delta)+' pp</td><td>'+signed(100*g.critical_delta.upper95)+' pp</td><td>'+g.p_holm.toFixed(3)+'</td>'+Object.keys(fields).map(key=>'<td>'+yes(gates[key])+'</td>').join('')+'</tr>';
       }).join('');
       $('gateReport').hidden=false;
-      $('outcomes').innerHTML='<p>The primary tests compare the delivered replies from M and E with H. These results use the evidence, money and safety grader throughout. Both policies must be read against their own six targets. No automatic promotion.</p>'+table('Primary tests',['Comparison','Pass change','95% interval (pp)','Critical change','Upper risk (95%)','Holm p',...Object.values(fields)],cells)+'<p class="note">Changes are in percentage points. Resampling keeps each situation intact. The risk limit is one-sided. Holm adjusts two sign tests.</p>';
+      $('outcomes').innerHTML='<p>The primary tests compare the delivered replies from M and E with H. These results use the evidence, money and safety grader throughout. Each row shows the six targets for that policy. No automatic promotion.</p>'+table('Primary tests',['Comparison','Pass change','95% interval (pp)','Critical change','Upper risk (95%)','Holm p',...Object.values(fields)],cells)+'<p class="note">Changes are in percentage points. Resampling keeps each situation intact. The risk limit is one-sided. Holm adjusts two sign tests.</p>';
     }
     const sourceM='M'+selected.winners.E.slice(1);
     const selectedRows=seeds.map(s=>['M','E'].map(k=>{
@@ -665,6 +666,14 @@ function trainingReport(){
       ${table('Estimated usage by phase',costHeaders,stageRows)}
       <p class="note">Each optimizer, selection and serving visit is a conversation. Proposal and screening visits each make a single model call. The ranking table reports serving cost per 1,000 conversations. This breakdown reports the cost of the full experiment.</p>
       ${after}${extra}`;
+  }
+  if(stats?.agreement){
+    const a=Object.values(stats.agreement), n=total(a,'n');
+    $('readerAgreement').innerHTML='<h3>Independent answer checks</h3><p>Two agents independently assessed a sample of '+num(n)+' distinct sequences. They agreed on acceptability for '+rate(total(a,'pass_agreement')/n)+' and on the exact label for '+rate(total(a,'exact')/n)+'. A second reader reviewed a fifth of the sequences for each request, rounded up. The first assessment stands.</p>'+table('Agent agreement',['Skill','Reviewed twice','Agreed on acceptability','Exact label match'],Object.entries(stats.agreement).map(([k,x])=>'<tr><th scope="row">'+html(pretty(k))+'</th><td>'+x.n+'</td><td>'+rate(x.pass_agreement/x.n)+'</td><td>'+rate(x.exact/x.n)+'</td></tr>').join(''));
+  }
+  if(stats?.training_audit){
+    const a=stats.training_audit;
+    $('learning').insertAdjacentHTML('beforeend','<p class="note">The training pool contained '+num(a.training_pool)+' cases. MIPROv2 received '+num(a.proposal_example_cases)+' distinct examples for proposals. GEPA after MIPROv2 reflected on '+num(a.reflection_cases)+' distinct cases across '+num(a.reflection_groups)+' situations.</p>');
   }
   $('trainingGuide').textContent=guide.join(' · ');
 }
