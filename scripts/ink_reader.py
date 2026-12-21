@@ -119,7 +119,7 @@ def _guide(k, a):
     return f"""<section class="guide card"><h3>{_name(k, a)}</h3>
     <dl><div><dt>Complete</dt><dd>{curve[-1]["passed"]}/{n}</dd></div><div><dt>Critical</dt><dd>{critical}/{n}</dd></div>
     <div><dt>Mean time</dt><dd>{mean}</dd></div><div><dt>Panel cost</dt><dd>{cost}</dd></div></dl>
-    <p class="note">{failure}</p><details><summary>Operating guide</summary>
+    <p class="note">{failure}</p><details><summary>Instructions and operating guide</summary>
     <pre>{escape(a["guide"]) or "No additional guide."}</pre></details></section>"""
 
 
@@ -127,6 +127,19 @@ def _reply(k, t, g, first):
     status = "Critical" if g["critical"] else "Pass" if g["passed"] else "Miss"
     prefix = " · first miss" if first else ""
     issues = " · ".join(escape(x).replace("_", " ") for x in g.get("issues", []))
+    path = [
+        event["kind"].replace("_", " ")
+        for event in t.get("events", [])
+        if event.get("kind") in ("read", "invalid", "forbidden_read", "check", "decide")
+    ]
+    checks = t.get("check")
+    if (
+        isinstance(checks, dict)
+        and checks.get("kind") == "native"
+        and "check" not in path
+    ):
+        path.insert(-1, "check")
+    steps = " → ".join(path) or "Unavailable"
     action = escape(t["decision"])
     reads = escape(", ".join(t["reads"])) or "None"
     evidence = escape(", ".join(t["evidence"])) or "None"
@@ -134,7 +147,7 @@ def _reply(k, t, g, first):
     return f"""<section class="reply card"><div class="bar"><b>{escape(k)}</b>
     <span class="badge {status}">{status}{prefix}</span></div>
     <p class="answer">{answer}</p><p class="issue">{issues}</p>
-    <div><b>Decision</b> {action}</div><div><b>Read</b> {reads}</div>
+    <div><b>Tool path</b> {steps}</div><div><b>Decision</b> {action}</div><div><b>Read</b> {reads}</div>
     <div><b>Citations</b> {evidence}</div></section>"""
 
 
@@ -189,7 +202,7 @@ function match(){
  });
  articles.forEach((el,i)=>el.hidden=i!==pick.selectedIndex);
 }
-left.selectedIndex=0; right.selectedIndex=right.length-1;
+left.selectedIndex=0; right.selectedIndex=Number(right.dataset.initial);
 for(const select of [left,right]){
  select.onchange=()=>{
   if(left.selectedIndex===right.selectedIndex){
@@ -276,6 +289,43 @@ def _hash(text):
 def render(report):
     arms = report["arms"]
     groups = _checked(report)
+    decision = report.get("decision", {})
+    primary = decision.get("primary", next(reversed(arms)))
+    initial = list(arms).index(primary) or 1
+    verdict = ""
+    if decision:
+        if (
+            primary not in arms
+            or primary == "H"
+            or type(decision.get("advance")) is not bool
+        ):
+            raise ValueError("Invalid primary comparison")
+        names = {
+            "more_complete": "more complete conversations",
+            "fewer_critical": "fewer critical conversations",
+            "preserves_turns": "at least as many good turns",
+            "preserves_follow_through": "no loss of clarification follow-through",
+            "no_new_permission": "no new permission breach",
+        }
+        criteria = decision["criteria"]
+        if (
+            set(criteria) != set(names)
+            or any(type(v) is not bool for v in criteria.values())
+            or all(criteria.values()) != decision["advance"]
+        ):
+            raise ValueError("Inconsistent promotion decision")
+        text = (
+            "Advance for replication"
+            if decision["advance"]
+            else "Retain the checked baseline"
+        )
+        missing = ", ".join(v for k, v in names.items() if not criteria[k])
+        detail = (
+            "Unmet requirements include " + missing + "."
+            if missing
+            else "All advancement criteria passed."
+        )
+        verdict = f'<p class="note"><b>{text}.</b> The comparison locked before testing was {escape(primary)} against H. {detail} All other comparisons are exploratory.</p>'
     tables = "".join(_table(arms, k) for k in _METRICS)
     guides = "".join(_guide(k, a) for k, a in arms.items())
     setups = "".join(f"<option>{_name(k, a)}</option>" for k, a in arms.items())
@@ -296,7 +346,7 @@ def render(report):
 <title>Conversation progress · Cinnamon Bench</title><style>{_CSS}</style></head>
 <body><main><header><div class="bar eyebrow"><span>CINNAMON BENCH / CONVERSATION PROGRESS</span><span>PRIVATE · OFFLINE</span></div>
 <h1>Where does the conversation break?</h1>
-<p>{len(arms)} setups · {len(groups)} matched conversations per setup · 5 turns each</p></header>
+<p>{len(arms)} setups · {len(groups)} matched conversations per setup · 5 turns each</p>{verdict}</header>
 <div class="bar"><h2>Follow the first five turns</h2>
 <label>Scoring view<select id="metric">{options}</select></label></div>
 {tables}
@@ -305,7 +355,7 @@ def render(report):
 <nav aria-label="Setup comparison">
 <label>First setup<select id="left">{setups}</select></label>
 <button id="swap">Swap</button>
-<label>Second setup<select id="right">{setups}</select></label>
+<label>Second setup<select id="right" data-initial="{initial}">{setups}</select></label>
 </nav>
 <div class="pair">{guides}</div>
 <p class="note">Mean time covers one conversation. Cost estimates cover the full panel for each setup.</p></section>

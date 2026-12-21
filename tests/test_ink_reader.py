@@ -115,3 +115,31 @@ def test_reject_inconsistent_reports(corrupt):
     corrupt(report)
     with pytest.raises(ValueError):
         reader.render(report)
+
+
+def test_reader_defaults_to_locked_pair_without_dumping_events():
+    data = fixture_report()
+    primary = list(data["arms"])[1]
+    data["decision"] = {
+        "primary": primary,
+        "advance": False,
+        "criteria": {
+            "more_complete": False,
+            "fewer_critical": True,
+            "preserves_turns": True,
+            "preserves_follow_through": True,
+            "no_new_permission": True,
+        },
+    }
+    data["episodes"][0]["trace"]["turns"][0]["events"] = [
+        {"kind": "read"},
+        {"kind": SECRET},
+        {"kind": "check"},
+        {"kind": "decide"},
+    ]
+    html = reader.render(data)
+    assert 'data-initial="1"' in html and "Retain the checked baseline" in html
+    assert "read → check → decide" in html and SECRET not in html
+    data["decision"]["advance"] = True
+    with pytest.raises(ValueError):
+        reader.render(data)
