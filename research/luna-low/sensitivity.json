@@ -1,0 +1,43 @@
+{
+  "cases": [
+    "P07",
+    "P18"
+  ],
+  "arms": {
+    "E": {
+      "published": 98,
+      "additional": 0,
+      "alternative": 98
+    },
+    "G": {
+      "published": 90,
+      "additional": 6,
+      "alternative": 96
+    },
+    "B": {
+      "published": 91,
+      "additional": 5,
+      "alternative": 96
+    },
+    "F": {
+      "published": 87,
+      "additional": 6,
+      "alternative": 93
+    },
+    "M": {
+      "published": 95,
+      "additional": 6,
+      "alternative": 101
+    },
+    "D": {
+      "published": 92,
+      "additional": 6,
+      "alternative": 98
+    },
+    "T": {
+      "published": 90,
+      "additional": 6,
+      "alternative": 96
+    }
+  }
+}

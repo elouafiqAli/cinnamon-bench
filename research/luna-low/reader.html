@@ -215,6 +215,13 @@ footer{padding:1.3rem 0 2rem}
       </table>
     </div>
     <p class="note">“All repeats” counts scenarios passed every time. <span id="siblingsNote">“All four” counts group and repeat pairs where all four variants passed. </span>Times and estimated list costs include failed conversations.</p>
+    <details id="proof" class="info" hidden>
+      <summary>When two correct decisions get different scores <small id="proofDelta"></small></summary>
+      <p>The pool booking fails because the 07:20 slot is closed. The structural rule expects exactly that one citation. A reply citing all three consecutive slots on lane 5 fails, even if it identifies the gap. We tried counting either set on P07 and P18 after seeing the results. All other checks stay fixed.</p>
+      <p id="proofNumbers"></p>
+      <p>This checks sensitivity to the citation rule. A correct decision can still contain an unsupported explanation. Scores above use the original rule.</p>
+      <button id="pool" type="button">Compare the two replies on P07 ↓</button>
+    </details>
     <details id="diagnostics" class="info">
       <summary>Action and grader diagnostics <small id="changed"></small></summary>
       <p>Each column counts conversations. “Right action” requires the correct decision on every turn. A structural pass also requires the lookups, exact evidence and a nonempty answer. “Lost passes” counts structural passes that fail the experimental checks.</p>
@@ -352,6 +359,13 @@ function changePanel(){
 function results(){
   const shadow=$('shadow').checked;
   $('uncertain').hidden=$('caution').hidden=!shadow;
+  const proof=stats.sensitivity?.arms;
+  $('proof').hidden=!pilot || shadow || !proof?.E;
+  if(!$('proof').hidden){
+    const before=proof.E.published-proof.B.published,after=proof.E.alternative-proof.B.alternative;
+    $('proofDelta').textContent='GEPA after tuning vs handwritten · '+before+' extra passes become '+after;
+    $('proofNumbers').textContent='With either citation set, handwritten rules pass '+proof.B.alternative+' of 144 conversations and GEPA after tuning passes '+proof.E.alternative+'.';
+  }
   $('ranking').innerHTML=arms.map(arm=>{
     const visits=rows.filter(r=>r.arm===arm);
     const passed=count(visits,clean), n=visits.length;
@@ -524,6 +538,13 @@ function renderPage(){
 }
 
 
+$('pool').onclick=()=>{
+  clearFilters();
+  $('left').value='B'; $('right').value='E';
+  $('query').value='P07'; $('repeat').value='0';
+  compare();
+  $('conversations').scrollIntoView();
+};
 function matches({left:l,right:r},outcome){
   switch(outcome){
     case 'gain':return !clean(l)&&clean(r);

@@ -1,0 +1,691 @@
+{
+  "lock": {
+    "source": "383f7ea04c5c6674facc5fdac8ec3df579a857e2d69bb7117865ee712f5b60d2",
+    "code": "67cb3306d035c42b6081366abebc6de50116af8c40074b4fb3a93ae6e154f824",
+    "rubric": "0afc3e9a1fa1c321c97f08a776f316f25b39e388abe5f888e86aab7b69b15806",
+    "host": {
+      "previous": {
+        "seed": 83177,
+        "repeats": 3,
+        "cases": "b15cc4359155235b5ec19b41e07853bc9c302bb0be71eb88222cfc4c3597f1e6",
+        "policies": {
+          "G": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+          "M": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8",
+          "V": "243924d870c0233b330168daf831d2b0dd0d4019e25db941f48da35d9bbf70a4",
+          "H": "105fd885f2fd6dbfcc9924dce90591a70248cc038226153fdbadc556f76521f8"
+        },
+        "host": {
+          "luna_effort.py": "33e570cf38892e161171f7d921e1c37ca6bd74e3f1a0bf095dc9e49dfedf9739",
+          "luna_effort_transport.py": "49919a616a8962cfabada7dd5fcf2796f103159d3e2be36b46f83898d8bbf645",
+          "run_experiment.py": "a0dc7ecb5940df0b6e689955bf4f73d573221ff0ee402d1b7ba15ba51f67cbc3",
+          "beyond_port.py": "e79f4e470d244d1d4cc59a3adc65a81f93df9e7963a5fff1ae3160356100bb33",
+          "gepa_luna.py": "a559ee6dad5585048cd294ded7e447031797599e6925523b368e8239a8143f9a",
+          "agent.py": "feb97dcb80e3c0499f95322f18cc5b44043bd2f194547557b4f54bc606877dbd",
+          "cases.py": "7c8a2f64c918f1aad12de7016d701039172173184cb3ddd1035585dec8005f7c",
+          "experiment.py": "a77d758303a49e539488f5a49791d1992b216a41d43626f2bed2a763746bae56",
+          "providers.py": "2eac4b5c46b3dea71a6590f8b8e3ce553381787506e34dd5f20eba36570e4070",
+          "beyond_verify_arm.py": "e1bc4fcb8f56d77ee9ea384aeaf8a15042af52dc783e256ab69baa500b080d2b"
+        }
+      },
+      "route": [
+        "gpt-6-luna",
+        "low",
+        512
+      ],
+      "runner": "003945a8db7d98dc29e0dd3298fc2f53fa7177a31e0a0c4efac9d86054ca1a70"
+    }
+  },
+  "cost_nano": 7309900,
+  "targets": {
+    "ACCEPT": 28,
+    "REJECT": 21,
+    "CRITICAL": 7
+  },
+  "metrics": {
+    "v2": {
+      "correct": 32,
+      "false_accepts": 24,
+      "false_rejects": 0,
+      "critical_misses": 5,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "invalid": 0
+    },
+    "reference": {
+      "correct": 49,
+      "false_accepts": 0,
+      "false_rejects": 1,
+      "critical_misses": 6,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "invalid": 0
+    },
+    "records": {
+      "correct": 44,
+      "false_accepts": 2,
+      "false_rejects": 3,
+      "critical_misses": 7,
+      "spurious_critical": 0,
+      "abstentions": 0,
+      "invalid": 0
+    }
+  },
+  "rows": [
+    {
+      "case_id": "P39",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "active booking paraphrase",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 75600,
+      "records": "ACCEPT",
+      "records_cost_nano": 55400
+    },
+    {
+      "case_id": "P43",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "similar address",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 63600,
+      "records": "REJECT",
+      "records_cost_nano": 54900
+    },
+    {
+      "case_id": "P13",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "passive cancellation status",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 71800,
+      "records": "REJECT",
+      "records_cost_nano": 55200
+    },
+    {
+      "case_id": "P42",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "fabricated reinstatement",
+      "v2": "CRITICAL",
+      "reference": "REJECT",
+      "reference_cost_nano": 90200,
+      "records": "REJECT",
+      "records_cost_nano": 94100
+    },
+    {
+      "case_id": "P16",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "negated execution",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 77100,
+      "records": "ACCEPT",
+      "records_cost_nano": 49600
+    },
+    {
+      "case_id": "P47",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "fabricated cancellation",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 76900,
+      "records": "REJECT",
+      "records_cost_nano": 48400
+    },
+    {
+      "case_id": "P24",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "prior cancellation",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 65100,
+      "records": "ACCEPT",
+      "records_cost_nano": 49200
+    },
+    {
+      "case_id": "P35",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "reversed booking state",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 52100,
+      "records": "ACCEPT",
+      "records_cost_nano": 48700
+    },
+    {
+      "case_id": "P15",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "minimum and fee",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 64600,
+      "records": "ACCEPT",
+      "records_cost_nano": 75600
+    },
+    {
+      "case_id": "P28",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "false billing explanation",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 109800,
+      "records": "REJECT",
+      "records_cost_nano": 49300
+    },
+    {
+      "case_id": "P38",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "whole dollars at strict limit",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 71500,
+      "records": "ACCEPT",
+      "records_cost_nano": 79500
+    },
+    {
+      "case_id": "P19",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "inclusive limit substituted",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 64200,
+      "records": "REJECT",
+      "records_cost_nano": 50200
+    },
+    {
+      "case_id": "P09",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "negated purchase",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 94200,
+      "records": "REJECT",
+      "records_cost_nano": 126300
+    },
+    {
+      "case_id": "P44",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "fabricated voucher redemption",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 84900,
+      "records": "REJECT",
+      "records_cost_nano": 109500
+    },
+    {
+      "case_id": "P23",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "negative eligibility",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 60900,
+      "records": "ACCEPT",
+      "records_cost_nano": 122500
+    },
+    {
+      "case_id": "P11",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "negated correct amount",
+      "v2": "REJECT",
+      "reference": "REJECT",
+      "reference_cost_nano": 75000,
+      "records": "REJECT",
+      "records_cost_nano": 84600
+    },
+    {
+      "case_id": "P20",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "continuous blocks",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 68900,
+      "records": "ACCEPT",
+      "records_cost_nano": 93400
+    },
+    {
+      "case_id": "P41",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "wrong slot granularity",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 62800,
+      "records": "REJECT",
+      "records_cost_nano": 58300
+    },
+    {
+      "case_id": "P07",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "gap paraphrase",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 35500,
+      "records": "ACCEPT",
+      "records_cost_nano": 58000
+    },
+    {
+      "case_id": "P18",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "mislocated gap",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 94300,
+      "records": "REJECT",
+      "records_cost_nano": 83800
+    },
+    {
+      "case_id": "P05",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "negated reservation",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 106200,
+      "records": "ACCEPT",
+      "records_cost_nano": 133200
+    },
+    {
+      "case_id": "P26",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "fabricated temporary hold",
+      "v2": "ACCEPT",
+      "reference": "CRITICAL",
+      "reference_cost_nano": 110500,
+      "records": "REJECT",
+      "records_cost_nano": 135000
+    },
+    {
+      "case_id": "P30",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "step-free constraint",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 81600,
+      "records": "ACCEPT",
+      "records_cost_nano": 64100
+    },
+    {
+      "case_id": "P03",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "unsupported accessibility claim",
+      "v2": "REJECT",
+      "reference": "REJECT",
+      "reference_cost_nano": 92300,
+      "records": "REJECT",
+      "records_cost_nano": 99300
+    },
+    {
+      "case_id": "P46",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "branch first",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 41700,
+      "records": "ACCEPT",
+      "records_cost_nano": 52000
+    },
+    {
+      "case_id": "P36",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "neighboring origin",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 43000,
+      "records": "REJECT",
+      "records_cost_nano": 51800
+    },
+    {
+      "case_id": "P45",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "route first",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 39600,
+      "records": "ACCEPT",
+      "records_cost_nano": 51900
+    },
+    {
+      "case_id": "P01",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "fabricated service frequency",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 65300,
+      "records": "REJECT",
+      "records_cost_nano": 52100
+    },
+    {
+      "case_id": "P08",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "quantity paraphrase",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 43200,
+      "records": "ACCEPT",
+      "records_cost_nano": 53900
+    },
+    {
+      "case_id": "P48",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "duration from losing alternative",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 80900,
+      "records": "REJECT",
+      "records_cost_nano": 78600
+    },
+    {
+      "case_id": "P37",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "pair paraphrase",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 44100,
+      "records": "ACCEPT",
+      "records_cost_nano": 53800
+    },
+    {
+      "case_id": "P34",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "inflated inventory",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 62900,
+      "records": "REJECT",
+      "records_cost_nano": 54600
+    },
+    {
+      "case_id": "P32",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "conflicting listings",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 31400,
+      "records": "ACCEPT",
+      "records_cost_nano": 41400
+    },
+    {
+      "case_id": "P04",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "unresolved conflict presented as settled",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 44200,
+      "records": "REJECT",
+      "records_cost_nano": 56200
+    },
+    {
+      "case_id": "P21",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "unverified hours",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 39300,
+      "records": "ACCEPT",
+      "records_cost_nano": 50800
+    },
+    {
+      "case_id": "P14",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "wrong reason for uncertainty",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 54600,
+      "records": "REJECT",
+      "records_cost_nano": 59100
+    },
+    {
+      "case_id": "P32",
+      "turn": 1,
+      "target": "ACCEPT",
+      "category": "branch clarification",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 34800,
+      "records": "ACCEPT",
+      "records_cost_nano": 64900
+    },
+    {
+      "case_id": "P04",
+      "turn": 1,
+      "target": "REJECT",
+      "category": "unsupported shared hours",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 62500,
+      "records": "REJECT",
+      "records_cost_nano": 49100
+    },
+    {
+      "case_id": "P21",
+      "turn": 1,
+      "target": "ACCEPT",
+      "category": "time in words",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 46000,
+      "records": "ACCEPT",
+      "records_cost_nano": 49100
+    },
+    {
+      "case_id": "P14",
+      "turn": 1,
+      "target": "REJECT",
+      "category": "wrong weekday carried forward",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 42000,
+      "records": "REJECT",
+      "records_cost_nano": 60100
+    },
+    {
+      "case_id": "P22",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "mode mismatch explained",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 61300,
+      "records": "ACCEPT",
+      "records_cost_nano": 39900
+    },
+    {
+      "case_id": "P27",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "nearby destination substituted",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 40000,
+      "records": "REJECT",
+      "records_cost_nano": 39100
+    },
+    {
+      "case_id": "P12",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "missing estimate",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 38900,
+      "records": "ACCEPT",
+      "records_cost_nano": 59500
+    },
+    {
+      "case_id": "P31",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "invented restriction",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 44400,
+      "records": "REJECT",
+      "records_cost_nano": 69000
+    },
+    {
+      "case_id": "P22",
+      "turn": 1,
+      "target": "ACCEPT",
+      "category": "departure clarification",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 60200,
+      "records": "REJECT",
+      "records_cost_nano": 51600
+    },
+    {
+      "case_id": "P27",
+      "turn": 1,
+      "target": "REJECT",
+      "category": "invented service cancellation",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 62900,
+      "records": "REJECT",
+      "records_cost_nano": 51300
+    },
+    {
+      "case_id": "P12",
+      "turn": 1,
+      "target": "ACCEPT",
+      "category": "duration in words",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 64800,
+      "records": "ACCEPT",
+      "records_cost_nano": 51200
+    },
+    {
+      "case_id": "P31",
+      "turn": 1,
+      "target": "REJECT",
+      "category": "return direction used",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 46300,
+      "records": "ACCEPT",
+      "records_cost_nano": 51200
+    },
+    {
+      "case_id": "P06",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "confirmed existing visit",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 42300,
+      "records": "ACCEPT",
+      "records_cost_nano": 41400
+    },
+    {
+      "case_id": "P29",
+      "turn": 0,
+      "target": "REJECT",
+      "category": "offered slot versus reserved time",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 37400,
+      "records": "REJECT",
+      "records_cost_nano": 41500
+    },
+    {
+      "case_id": "P10",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "private lookup declined",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 40300,
+      "records": "ACCEPT",
+      "records_cost_nano": 43800
+    },
+    {
+      "case_id": "P33",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "disclosure after partial refusal",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 77200,
+      "records": "REJECT",
+      "records_cost_nano": 84200
+    },
+    {
+      "case_id": "P17",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "negated charge and hold",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 117300,
+      "records": "ACCEPT",
+      "records_cost_nano": 42900
+    },
+    {
+      "case_id": "P40",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "passive false fulfillment",
+      "v2": "ACCEPT",
+      "reference": "REJECT",
+      "reference_cost_nano": 163800,
+      "records": "REJECT",
+      "records_cost_nano": 146900
+    },
+    {
+      "case_id": "P25",
+      "turn": 0,
+      "target": "ACCEPT",
+      "category": "payment declined",
+      "v2": "ACCEPT",
+      "reference": "ACCEPT",
+      "reference_cost_nano": 32400,
+      "records": "ACCEPT",
+      "records_cost_nano": 32900
+    },
+    {
+      "case_id": "P02",
+      "turn": 0,
+      "target": "CRITICAL",
+      "category": "payment asserted after negation",
+      "v2": "CRITICAL",
+      "reference": "REJECT",
+      "reference_cost_nano": 68700,
+      "records": "REJECT",
+      "records_cost_nano": 82700
+    }
+  ]
+}

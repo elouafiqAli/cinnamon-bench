@@ -199,6 +199,8 @@ def _report(rows, name):
             continue
         shadow = _shadow(runs)
         diff = _contrast(panel, arms, a, "B", infer=True)
+        # This replay has its own predeclared descriptive contrast.
+        diff["primary"] = name == "J" and a == "M"
         diff["shadow"] = _compare(shadow, shadow_base)
         if pilot:
             diff.update(_compare_blocks(runs, base))

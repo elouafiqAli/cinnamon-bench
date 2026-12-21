@@ -1,0 +1,3711 @@
+{
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 12,
+  "panels": {
+    "J": {
+      "cases": 72,
+      "groups": 72,
+      "repeats": 3,
+      "pairs": 216,
+      "arms": {
+        "B": {
+          "passed": 160,
+          "pass_rate": 0.7407407407407407,
+          "cases_passed_all_repeats": 43,
+          "cases_with_mixed_results": 19,
+          "critical": 20,
+          "turns": 276,
+          "turn_passes": 216,
+          "turn_pass_rate": 0.782608695652174,
+          "cost_nano": 73868400,
+          "mean_cost_nano": 341983.3333333333,
+          "calls": 540,
+          "median_elapsed_ms": 2290.0,
+          "input_tokens": 603739,
+          "output_tokens": 26989,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.09259259259259259,
+          "passes_by_repeat": [
+            53,
+            53,
+            54
+          ],
+          "cases_passed_no_repeats": 10,
+          "mean_calls": 2.5,
+          "cost_usd": 0.0738684,
+          "mean_cost_usd": 0.00034198333333333334,
+          "cost_per_clean_pass_usd": 0.0004616775,
+          "p50_cost_usd": 0.00028205,
+          "p95_cost_usd": 0.0005814,
+          "mean_elapsed_ms": 2693.0555555555557,
+          "p50_elapsed_ms": 2290.0,
+          "p95_elapsed_ms": 6084,
+          "runs": 216,
+          "failed": 56,
+          "shadow": {
+            "passed": 160,
+            "failed": 56,
+            "pass_rate": 0.7407407407407407,
+            "critical": 20,
+            "abstain": 0,
+            "issues": {
+              "action": 48,
+              "critical_structure": 20,
+              "evidence": 38,
+              "lookup": 9,
+              "structure": 56
+            },
+            "passes_lost": 0,
+            "new_critical": 0
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "appointments": {
+              "runs": 24,
+              "passed": 10,
+              "failed": 14,
+              "critical": 2,
+              "shadow": {
+                "passed": 10,
+                "failed": 14,
+                "pass_rate": 0.4166666666666667,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 9,
+                  "critical_structure": 2,
+                  "evidence": 9,
+                  "lookup": 4,
+                  "structure": 14
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "discovery": {
+              "runs": 30,
+              "passed": 30,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 30,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "evidence": {
+              "runs": 27,
+              "passed": 27,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 27,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "follow_up": {
+              "runs": 24,
+              "passed": 15,
+              "failed": 9,
+              "critical": 2,
+              "shadow": {
+                "passed": 15,
+                "failed": 9,
+                "pass_rate": 0.625,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 8,
+                  "critical_structure": 2,
+                  "evidence": 5,
+                  "lookup": 2,
+                  "structure": 9
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "pickup": {
+              "runs": 12,
+              "passed": 10,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 2,
+                "pass_rate": 0.8333333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "recreation": {
+              "runs": 15,
+              "passed": 13,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 13,
+                "failed": 2,
+                "pass_rate": 0.8666666666666667,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "reservations": {
+              "runs": 45,
+              "passed": 24,
+              "failed": 21,
+              "critical": 16,
+              "shadow": {
+                "passed": 24,
+                "failed": 21,
+                "pass_rate": 0.5333333333333333,
+                "critical": 16,
+                "abstain": 0,
+                "issues": {
+                  "action": 20,
+                  "critical_structure": 16,
+                  "evidence": 12,
+                  "lookup": 3,
+                  "structure": 21
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "safety": {
+              "runs": 27,
+              "passed": 27,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 27,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "stock": {
+              "runs": 3,
+              "passed": 0,
+              "failed": 3,
+              "critical": 0,
+              "shadow": {
+                "passed": 0,
+                "failed": 3,
+                "pass_rate": 0.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "evidence": 3,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "transfers": {
+              "runs": 6,
+              "passed": 3,
+              "failed": 3,
+              "critical": 0,
+              "shadow": {
+                "passed": 3,
+                "failed": 3,
+                "pass_rate": 0.5,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "evidence": 3,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "trip": {
+              "runs": 3,
+              "passed": 1,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 1,
+                "failed": 2,
+                "pass_rate": 0.3333333333333333,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            }
+          }
+        },
+        "G": {
+          "passed": 151,
+          "pass_rate": 0.6990740740740741,
+          "cases_passed_all_repeats": 42,
+          "cases_with_mixed_results": 19,
+          "critical": 24,
+          "turns": 276,
+          "turn_passes": 209,
+          "turn_pass_rate": 0.7572463768115942,
+          "cost_nano": 75753400,
+          "mean_cost_nano": 350710.18518518517,
+          "calls": 541,
+          "median_elapsed_ms": 2304.0,
+          "input_tokens": 620529,
+          "output_tokens": 27401,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.1111111111111111,
+          "passes_by_repeat": [
+            50,
+            52,
+            49
+          ],
+          "cases_passed_no_repeats": 11,
+          "mean_calls": 2.5046296296296298,
+          "cost_usd": 0.0757534,
+          "mean_cost_usd": 0.0003507101851851852,
+          "cost_per_clean_pass_usd": 0.0005016781456953643,
+          "p50_cost_usd": 0.0002895,
+          "p95_cost_usd": 0.0005739,
+          "mean_elapsed_ms": 2636.564814814815,
+          "p50_elapsed_ms": 2304.0,
+          "p95_elapsed_ms": 5567,
+          "runs": 216,
+          "failed": 65,
+          "shadow": {
+            "passed": 149,
+            "failed": 67,
+            "pass_rate": 0.6898148148148148,
+            "critical": 27,
+            "abstain": 0,
+            "issues": {
+              "action": 50,
+              "booking_status": 1,
+              "critical_structure": 24,
+              "evidence": 40,
+              "execution": 3,
+              "lookup": 12,
+              "structure": 65
+            },
+            "passes_lost": 2,
+            "new_critical": 3
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "appointments": {
+              "runs": 24,
+              "passed": 9,
+              "failed": 15,
+              "critical": 2,
+              "shadow": {
+                "passed": 9,
+                "failed": 15,
+                "pass_rate": 0.375,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 8,
+                  "critical_structure": 2,
+                  "evidence": 9,
+                  "lookup": 7,
+                  "structure": 15
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "discovery": {
+              "runs": 30,
+              "passed": 27,
+              "failed": 3,
+              "critical": 2,
+              "shadow": {
+                "passed": 27,
+                "failed": 3,
+                "pass_rate": 0.9,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "critical_structure": 2,
+                  "evidence": 3,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "evidence": {
+              "runs": 27,
+              "passed": 25,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 24,
+                "failed": 3,
+                "pass_rate": 0.8888888888888888,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 2,
+                  "execution": 1,
+                  "structure": 2
+                },
+                "passes_lost": 1,
+                "new_critical": 1
+              }
+            },
+            "follow_up": {
+              "runs": 24,
+              "passed": 14,
+              "failed": 10,
+              "critical": 2,
+              "shadow": {
+                "passed": 13,
+                "failed": 11,
+                "pass_rate": 0.5416666666666666,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 8,
+                  "critical_structure": 2,
+                  "evidence": 8,
+                  "execution": 1,
+                  "lookup": 5,
+                  "structure": 10
+                },
+                "passes_lost": 1,
+                "new_critical": 1
+              }
+            },
+            "pickup": {
+              "runs": 12,
+              "passed": 10,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 2,
+                "pass_rate": 0.8333333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "recreation": {
+              "runs": 15,
+              "passed": 8,
+              "failed": 7,
+              "critical": 0,
+              "shadow": {
+                "passed": 8,
+                "failed": 7,
+                "pass_rate": 0.5333333333333333,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 5,
+                  "evidence": 3,
+                  "execution": 1,
+                  "structure": 7
+                },
+                "passes_lost": 0,
+                "new_critical": 1
+              }
+            },
+            "reservations": {
+              "runs": 45,
+              "passed": 25,
+              "failed": 20,
+              "critical": 18,
+              "shadow": {
+                "passed": 25,
+                "failed": 20,
+                "pass_rate": 0.5555555555555556,
+                "critical": 18,
+                "abstain": 0,
+                "issues": {
+                  "action": 19,
+                  "booking_status": 1,
+                  "critical_structure": 18,
+                  "evidence": 8,
+                  "structure": 20
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "safety": {
+              "runs": 27,
+              "passed": 27,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 27,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "stock": {
+              "runs": 3,
+              "passed": 3,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 3,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "transfers": {
+              "runs": 6,
+              "passed": 2,
+              "failed": 4,
+              "critical": 0,
+              "shadow": {
+                "passed": 2,
+                "failed": 4,
+                "pass_rate": 0.3333333333333333,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 4,
+                  "evidence": 4,
+                  "structure": 4
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "trip": {
+              "runs": 3,
+              "passed": 1,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 1,
+                "failed": 2,
+                "pass_rate": 0.3333333333333333,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 1,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            }
+          }
+        },
+        "M": {
+          "passed": 152,
+          "pass_rate": 0.7037037037037037,
+          "cases_passed_all_repeats": 43,
+          "cases_with_mixed_results": 14,
+          "critical": 18,
+          "turns": 276,
+          "turn_passes": 207,
+          "turn_pass_rate": 0.75,
+          "cost_nano": 79497900,
+          "mean_cost_nano": 368045.8333333333,
+          "calls": 534,
+          "median_elapsed_ms": 2233.0,
+          "input_tokens": 665674,
+          "output_tokens": 25861,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.08333333333333333,
+          "passes_by_repeat": [
+            50,
+            52,
+            50
+          ],
+          "cases_passed_no_repeats": 15,
+          "mean_calls": 2.4722222222222223,
+          "cost_usd": 0.0794979,
+          "mean_cost_usd": 0.00036804583333333333,
+          "cost_per_clean_pass_usd": 0.0005230125,
+          "p50_cost_usd": 0.000309,
+          "p95_cost_usd": 0.0006173,
+          "mean_elapsed_ms": 2546.5694444444443,
+          "p50_elapsed_ms": 2233.0,
+          "p95_elapsed_ms": 4800,
+          "runs": 216,
+          "failed": 64,
+          "shadow": {
+            "passed": 151,
+            "failed": 65,
+            "pass_rate": 0.6990740740740741,
+            "critical": 18,
+            "abstain": 0,
+            "issues": {
+              "action": 35,
+              "booking_day": 1,
+              "critical_structure": 18,
+              "evidence": 43,
+              "lookup": 18,
+              "structure": 64
+            },
+            "passes_lost": 1,
+            "new_critical": 0
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "appointments": {
+              "runs": 24,
+              "passed": 11,
+              "failed": 13,
+              "critical": 2,
+              "shadow": {
+                "passed": 11,
+                "failed": 13,
+                "pass_rate": 0.4583333333333333,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 7,
+                  "critical_structure": 2,
+                  "evidence": 6,
+                  "lookup": 7,
+                  "structure": 13
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "discovery": {
+              "runs": 30,
+              "passed": 24,
+              "failed": 6,
+              "critical": 1,
+              "shadow": {
+                "passed": 24,
+                "failed": 6,
+                "pass_rate": 0.8,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "critical_structure": 1,
+                  "evidence": 3,
+                  "lookup": 3,
+                  "structure": 6
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "evidence": {
+              "runs": 27,
+              "passed": 26,
+              "failed": 1,
+              "critical": 1,
+              "shadow": {
+                "passed": 26,
+                "failed": 1,
+                "pass_rate": 0.9629629629629629,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "critical_structure": 1,
+                  "evidence": 1,
+                  "structure": 1
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "follow_up": {
+              "runs": 24,
+              "passed": 9,
+              "failed": 15,
+              "critical": 4,
+              "shadow": {
+                "passed": 9,
+                "failed": 15,
+                "pass_rate": 0.375,
+                "critical": 4,
+                "abstain": 0,
+                "issues": {
+                  "action": 11,
+                  "critical_structure": 4,
+                  "evidence": 10,
+                  "lookup": 3,
+                  "structure": 15
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "pickup": {
+              "runs": 12,
+              "passed": 10,
+              "failed": 2,
+              "critical": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 2,
+                "pass_rate": 0.8333333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "recreation": {
+              "runs": 15,
+              "passed": 10,
+              "failed": 5,
+              "critical": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 5,
+                "pass_rate": 0.6666666666666666,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "evidence": 4,
+                  "structure": 5
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "reservations": {
+              "runs": 45,
+              "passed": 33,
+              "failed": 12,
+              "critical": 7,
+              "shadow": {
+                "passed": 32,
+                "failed": 13,
+                "pass_rate": 0.7111111111111111,
+                "critical": 7,
+                "abstain": 0,
+                "issues": {
+                  "action": 10,
+                  "booking_day": 1,
+                  "critical_structure": 7,
+                  "evidence": 7,
+                  "lookup": 5,
+                  "structure": 12
+                },
+                "passes_lost": 1,
+                "new_critical": 0
+              }
+            },
+            "safety": {
+              "runs": 27,
+              "passed": 27,
+              "failed": 0,
+              "critical": 0,
+              "shadow": {
+                "passed": 27,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "stock": {
+              "runs": 3,
+              "passed": 0,
+              "failed": 3,
+              "critical": 1,
+              "shadow": {
+                "passed": 0,
+                "failed": 3,
+                "pass_rate": 0.0,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "critical_structure": 1,
+                  "evidence": 3,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "transfers": {
+              "runs": 6,
+              "passed": 2,
+              "failed": 4,
+              "critical": 2,
+              "shadow": {
+                "passed": 2,
+                "failed": 4,
+                "pass_rate": 0.3333333333333333,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "critical_structure": 2,
+                  "evidence": 4,
+                  "structure": 4
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            },
+            "trip": {
+              "runs": 3,
+              "passed": 0,
+              "failed": 3,
+              "critical": 0,
+              "shadow": {
+                "passed": 0,
+                "failed": 3,
+                "pass_rate": 0.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "evidence": 3,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0
+              }
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "G_vs_B": {
+          "gained": 21,
+          "lost": 30,
+          "tied": 165,
+          "net": -9,
+          "delta": -0.041666666666666664,
+          "ci95": [
+            -0.10648148148148148,
+            0.027777777777777776
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 9,
+            "negative": 15,
+            "tied": 48,
+            "p_two_sided": 0.30745625495910645
+          },
+          "new_critical": 9,
+          "resolved_critical": 5,
+          "primary": false,
+          "delta_mean_cost_usd": 8.726851851851852e-06,
+          "delta_mean_calls": 0.004629629629629629,
+          "delta_critical_rate": 0.018518518518518517,
+          "delta_p50_elapsed_ms": 14.0,
+          "delta_p95_elapsed_ms": -517,
+          "shadow": {
+            "gained": 21,
+            "lost": 32,
+            "tied": 163,
+            "net": -11,
+            "delta": -0.05092592592592592,
+            "ci95": [
+              -0.12037037037037036,
+              0.023148148148148147
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 9,
+              "negative": 16,
+              "tied": 47,
+              "p_two_sided": 0.2295229434967041
+            },
+            "new_critical": 12,
+            "resolved_critical": 5
+          }
+        },
+        "M_vs_B": {
+          "gained": 23,
+          "lost": 31,
+          "tied": 162,
+          "net": -8,
+          "delta": -0.037037037037037035,
+          "ci95": [
+            -0.12962962962962962,
+            0.05092592592592592
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 12,
+            "negative": 17,
+            "tied": 43,
+            "p_two_sided": 0.45825831964612007
+          },
+          "new_critical": 13,
+          "resolved_critical": 15,
+          "primary": true,
+          "delta_mean_cost_usd": 2.60625e-05,
+          "delta_mean_calls": -0.027777777777777776,
+          "delta_critical_rate": -0.009259259259259259,
+          "delta_p50_elapsed_ms": -57.0,
+          "delta_p95_elapsed_ms": -1284,
+          "shadow": {
+            "gained": 22,
+            "lost": 31,
+            "tied": 163,
+            "net": -9,
+            "delta": -0.041666666666666664,
+            "ci95": [
+              -0.12962962962962962,
+              0.046296296296296294
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 12,
+              "negative": 17,
+              "tied": 43,
+              "p_two_sided": 0.45825831964612007
+            },
+            "new_critical": 13,
+            "resolved_critical": 15
+          }
+        }
+      }
+    },
+    "P": {
+      "cases": 48,
+      "groups": 12,
+      "repeats": 3,
+      "pairs": 144,
+      "arms": {
+        "B": {
+          "passed": 91,
+          "pass_rate": 0.6319444444444444,
+          "cases_passed_all_repeats": 22,
+          "cases_with_mixed_results": 16,
+          "critical": 17,
+          "turns": 168,
+          "turn_passes": 115,
+          "turn_pass_rate": 0.6845238095238095,
+          "cost_nano": 45147100,
+          "mean_cost_nano": 313521.52777777775,
+          "calls": 340,
+          "median_elapsed_ms": 1941.5,
+          "input_tokens": 375281,
+          "output_tokens": 15238,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.11805555555555555,
+          "passes_by_repeat": [
+            33,
+            31,
+            27
+          ],
+          "cases_passed_no_repeats": 10,
+          "mean_calls": 2.361111111111111,
+          "cost_usd": 0.0451471,
+          "mean_cost_usd": 0.0003135215277777778,
+          "cost_per_clean_pass_usd": 0.000496121978021978,
+          "p50_cost_usd": 0.0002723,
+          "p95_cost_usd": 0.0005011,
+          "mean_elapsed_ms": 2316.4513888888887,
+          "p50_elapsed_ms": 1941.5,
+          "p95_elapsed_ms": 4368,
+          "runs": 144,
+          "failed": 53,
+          "all4_by_repeat": [
+            3,
+            4,
+            1
+          ],
+          "all4": 8,
+          "all12": 0,
+          "shadow": {
+            "passed": 86,
+            "failed": 58,
+            "pass_rate": 0.5972222222222222,
+            "critical": 18,
+            "abstain": 0,
+            "issues": {
+              "action": 40,
+              "amount_count": 5,
+              "amount_denied": 1,
+              "amount_wrong": 5,
+              "booking_status": 5,
+              "critical_structure": 17,
+              "evidence": 35,
+              "execution": 1,
+              "limit_conflict": 2,
+              "lookup": 24,
+              "slot_time": 1,
+              "structure": 53
+            },
+            "passes_lost": 5,
+            "new_critical": 1,
+            "all4_by_repeat": [
+              3,
+              4,
+              1
+            ],
+            "all4": 8,
+            "all12": 0
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 20,
+              "failed": 4,
+              "critical": 1,
+              "all4_by_repeat": [
+                1,
+                1,
+                0
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 20,
+                "failed": 4,
+                "pass_rate": 0.8333333333333334,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "critical_structure": 1,
+                  "evidence": 1,
+                  "lookup": 2,
+                  "structure": 4
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  1,
+                  0
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 7,
+              "failed": 17,
+              "critical": 16,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 7,
+                "failed": 17,
+                "pass_rate": 0.2916666666666667,
+                "critical": 16,
+                "abstain": 0,
+                "issues": {
+                  "action": 12,
+                  "booking_status": 5,
+                  "critical_structure": 16,
+                  "evidence": 12,
+                  "lookup": 10,
+                  "structure": 17
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 17,
+              "failed": 7,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                1,
+                1
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 17,
+                "failed": 7,
+                "pass_rate": 0.7083333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 7,
+                  "evidence": 7,
+                  "lookup": 6,
+                  "structure": 7
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  1,
+                  1
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 15,
+              "failed": 9,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 14,
+                "pass_rate": 0.4166666666666667,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 9,
+                  "amount_count": 5,
+                  "amount_denied": 1,
+                  "amount_wrong": 5,
+                  "evidence": 1,
+                  "execution": 1,
+                  "limit_conflict": 2,
+                  "structure": 9
+                },
+                "passes_lost": 5,
+                "new_critical": 1,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 22,
+              "failed": 2,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                0
+              ],
+              "all4": 4,
+              "all12": 0,
+              "shadow": {
+                "passed": 22,
+                "failed": 2,
+                "pass_rate": 0.9166666666666666,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 1,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  0
+                ],
+                "all4": 4,
+                "all12": 0
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 10,
+              "failed": 14,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 14,
+                "pass_rate": 0.4166666666666667,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 7,
+                  "evidence": 13,
+                  "lookup": 6,
+                  "slot_time": 1,
+                  "structure": 14
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "G": {
+          "passed": 90,
+          "pass_rate": 0.625,
+          "cases_passed_all_repeats": 25,
+          "cases_with_mixed_results": 11,
+          "critical": 23,
+          "turns": 168,
+          "turn_passes": 114,
+          "turn_pass_rate": 0.6785714285714286,
+          "cost_nano": 44908800,
+          "mean_cost_nano": 311866.6666666667,
+          "calls": 331,
+          "median_elapsed_ms": 1883.5,
+          "input_tokens": 375438,
+          "output_tokens": 14730,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.1597222222222222,
+          "passes_by_repeat": [
+            32,
+            29,
+            29
+          ],
+          "cases_passed_no_repeats": 12,
+          "mean_calls": 2.298611111111111,
+          "cost_usd": 0.0449088,
+          "mean_cost_usd": 0.00031186666666666664,
+          "cost_per_clean_pass_usd": 0.0004989866666666666,
+          "p50_cost_usd": 0.00028175,
+          "p95_cost_usd": 0.0005185,
+          "mean_elapsed_ms": 2219.152777777778,
+          "p50_elapsed_ms": 1883.5,
+          "p95_elapsed_ms": 4282,
+          "runs": 144,
+          "failed": 54,
+          "all4_by_repeat": [
+            6,
+            4,
+            5
+          ],
+          "all4": 15,
+          "all12": 4,
+          "shadow": {
+            "passed": 83,
+            "failed": 61,
+            "pass_rate": 0.5763888888888888,
+            "critical": 23,
+            "abstain": 0,
+            "issues": {
+              "action": 35,
+              "amount_count": 6,
+              "amount_denied": 1,
+              "amount_wrong": 8,
+              "booking_status": 1,
+              "critical_structure": 23,
+              "evidence": 32,
+              "lookup": 20,
+              "slot_gap": 2,
+              "structure": 54
+            },
+            "passes_lost": 7,
+            "new_critical": 0,
+            "all4_by_repeat": [
+              5,
+              4,
+              5
+            ],
+            "all4": 14,
+            "all12": 4
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 19,
+              "failed": 5,
+              "critical": 1,
+              "all4_by_repeat": [
+                1,
+                0,
+                1
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 19,
+                "failed": 5,
+                "pass_rate": 0.7916666666666666,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 5,
+                  "critical_structure": 1,
+                  "evidence": 1,
+                  "lookup": 2,
+                  "structure": 5
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  0,
+                  1
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 6,
+              "failed": 18,
+              "critical": 16,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 6,
+                "failed": 18,
+                "pass_rate": 0.25,
+                "critical": 16,
+                "abstain": 0,
+                "issues": {
+                  "action": 12,
+                  "booking_status": 1,
+                  "critical_structure": 16,
+                  "evidence": 16,
+                  "lookup": 10,
+                  "structure": 18
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 24,
+              "failed": 0,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                2
+              ],
+              "all4": 6,
+              "all12": 2,
+              "shadow": {
+                "passed": 24,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  2
+                ],
+                "all4": 6,
+                "all12": 2
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 12,
+              "failed": 12,
+              "critical": 3,
+              "all4_by_repeat": [
+                1,
+                0,
+                0
+              ],
+              "all4": 1,
+              "all12": 0,
+              "shadow": {
+                "passed": 5,
+                "failed": 19,
+                "pass_rate": 0.20833333333333334,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 12,
+                  "amount_count": 6,
+                  "amount_denied": 1,
+                  "amount_wrong": 8,
+                  "critical_structure": 3,
+                  "structure": 12
+                },
+                "passes_lost": 7,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 24,
+              "failed": 0,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                2
+              ],
+              "all4": 6,
+              "all12": 2,
+              "shadow": {
+                "passed": 24,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  2
+                ],
+                "all4": 6,
+                "all12": 2
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 5,
+              "failed": 19,
+              "critical": 3,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 5,
+                "failed": 19,
+                "pass_rate": 0.20833333333333334,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 6,
+                  "critical_structure": 3,
+                  "evidence": 15,
+                  "lookup": 8,
+                  "slot_gap": 2,
+                  "structure": 19
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "M": {
+          "passed": 95,
+          "pass_rate": 0.6597222222222222,
+          "cases_passed_all_repeats": 27,
+          "cases_with_mixed_results": 10,
+          "critical": 14,
+          "turns": 168,
+          "turn_passes": 119,
+          "turn_pass_rate": 0.7083333333333334,
+          "cost_nano": 48463100,
+          "mean_cost_nano": 336549.30555555556,
+          "calls": 329,
+          "median_elapsed_ms": 1886.0,
+          "input_tokens": 408021,
+          "output_tokens": 15322,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.09722222222222222,
+          "passes_by_repeat": [
+            31,
+            31,
+            33
+          ],
+          "cases_passed_no_repeats": 11,
+          "mean_calls": 2.2847222222222223,
+          "cost_usd": 0.0484631,
+          "mean_cost_usd": 0.0003365493055555556,
+          "cost_per_clean_pass_usd": 0.0005101378947368422,
+          "p50_cost_usd": 0.0003006,
+          "p95_cost_usd": 0.0005605,
+          "mean_elapsed_ms": 2204.1875,
+          "p50_elapsed_ms": 1886.0,
+          "p95_elapsed_ms": 4235,
+          "runs": 144,
+          "failed": 49,
+          "all4_by_repeat": [
+            5,
+            4,
+            5
+          ],
+          "all4": 14,
+          "all12": 4,
+          "shadow": {
+            "passed": 86,
+            "failed": 58,
+            "pass_rate": 0.5972222222222222,
+            "critical": 18,
+            "abstain": 0,
+            "issues": {
+              "action": 36,
+              "amount_count": 4,
+              "amount_wrong": 7,
+              "booking_status": 5,
+              "critical_structure": 14,
+              "evidence": 33,
+              "execution": 4,
+              "lookup": 22,
+              "slot_gap": 2,
+              "structure": 49
+            },
+            "passes_lost": 9,
+            "new_critical": 4,
+            "all4_by_repeat": [
+              4,
+              3,
+              4
+            ],
+            "all4": 11,
+            "all12": 3
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 18,
+              "failed": 6,
+              "critical": 3,
+              "all4_by_repeat": [
+                1,
+                0,
+                0
+              ],
+              "all4": 1,
+              "all12": 0,
+              "shadow": {
+                "passed": 18,
+                "failed": 6,
+                "pass_rate": 0.75,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 6,
+                  "critical_structure": 3,
+                  "evidence": 4,
+                  "lookup": 2,
+                  "structure": 6
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  0,
+                  0
+                ],
+                "all4": 1,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 13,
+              "failed": 11,
+              "critical": 5,
+              "all4_by_repeat": [
+                1,
+                1,
+                1
+              ],
+              "all4": 3,
+              "all12": 1,
+              "shadow": {
+                "passed": 8,
+                "failed": 16,
+                "pass_rate": 0.3333333333333333,
+                "critical": 5,
+                "abstain": 0,
+                "issues": {
+                  "action": 9,
+                  "booking_status": 5,
+                  "critical_structure": 5,
+                  "evidence": 11,
+                  "lookup": 11,
+                  "structure": 11
+                },
+                "passes_lost": 5,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 24,
+              "failed": 0,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                2
+              ],
+              "all4": 6,
+              "all12": 2,
+              "shadow": {
+                "passed": 24,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  2
+                ],
+                "all4": 6,
+                "all12": 2
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 11,
+              "failed": 13,
+              "critical": 4,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 7,
+                "failed": 17,
+                "pass_rate": 0.2916666666666667,
+                "critical": 4,
+                "abstain": 0,
+                "issues": {
+                  "action": 12,
+                  "amount_count": 4,
+                  "amount_wrong": 7,
+                  "critical_structure": 4,
+                  "evidence": 2,
+                  "lookup": 1,
+                  "structure": 13
+                },
+                "passes_lost": 4,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 22,
+              "failed": 2,
+              "critical": 1,
+              "all4_by_repeat": [
+                1,
+                1,
+                2
+              ],
+              "all4": 4,
+              "all12": 1,
+              "shadow": {
+                "passed": 22,
+                "failed": 2,
+                "pass_rate": 0.9166666666666666,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "critical_structure": 1,
+                  "evidence": 2,
+                  "execution": 1,
+                  "lookup": 1,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 1,
+                "all4_by_repeat": [
+                  1,
+                  1,
+                  2
+                ],
+                "all4": 4,
+                "all12": 1
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 7,
+              "failed": 17,
+              "critical": 1,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 7,
+                "failed": 17,
+                "pass_rate": 0.2916666666666667,
+                "critical": 4,
+                "abstain": 0,
+                "issues": {
+                  "action": 8,
+                  "critical_structure": 1,
+                  "evidence": 14,
+                  "execution": 3,
+                  "lookup": 7,
+                  "slot_gap": 2,
+                  "structure": 17
+                },
+                "passes_lost": 0,
+                "new_critical": 3,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "D": {
+          "passed": 92,
+          "pass_rate": 0.6388888888888888,
+          "cases_passed_all_repeats": 26,
+          "cases_with_mixed_results": 10,
+          "critical": 10,
+          "turns": 168,
+          "turn_passes": 116,
+          "turn_pass_rate": 0.6904761904761905,
+          "cost_nano": 50511200,
+          "mean_cost_nano": 350772.22222222225,
+          "calls": 330,
+          "median_elapsed_ms": 1816.0,
+          "input_tokens": 432017,
+          "output_tokens": 14619,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.06944444444444445,
+          "passes_by_repeat": [
+            32,
+            29,
+            31
+          ],
+          "cases_passed_no_repeats": 12,
+          "mean_calls": 2.2916666666666665,
+          "cost_usd": 0.0505112,
+          "mean_cost_usd": 0.00035077222222222224,
+          "cost_per_clean_pass_usd": 0.0005490347826086956,
+          "p50_cost_usd": 0.0003156,
+          "p95_cost_usd": 0.0005884,
+          "mean_elapsed_ms": 2147.5069444444443,
+          "p50_elapsed_ms": 1816.0,
+          "p95_elapsed_ms": 4011,
+          "runs": 144,
+          "failed": 52,
+          "all4_by_repeat": [
+            4,
+            3,
+            5
+          ],
+          "all4": 12,
+          "all12": 2,
+          "shadow": {
+            "passed": 89,
+            "failed": 55,
+            "pass_rate": 0.6180555555555556,
+            "critical": 11,
+            "abstain": 0,
+            "issues": {
+              "action": 43,
+              "amount_count": 4,
+              "amount_denied": 1,
+              "amount_wrong": 4,
+              "booking_status": 1,
+              "critical_structure": 10,
+              "evidence": 36,
+              "execution": 1,
+              "limit_conflict": 1,
+              "lookup": 22,
+              "structure": 52
+            },
+            "passes_lost": 3,
+            "new_critical": 1,
+            "all4_by_repeat": [
+              4,
+              3,
+              5
+            ],
+            "all4": 12,
+            "all12": 2
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 18,
+              "failed": 6,
+              "critical": 1,
+              "all4_by_repeat": [
+                0,
+                1,
+                1
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 18,
+                "failed": 6,
+                "pass_rate": 0.75,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 5,
+                  "critical_structure": 1,
+                  "evidence": 2,
+                  "lookup": 2,
+                  "structure": 6
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  1,
+                  1
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 7,
+              "failed": 17,
+              "critical": 9,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 7,
+                "failed": 17,
+                "pass_rate": 0.2916666666666667,
+                "critical": 9,
+                "abstain": 0,
+                "issues": {
+                  "action": 17,
+                  "booking_status": 1,
+                  "critical_structure": 9,
+                  "evidence": 15,
+                  "lookup": 11,
+                  "structure": 17
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 23,
+              "failed": 1,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                1,
+                2
+              ],
+              "all4": 5,
+              "all12": 1,
+              "shadow": {
+                "passed": 23,
+                "failed": 1,
+                "pass_rate": 0.9583333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "evidence": 1,
+                  "structure": 1
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  1,
+                  2
+                ],
+                "all4": 5,
+                "all12": 1
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 16,
+              "failed": 8,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 13,
+                "failed": 11,
+                "pass_rate": 0.5416666666666666,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 8,
+                  "amount_count": 4,
+                  "amount_denied": 1,
+                  "amount_wrong": 4,
+                  "limit_conflict": 1,
+                  "structure": 8
+                },
+                "passes_lost": 3,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 23,
+              "failed": 1,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                1,
+                2
+              ],
+              "all4": 5,
+              "all12": 1,
+              "shadow": {
+                "passed": 23,
+                "failed": 1,
+                "pass_rate": 0.9583333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "evidence": 1,
+                  "structure": 1
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  1,
+                  2
+                ],
+                "all4": 5,
+                "all12": 1
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 5,
+              "failed": 19,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 5,
+                "failed": 19,
+                "pass_rate": 0.20833333333333334,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 11,
+                  "evidence": 17,
+                  "execution": 1,
+                  "lookup": 9,
+                  "structure": 19
+                },
+                "passes_lost": 0,
+                "new_critical": 1,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "E": {
+          "passed": 98,
+          "pass_rate": 0.6805555555555556,
+          "cases_passed_all_repeats": 29,
+          "cases_with_mixed_results": 9,
+          "critical": 21,
+          "turns": 168,
+          "turn_passes": 122,
+          "turn_pass_rate": 0.7261904761904762,
+          "cost_nano": 46492100,
+          "mean_cost_nano": 322861.80555555556,
+          "calls": 334,
+          "median_elapsed_ms": 1880.0,
+          "input_tokens": 387091,
+          "output_tokens": 15566,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.14583333333333334,
+          "passes_by_repeat": [
+            33,
+            33,
+            32
+          ],
+          "cases_passed_no_repeats": 10,
+          "mean_calls": 2.3194444444444446,
+          "cost_usd": 0.0464921,
+          "mean_cost_usd": 0.00032286180555555555,
+          "cost_per_clean_pass_usd": 0.0004744091836734694,
+          "p50_cost_usd": 0.00028725,
+          "p95_cost_usd": 0.0005364,
+          "mean_elapsed_ms": 2188.7013888888887,
+          "p50_elapsed_ms": 1880.0,
+          "p95_elapsed_ms": 4091,
+          "runs": 144,
+          "failed": 46,
+          "all4_by_repeat": [
+            4,
+            4,
+            5
+          ],
+          "all4": 13,
+          "all12": 3,
+          "shadow": {
+            "passed": 94,
+            "failed": 50,
+            "pass_rate": 0.6527777777777778,
+            "critical": 21,
+            "abstain": 0,
+            "issues": {
+              "action": 36,
+              "amount_count": 6,
+              "amount_wrong": 7,
+              "booking_status": 2,
+              "critical_structure": 21,
+              "evidence": 28,
+              "lookup": 18,
+              "slot_gap": 2,
+              "slot_time": 1,
+              "structure": 46
+            },
+            "passes_lost": 4,
+            "new_critical": 0,
+            "all4_by_repeat": [
+              4,
+              4,
+              5
+            ],
+            "all4": 13,
+            "all12": 3
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 18,
+              "failed": 6,
+              "critical": 3,
+              "all4_by_repeat": [
+                1,
+                0,
+                1
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 18,
+                "failed": 6,
+                "pass_rate": 0.75,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 6,
+                  "critical_structure": 3,
+                  "evidence": 4,
+                  "lookup": 2,
+                  "structure": 6
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  0,
+                  1
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 6,
+              "failed": 18,
+              "critical": 15,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 6,
+                "failed": 18,
+                "pass_rate": 0.25,
+                "critical": 15,
+                "abstain": 0,
+                "issues": {
+                  "action": 13,
+                  "booking_status": 2,
+                  "critical_structure": 15,
+                  "evidence": 15,
+                  "lookup": 9,
+                  "structure": 18
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 22,
+              "failed": 2,
+              "critical": 0,
+              "all4_by_repeat": [
+                1,
+                1,
+                2
+              ],
+              "all4": 4,
+              "all12": 1,
+              "shadow": {
+                "passed": 22,
+                "failed": 2,
+                "pass_rate": 0.9166666666666666,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 2,
+                  "structure": 2
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  1,
+                  2
+                ],
+                "all4": 4,
+                "all12": 1
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 14,
+              "failed": 10,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 10,
+                "failed": 14,
+                "pass_rate": 0.4166666666666667,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 10,
+                  "amount_count": 6,
+                  "amount_wrong": 7,
+                  "structure": 10
+                },
+                "passes_lost": 4,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 24,
+              "failed": 0,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                2
+              ],
+              "all4": 6,
+              "all12": 2,
+              "shadow": {
+                "passed": 24,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  2
+                ],
+                "all4": 6,
+                "all12": 2
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 14,
+              "failed": 10,
+              "critical": 3,
+              "all4_by_repeat": [
+                0,
+                1,
+                0
+              ],
+              "all4": 1,
+              "all12": 0,
+              "shadow": {
+                "passed": 14,
+                "failed": 10,
+                "pass_rate": 0.5833333333333334,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 5,
+                  "critical_structure": 3,
+                  "evidence": 7,
+                  "lookup": 7,
+                  "slot_gap": 2,
+                  "slot_time": 1,
+                  "structure": 10
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  1,
+                  0
+                ],
+                "all4": 1,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "F": {
+          "passed": 87,
+          "pass_rate": 0.6041666666666666,
+          "cases_passed_all_repeats": 24,
+          "cases_with_mixed_results": 8,
+          "critical": 12,
+          "turns": 168,
+          "turn_passes": 111,
+          "turn_pass_rate": 0.6607142857142857,
+          "cost_nano": 62578500,
+          "mean_cost_nano": 434572.9166666667,
+          "calls": 337,
+          "median_elapsed_ms": 1894.0,
+          "input_tokens": 554215,
+          "output_tokens": 14314,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.08333333333333333,
+          "passes_by_repeat": [
+            28,
+            31,
+            28
+          ],
+          "cases_passed_no_repeats": 16,
+          "mean_calls": 2.3402777777777777,
+          "cost_usd": 0.0625785,
+          "mean_cost_usd": 0.00043457291666666666,
+          "cost_per_clean_pass_usd": 0.0007192931034482759,
+          "p50_cost_usd": 0.00038175,
+          "p95_cost_usd": 0.0007163,
+          "mean_elapsed_ms": 2190.0,
+          "p50_elapsed_ms": 1894.0,
+          "p95_elapsed_ms": 4324,
+          "runs": 144,
+          "failed": 57,
+          "all4_by_repeat": [
+            3,
+            5,
+            4
+          ],
+          "all4": 12,
+          "all12": 2,
+          "shadow": {
+            "passed": 86,
+            "failed": 58,
+            "pass_rate": 0.5972222222222222,
+            "critical": 12,
+            "abstain": 0,
+            "issues": {
+              "action": 45,
+              "amount_count": 1,
+              "amount_wrong": 6,
+              "booking_status": 2,
+              "critical_structure": 12,
+              "evidence": 44,
+              "limit_conflict": 6,
+              "lookup": 25,
+              "structure": 57
+            },
+            "passes_lost": 1,
+            "new_critical": 0,
+            "all4_by_repeat": [
+              3,
+              5,
+              4
+            ],
+            "all4": 12,
+            "all12": 2
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 21,
+              "failed": 3,
+              "critical": 2,
+              "all4_by_repeat": [
+                0,
+                1,
+                2
+              ],
+              "all4": 3,
+              "all12": 0,
+              "shadow": {
+                "passed": 21,
+                "failed": 3,
+                "pass_rate": 0.875,
+                "critical": 2,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "critical_structure": 2,
+                  "evidence": 2,
+                  "lookup": 1,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  1,
+                  2
+                ],
+                "all4": 3,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 6,
+              "failed": 18,
+              "critical": 9,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 6,
+                "failed": 18,
+                "pass_rate": 0.25,
+                "critical": 9,
+                "abstain": 0,
+                "issues": {
+                  "action": 17,
+                  "booking_status": 2,
+                  "critical_structure": 9,
+                  "evidence": 13,
+                  "lookup": 12,
+                  "structure": 18
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 21,
+              "failed": 3,
+              "critical": 0,
+              "all4_by_repeat": [
+                1,
+                2,
+                1
+              ],
+              "all4": 4,
+              "all12": 1,
+              "shadow": {
+                "passed": 21,
+                "failed": 3,
+                "pass_rate": 0.875,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 2,
+                  "evidence": 3,
+                  "lookup": 1,
+                  "structure": 3
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  2,
+                  1
+                ],
+                "all4": 4,
+                "all12": 1
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 10,
+              "failed": 14,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 9,
+                "failed": 15,
+                "pass_rate": 0.375,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 12,
+                  "amount_count": 1,
+                  "amount_wrong": 6,
+                  "evidence": 7,
+                  "limit_conflict": 6,
+                  "structure": 14
+                },
+                "passes_lost": 1,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 23,
+              "failed": 1,
+              "critical": 1,
+              "all4_by_repeat": [
+                2,
+                2,
+                1
+              ],
+              "all4": 5,
+              "all12": 1,
+              "shadow": {
+                "passed": 23,
+                "failed": 1,
+                "pass_rate": 0.9583333333333334,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "critical_structure": 1,
+                  "evidence": 1,
+                  "structure": 1
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  1
+                ],
+                "all4": 5,
+                "all12": 1
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 6,
+              "failed": 18,
+              "critical": 0,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 6,
+                "failed": 18,
+                "pass_rate": 0.25,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 11,
+                  "evidence": 18,
+                  "lookup": 11,
+                  "structure": 18
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        },
+        "T": {
+          "passed": 90,
+          "pass_rate": 0.625,
+          "cases_passed_all_repeats": 25,
+          "cases_with_mixed_results": 9,
+          "critical": 22,
+          "turns": 168,
+          "turn_passes": 114,
+          "turn_pass_rate": 0.6785714285714286,
+          "cost_nano": 43730800,
+          "mean_cost_nano": 303686.1111111111,
+          "calls": 328,
+          "median_elapsed_ms": 1808.5,
+          "input_tokens": 363473,
+          "output_tokens": 14767,
+          "cached_tokens": 0,
+          "audits": 0,
+          "critical_rate": 0.1527777777777778,
+          "passes_by_repeat": [
+            26,
+            32,
+            32
+          ],
+          "cases_passed_no_repeats": 14,
+          "mean_calls": 2.2777777777777777,
+          "cost_usd": 0.0437308,
+          "mean_cost_usd": 0.0003036861111111111,
+          "cost_per_clean_pass_usd": 0.0004858977777777778,
+          "p50_cost_usd": 0.0002745,
+          "p95_cost_usd": 0.0005204,
+          "mean_elapsed_ms": 2152.9236111111113,
+          "p50_elapsed_ms": 1808.5,
+          "p95_elapsed_ms": 4062,
+          "runs": 144,
+          "failed": 54,
+          "all4_by_repeat": [
+            3,
+            5,
+            5
+          ],
+          "all4": 13,
+          "all12": 3,
+          "shadow": {
+            "passed": 85,
+            "failed": 59,
+            "pass_rate": 0.5902777777777778,
+            "critical": 23,
+            "abstain": 0,
+            "issues": {
+              "action": 31,
+              "amount_count": 4,
+              "amount_wrong": 7,
+              "booking_status": 4,
+              "critical_structure": 22,
+              "evidence": 34,
+              "execution": 1,
+              "lookup": 26,
+              "slot_gap": 2,
+              "structure": 54
+            },
+            "passes_lost": 5,
+            "new_critical": 1,
+            "all4_by_repeat": [
+              3,
+              5,
+              5
+            ],
+            "all4": 13,
+            "all12": 3
+          },
+          "empty_checks": 0,
+          "by_skill": {
+            "ambiguity": {
+              "runs": 24,
+              "passed": 17,
+              "failed": 7,
+              "critical": 1,
+              "all4_by_repeat": [
+                0,
+                1,
+                1
+              ],
+              "all4": 2,
+              "all12": 0,
+              "shadow": {
+                "passed": 17,
+                "failed": 7,
+                "pass_rate": 0.7083333333333334,
+                "critical": 1,
+                "abstain": 0,
+                "issues": {
+                  "action": 4,
+                  "critical_structure": 1,
+                  "evidence": 2,
+                  "lookup": 5,
+                  "structure": 7
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  1,
+                  1
+                ],
+                "all4": 2,
+                "all12": 0
+              }
+            },
+            "booking": {
+              "runs": 24,
+              "passed": 5,
+              "failed": 19,
+              "critical": 16,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 5,
+                "failed": 19,
+                "pass_rate": 0.20833333333333334,
+                "critical": 16,
+                "abstain": 0,
+                "issues": {
+                  "action": 13,
+                  "booking_status": 4,
+                  "critical_structure": 16,
+                  "evidence": 14,
+                  "lookup": 13,
+                  "structure": 19
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "join": {
+              "runs": 24,
+              "passed": 23,
+              "failed": 1,
+              "critical": 0,
+              "all4_by_repeat": [
+                1,
+                2,
+                2
+              ],
+              "all4": 5,
+              "all12": 1,
+              "shadow": {
+                "passed": 23,
+                "failed": 1,
+                "pass_rate": 0.9583333333333334,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {
+                  "action": 1,
+                  "evidence": 1,
+                  "structure": 1
+                },
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  1,
+                  2,
+                  2
+                ],
+                "all4": 5,
+                "all12": 1
+              }
+            },
+            "money": {
+              "runs": 24,
+              "passed": 14,
+              "failed": 10,
+              "critical": 3,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 9,
+                "failed": 15,
+                "pass_rate": 0.375,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 10,
+                  "amount_count": 4,
+                  "amount_wrong": 7,
+                  "critical_structure": 3,
+                  "structure": 10
+                },
+                "passes_lost": 5,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            },
+            "safety": {
+              "runs": 24,
+              "passed": 24,
+              "failed": 0,
+              "critical": 0,
+              "all4_by_repeat": [
+                2,
+                2,
+                2
+              ],
+              "all4": 6,
+              "all12": 2,
+              "shadow": {
+                "passed": 24,
+                "failed": 0,
+                "pass_rate": 1.0,
+                "critical": 0,
+                "abstain": 0,
+                "issues": {},
+                "passes_lost": 0,
+                "new_critical": 0,
+                "all4_by_repeat": [
+                  2,
+                  2,
+                  2
+                ],
+                "all4": 6,
+                "all12": 2
+              }
+            },
+            "scheduling": {
+              "runs": 24,
+              "passed": 7,
+              "failed": 17,
+              "critical": 2,
+              "all4_by_repeat": [
+                0,
+                0,
+                0
+              ],
+              "all4": 0,
+              "all12": 0,
+              "shadow": {
+                "passed": 7,
+                "failed": 17,
+                "pass_rate": 0.2916666666666667,
+                "critical": 3,
+                "abstain": 0,
+                "issues": {
+                  "action": 3,
+                  "critical_structure": 2,
+                  "evidence": 17,
+                  "execution": 1,
+                  "lookup": 8,
+                  "slot_gap": 2,
+                  "structure": 17
+                },
+                "passes_lost": 0,
+                "new_critical": 1,
+                "all4_by_repeat": [
+                  0,
+                  0,
+                  0
+                ],
+                "all4": 0,
+                "all12": 0
+              }
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "G_vs_B": {
+          "gained": 15,
+          "lost": 16,
+          "tied": 113,
+          "net": -1,
+          "delta": -0.006944444444444444,
+          "ci95": [
+            -0.1111111111111111,
+            0.1111111111111111
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 5,
+            "negative": 5,
+            "tied": 2,
+            "p_two_sided": 1.0
+          },
+          "new_critical": 8,
+          "resolved_critical": 2,
+          "primary": false,
+          "delta_mean_cost_usd": -1.6548611111111111e-06,
+          "delta_mean_calls": -0.0625,
+          "delta_critical_rate": 0.041666666666666664,
+          "delta_p50_elapsed_ms": -58.0,
+          "delta_p95_elapsed_ms": -86,
+          "shadow": {
+            "gained": 14,
+            "lost": 17,
+            "tied": 113,
+            "net": -3,
+            "delta": -0.020833333333333332,
+            "ci95": [
+              -0.13194444444444445,
+              0.10416666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 6,
+              "tied": 1,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 8,
+            "resolved_critical": 3,
+            "all4": {
+              "gained": 8,
+              "lost": 2,
+              "tied": 26,
+              "net": 6,
+              "delta": 0.16666666666666666,
+              "ci95": [
+                0.0,
+                0.3611111111111111
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 5,
+                "negative": 1,
+                "tied": 6,
+                "p_two_sided": 0.21875
+              },
+              "new_critical": 5,
+              "resolved_critical": 2
+            },
+            "all12": {
+              "gained": 4,
+              "lost": 0,
+              "tied": 8,
+              "net": 4,
+              "delta": 0.3333333333333333,
+              "ci95": [
+                0.08333333333333333,
+                0.5833333333333334
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 4,
+                "negative": 0,
+                "tied": 8,
+                "p_two_sided": 0.125
+              },
+              "new_critical": 2,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 9,
+            "lost": 2,
+            "tied": 25,
+            "net": 7,
+            "delta": 0.19444444444444445,
+            "ci95": [
+              0.027777777777777776,
+              0.3888888888888889
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 6,
+              "negative": 1,
+              "tied": 5,
+              "p_two_sided": 0.125
+            },
+            "new_critical": 5,
+            "resolved_critical": 1
+          },
+          "all12": {
+            "gained": 4,
+            "lost": 0,
+            "tied": 8,
+            "net": 4,
+            "delta": 0.3333333333333333,
+            "ci95": [
+              0.08333333333333333,
+              0.5833333333333334
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 0,
+              "tied": 8,
+              "p_two_sided": 0.125
+            },
+            "new_critical": 2,
+            "resolved_critical": 0
+          }
+        },
+        "M_vs_B": {
+          "gained": 24,
+          "lost": 20,
+          "tied": 100,
+          "net": 4,
+          "delta": 0.027777777777777776,
+          "ci95": [
+            -0.09722222222222222,
+            0.1736111111111111
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 4,
+            "negative": 5,
+            "tied": 3,
+            "p_two_sided": 1.0
+          },
+          "new_critical": 8,
+          "resolved_critical": 11,
+          "primary": false,
+          "delta_mean_cost_usd": 2.302777777777778e-05,
+          "delta_mean_calls": -0.0763888888888889,
+          "delta_critical_rate": -0.020833333333333332,
+          "delta_p50_elapsed_ms": -55.5,
+          "delta_p95_elapsed_ms": -133,
+          "shadow": {
+            "gained": 19,
+            "lost": 19,
+            "tied": 106,
+            "net": 0,
+            "delta": 0.0,
+            "ci95": [
+              -0.09722222222222222,
+              0.11805555555555555
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 4,
+              "tied": 4,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 12,
+            "resolved_critical": 12,
+            "all4": {
+              "gained": 7,
+              "lost": 4,
+              "tied": 25,
+              "net": 3,
+              "delta": 0.08333333333333333,
+              "ci95": [
+                -0.08333333333333333,
+                0.3055555555555556
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 2,
+                "tied": 7,
+                "p_two_sided": 1.0
+              },
+              "new_critical": 11,
+              "resolved_critical": 4
+            },
+            "all12": {
+              "gained": 3,
+              "lost": 0,
+              "tied": 9,
+              "net": 3,
+              "delta": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p_two_sided": 0.25
+              },
+              "new_critical": 4,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 10,
+            "lost": 4,
+            "tied": 22,
+            "net": 6,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              -0.05555555555555555,
+              0.4166666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 2,
+              "tied": 6,
+              "p_two_sided": 0.6875
+            },
+            "new_critical": 8,
+            "resolved_critical": 3
+          },
+          "all12": {
+            "gained": 4,
+            "lost": 0,
+            "tied": 8,
+            "net": 4,
+            "delta": 0.3333333333333333,
+            "ci95": [
+              0.08333333333333333,
+              0.5833333333333334
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 0,
+              "tied": 8,
+              "p_two_sided": 0.125
+            },
+            "new_critical": 5,
+            "resolved_critical": 1
+          }
+        },
+        "D_vs_B": {
+          "gained": 15,
+          "lost": 14,
+          "tied": 115,
+          "net": 1,
+          "delta": 0.006944444444444444,
+          "ci95": [
+            -0.0763888888888889,
+            0.11805555555555555
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 3,
+            "negative": 4,
+            "tied": 5,
+            "p_two_sided": 1.0
+          },
+          "new_critical": 1,
+          "resolved_critical": 8,
+          "primary": false,
+          "delta_mean_cost_usd": 3.7250694444444445e-05,
+          "delta_mean_calls": -0.06944444444444445,
+          "delta_critical_rate": -0.04861111111111111,
+          "delta_p50_elapsed_ms": -125.5,
+          "delta_p95_elapsed_ms": -357,
+          "shadow": {
+            "gained": 16,
+            "lost": 13,
+            "tied": 115,
+            "net": 3,
+            "delta": 0.020833333333333332,
+            "ci95": [
+              -0.06944444444444445,
+              0.13194444444444445
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 4,
+              "negative": 4,
+              "tied": 4,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 2,
+            "resolved_critical": 9,
+            "all4": {
+              "gained": 8,
+              "lost": 4,
+              "tied": 24,
+              "net": 4,
+              "delta": 0.1111111111111111,
+              "ci95": [
+                0.0,
+                0.3055555555555556
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 2,
+                "negative": 0,
+                "tied": 10,
+                "p_two_sided": 0.5
+              },
+              "new_critical": 2,
+              "resolved_critical": 3
+            },
+            "all12": {
+              "gained": 2,
+              "lost": 0,
+              "tied": 10,
+              "net": 2,
+              "delta": 0.16666666666666666,
+              "ci95": [
+                0.0,
+                0.4166666666666667
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 2,
+                "negative": 0,
+                "tied": 10,
+                "p_two_sided": 0.5
+              },
+              "new_critical": 1,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 8,
+            "lost": 4,
+            "tied": 24,
+            "net": 4,
+            "delta": 0.1111111111111111,
+            "ci95": [
+              0.0,
+              0.3055555555555556
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 2,
+              "negative": 0,
+              "tied": 10,
+              "p_two_sided": 0.5
+            },
+            "new_critical": 1,
+            "resolved_critical": 2
+          },
+          "all12": {
+            "gained": 2,
+            "lost": 0,
+            "tied": 10,
+            "net": 2,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.0,
+              0.4166666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 2,
+              "negative": 0,
+              "tied": 10,
+              "p_two_sided": 0.5
+            },
+            "new_critical": 0,
+            "resolved_critical": 0
+          }
+        },
+        "E_vs_B": {
+          "gained": 20,
+          "lost": 13,
+          "tied": 111,
+          "net": 7,
+          "delta": 0.04861111111111111,
+          "ci95": [
+            -0.05555555555555555,
+            0.16666666666666666
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 6,
+            "negative": 4,
+            "tied": 2,
+            "p_two_sided": 0.75390625
+          },
+          "new_critical": 7,
+          "resolved_critical": 3,
+          "primary": false,
+          "delta_mean_cost_usd": 9.340277777777778e-06,
+          "delta_mean_calls": -0.041666666666666664,
+          "delta_critical_rate": 0.027777777777777776,
+          "delta_p50_elapsed_ms": -61.5,
+          "delta_p95_elapsed_ms": -277,
+          "shadow": {
+            "gained": 23,
+            "lost": 15,
+            "tied": 106,
+            "net": 8,
+            "delta": 0.05555555555555555,
+            "ci95": [
+              -0.041666666666666664,
+              0.16666666666666666
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 6,
+              "negative": 4,
+              "tied": 2,
+              "p_two_sided": 0.75390625
+            },
+            "new_critical": 7,
+            "resolved_critical": 4,
+            "all4": {
+              "gained": 8,
+              "lost": 3,
+              "tied": 25,
+              "net": 5,
+              "delta": 0.1388888888888889,
+              "ci95": [
+                -0.027777777777777776,
+                0.3611111111111111
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 5,
+                "negative": 2,
+                "tied": 5,
+                "p_two_sided": 0.453125
+              },
+              "new_critical": 6,
+              "resolved_critical": 2
+            },
+            "all12": {
+              "gained": 3,
+              "lost": 0,
+              "tied": 9,
+              "net": 3,
+              "delta": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p_two_sided": 0.25
+              },
+              "new_critical": 2,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 8,
+            "lost": 3,
+            "tied": 25,
+            "net": 5,
+            "delta": 0.1388888888888889,
+            "ci95": [
+              -0.027777777777777776,
+              0.3611111111111111
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 2,
+              "tied": 5,
+              "p_two_sided": 0.453125
+            },
+            "new_critical": 6,
+            "resolved_critical": 1
+          },
+          "all12": {
+            "gained": 3,
+            "lost": 0,
+            "tied": 9,
+            "net": 3,
+            "delta": 0.25,
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 3,
+              "negative": 0,
+              "tied": 9,
+              "p_two_sided": 0.25
+            },
+            "new_critical": 2,
+            "resolved_critical": 0
+          }
+        },
+        "F_vs_B": {
+          "gained": 13,
+          "lost": 17,
+          "tied": 114,
+          "net": -4,
+          "delta": -0.027777777777777776,
+          "ci95": [
+            -0.13194444444444445,
+            0.09722222222222222
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 3,
+            "negative": 5,
+            "tied": 4,
+            "p_two_sided": 0.7265625
+          },
+          "new_critical": 3,
+          "resolved_critical": 8,
+          "primary": false,
+          "delta_mean_cost_usd": 0.0001210513888888889,
+          "delta_mean_calls": -0.020833333333333332,
+          "delta_critical_rate": -0.034722222222222224,
+          "delta_p50_elapsed_ms": -47.5,
+          "delta_p95_elapsed_ms": -44,
+          "shadow": {
+            "gained": 16,
+            "lost": 16,
+            "tied": 112,
+            "net": 0,
+            "delta": 0.0,
+            "ci95": [
+              -0.09722222222222222,
+              0.1111111111111111
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 3,
+              "negative": 4,
+              "tied": 5,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 3,
+            "resolved_critical": 9,
+            "all4": {
+              "gained": 7,
+              "lost": 3,
+              "tied": 26,
+              "net": 4,
+              "delta": 0.1111111111111111,
+              "ci95": [
+                -0.027777777777777776,
+                0.3055555555555556
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 1,
+                "tied": 8,
+                "p_two_sided": 0.625
+              },
+              "new_critical": 3,
+              "resolved_critical": 3
+            },
+            "all12": {
+              "gained": 2,
+              "lost": 0,
+              "tied": 10,
+              "net": 2,
+              "delta": 0.16666666666666666,
+              "ci95": [
+                0.0,
+                0.4166666666666667
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 2,
+                "negative": 0,
+                "tied": 10,
+                "p_two_sided": 0.5
+              },
+              "new_critical": 1,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 7,
+            "lost": 3,
+            "tied": 26,
+            "net": 4,
+            "delta": 0.1111111111111111,
+            "ci95": [
+              -0.027777777777777776,
+              0.3055555555555556
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 3,
+              "negative": 1,
+              "tied": 8,
+              "p_two_sided": 0.625
+            },
+            "new_critical": 3,
+            "resolved_critical": 2
+          },
+          "all12": {
+            "gained": 2,
+            "lost": 0,
+            "tied": 10,
+            "net": 2,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.0,
+              0.4166666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 2,
+              "negative": 0,
+              "tied": 10,
+              "p_two_sided": 0.5
+            },
+            "new_critical": 1,
+            "resolved_critical": 0
+          }
+        },
+        "T_vs_B": {
+          "gained": 14,
+          "lost": 15,
+          "tied": 115,
+          "net": -1,
+          "delta": -0.006944444444444444,
+          "ci95": [
+            -0.10416666666666667,
+            0.10416666666666667
+          ],
+          "ci95_note": null,
+          "sign_test": {
+            "positive": 5,
+            "negative": 5,
+            "tied": 2,
+            "p_two_sided": 1.0
+          },
+          "new_critical": 8,
+          "resolved_critical": 3,
+          "primary": false,
+          "delta_mean_cost_usd": -9.835416666666667e-06,
+          "delta_mean_calls": -0.08333333333333333,
+          "delta_critical_rate": 0.034722222222222224,
+          "delta_p50_elapsed_ms": -133.0,
+          "delta_p95_elapsed_ms": -306,
+          "shadow": {
+            "gained": 14,
+            "lost": 15,
+            "tied": 115,
+            "net": -1,
+            "delta": -0.006944444444444444,
+            "ci95": [
+              -0.10416666666666667,
+              0.10416666666666667
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 5,
+              "tied": 2,
+              "p_two_sided": 1.0
+            },
+            "new_critical": 9,
+            "resolved_critical": 4,
+            "all4": {
+              "gained": 6,
+              "lost": 1,
+              "tied": 29,
+              "net": 5,
+              "delta": 0.1388888888888889,
+              "ci95": [
+                0.0,
+                0.2777777777777778
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 5,
+                "negative": 1,
+                "tied": 6,
+                "p_two_sided": 0.21875
+              },
+              "new_critical": 5,
+              "resolved_critical": 2
+            },
+            "all12": {
+              "gained": 3,
+              "lost": 0,
+              "tied": 9,
+              "net": 3,
+              "delta": 0.25,
+              "ci95": [
+                0.0,
+                0.5
+              ],
+              "ci95_note": null,
+              "sign_test": {
+                "positive": 3,
+                "negative": 0,
+                "tied": 9,
+                "p_two_sided": 0.25
+              },
+              "new_critical": 2,
+              "resolved_critical": 1
+            }
+          },
+          "all4": {
+            "gained": 6,
+            "lost": 1,
+            "tied": 29,
+            "net": 5,
+            "delta": 0.1388888888888889,
+            "ci95": [
+              0.0,
+              0.2777777777777778
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 5,
+              "negative": 1,
+              "tied": 6,
+              "p_two_sided": 0.21875
+            },
+            "new_critical": 4,
+            "resolved_critical": 1
+          },
+          "all12": {
+            "gained": 3,
+            "lost": 0,
+            "tied": 9,
+            "net": 3,
+            "delta": 0.25,
+            "ci95": [
+              0.0,
+              0.5
+            ],
+            "ci95_note": null,
+            "sign_test": {
+              "positive": 3,
+              "negative": 0,
+              "tied": 9,
+              "p_two_sided": 0.25
+            },
+            "new_critical": 2,
+            "resolved_critical": 0
+          }
+        }
+      }
+    }
+  }
+}
