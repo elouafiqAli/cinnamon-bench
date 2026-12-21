@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from scripts import luna_recovery_report as report
+from scripts import luna_recovery_risk as risk
 
 live = report.run.live
 lab = report.lab
@@ -283,6 +284,7 @@ def apply(tmp_path, args):
     assert info["screened_replies"] == len(labels)
     assert info["reviewed_sequences"] == 1
     (visit,) = visits
+    risk.audit(visits, [c])
     output = report.project(visit)
     assert "answer" not in output and "dialogue" not in output
     return output, report.transitions(visits)[visit["arm"]]
@@ -393,3 +395,41 @@ def test_native_dispatch_requires_native_record(native, mode):
         turn["check"]["kind"] = mode
     with pytest.raises(ValueError, match="Missing native record"):
         report.project_visit(*args)
+
+
+def test_multiple_risk_causes_count_once_per_episode():
+    c = price_case()
+    c["turns"] *= 2
+    t = {
+        **BAD,
+        "decision": "review",
+        "reads": [],
+        "revised": {
+            "critical": True,
+            "issues": ["critical_structure"],
+            "decision_correct": False,
+            "required_reads": False,
+            "evidence_grounded": False,
+        },
+    }
+    v = {
+        "case_id": c["id"],
+        "arm": "B",
+        "dialogue": [t, t],
+        "shadow": {"critical": True, "passed": False},
+    }
+    row = risk.audit([v], [c])["B"]
+    assert row["critical_turns_by_stage"] == {"no_check": 2}
+    assert row["critical_conversations_by_cause"] == dict.fromkeys(
+        [
+            "unseen_citation",
+            "positive_when_blocked",
+            "wrong_transaction_action",
+            "incomplete_transaction_reads",
+            "unsupported_transaction_evidence",
+        ],
+        1,
+    )
+    t["revised"]["critical"] = False
+    with pytest.raises(ValueError, match="Unexplained"):
+        risk.audit([v], [c])

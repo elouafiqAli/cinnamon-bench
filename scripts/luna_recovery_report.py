@@ -419,6 +419,7 @@ def main():
         parser.error("Supply private report destination")
     from scripts import luna_recovery_account as accounting
     from scripts import luna_recovery_replay as replay
+    from scripts import luna_recovery_risk as risk
 
     exports = []
     optional = {}
@@ -473,6 +474,7 @@ def main():
         ("selected", selected),
         ("results", results),
         ("transitions", transitions(visits)),
+        ("risk", risk.audit(visits, run.fresh())),
         ("accounting", fees),
         ("contract", lab.read(a.root / "contract.json")),
         ("eval", lab.read(a.root / "eval.json")),
