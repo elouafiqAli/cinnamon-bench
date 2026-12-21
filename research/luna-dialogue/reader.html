@@ -229,6 +229,7 @@ footer{border-top:1px solid var(--rule);margin-top:1rem;padding:1.2rem 0 2rem}
     <div class="row"><h2 id="resultsTitle">Fresh conversations</h2><a href="#compare" class="link">Compare two policies ↓</a></div>
     <div id="basis"></div>
     <p id="preselected" class="note" hidden></p>
+    <p id="verdict" hidden></p>
     <div id="ranking"></div>
     <p class="note">A full pass requires every turn to pass. A single critical turn makes the conversation critical. “Pass + review” requires a pass and an acceptable reply at every turn. Select a policy to compare it with another.</p>
     <details id="skills" class="info">
@@ -398,6 +399,25 @@ function displayResults(){
     $('preselected').innerHTML='<b>Selected before fresh testing</b> · '+policy(stats.winner)+' &nbsp; <button class="link" type="button" id="inspectWinner">Compare with H ↓</button>';
     $('inspectWinner').hidden=!arms.includes('H')||stats.winner==='H';
     $('inspectWinner').onclick=()=>{choose('H',stats.winner);$('compare').scrollIntoView();};
+  }
+  if(stats.outcome?.checks){
+    const checkNames={
+      higher_full_pass:'more complete passes',
+      positive_lower_bound:'positive 95% lower bound on the pass gain',
+      fewer_critical:'fewer critical conversations',
+      no_lost_quality:'no loss of reviewed turn passes',
+      no_lost_clarification:'no drop in clarification recall'
+    };
+    const missing=Object.keys(stats.outcome.checks).filter(k=>!stats.outcome.checks[k]);
+    $('verdict').hidden=false;
+    $('verdict').textContent=stats.outcome.clear_win
+      ?'The selected policy cleared all five conditions against H. Other comparisons are exploratory.'
+      :'No clear win against H. Unmet conditions include '+missing.map(k=>checkNames[k]).join(', ')+'. Other comparisons are exploratory.';
+  }
+  if(stats.agreement?.turns){
+    const line=document.createElement('p'),qa=stats.agreement;
+    line.textContent='Six agents reviewed masked replies in context. Two reviewers agreed on '+qa.agree+' of '+qa.turns+' double-reviewed turns across '+qa.double_reviewed+' conversations. The primary review determines the reported label.';
+    $('method').appendChild(line);
   }
   const body=arms.map(a=>{
     const rs=groups.get(a),ts=steps(rs),n=rs.length;

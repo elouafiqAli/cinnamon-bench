@@ -7,6 +7,7 @@ from pathlib import Path
 
 from scripts import luna_dialogue as d
 from scripts import luna_dialogue_account as bill
+from scripts import luna_dialogue_alignment as alignment
 from scripts import luna_dialogue_replay as replay
 from scripts import luna_dialogue_review as review
 from scripts import luna_dialogue_run as run
@@ -145,6 +146,14 @@ def summary(k, result):
     if best["example_changed"]:
         delta.append("example")
     action = "Changed " + " and ".join(delta) if delta else "Kept starting policy"
+    matched = alignment.audit(r)["same_text"]
+    repeat = ""
+    if len(matched["indices"]) > 1:
+        low, high = matched["range"]
+        repeat = (
+            f" This exact text ran {len(matched['indices'])} times on validation."
+            f" Scores ranged from {low:.2%} to {high:.2%}, averaging {matched['score']:.2%}."
+        )
     return {
         "method": f"{k} · {NAMES[k]}",
         "seed": r["seed"],
@@ -153,7 +162,8 @@ def summary(k, result):
         "start_score": first["score"],
         "best_score": best["score"],
         "changed": bool(delta),
-        "description": f"{action}. Complete passes {first['passed']} → {best['passed']} of 6. Critical conversations {first['critical']} → {best['critical']} of 6 on validation.",
+        "description": f"{action}. Complete passes {first['passed']} → {best['passed']} of 6. Critical conversations {first['critical']} → {best['critical']} of 6 on validation."
+        + repeat,
     }
 
 
@@ -209,6 +219,7 @@ def compile_report(root, directory, html, *, prepare=False):
         record = {
             "contract": run.contract(),
             "audit": audit,
+            "alignment": {k: alignment.audit(v["report"]) for k, v in searches.items()},
             "agreement": agreement,
             "training": training,
             "selected": selected,
