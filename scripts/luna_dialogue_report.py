@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts import luna_dialogue as d
 from scripts import luna_dialogue_account as bill
 from scripts import luna_dialogue_alignment as alignment
+from scripts import luna_dialogue_debrief as debrief
 from scripts import luna_dialogue_replay as replay
 from scripts import luna_dialogue_review as review
 from scripts import luna_dialogue_run as run
@@ -221,6 +222,7 @@ def compile_report(root, directory, html, *, prepare=False):
             "audit": audit,
             "alignment": {k: alignment.audit(v["report"]) for k, v in searches.items()},
             "agreement": agreement,
+            "debrief": debrief.analyze(cases, private),
             "training": training,
             "selected": selected,
             "policies": {k: p.config() for k, p in arms.items()},
