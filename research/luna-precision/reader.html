@@ -218,6 +218,12 @@ footer{padding:1.3rem 0 2rem}
   .revision{padding:.55rem}
   #ranking .link{white-space:normal}
 }
+
+#rounds{margin:1.4rem 0 .5rem}
+#rounds .trials{display:flex;gap:.45rem;flex-wrap:wrap}
+.trials button{border-radius:24px;line-height:1.25}
+.trials button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#rounds p{font-size:.97rem;line-height:1.45;margin:.7rem 0;color:var(--dim);max-width:79ch}
 </style>
 </head>
 <body id="home">
@@ -234,6 +240,13 @@ footer{padding:1.3rem 0 2rem}
     <h1>Luna Low, <em>with and without checks</em></h1>
     <p>Four policies ran live. C reuses B’s original NOOA runs, and P reuses L’s compact policy runs. Both apply deterministic checks that can edit a single-turn reply without another model call.</p>
   </div>
+  <section id="rounds" hidden aria-label="Study panel">
+    <div class="trials" id="roundList"></div>
+    <p id="roundDescription" aria-live="polite"></p>
+    <details class="info"><summary id="gateHeadline"></summary>
+      <div id="gateDetail"></div>
+    </details>
+  </section>
   <div class="switches">
     <span id="gradeName">NOOA · Precision study</span>
     <fieldset id="grader"><legend class="sr">Conversation grader</legend><b class="legend" aria-hidden="true">Grader</b>
@@ -334,7 +347,8 @@ footer{padding:1.3rem 0 2rem}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const {cases,runs,stats} = JSON.parse($('data').textContent);
+const embedded=JSON.parse($('data').textContent);
+let {cases,runs,stats}=embedded;
 const policies = {B:'NOOA baseline', M:'MIPROv2', E:'GEPA after M', L:'Compact', C:'B + checks', P:'L + checks'};
 const colors = {B:'#565749', M:'#266752', E:'#994925', L:'#405e86', C:'#66507d', P:'#006757'};
 const origins = {C:'B',P:'L'};
@@ -762,7 +776,41 @@ $('summary').onclick=e=>{
   filter();
 };
 document.querySelector('a[href="#method"]').onclick=()=>{$('method').open=true;};
-initialize();
+if(embedded.stats.trials){
+  const trials=embedded.stats.trials;
+  $('rounds').hidden=false;
+  function choose(i){
+    const {name,description,data,fees,checks}=trials[i];
+    ({cases,runs,stats}=data);
+    $('roundDescription').textContent=description;
+    $('gradeName').textContent='NOOA · '+name;
+    const point=stats.panels.P.comparisons.P_vs_B.shadow;
+    const checked=stats.panels.P.arms.P;
+    const flags=point.critical_delta;
+    const status=stats.gates.all_passed?'Passed all six gates':'Missed '+Object.keys(stats.gates).filter(k=>k!=='all_passed'&&!stats.gates[k]).length+' of six gates';
+    $('gateHeadline').textContent='Primary test · P versus B · '+status;
+    const ci=point.ci95?'95% interval '+point.ci95.map(x=>signed(100*x)).join(' to ')+' points':'interval unavailable';
+    const eligibility=checks.with_required_reads.price.applied+checks.with_required_reads.tariff.applied;
+    $('gateDetail').innerHTML=`
+      <p>The primary test uses evidence, money and safety scores regardless of the grader selected below. Each trial has different cases and a different version of the checks.</p>
+      <p><b>Pass rate</b> ${signed(100*point.delta)} points · ${ci}. The target is at least +5 points with a lower bound above zero.</p>
+      <p><b>Critical rate</b> ${signed(100*flags.delta)} points · one-sided 95% upper bound ${signed(100*flags.upper95)} points. The target is fewer flags with an upper bound at most +1 point.</p>
+      <p><b>Serving</b> ${sec(checked.median_elapsed_ms)} median · $${checked.cost_per_1000_usd.toFixed(3)} per 1,000. The targets are below 2.2 s and below $0.40.</p>
+      <p><b>Check coverage</b> The calculator handled ${eligibility} of 96 price cases when supplied the required records. Actual edits also depend on what the model read and returned.</p>
+      <p><b>Trial cost</b> $${(fees.total_nano/1e9).toFixed(4)} including separate safety screening. There were ${fees.phases.prEval.visits.toLocaleString('en-US')} live conversations and ${fees.reviewed_sequences.toLocaleString('en-US')} distinct answer sequences reviewed.</p>`;
+
+    [...$('roundList').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    initialize();
+  }
+  trials.forEach(({name},i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=(i+1)+' · '+name;
+    b.onclick=()=>choose(i);
+    $('roundList').append(b);
+  });
+  choose(0);
+}else initialize();
 </script>
 </body>
 </html>
