@@ -3,7 +3,7 @@
 Pass-rate differences favor the first arm when positive. The exact two-sided
 sign test and 95% bootstrap interval keep all repeats of each case together.
 Holm-adjusted p-values are descriptive and cover only SIMBA and MIPROv2 versus
-GEPA. The verifier versus GEPA is exploratory. Comparisons to the handwritten
+GEPA. The verifier versus GEPA is exploratory. Comparisons to the Astra-designed
 policy are secondary.
 """
 

@@ -248,7 +248,7 @@ def test_wrong_proposal_route_is_held_without_retry(run):
     ]
 
 
-def test_selection_deduplicates_and_pilot_preserves_handwritten_prompt(
+def test_selection_deduplicates_and_pilot_preserves_astra_designed_prompt(
     run, monkeypatch, tmp_path
 ):
     trained = [

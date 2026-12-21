@@ -21,7 +21,7 @@ def user():
     return {"role": "user", "content": "Which record fits?"}
 
 
-def test_preserves_handwritten_prefix_and_replaces_only_suffix():
+def test_preserves_astra_designed_prefix_and_replaces_only_suffix():
     messages = [{"role": "system", "content": "Original."}, user()]
     tools = agent._tools({"trip", "search"})
     base, offered = experiment.revised(messages, tools)

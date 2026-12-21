@@ -162,14 +162,14 @@ def account(db, rows):
         interrupted = [
             dict(row)
             for row in db.execute(
-                """SELECT phase,status,http_status,count(*) AS calls,sum(coalesce(cost_nusd,reserved_nusd)) AS cost_or_reserved_nano FROM interrupted WHERE model LIKE 'lab-%' GROUP BY 1,2,3 ORDER BY 1,2,3"""
+                """SELECT phase,status,http_status,count(*) AS calls,sum(coalesce(cost_nusd,reserved_nusd)) AS cost_or_reserved_nano FROM interrupted WHERE model LIKE 'lab-%' AND phase NOT GLOB 'ev[A-Z]*' GROUP BY 1,2,3 ORDER BY 1,2,3"""
             )
         ]
     total = sum(v["cost_nano"] for v in summary.values()) + sum(
         r["cost_or_reserved_nano"] for r in interrupted
     )
     if total != db.execute(
-        "SELECT sum(cost_nusd) FROM receipts WHERE model LIKE 'lab-%'"
+        "SELECT sum(cost_nusd) FROM receipts WHERE model LIKE 'lab-%' AND phase NOT GLOB 'ev[A-Z]*'"
     ).fetchone()[0] + sum(r["cost_or_reserved_nano"] for r in interrupted):
         raise ValueError("Unaccounted study receipts")
     return {

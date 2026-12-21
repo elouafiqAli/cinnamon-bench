@@ -1,0 +1,81 @@
+"""Matched evidence scoring summaries can improve or worsen the original grade."""
+
+from copy import deepcopy
+
+import pytest
+
+from scripts import luna_evidence_report as report
+
+
+def grid():
+    return [
+        {
+            "arm": arm,
+            "case_id": case["id"],
+            "group": case["group"],
+            "side": case["side"],
+            "render": case["render"],
+            "skill": case["skill"],
+            "repeat": repeat,
+            "effort": "low",
+            "calls": 2,
+            "cost_nano": 700,
+            "elapsed_ms": 2000,
+            "input_tokens": 50,
+            "output_tokens": 20,
+            "cached_tokens": 0,
+            "audits": 0,
+            "turns": len(case["turns"]),
+            "turn_passes": 0,
+            "required_reads_misses": 0,
+            "decision_correct_misses": 0,
+            "evidence_grounded_misses": 1,
+            "passed": False,
+            "critical": arm == "B",
+            "shadow": {
+                "turn_passes": len(case["turns"]) if arm == "M" else 0,
+                "passed": arm == "M",
+                "critical": arm == "B",
+                "issues": [],
+                "abstain": False,
+            },
+        }
+        for case in report.run.gates.fresh()
+        for arm in report.ARMS
+        for repeat in range(3)
+    ]
+
+
+def test_complete_grid_and_paired_risk():
+    rows = grid()
+    result = report.analyze(rows)["panels"]["P"]
+    assert result["arms"]["M"]["shadow"]["all12"] == 12
+    assert result["arms"]["M"]["shadow"]["all4"] == 36
+    assert result["arms"]["M"]["passed"] == 0
+    change = result["comparisons"]["M_vs_B"]["shadow"]
+    assert change["net"] == 144 and change["resolved_critical"] == 144
+    assert change["critical_delta"]["net"] == -144
+    assert result["arms"]["M"]["recovered"] == 144
+
+
+@pytest.mark.parametrize(
+    "corruption", [{"arm": "Q"}, {"effort": "off"}, {"passed": True}, {"repeat": 2}]
+)
+def test_invalid_grid(corruption):
+    rows = grid()
+    rows[0].update(corruption)
+    with pytest.raises(ValueError):
+        report.analyze(rows)
+
+
+def test_pending_stays_blind():
+    t = {"answer": "A reply"}
+    case = {
+        "group": "abc",
+        "side": 0,
+        "turns": [{"prompt": "Time?", "reference": "14:00"}],
+    }
+    triples = [(case, {"turns": [t]}, {"arm": "M", "passed": True})]
+    pending, qa = report.mask(triples + deepcopy(triples), {"A reply": "CRITICAL"})
+    assert pending == ["A reply"] and len(qa) == 1
+    assert set(qa[0]) == {"request", "reference", "reply"}
