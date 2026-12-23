@@ -6,6 +6,8 @@
 
 ## Before training
 
+**Frozen Mini found distinct valid paths too rarely with arrival times supplied.** The [one-token result](single-choice/execution.md) separates route selection from complete-set reasoning. Both advancement gates failed. G ranking and training remain on hold.
+
 **World passed a bounded engineering test. Training remains on hold.** All nine expected outcomes matched and ten faulty attempts were rejected. A deadline-only rule could still guess five of six action labels correctly. The [qualification report](world-gate/README.md) explains why evidence, matched interventions and a useful choice among successful demonstrations matter.
 
 **Frozen experiment** · The [sprint](sprint/README.md) separates the value of a successful example from the value of ranking examples by how easily Mini can follow them. Its [asset register](sprint/assets.md) starts with one independently verified World block. The [execution record](sprint/execution.md) documents the simulator tests and scoring interface. A separate proposed conversation panel covers when to remember, ask, act and stop.
