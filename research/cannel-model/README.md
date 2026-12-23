@@ -6,6 +6,8 @@
 
 ## Before training
 
+**The [timing diagnostic](timing-diagnostic/execution.md) isolated a remaining failure on impossible requests.** Providing calculated arrivals improved both route selection and abstention against ordinary and length-matched neutral inputs. With arrivals visible, Mini selected every feasible route correctly, yet sometimes recommended an early route that exceeded the budget. The host must still check both limits.
+
 **The [worked-example experiment](worked-transfer/execution.md) found no transfer gain.** All four conditions solved the same invariant family. Choosing between the cheaper and faster demonstrations could not improve the paired score. G ranking and training remain on hold.
 
 The earlier [deliberate second-choice test](second-choice/execution.md) established that Mini can supply alternatives with arrival times provided. The worked-example test asked whether those alternatives help with new errands when the target arrival times are withheld.
