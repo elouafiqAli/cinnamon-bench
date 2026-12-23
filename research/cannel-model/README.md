@@ -6,6 +6,8 @@
 
 ## Before training
 
+**The [matched over-budget test](over-budget/execution.md) found fewer correct refusals when the expensive route arrived early.** Only three of seven lost refusals turned into that route. Four became affordable late choices. The effect varied across errands, and the host still needs to enforce both limits.
+
 **The [timing diagnostic](timing-diagnostic/execution.md) isolated a remaining failure on impossible requests.** Providing calculated arrivals improved both route selection and abstention against ordinary and length-matched neutral inputs. With arrivals visible, Mini selected every feasible route correctly, yet sometimes recommended an early route that exceeded the budget. The host must still check both limits.
 
 **The [worked-example experiment](worked-transfer/execution.md) found no transfer gain.** All four conditions solved the same invariant family. Choosing between the cheaper and faster demonstrations could not improve the paired score. G ranking and training remain on hold.
