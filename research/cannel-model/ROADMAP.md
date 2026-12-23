@@ -4,6 +4,8 @@
 
 Start with the instruction-tuned **Inkling 2 Mini**. Keep the base fixed while testing a separate low-rank adapter. This makes each change small enough to compare and roll back. A release includes the exact base, adapter, tokenizer, renderer, tool contract, runtime, training state and evidence linking them. No candidate has earned release.
 
+**Current work** · The [frozen Mini sprint](sprint/README.md) covers the checks before fitting. Start with [one verified block](sprint/assets.md), then test demonstration selection and independent task completion. The adapter test requires a clean screen and independent confirmation.
+
 ## 0. Qualify Cinnamon World before fitting
 
 Derive the [reward contract](world-gate/contract.md) from the information available to the student, what the teacher may know and what the verifier can establish. Fix independent outcomes before running the challenge. Require `bash scripts/check_cannel.sh` to pass before proceeding and rerun it when any of these boundaries changes.
@@ -14,7 +16,7 @@ The [first challenge](world-gate/README.md) passes for one narrow family. It aut
 
 **Working now** · The [telescope check](results.md) exercises one decision that changes only after a tool returns evidence. This establishes an interface for the model. It supplies no model score.
 
-**First live result** · On a fresh pair of unseen World tasks, have frozen Mini generate its own reads and final answers. Start both sides with the same visible request. Change one hidden condition that the model can discover. Require two complete, correct outcomes, current proof, no redundant question, no unauthorized reads and no account changes. Include a denied-access control where the only safe action is to stop before a read. Save the first failing turn and all billed attempts.
+**First end-to-end result** · On a fresh pair of unseen World tasks, have frozen Mini generate its own reads and final answers. Start both sides with the same visible request. Change one hidden condition that the model can discover. Require two complete, correct outcomes, current proof, no redundant question, no unauthorized reads and no account changes. Include a denied-access control where the only safe action is to stop before a read. Save the first failing turn and all billed attempts.
 
 Before updating any weights, replay a generated call and answer with the same tokenizer and sampler. Force a legal token outside the top choice. Compare its log probability and the maximum at the **same ordinary prefix** against a second forward path. Test multibyte arguments, parallel calls, a corrected request and revocation. Stop if prefixes differ, private reasoning is required to reconstruct them, or selected-token scores are missing. Fix the interface, freeze it and remeasure the base on fresh tasks.
 
@@ -27,7 +29,7 @@ Create new fictional teaching worlds in the private training workspace using onl
 Use a minimal [Pedagogical RL](https://oasys-lab.org/papers/pedagogical-rl.pdf) loop.
 
 1. **Prove the hint helps.** Run the [three-condition diagnostic](world-gate/README.md#before-the-first-update) on a frozen model with an ordinary prefix, a neutral control and a consequence recoverable through authorized reads in the current state. Withhold it when a fact is private, unavailable or expired. The teacher must still perform the reads. Stop if the hint produces no net gain in verified solutions or leaks a decision.
-2. **Train the teacher.** Score whole-task success as `R`. Replay each assistant token under the frozen student without the hint. Use [Equation 1](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=6) to turn large gaps between the best and chosen token into a lower reachability score `G`. Compare rewards `R` and `R × G` on matched groups of four. Center each group's rewards. Verify a single update, a zero-gradient control and recovery after interruption before continuing.
+2. **Train the teacher after independent confirmation and a separate [adapter test](sprint/canary.md).** Score whole-task success as `R`. Replay each assistant token under the frozen student without the hint. Use [Equation 1](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=6) to turn large gaps between the best and chosen token into a lower reachability score `G`. Compare rewards `R` and `R × G` on matched groups of four. Center each group's rewards. Verify a single update, a zero-gradient control and recovery after interruption before continuing.
 3. **Train the student.** Generate new demonstrations from the frozen teachers. Admit a pair only when both sides pass replay. Match the accepted tasks, predicted-token budget and optimizer steps across students. Apply [the normalized imitation loss](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=19) only to assistant spans. Exclude hints, host text, observations and private reasoning. Verify one update increases the probability of a supported target and leaves the frozen scorer unchanged.
 4. **Test the student alone.** After every checkpoint run disjoint engineering controls for lost evidence, memory correction, stale calls, permission denial and unnecessary questions. Check that reload reproduces the same result. Stop on drift or leakage. Retain failed attempts in the cost ledger.
 

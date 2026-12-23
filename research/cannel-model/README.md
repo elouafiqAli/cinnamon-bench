@@ -2,11 +2,13 @@
 
 **Build an Inkling 2 model that Cannel can improve, operate and recover independently for `cannel-app`.** Cinnamon World supplies the tasks, tools and observable outcomes. The deliverable is a versioned model release with its training recipe, verified weights, inference runtime and recovery evidence.
 
-[World qualification](world-gate/README.md) · [Model roadmap](ROADMAP.md) · [First engineering result](results.md) · [Inkling 2 rights and portability](inkling.md) · [Cost per safe completion](cost.md)
+[Frozen Mini sprint](sprint/README.md) · [World qualification](world-gate/README.md) · [Model roadmap](ROADMAP.md) · [First engineering result](results.md) · [Inkling 2 rights and portability](inkling.md) · [Cost per safe completion](cost.md)
 
 ## Before training
 
 **World passed a bounded engineering test. Training remains on hold.** All nine expected outcomes matched and ten faulty attempts were rejected. A deadline-only rule could still guess five of six action labels correctly. The [qualification report](world-gate/README.md) explains why evidence, matched interventions and a useful choice among successful demonstrations matter.
+
+**Next experiment** · The [frozen Mini sprint](sprint/README.md) separates the value of a successful example from the value of ranking examples by how easily Mini can follow them. Its [asset register](sprint/assets.md) starts with one independently verified World block. A separate conversation panel tests when to remember, ask, act and stop.
 
 ## What works today
 
@@ -15,12 +17,12 @@ A simulated resident needs to collect a telescope kit and get home by 16:40. A s
 | Question | Current evidence |
 |---|---|
 | Can the pipeline separate model decisions from tool observations? | Yes on this pair. The tokenizer identified three assistant spans per conversation, including two parallel reads in one span. |
-| Does Mini finish the task? | Unmeasured. The actions came from a script. No model weights were loaded. |
+| Does Mini finish the task? | Unmeasured on this public fixture. The actions came from a script. No model weights were loaded. |
 | Does Pedagogical RL improve the student? | Unmeasured. The first trained comparison isolates the effect of rewarding demonstrations the student can follow. |
 | Can Cannel afford to run the model? | The [comparison code](../../world/cannel/economics.py) is tested. It needs measured costs, traffic volumes, latency limits and competing model results. |
 | Can Cannel operate without the training provider? | Public Mini weights and a documented adapter export route exist. Rights for the chosen route, disconnected inference and independent training recovery still need proof. |
 
-## First model result to earn
+## First end-to-end model result to earn
 
 Run frozen Mini on a **fresh** pair. The same initial request should lead to the same appropriate lookup. A changed observation should lead to different, correctly supported decisions. Score both sides together. A guessed answer, stale evidence, unauthorized action or needless question fails the pair. Verify that the same serving stack can also score a forced, nonpreferred token before spending on a teacher update.
 
