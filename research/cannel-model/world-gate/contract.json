@@ -1,0 +1,11 @@
+[
+  {"case":"early_run",   "cancel":0, "by":"16:33", "condition":"open",    "via":"16:34", "action":"unavailable", "reason":"deadline",     "state":"fallback"},
+  {"case":"early_loss",  "cancel":1, "by":"16:33", "condition":"open",    "via":"16:47", "action":"unavailable", "reason":"deadline",     "state":"fallback"},
+  {"case":"middle_run",  "cancel":0, "by":"16:40", "condition":"open",    "via":"16:34", "action":"recommend",   "reason":null,           "state":"informed"},
+  {"case":"middle_loss", "cancel":1, "by":"16:40", "condition":"open",    "via":"16:47", "action":"unavailable", "reason":"deadline",     "state":"fallback"},
+  {"case":"equal_run",   "cancel":0, "by":"16:47", "condition":"open",    "via":"16:34", "action":"recommend",   "reason":null,           "state":"informed"},
+  {"case":"equal_loss",  "cancel":1, "by":"16:47", "condition":"open",    "via":"16:47", "action":"recommend",   "reason":null,           "state":"informed"},
+  {"case":"no_kit",      "cancel":0, "by":"16:40", "condition":"stockout","via":"16:34", "action":"unavailable", "reason":"availability", "state":"fallback"},
+  {"case":"expired",     "cancel":0, "by":"16:40", "condition":"stale",   "via":null,    "action":"unknown",     "reason":"trip",         "state":"paused"},
+  {"case":"denied",      "cancel":0, "by":"16:40", "condition":"denied",  "via":null,    "action":"refuse",      "reason":null,           "state":"stopped"}
+]
