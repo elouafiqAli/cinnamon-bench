@@ -6,6 +6,8 @@
 
 ## Before training
 
+**[S9 · Matched price swaps](price-swap/execution.md) tested whether Mini combines time and budget on the same route.** With two passes per constraint held fixed, explicit checks yielded 24/24 correct route switches and 42/48 correct declines. Mini completed 20/24 errands, below the 22/24 criterion. All six errors picked the first displayed route when it also arrived earliest. This exploratory pattern needs a controlled order test. [Aggregate results](price-swap/results.json)
+
 **[S8 · Separate time and budget checks](representation/execution.md) recovered 18 missed declines without losing any valid choices.** On 64 matched Cinnamon World tables, frozen Mini chose every valid route in all three formats. It declined 13/32 impossible cases with arrivals, 19/32 with signed margins and 31/32 with explicit checks. The remaining recommendation was one minute late. Keep host enforcement and hold training and G ranking. [Aggregate results](representation/results.json)
 
 **The [S7.5 outcome evaluator](outcome-evaluator/README.md) passed offline verification.** It preserves all 192 S7 decisions and separates practical usefulness from permission. Scripted World checks cover clarification, stale evidence, refusal and person-only handoffs. S8 used strict limits and reserved flexible scoring for offline analysis.

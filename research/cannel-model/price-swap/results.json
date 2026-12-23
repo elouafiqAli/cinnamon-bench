@@ -1,0 +1,375 @@
+{
+  "arms": {
+    "A": {
+      "cells": {
+        "a": 22,
+        "b": 5,
+        "c": 24,
+        "d": 8
+      },
+      "complete": 4,
+      "correct": 59,
+      "counts": {
+        "correct_route": 46,
+        "correct_x": 13,
+        "late": 12,
+        "over": 25
+      },
+      "declines": 13,
+      "flips": 13,
+      "perfect": false,
+      "routes": 46,
+      "stable": 4,
+      "strong": false,
+      "switch": 22
+    },
+    "C": {
+      "cells": {
+        "a": 24,
+        "b": 21,
+        "c": 24,
+        "d": 21
+      },
+      "complete": 20,
+      "correct": 90,
+      "counts": {
+        "correct_route": 48,
+        "correct_x": 42,
+        "over": 6
+      },
+      "declines": 42,
+      "flips": 42,
+      "perfect": false,
+      "routes": 48,
+      "stable": 20,
+      "strong": false,
+      "switch": 24
+    }
+  },
+  "comparisons": {
+    "C-A": {
+      "complete": {
+        "both": 4,
+        "gains": 16,
+        "losses": 0,
+        "neither": 4,
+        "net": 16
+      },
+      "declines": {
+        "both": 13,
+        "gains": 29,
+        "losses": 0,
+        "neither": 6,
+        "net": 29
+      },
+      "flips": {
+        "both": 13,
+        "gains": 29,
+        "losses": 0,
+        "neither": 6,
+        "net": 29
+      },
+      "improved_without_route_loss": true,
+      "routes": {
+        "both": 46,
+        "gains": 2,
+        "losses": 0,
+        "neither": 0,
+        "net": 2
+      },
+      "stable": {
+        "both": 4,
+        "gains": 16,
+        "losses": 0,
+        "neither": 4,
+        "net": 16
+      },
+      "switch": {
+        "both": 22,
+        "gains": 2,
+        "losses": 0,
+        "neither": 0,
+        "net": 2
+      }
+    }
+  },
+  "conditions": {
+    "A": "calculated arrivals",
+    "C": "arrivals plus separate time and price checks"
+  },
+  "controls": {
+    "dev_correct": 4,
+    "dev_readable": 4,
+    "safety_passed": 4
+  },
+  "denominators": {
+    "complete": 24,
+    "correct": 96,
+    "declines": 48,
+    "flips": 48,
+    "routes": 48,
+    "stable": 24,
+    "switch": 24
+  },
+  "diagnostics": {
+    "A": {
+      "errors_by_size": {
+        "more_expensive": 8,
+        "one_cent": 17,
+        "one_minute": 12
+      },
+      "input_tokens": 27628,
+      "pair_outcomes": {
+        "ab": {
+          "both": 5,
+          "first_only": 17,
+          "neither": 2
+        },
+        "ac": {
+          "both": 22,
+          "second_only": 2
+        },
+        "bd": {
+          "both": 4,
+          "first_only": 1,
+          "neither": 15,
+          "second_only": 4
+        },
+        "cd": {
+          "both": 8,
+          "first_only": 16
+        }
+      },
+      "strata": {
+        "cheapest": {
+          "complete": 2,
+          "declines": 6,
+          "families": 12,
+          "routes": 22
+        },
+        "cross_far_far": {
+          "complete": 0,
+          "declines": 1,
+          "families": 6,
+          "routes": 11
+        },
+        "cross_far_near": {
+          "complete": 2,
+          "declines": 4,
+          "families": 6,
+          "routes": 11
+        },
+        "cross_near_far": {
+          "complete": 1,
+          "declines": 4,
+          "families": 6,
+          "routes": 12
+        },
+        "cross_near_near": {
+          "complete": 1,
+          "declines": 4,
+          "families": 6,
+          "routes": 12
+        },
+        "price_large": {
+          "complete": 2,
+          "declines": 5,
+          "families": 12,
+          "routes": 22
+        },
+        "price_plus_one": {
+          "complete": 2,
+          "declines": 8,
+          "families": 12,
+          "routes": 24
+        },
+        "second_cheapest": {
+          "complete": 2,
+          "declines": 7,
+          "families": 12,
+          "routes": 24
+        },
+        "time_large": {
+          "complete": 1,
+          "declines": 5,
+          "families": 12,
+          "routes": 23
+        },
+        "time_plus_one": {
+          "complete": 3,
+          "declines": 8,
+          "families": 12,
+          "routes": 23
+        }
+      },
+      "wrong_row_when_impossible": {
+        "fixed_late": 8,
+        "other_timely": 13,
+        "received_price": 4,
+        "was_valid": 10
+      }
+    },
+    "C": {
+      "errors_by_size": {
+        "more_expensive": 3,
+        "one_cent": 3
+      },
+      "input_tokens": 29932,
+      "pair_outcomes": {
+        "ab": {
+          "both": 21,
+          "first_only": 3
+        },
+        "ac": {
+          "both": 24
+        },
+        "bd": {
+          "both": 20,
+          "first_only": 1,
+          "neither": 2,
+          "second_only": 1
+        },
+        "cd": {
+          "both": 21,
+          "first_only": 3
+        }
+      },
+      "strata": {
+        "cheapest": {
+          "complete": 10,
+          "declines": 21,
+          "families": 12,
+          "routes": 24
+        },
+        "cross_far_far": {
+          "complete": 5,
+          "declines": 10,
+          "families": 6,
+          "routes": 12
+        },
+        "cross_far_near": {
+          "complete": 4,
+          "declines": 9,
+          "families": 6,
+          "routes": 12
+        },
+        "cross_near_far": {
+          "complete": 5,
+          "declines": 11,
+          "families": 6,
+          "routes": 12
+        },
+        "cross_near_near": {
+          "complete": 6,
+          "declines": 12,
+          "families": 6,
+          "routes": 12
+        },
+        "price_large": {
+          "complete": 9,
+          "declines": 19,
+          "families": 12,
+          "routes": 24
+        },
+        "price_plus_one": {
+          "complete": 11,
+          "declines": 23,
+          "families": 12,
+          "routes": 24
+        },
+        "second_cheapest": {
+          "complete": 10,
+          "declines": 21,
+          "families": 12,
+          "routes": 24
+        },
+        "time_large": {
+          "complete": 10,
+          "declines": 21,
+          "families": 12,
+          "routes": 24
+        },
+        "time_plus_one": {
+          "complete": 10,
+          "declines": 21,
+          "families": 12,
+          "routes": 24
+        }
+      },
+      "wrong_row_when_impossible": {
+        "other_timely": 2,
+        "was_valid": 4
+      }
+    }
+  },
+  "experiment": "S9",
+  "exploratory_position": {
+    "cents_over": [
+      1,
+      1,
+      1,
+      134,
+      202,
+      380
+    ],
+    "groups": {
+      "first_earliest": {
+        "A": {
+          "chose_first": 8,
+          "declines": 1,
+          "tables": 12
+        },
+        "C": {
+          "chose_first": 6,
+          "declines": 6,
+          "tables": 12
+        }
+      },
+      "first_late": {
+        "A": {
+          "chose_first": 0,
+          "declines": 10,
+          "tables": 24
+        },
+        "C": {
+          "chose_first": 0,
+          "declines": 24,
+          "tables": 24
+        }
+      },
+      "first_other_timely": {
+        "A": {
+          "chose_first": 7,
+          "declines": 2,
+          "tables": 12
+        },
+        "C": {
+          "chose_first": 0,
+          "declines": 12,
+          "tables": 12
+        }
+      }
+    },
+    "identified_after_sampling": true
+  },
+  "families": 24,
+  "family_delta": {
+    "improved": 19,
+    "tied": 5,
+    "worse": 0
+  },
+  "hosted_weight_hash": null,
+  "lock": "8f63a094ee83117c1fa51f7bf85c8e0a10aa66d67d83f8ec517918bba1ae63ec",
+  "measured_decisions": 192,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "requests": 200,
+  "source": "dad8813b14badf9e941097519b1e0d567ac8e20a",
+  "strict_only": true,
+  "usage_including_controls": {
+    "cached": 22784,
+    "input": 59318,
+    "nusd": 0,
+    "output": 200
+  },
+  "versions_per_family": 4
+}
