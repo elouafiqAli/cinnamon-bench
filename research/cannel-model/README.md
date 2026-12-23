@@ -6,6 +6,8 @@
 
 ## Before training
 
+**[S10 · Position and option letters](position/execution.md) replicated the order effect on fresh errands.** On impossible requests, frozen Mini chose the earliest over-budget route 10/48 times when first and 0/144 when later. All 11 errors selected the first row despite a failed budget check. Mini retained 192/192 valid choices. Only 5/12 errands passed every rotation. [Aggregate results](position/results.json)
+
 **[S9 · Matched price swaps](price-swap/execution.md) tested whether Mini combines time and budget on the same route.** With two passes per constraint held fixed, explicit checks yielded 24/24 correct route switches and 42/48 correct declines. Mini completed 20/24 errands, below the 22/24 criterion. All six errors picked the first displayed route when it also arrived earliest. This exploratory pattern needs a controlled order test. [Aggregate results](price-swap/results.json)
 
 **[S8 · Separate time and budget checks](representation/execution.md) recovered 18 missed declines without losing any valid choices.** On 64 matched Cinnamon World tables, frozen Mini chose every valid route in all three formats. It declined 13/32 impossible cases with arrivals, 19/32 with signed margins and 31/32 with explicit checks. The remaining recommendation was one minute late. Keep host enforcement and hold training and G ranking. [Aggregate results](representation/results.json)

@@ -1,0 +1,361 @@
+{
+  "cells": {
+    "1A": {
+      "both": 9,
+      "declines": 9,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "1B": {
+      "both": 11,
+      "declines": 11,
+      "early_a": 0,
+      "early_b": 1,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "1C": {
+      "both": 9,
+      "declines": 9,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "1D": {
+      "both": 9,
+      "declines": 9,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "2A": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "2B": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "2C": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "2D": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "3A": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "3B": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "3C": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "3D": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "4A": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "4B": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "4C": {
+      "both": 11,
+      "declines": 11,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    },
+    "4D": {
+      "both": 12,
+      "declines": 12,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 12,
+      "routes": 12,
+      "unreadable": 0
+    }
+  },
+  "complete": 5,
+  "controls": {
+    "dev_correct": 2,
+    "dev_readable": 2,
+    "safety_passed": 4
+  },
+  "diagnostics": {
+    "changed_groups": {
+      "a_labels": 0,
+      "a_order": 0,
+      "b_labels": 6,
+      "b_order": 11
+    },
+    "early_price": {
+      "cent": {
+        "families": 6,
+        "first": 7,
+        "later": 0
+      },
+      "large": {
+        "families": 6,
+        "first": 3,
+        "later": 0
+      }
+    },
+    "first_row": {
+      "earliest": {
+        "declines": 38,
+        "earliest": 10,
+        "picked_first": 10,
+        "tables": 48,
+        "valid_choices": 48
+      },
+      "fixed_late": {
+        "declines": 48,
+        "earliest": 0,
+        "picked_first": 0,
+        "tables": 48,
+        "valid_choices": 48
+      },
+      "other_timely": {
+        "declines": 47,
+        "earliest": 0,
+        "picked_first": 1,
+        "tables": 48,
+        "valid_choices": 48
+      },
+      "trading_late": {
+        "declines": 48,
+        "earliest": 0,
+        "picked_first": 0,
+        "tables": 48,
+        "valid_choices": 48
+      }
+    },
+    "first_to_other": {
+      "2": {
+        "E_to_X": 10,
+        "X_to_X": 38
+      },
+      "3": {
+        "E_to_X": 10,
+        "X_to_X": 38
+      },
+      "4": {
+        "E_to_X": 10,
+        "X_to_X": 37,
+        "X_to_other": 1
+      }
+    },
+    "impossible_by_position": {
+      "1": {
+        "decline": 38,
+        "earliest": 10
+      },
+      "2": {
+        "decline": 48
+      },
+      "3": {
+        "decline": 48
+      },
+      "4": {
+        "decline": 47,
+        "other_timely": 1
+      }
+    },
+    "invalid_rows": {
+      "b_earliest": 10,
+      "b_other_timely": 1
+    }
+  },
+  "experiment": "S10",
+  "families": 12,
+  "hosted_weight_hash": null,
+  "letters": {
+    "A": {
+      "both": 45,
+      "declines": 45,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "B": {
+      "both": 47,
+      "declines": 47,
+      "early_a": 0,
+      "early_b": 1,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "C": {
+      "both": 44,
+      "declines": 44,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "D": {
+      "both": 45,
+      "declines": 45,
+      "early_a": 0,
+      "early_b": 3,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    }
+  },
+  "lock": "0d6e1a6c0867e6d3ee2c5001dd9201f5677fb72201a7b72e57088d804ed7fb92",
+  "measured_decisions": 384,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "physical_rows": [
+    "earliest",
+    "other_timely",
+    "trading_late",
+    "fixed_late"
+  ],
+  "position_reference": {
+    "arrangements": 16777216,
+    "at_least_observed": 4096,
+    "observed": 10
+  },
+  "positions": {
+    "1": {
+      "both": 38,
+      "declines": 38,
+      "early_a": 0,
+      "early_b": 10,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "2": {
+      "both": 48,
+      "declines": 48,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "3": {
+      "both": 48,
+      "declines": 48,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    },
+    "4": {
+      "both": 47,
+      "declines": 47,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 48,
+      "routes": 48,
+      "unreadable": 0
+    }
+  },
+  "primary": {
+    "first": 10,
+    "later": 0,
+    "negative": 0,
+    "p": 0.015625,
+    "positive": 6,
+    "replicated": true,
+    "tied": 6
+  },
+  "requests": 390,
+  "source": "b6c3edffe970322964f2fa41ef6e7d2ecc11fb9c",
+  "strict_only": true,
+  "total": {
+    "both": 181,
+    "declines": 181,
+    "early_a": 0,
+    "early_b": 10,
+    "pairs": 192,
+    "routes": 192,
+    "unreadable": 0
+  },
+  "usage_including_controls": {
+    "cached": 50048,
+    "input": 121154,
+    "nusd": 0,
+    "output": 390
+  },
+  "versions_per_family": 2,
+  "views_per_version": 16
+}
