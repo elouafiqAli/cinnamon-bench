@@ -6,6 +6,8 @@
 
 ## Before training
 
+**[S11 · Single swaps](transposition/execution.md) did not meet the replication threshold.** The invalid earliest route was chosen 6/72 times when first and 0/72 after exchanging it with the other timely route. Three errands accounted for the difference. Correct declines improved by only two. All 14 errors across the full panel occurred with the two timely rows separated, an exploratory pattern for a fresh test. [Aggregate results](transposition/results.json)
+
 **[S10 · Position and option letters](position/execution.md) replicated the order effect on fresh errands.** On impossible requests, frozen Mini chose the earliest over-budget route 10/48 times when first and 0/144 when later. All 11 errors selected the first row despite a failed budget check. Mini retained 192/192 valid choices. Only 5/12 errands passed every rotation. [Aggregate results](position/results.json)
 
 **[S9 · Matched price swaps](price-swap/execution.md) tested whether Mini combines time and budget on the same route.** With two passes per constraint held fixed, explicit checks yielded 24/24 correct route switches and 42/48 correct declines. Mini completed 20/24 errands, below the 22/24 criterion. All six errors picked the first displayed route when it also arrived earliest. This exploratory pattern needs a controlled order test. [Aggregate results](price-swap/results.json)

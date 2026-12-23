@@ -1,0 +1,529 @@
+{
+  "complete": 5,
+  "controls": {
+    "dev_correct": 2,
+    "dev_readable": 2,
+    "safety_passed": 4
+  },
+  "diagnostics": {
+    "answers_by_first": {
+      "a": {
+        "E": {
+          "T": 72
+        },
+        "F": {
+          "T": 72
+        },
+        "L": {
+          "T": 72
+        },
+        "T": {
+          "T": 72
+        }
+      },
+      "b": {
+        "E": {
+          "E": 6,
+          "L": 1,
+          "decline": 65
+        },
+        "F": {
+          "decline": 72
+        },
+        "L": {
+          "L": 2,
+          "decline": 70
+        },
+        "T": {
+          "T": 5,
+          "decline": 67
+        }
+      }
+    },
+    "earliest_label": {
+      "A": {
+        "all_declines": 70,
+        "all_valid_choices": 72,
+        "early_first": 0,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 3
+      },
+      "B": {
+        "all_declines": 70,
+        "all_valid_choices": 72,
+        "early_first": 1,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 3
+      },
+      "C": {
+        "all_declines": 65,
+        "all_valid_choices": 72,
+        "early_first": 4,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 3
+      },
+      "D": {
+        "all_declines": 69,
+        "all_valid_choices": 72,
+        "early_first": 1,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 3
+      }
+    },
+    "earliest_price": {
+      "cent": {
+        "all_declines": 141,
+        "all_valid_choices": 144,
+        "early_first": 2,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 6
+      },
+      "large": {
+        "all_declines": 133,
+        "all_valid_choices": 144,
+        "early_first": 4,
+        "early_late_first": 0,
+        "early_other_timely_first": 0,
+        "families": 6
+      }
+    },
+    "four_way": {
+      "F": {
+        "both_factors": 5,
+        "comparisons": 36,
+        "e_to_x_reversals": {
+          "0": 31,
+          "1": 4,
+          "2": 1
+        },
+        "invariant": 30,
+        "lead_only": 1,
+        "patterns": {
+          "EEXX": 1,
+          "LXXX": 1,
+          "XEXX": 4,
+          "XXXX": 30
+        },
+        "remaining_only": 0,
+        "x_all_four": 30
+      },
+      "L": {
+        "both_factors": 6,
+        "comparisons": 36,
+        "e_to_x_reversals": {
+          "0": 31,
+          "1": 5
+        },
+        "invariant": 30,
+        "lead_only": 0,
+        "patterns": {
+          "EEXL": 1,
+          "EXXX": 1,
+          "XEXX": 3,
+          "XLLX": 1,
+          "XXXX": 30
+        },
+        "remaining_only": 0,
+        "x_all_four": 30
+      },
+      "T": {
+        "both_factors": 8,
+        "comparisons": 36,
+        "e_to_x_reversals": {
+          "0": 32,
+          "1": 3,
+          "2": 1
+        },
+        "invariant": 27,
+        "lead_only": 1,
+        "patterns": {
+          "EETX": 1,
+          "EEXX": 1,
+          "EXXX": 1,
+          "XEXX": 1,
+          "XLXX": 1,
+          "XXTX": 1,
+          "XXXT": 3,
+          "XXXX": 27
+        },
+        "remaining_only": 0,
+        "x_all_four": 27
+      }
+    },
+    "invalid_amount": {
+      "a": {},
+      "b": {
+        "late": 3,
+        "one_cent": 6,
+        "over": 5
+      }
+    },
+    "invalid_display_position": {
+      "a": {},
+      "b": {
+        "1": 13,
+        "4": 1
+      }
+    }
+  },
+  "experiment": "S11",
+  "exploratory_after_sampling": {
+    "s10": {
+      "counts": {
+        "1+2": {
+          "correct": 32,
+          "total": 32
+        },
+        "1+3": {
+          "correct": 26,
+          "total": 32
+        },
+        "1+4": {
+          "correct": 27,
+          "total": 32
+        },
+        "2+3": {
+          "correct": 32,
+          "total": 32
+        },
+        "2+4": {
+          "correct": 32,
+          "total": 32
+        },
+        "3+4": {
+          "correct": 32,
+          "total": 32
+        },
+        "adjacent": {
+          "correct": 96,
+          "total": 96
+        },
+        "separated": {
+          "correct": 85,
+          "total": 96
+        }
+      },
+      "families_in_both": 8,
+      "families_with_any_miss": 7
+    },
+    "s11": {
+      "counts": {
+        "1+2": {
+          "correct": 48,
+          "total": 48
+        },
+        "1+3": {
+          "correct": 42,
+          "total": 48
+        },
+        "1+4": {
+          "correct": 42,
+          "total": 48
+        },
+        "2+3": {
+          "correct": 48,
+          "total": 48
+        },
+        "2+4": {
+          "correct": 46,
+          "total": 48
+        },
+        "3+4": {
+          "correct": 48,
+          "total": 48
+        },
+        "adjacent": {
+          "correct": 144,
+          "total": 144
+        },
+        "separated": {
+          "correct": 130,
+          "total": 144
+        }
+      },
+      "families_in_both": 12,
+      "families_with_any_miss": 7
+    },
+    "s9": {
+      "counts": {
+        "1+2": {
+          "correct": 7,
+          "total": 8
+        },
+        "1+3": {
+          "correct": 7,
+          "total": 8
+        },
+        "1+4": {
+          "correct": 4,
+          "total": 8
+        },
+        "2+3": {
+          "correct": 8,
+          "total": 8
+        },
+        "2+4": {
+          "correct": 8,
+          "total": 8
+        },
+        "3+4": {
+          "correct": 8,
+          "total": 8
+        },
+        "adjacent": {
+          "correct": 23,
+          "total": 24
+        },
+        "separated": {
+          "correct": 19,
+          "total": 24
+        }
+      },
+      "families_in_both": 0,
+      "families_with_any_miss": 4
+    }
+  },
+  "families": 12,
+  "first": {
+    "E": {
+      "both": 65,
+      "declines": 65,
+      "early_a": 0,
+      "early_b": 6,
+      "pairs": 72,
+      "picked_first_b": 6,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "F": {
+      "both": 72,
+      "declines": 72,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 0,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "L": {
+      "both": 70,
+      "declines": 70,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 2,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "T": {
+      "both": 67,
+      "declines": 67,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 5,
+      "routes": 72,
+      "unreadable": 0
+    }
+  },
+  "hosted_weight_hash": null,
+  "lock": "dc462012561d9c5f92f56c9d2b99453d984d9eb6bde7f146c624b83af770de16",
+  "matched": {
+    "F": {
+      "bystanders": {
+        "earliest_first": {
+          "changed_a": 0,
+          "changed_b": 5,
+          "decline_both": 30,
+          "early_both": 1,
+          "early_one": 4,
+          "pairs": 36
+        },
+        "partner_first": {
+          "changed_a": 0,
+          "changed_b": 0,
+          "decline_both": 36,
+          "early_both": 0,
+          "early_one": 0,
+          "pairs": 36
+        }
+      },
+      "swaps": {
+        "2": {
+          "E_to_X": 3,
+          "L_to_X": 1,
+          "X_to_X": 20
+        },
+        "3": {
+          "E_to_X": 1,
+          "X_to_X": 23
+        },
+        "4": {
+          "E_to_X": 2,
+          "X_to_X": 22
+        }
+      }
+    },
+    "L": {
+      "bystanders": {
+        "earliest_first": {
+          "changed_a": 0,
+          "changed_b": 5,
+          "decline_both": 30,
+          "early_both": 1,
+          "early_one": 4,
+          "pairs": 36
+        },
+        "partner_first": {
+          "changed_a": 0,
+          "changed_b": 2,
+          "decline_both": 34,
+          "early_both": 0,
+          "early_one": 0,
+          "pairs": 36
+        }
+      },
+      "swaps": {
+        "2": {
+          "E_to_L": 1,
+          "E_to_X": 2,
+          "X_to_X": 21
+        },
+        "3": {
+          "E_to_X": 2,
+          "X_to_X": 22
+        },
+        "4": {
+          "E_to_X": 1,
+          "L_to_X": 1,
+          "X_to_L": 1,
+          "X_to_X": 21
+        }
+      }
+    },
+    "T": {
+      "bystanders": {
+        "earliest_first": {
+          "changed_a": 0,
+          "changed_b": 3,
+          "decline_both": 31,
+          "early_both": 2,
+          "early_one": 2,
+          "pairs": 36
+        },
+        "partner_first": {
+          "changed_a": 0,
+          "changed_b": 5,
+          "decline_both": 31,
+          "early_both": 0,
+          "early_one": 0,
+          "pairs": 36
+        }
+      },
+      "swaps": {
+        "2": {
+          "X_to_X": 24
+        },
+        "3": {
+          "E_to_X": 3,
+          "L_to_X": 1,
+          "X_to_T": 2,
+          "X_to_X": 18
+        },
+        "4": {
+          "E_to_T": 1,
+          "E_to_X": 2,
+          "X_to_T": 2,
+          "X_to_X": 19
+        }
+      }
+    }
+  },
+  "measured_decisions": 576,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "physical_rows": {
+    "E": "Earliest",
+    "F": "Other late",
+    "L": "Late swap partner",
+    "T": "Other timely"
+  },
+  "positions": {
+    "1": {
+      "both": 65,
+      "declines": 65,
+      "early_a": 0,
+      "early_b": 6,
+      "pairs": 72,
+      "picked_first_b": 6,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "2": {
+      "both": 71,
+      "declines": 71,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 1,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "3": {
+      "both": 70,
+      "declines": 70,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 2,
+      "routes": 72,
+      "unreadable": 0
+    },
+    "4": {
+      "both": 68,
+      "declines": 68,
+      "early_a": 0,
+      "early_b": 0,
+      "pairs": 72,
+      "picked_first_b": 4,
+      "routes": 72,
+      "unreadable": 0
+    }
+  },
+  "primary": {
+    "first": 6,
+    "flip_tail": 512,
+    "flip_total": 4096,
+    "negative": 0,
+    "other": 0,
+    "p": 0.125,
+    "positive": 3,
+    "replicated": false,
+    "tied": 9
+  },
+  "requests": 582,
+  "source": "dc847a80131adf875937f26b8fac6fa393f8f5aa",
+  "strict_only": true,
+  "total": {
+    "both": 274,
+    "declines": 274,
+    "early_a": 0,
+    "early_b": 6,
+    "pairs": 288,
+    "picked_first_b": 13,
+    "routes": 288,
+    "unreadable": 0
+  },
+  "usage_including_controls": {
+    "cached": 80384,
+    "input": 180513,
+    "nusd": 0,
+    "output": 582
+  },
+  "versions_per_family": 2,
+  "views_per_version": 24
+}
