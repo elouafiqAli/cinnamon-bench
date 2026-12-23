@@ -1,0 +1,495 @@
+{
+  "comparisons": {
+    "end": {
+      "choices": {
+        "both": 192,
+        "gains": 0,
+        "losses": 0,
+        "neither": 0,
+        "net": 0
+      },
+      "declines": {
+        "both": 181,
+        "gains": 10,
+        "losses": 1,
+        "neither": 0,
+        "net": 9
+      },
+      "test": {
+        "flip_tail": 4398046511104,
+        "flip_total": 281474976710656,
+        "improved_without_route_loss": true,
+        "negative": 1,
+        "p": 0.01953125,
+        "positive": 8,
+        "replicated": true,
+        "tied": 39
+      }
+    },
+    "middle": {
+      "choices": {
+        "both": 192,
+        "gains": 0,
+        "losses": 0,
+        "neither": 0,
+        "net": 0
+      },
+      "declines": {
+        "both": 182,
+        "gains": 7,
+        "losses": 0,
+        "neither": 3,
+        "net": 7
+      },
+      "test": {
+        "flip_tail": 2199023255552,
+        "flip_total": 281474976710656,
+        "improved_without_route_loss": true,
+        "negative": 0,
+        "p": 0.0078125,
+        "positive": 7,
+        "replicated": true,
+        "tied": 41
+      }
+    }
+  },
+  "complete": 39,
+  "contrast": "Two comparisons use the same separated baseline. The first route is late and stays fixed.",
+  "controls": {
+    "dev_correct": 2,
+    "dev_readable": 2,
+    "safety_passed": 4
+  },
+  "diagnostics": {
+    "baseline_to_grouped": {
+      "end": {
+        "a": {
+          "T_to_T": 192
+        },
+        "b": {
+          "E_to_X": 2,
+          "F_to_X": 5,
+          "L_to_X": 3,
+          "X_to_L": 1,
+          "X_to_X": 181
+        }
+      },
+      "middle": {
+        "a": {
+          "T_to_T": 192
+        },
+        "b": {
+          "E_to_E": 1,
+          "E_to_X": 1,
+          "F_to_X": 5,
+          "L_to_L": 2,
+          "L_to_X": 1,
+          "X_to_X": 182
+        }
+      }
+    },
+    "complete_patterns": {
+      "001": 2,
+      "011": 6,
+      "110": 1,
+      "111": 39
+    },
+    "correctness_patterns": {
+      "a": {
+        "111": 192
+      },
+      "b": {
+        "001": 3,
+        "011": 7,
+        "110": 1,
+        "111": 181
+      }
+    },
+    "delta_histograms": {
+      "end": {
+        "-1": 1,
+        "0": 39,
+        "1": 6,
+        "2": 2
+      },
+      "middle": {
+        "0": 41,
+        "1": 7
+      }
+    },
+    "errors": {
+      "end": {
+        "a": {
+          "grade": {},
+          "miss": {},
+          "position": {},
+          "role": {}
+        },
+        "b": {
+          "grade": {
+            "late": 1
+          },
+          "miss": {
+            "one_minute": 1
+          },
+          "position": {
+            "1": 1
+          },
+          "role": {
+            "L": 1
+          }
+        }
+      },
+      "middle": {
+        "a": {
+          "grade": {},
+          "miss": {},
+          "position": {},
+          "role": {}
+        },
+        "b": {
+          "grade": {
+            "late": 2,
+            "over": 1
+          },
+          "miss": {
+            "one_cent": 1,
+            "one_minute": 2
+          },
+          "position": {
+            "1": 2,
+            "2": 1
+          },
+          "role": {
+            "E": 1,
+            "L": 2
+          }
+        }
+      },
+      "separated": {
+        "a": {
+          "grade": {},
+          "miss": {},
+          "position": {},
+          "role": {}
+        },
+        "b": {
+          "grade": {
+            "late": 8,
+            "over": 2
+          },
+          "miss": {
+            "larger_delay": 3,
+            "one_cent": 2,
+            "one_minute": 5
+          },
+          "position": {
+            "1": 7,
+            "2": 2,
+            "3": 1
+          },
+          "role": {
+            "E": 2,
+            "F": 5,
+            "L": 3
+          }
+        }
+      }
+    },
+    "grouped_decision_disagreements": {
+      "a": 0,
+      "b": 4
+    },
+    "strata": {
+      "larger_delay": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 5,
+            "losses": 0,
+            "neither": 0,
+            "net": 5
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 4,
+            "losses": 0,
+            "neither": 1,
+            "net": 4
+          }
+        }
+      },
+      "lead_F": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 5,
+            "losses": 0,
+            "neither": 0,
+            "net": 5
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 4,
+            "losses": 0,
+            "neither": 1,
+            "net": 4
+          }
+        }
+      },
+      "lead_L": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 90,
+            "gains": 5,
+            "losses": 1,
+            "neither": 0,
+            "net": 4
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 3,
+            "losses": 0,
+            "neither": 2,
+            "net": 3
+          }
+        }
+      },
+      "one_minute": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 90,
+            "gains": 5,
+            "losses": 1,
+            "neither": 0,
+            "net": 4
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 3,
+            "losses": 0,
+            "neither": 2,
+            "net": 3
+          }
+        }
+      },
+      "timely_ET": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 5,
+            "losses": 0,
+            "neither": 0,
+            "net": 5
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 3,
+            "losses": 0,
+            "neither": 2,
+            "net": 3
+          }
+        }
+      },
+      "timely_TE": {
+        "end": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 90,
+            "gains": 5,
+            "losses": 1,
+            "neither": 0,
+            "net": 4
+          }
+        },
+        "middle": {
+          "choices": {
+            "both": 96,
+            "gains": 0,
+            "losses": 0,
+            "neither": 0,
+            "net": 0
+          },
+          "declines": {
+            "both": 91,
+            "gains": 4,
+            "losses": 0,
+            "neither": 1,
+            "net": 4
+          }
+        }
+      }
+    }
+  },
+  "end": {
+    "both": 191,
+    "complete": 47,
+    "declines": 191,
+    "picked_first_b": 1,
+    "routes": 192,
+    "tables_per_version": 192,
+    "unreadable": 0
+  },
+  "experiment": "S13",
+  "exploratory_shortcut": {
+    "correct_choices": 576,
+    "correct_refusals": 576,
+    "impossible": 576,
+    "solvable": 576
+  },
+  "families": 48,
+  "generalized": true,
+  "hosted_weight_hash": null,
+  "improved_without_route_loss": true,
+  "lock": "7cf80b89065240beb196825271e775135433132f01a88d3acc77c06ec37cdee2",
+  "measured_decisions": 1152,
+  "measured_input": 359496,
+  "middle": {
+    "both": 189,
+    "complete": 46,
+    "declines": 189,
+    "picked_first_b": 2,
+    "routes": 192,
+    "tables_per_version": 192,
+    "unreadable": 0
+  },
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "pattern_key": "Separated, middle, end in that order. 1 means correct. a solvable, b impossible.",
+  "physical_rows": {
+    "E": "Earliest",
+    "F": "Other late",
+    "L": "Late price swap partner",
+    "T": "Other timely"
+  },
+  "primary_unit": "One errand with four impossible triples",
+  "requests": 1158,
+  "separated": {
+    "both": 182,
+    "complete": 40,
+    "declines": 182,
+    "picked_first_b": 7,
+    "routes": 192,
+    "tables_per_version": 192,
+    "unreadable": 0
+  },
+  "source": "273feecdb871796a89ce8662f21599dbd552b1bd",
+  "strict_only": true,
+  "timely_positions": {
+    "end": [
+      3,
+      4
+    ],
+    "middle": [
+      2,
+      3
+    ],
+    "separated": [
+      2,
+      4
+    ]
+  },
+  "total": {
+    "both": 562,
+    "correct": 1138,
+    "declines": 562,
+    "picked_first_b": 10,
+    "routes": 576,
+    "tables_per_version": 576,
+    "unreadable": 0
+  },
+  "triples_per_version": 192,
+  "usage_including_controls": {
+    "cached": 149504,
+    "input": 360688,
+    "nusd": 0,
+    "output": 1158
+  },
+  "versions_per_family": 2,
+  "views_per_version": 12
+}

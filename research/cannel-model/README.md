@@ -6,6 +6,8 @@
 
 ## Before training
 
+**[S13 · Generalization with a late route first](late-first/execution.md) passed both placement tests.** Grouping timely routes in the middle or at the end raised correct refusals from 182/192 to 189/192 and 191/192. Mini preserved all 576 valid choices. A simple rule ignoring the selected route’s price could also solve every S13 table. Vary the identity and number of valid routes before drawing conclusions about general reasoning. [Aggregate results](late-first/results.json)
+
 **[S12 · Grouping the timely routes](adjacency/execution.md) passed both gates.** With the same timely route first, putting the other timely route second raised correct refusals from 118/144 to 142/144. Mini preserved 144/144 valid choices. Seventeen fresh errands improved and none worsened. Both remaining errors selected a first row one cent over budget. Keep strict host checks in place. [Aggregate results](adjacency/results.json)
 
 **[S11 · Single swaps](transposition/execution.md) did not meet the replication threshold.** The invalid earliest route was chosen 6/72 times when first and 0/72 after exchanging it with the other timely route. Three errands accounted for the difference. Correct declines improved by only two. All 14 errors across the full panel occurred with the two timely rows separated, an exploratory pattern for a fresh test. [Aggregate results](transposition/results.json)
