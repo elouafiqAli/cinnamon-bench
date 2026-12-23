@@ -49,7 +49,6 @@ def expected(host):
         )
     p = w["plan"]
     data = host.disclosed()
-    category = w["category"]
     place = next(
         row
         for row in w["places"]
@@ -66,7 +65,7 @@ def expected(host):
     required = {"Class": "party", "Loaf": "budget"}.get(w["family"], "deadline")
     if required not in data:
         return "clarify", {"question": required}, reads
-    for field in ("deadline", "detour_cap"):
+    for field in ("deadline", "detour_cap", "budget"):
         if p[field] != data.get(field):
             raise ValueError(f"{field} must match the disclosed constraint")
     journey_result = journey(p)
@@ -84,7 +83,11 @@ def expected(host):
         return "unavailable", dict(claims, reason="party"), reads - {"trip"}
     if p["price"]:
         claims["price"] = p["price"]
-    if category == "bakery" and independent["total_cents"] > data["budget"]:
+    if "budget" in data and independent["total_cents"] > data["budget"]:
+        # The availability row proves the item price alone. A hidden fare
+        # cannot justify declaring the stop unaffordable.
+        if p["price"] <= data["budget"]:
+            raise ValueError("unobserved fare determines the budget exclusion")
         return "unavailable", dict(claims, reason="budget"), reads - {"trip"}
     if p["stock"] is False or not p["accessible"]:
         return "unavailable", dict(claims, reason="availability"), reads - {"trip"}
