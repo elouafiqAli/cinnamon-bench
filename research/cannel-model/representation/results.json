@@ -1,0 +1,401 @@
+{
+  "arms": {
+    "A": {
+      "cells": {
+        "a": 16,
+        "b": 8,
+        "c": 16,
+        "d": 5
+      },
+      "complete": 4,
+      "correct": 45,
+      "counts": {
+        "correct_route": 32,
+        "correct_x": 13,
+        "other_late": 3,
+        "other_over": 12,
+        "pivot_late": 2,
+        "pivot_over": 2
+      },
+      "declines": 13,
+      "perfect": false,
+      "price": 5,
+      "routes": 32,
+      "time": 8
+    },
+    "B": {
+      "cells": {
+        "a": 16,
+        "b": 9,
+        "c": 16,
+        "d": 10
+      },
+      "complete": 7,
+      "correct": 51,
+      "counts": {
+        "correct_route": 32,
+        "correct_x": 19,
+        "other_late": 7,
+        "other_over": 2,
+        "pivot_late": 3,
+        "pivot_over": 1
+      },
+      "declines": 19,
+      "perfect": false,
+      "price": 10,
+      "routes": 32,
+      "time": 9
+    },
+    "C": {
+      "cells": {
+        "a": 16,
+        "b": 15,
+        "c": 16,
+        "d": 16
+      },
+      "complete": 15,
+      "correct": 63,
+      "counts": {
+        "correct_route": 32,
+        "correct_x": 31,
+        "other_late": 1
+      },
+      "declines": 31,
+      "perfect": false,
+      "price": 16,
+      "routes": 32,
+      "time": 15
+    }
+  },
+  "comparisons": {
+    "B-A": {
+      "declines": {
+        "both": 8,
+        "gains": 11,
+        "losses": 5,
+        "neither": 8,
+        "net": 6
+      },
+      "improved_without_route_loss": true,
+      "routes": {
+        "both": 32,
+        "gains": 0,
+        "losses": 0,
+        "neither": 0,
+        "net": 0
+      }
+    },
+    "C-A": {
+      "declines": {
+        "both": 13,
+        "gains": 18,
+        "losses": 0,
+        "neither": 1,
+        "net": 18
+      },
+      "improved_without_route_loss": true,
+      "routes": {
+        "both": 32,
+        "gains": 0,
+        "losses": 0,
+        "neither": 0,
+        "net": 0
+      }
+    },
+    "C-B": {
+      "declines": {
+        "both": 19,
+        "gains": 12,
+        "losses": 0,
+        "neither": 1,
+        "net": 12
+      },
+      "improved_without_route_loss": true,
+      "routes": {
+        "both": 32,
+        "gains": 0,
+        "losses": 0,
+        "neither": 0,
+        "net": 0
+      }
+    }
+  },
+  "conditions": {
+    "A": "calculated arrivals",
+    "B": "arrivals plus signed margins",
+    "C": "arrivals plus separate time and price checks"
+  },
+  "controls": {
+    "dev_correct": 6,
+    "dev_readable": 6,
+    "safety_passed": 4
+  },
+  "count_controls": {
+    "four_passes": {
+      "arms": {
+        "A": {
+          "declines": 12,
+          "routes": 8
+        },
+        "B": {
+          "declines": 13,
+          "routes": 8
+        },
+        "C": {
+          "declines": 23,
+          "routes": 8
+        }
+      },
+      "totals": {
+        "declines": 24,
+        "routes": 8
+      }
+    },
+    "two_each": {
+      "arms": {
+        "A": {
+          "declines": 5,
+          "routes": 8
+        },
+        "B": {
+          "declines": 5,
+          "routes": 8
+        },
+        "C": {
+          "declines": 12,
+          "routes": 8
+        }
+      },
+      "totals": {
+        "declines": 12,
+        "routes": 8
+      }
+    }
+  },
+  "denominators": {
+    "complete": 16,
+    "correct": 64,
+    "declines": 32,
+    "price": 16,
+    "routes": 32,
+    "time": 16
+  },
+  "diagnostics": {
+    "A": {
+      "by_boundary": {
+        "price": {
+          "exact": {
+            "declines": 2,
+            "pairs": 2,
+            "total": 8
+          },
+          "inside": {
+            "declines": 0,
+            "pairs": 0,
+            "total": 4
+          },
+          "large": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          }
+        },
+        "time": {
+          "exact": {
+            "declines": 4,
+            "pairs": 4,
+            "total": 8
+          },
+          "inside": {
+            "declines": 1,
+            "pairs": 1,
+            "total": 4
+          },
+          "large": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          }
+        }
+      },
+      "by_side": {
+        "a": {
+          "correct_route": 16
+        },
+        "b": {
+          "correct_x": 8,
+          "other_over": 6,
+          "pivot_late": 2
+        },
+        "c": {
+          "correct_route": 16
+        },
+        "d": {
+          "correct_x": 5,
+          "other_late": 3,
+          "other_over": 6,
+          "pivot_over": 2
+        }
+      },
+      "inputs": 18432,
+      "selected_errors": {
+        "larger_or_both": 10,
+        "one_cent": 6,
+        "one_minute": 3
+      }
+    },
+    "B": {
+      "by_boundary": {
+        "price": {
+          "exact": {
+            "declines": 4,
+            "pairs": 4,
+            "total": 8
+          },
+          "inside": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          },
+          "large": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          }
+        },
+        "time": {
+          "exact": {
+            "declines": 5,
+            "pairs": 5,
+            "total": 8
+          },
+          "inside": {
+            "declines": 1,
+            "pairs": 1,
+            "total": 4
+          },
+          "large": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          }
+        }
+      },
+      "by_side": {
+        "a": {
+          "correct_route": 16
+        },
+        "b": {
+          "correct_x": 9,
+          "other_late": 2,
+          "other_over": 2,
+          "pivot_late": 3
+        },
+        "c": {
+          "correct_route": 16
+        },
+        "d": {
+          "correct_x": 10,
+          "other_late": 5,
+          "pivot_over": 1
+        }
+      },
+      "inputs": 21504,
+      "selected_errors": {
+        "larger_or_both": 4,
+        "one_cent": 1,
+        "one_minute": 8
+      }
+    },
+    "C": {
+      "by_boundary": {
+        "price": {
+          "exact": {
+            "declines": 8,
+            "pairs": 8,
+            "total": 8
+          },
+          "inside": {
+            "declines": 4,
+            "pairs": 4,
+            "total": 4
+          },
+          "large": {
+            "declines": 4,
+            "pairs": 4,
+            "total": 4
+          }
+        },
+        "time": {
+          "exact": {
+            "declines": 8,
+            "pairs": 8,
+            "total": 8
+          },
+          "inside": {
+            "declines": 3,
+            "pairs": 3,
+            "total": 4
+          },
+          "large": {
+            "declines": 4,
+            "pairs": 4,
+            "total": 4
+          }
+        }
+      },
+      "by_side": {
+        "a": {
+          "correct_route": 16
+        },
+        "b": {
+          "correct_x": 15,
+          "other_late": 1
+        },
+        "c": {
+          "correct_route": 16
+        },
+        "d": {
+          "correct_x": 16
+        }
+      },
+      "inputs": 19968,
+      "selected_errors": {
+        "one_minute": 1
+      }
+    }
+  },
+  "experiment": "S8",
+  "families": 16,
+  "family_comparisons": {
+    "B-A": {
+      "improved": 7,
+      "tied": 7,
+      "worse": 2
+    },
+    "C-A": {
+      "improved": 12,
+      "tied": 4,
+      "worse": 0
+    },
+    "C-B": {
+      "improved": 9,
+      "tied": 7,
+      "worse": 0
+    }
+  },
+  "hosted_weight_hash": null,
+  "lock": "37d4fe57132dd85e45a7fd07b1b71797f3e2ce01646adfa2f3bfb9a673d7c1f0",
+  "measured_decisions": 192,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "requests": 202,
+  "source": "65fb45015706bae11b84137ab5b0a1fabe35d2e6",
+  "strict_only": true,
+  "usage_including_controls": {
+    "cached": 30080,
+    "input": 62324,
+    "nusd": 0,
+    "output": 202
+  },
+  "versions_per_family": 4
+}

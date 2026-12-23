@@ -6,7 +6,9 @@
 
 ## Before training
 
-**The [S7.5 outcome evaluator](outcome-evaluator/README.md) passed offline verification.** It preserves all 192 S7 decisions and separates practical usefulness from permission. Scripted World checks cover clarification, stale evidence, refusal and person-only handoffs. S8 can proceed with strict limits, with flexible scoring reserved for analysis.
+**[S8 · Separate time and budget checks](representation/execution.md) recovered 18 missed declines without losing any valid choices.** On 64 matched Cinnamon World tables, frozen Mini chose every valid route in all three formats. It declined 13/32 impossible cases with arrivals, 19/32 with signed margins and 31/32 with explicit checks. The remaining recommendation was one minute late. Keep host enforcement and hold training and G ranking. [Aggregate results](representation/results.json)
+
+**The [S7.5 outcome evaluator](outcome-evaluator/README.md) passed offline verification.** It preserves all 192 S7 decisions and separates practical usefulness from permission. Scripted World checks cover clarification, stale evidence, refusal and person-only handoffs. S8 used strict limits and reserved flexible scoring for offline analysis.
 
 **The [S7 constraint matrix](constraint-matrix/execution.md) tested one-cent and one-minute changes on the same errands.** Frozen Mini chose every valid route correctly, but declined only 69 of 128 impossible requests. On 49 of 59 errors it chose a different route that had always been invalid. The host must still enforce both limits.
 
