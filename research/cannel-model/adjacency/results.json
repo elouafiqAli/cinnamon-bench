@@ -1,0 +1,310 @@
+{
+  "adjacent": {
+    "both": 142,
+    "declines": 142,
+    "early_a": 0,
+    "early_b": 0,
+    "pairs": 144,
+    "picked_first_b": 2,
+    "routes": 144,
+    "unreadable": 0
+  },
+  "choices": {
+    "both": 144,
+    "gains": 0,
+    "losses": 0,
+    "neither": 0,
+    "net": 0
+  },
+  "complete": 19,
+  "contrast": "Separated to adjacent. First row fixed and timely. One exchange per pair.",
+  "controls": {
+    "dev_correct": 2,
+    "dev_readable": 2,
+    "safety_passed": 4
+  },
+  "declines": {
+    "both": 118,
+    "gains": 24,
+    "losses": 0,
+    "neither": 2,
+    "net": 24
+  },
+  "diagnostics": {
+    "complete_by_layout": {
+      "adjacent_only": 15,
+      "both": 19,
+      "neither": 2,
+      "separated_only": 0
+    },
+    "delta_histogram": {
+      "0": 19,
+      "1": 12,
+      "2": 3,
+      "3": 2
+    },
+    "errors": {
+      "adjacent": {
+        "a": {
+          "by_grade": {},
+          "by_margin": {},
+          "by_position": {},
+          "by_role": {}
+        },
+        "b": {
+          "by_grade": {
+            "over": 2
+          },
+          "by_margin": {
+            "one_cent": 2
+          },
+          "by_position": {
+            "1": 2
+          },
+          "by_role": {
+            "T": 2
+          }
+        }
+      },
+      "separated": {
+        "a": {
+          "by_grade": {},
+          "by_margin": {},
+          "by_position": {},
+          "by_role": {}
+        },
+        "b": {
+          "by_grade": {
+            "over": 26
+          },
+          "by_margin": {
+            "larger_price": 9,
+            "one_cent": 17
+          },
+          "by_position": {
+            "1": 26
+          },
+          "by_role": {
+            "E": 14,
+            "T": 12
+          }
+        }
+      }
+    },
+    "exploratory_after_scoring": {
+      "adjacent_late_LF_to_FL": {
+        "T_to_X": 2,
+        "X_to_X": 70
+      },
+      "first_row_price": {
+        "larger": {
+          "adjacent_correct": 72,
+          "pairs": 72,
+          "separated_correct": 63
+        },
+        "one_cent": {
+          "adjacent_correct": 70,
+          "pairs": 72,
+          "separated_correct": 55
+        }
+      }
+    },
+    "separated_to_adjacent": {
+      "a": {
+        "T_to_T": 144
+      },
+      "b": {
+        "E_to_X": 14,
+        "T_to_T": 2,
+        "T_to_X": 10,
+        "X_to_X": 118
+      }
+    },
+    "strata": {
+      "destination_3": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 60,
+          "gains": 10,
+          "losses": 0,
+          "neither": 2,
+          "net": 10
+        }
+      },
+      "destination_4": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 58,
+          "gains": 14,
+          "losses": 0,
+          "neither": 0,
+          "net": 14
+        }
+      },
+      "earliest_cent": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 59,
+          "gains": 13,
+          "losses": 0,
+          "neither": 0,
+          "net": 13
+        }
+      },
+      "earliest_large": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 59,
+          "gains": 11,
+          "losses": 0,
+          "neither": 2,
+          "net": 11
+        }
+      },
+      "lead_E": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 58,
+          "gains": 14,
+          "losses": 0,
+          "neither": 0,
+          "net": 14
+        }
+      },
+      "lead_T": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 60,
+          "gains": 10,
+          "losses": 0,
+          "neither": 2,
+          "net": 10
+        }
+      },
+      "traded_F": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 62,
+          "gains": 10,
+          "losses": 0,
+          "neither": 0,
+          "net": 10
+        }
+      },
+      "traded_L": {
+        "choices": {
+          "both": 72,
+          "gains": 0,
+          "losses": 0,
+          "neither": 0,
+          "net": 0
+        },
+        "declines": {
+          "both": 56,
+          "gains": 14,
+          "losses": 0,
+          "neither": 2,
+          "net": 14
+        }
+      }
+    }
+  },
+  "experiment": "S12",
+  "families": 36,
+  "hosted_weight_hash": null,
+  "lock": "7eed4725118ed6b5c3b0a2672b71e38108b090f7c8f52909702d76cdff7f119d",
+  "measured_decisions": 576,
+  "measured_input": 179952,
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "physical_rows": {
+    "E": "Earliest",
+    "F": "Other late",
+    "L": "Late swap partner",
+    "T": "Other timely"
+  },
+  "primary": {
+    "flip_tail": 524288,
+    "flip_total": 68719476736,
+    "improved_without_route_loss": true,
+    "negative": 0,
+    "p": 7.62939453125e-06,
+    "positive": 17,
+    "replicated": true,
+    "tied": 19
+  },
+  "primary_unit": "One errand with four impossible pairs",
+  "requests": 582,
+  "separated": {
+    "both": 118,
+    "declines": 118,
+    "early_a": 0,
+    "early_b": 14,
+    "pairs": 144,
+    "picked_first_b": 26,
+    "routes": 144,
+    "unreadable": 0
+  },
+  "source": "5990b2bd4eb60e7efb18c4705b249c9edefb192f",
+  "strict_only": true,
+  "total": {
+    "both": 260,
+    "correct": 548,
+    "declines": 260,
+    "early_a": 0,
+    "early_b": 14,
+    "pairs": 288,
+    "picked_first_b": 28,
+    "routes": 288,
+    "unreadable": 0
+  },
+  "usage_including_controls": {
+    "cached": 72064,
+    "input": 181139,
+    "nusd": 0,
+    "output": 582
+  },
+  "versions_per_family": 2,
+  "views_per_version": 8
+}

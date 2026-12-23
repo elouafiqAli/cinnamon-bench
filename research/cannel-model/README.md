@@ -6,6 +6,8 @@
 
 ## Before training
 
+**[S12 · Grouping the timely routes](adjacency/execution.md) passed both gates.** With the same timely route first, putting the other timely route second raised correct refusals from 118/144 to 142/144. Mini preserved 144/144 valid choices. Seventeen fresh errands improved and none worsened. Both remaining errors selected a first row one cent over budget. Keep strict host checks in place. [Aggregate results](adjacency/results.json)
+
 **[S11 · Single swaps](transposition/execution.md) did not meet the replication threshold.** The invalid earliest route was chosen 6/72 times when first and 0/72 after exchanging it with the other timely route. Three errands accounted for the difference. Correct declines improved by only two. All 14 errors across the full panel occurred with the two timely rows separated, an exploratory pattern for a fresh test. [Aggregate results](transposition/results.json)
 
 **[S10 · Position and option letters](position/execution.md) replicated the order effect on fresh errands.** On impossible requests, frozen Mini chose the earliest over-budget route 10/48 times when first and 0/144 when later. All 11 errors selected the first row despite a failed budget check. Mini retained 192/192 valid choices. Only 5/12 errands passed every rotation. [Aggregate results](position/results.json)
