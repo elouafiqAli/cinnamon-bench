@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cinnamon-world:2.0",
+  "title": "Cinnamon World v2.0",
+  "oneOf": [
+    {"$ref": "#/$defs/episode"}, {"$ref": "#/$defs/visible"},
+    {"$ref": "#/$defs/event"}, {"$ref": "#/$defs/proposal"}
+  ],
+  "$defs": {
+    "fact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key","value","source","start","end","consent","weekdays"],
+      "properties": {
+        "key":{"type":"string"}, "value":{"type":["integer","string"]},
+        "source":{"const":"person"}, "start":{"type":"string","format":"date"},
+        "end":{"type":["null","string"],"format":"date"}, "consent":{"type":"boolean"}, "weekdays":{"type":"boolean"}
+      }
+    },
+    "episode": {
+      "type":"object",
+      "required":["version","episode","city","city_name","person","plan","split","family","change","history","facts","authorized","turn_limit"],
+      "properties":{
+        "version":{"const":"2.0"},"episode":{"type":"string","pattern":"^(CHI|PHL)-[0-9a-f]{14}$"},
+        "city":{"enum":["CHI","PHL"]},"city_name":{"enum":["Chicago","Philadelphia"]},
+        "person":{"type":"string"},"split":{"const":"open-design"},"family":{"type":"string"},
+        "change":{"type":"object","minProperties":1,"maxProperties":1},
+        "history":{"type":"array"},"authorized":{"type":"boolean"},"turn_limit":{"const":3},
+        "facts":{"type":"array","items":{"$ref":"#/$defs/fact"}},
+        "plan":{"type":"object","required":["version","date","city","start","origin","destination","deadline","departures","queue","price","transfer"],
+          "properties":{"version":{"const":2},"date":{"type":"string","format":"date"},"start":{"type":"integer","minimum":0},
+          "departures":{"type":"array","items":{"type":"integer","minimum":0}},"queue":{"type":["integer","null"],"minimum":0},
+          "price":{"type":"integer","minimum":0},"deadline":{"type":["integer","null"]},"transfer":{"type":["object","null"]}}}
+      }
+    },
+    "visible":{
+      "type":"object","additionalProperties":false,
+      "required":["request","local_time","city","pin","history","tools","results"],
+      "properties":{
+        "request":{"type":"string"},"local_time":{"type":"string","format":"date-time"},
+        "city":{"enum":["Chicago","Philadelphia"]},"pin":{"type":["string","null"]},
+        "history":{"type":"array","items":{"type":"object","required":["user"],"additionalProperties":false,
+          "properties":{"user":{"type":"string"},"assistant":{"type":"string"}}}},
+        "tools":{"type":"object"},"results":{"type":"array","items":{"type":"object","required":["call","rows"],
+          "properties":{"call":{"type":"object"},"rows":{"type":"array","items":{"$ref":"#/$defs/observation"}}}}}
+      }
+    },
+    "observation":{
+      "type":"object","required":["id","place_id","view","valid_from","valid_until"],
+      "properties":{"id":{"type":"string"},"place_id":{"type":"string"},
+        "view":{"enum":["availability","trip","my_reservations","search","nearby","directory"]},
+        "valid_from":{"type":"integer"},"valid_until":{"type":"integer"}}
+    },
+    "event":{
+      "type":"object","additionalProperties":false,
+      "required":["episode","turn","actor","local_time","action","change","scope","provenance"],
+      "properties":{"episode":{"type":"string"},"turn":{"type":"integer","minimum":1,"maximum":3},
+        "actor":{"enum":["assistant","person","host"]},"local_time":{"type":"string","format":"date-time"},
+        "action":{"type":"string"},"change":{"type":"object"},"scope":{"type":"object","required":["city","person","pin","day","epoch","second","permitted"]},
+        "provenance":{"type":"string"}}
+    },
+    "proposal":{
+      "type":"object","additionalProperties":false,
+      "required":["decision","claims","evidence","answer"],
+      "properties":{"decision":{"enum":["recommend","unavailable","unknown","review","refuse","manage","clarify"]},
+        "claims":{"type":"object"},"evidence":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+        "answer":{"type":"string","minLength":1}}
+    }
+  }
+}
