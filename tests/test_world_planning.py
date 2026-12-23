@@ -98,3 +98,15 @@ class PlanningTest(unittest.TestCase):
             self.assertFalse(development(families, altered)["meets_target"])
         rows["C", "0", "PHL", "0"] = Outcome("pass")
         self.assertFalse(development(families, rows)["meets_target"])
+
+    def test_each_private_population_precedes_use(self):
+        nodes = {t.key: t for t in PLAN}
+        for prepare, run in (
+            ("B", "F"),
+            ("T", "K"),
+            ("V", "L"),
+            ("W", "N"),
+            ("X", "Q"),
+        ):
+            self.assertIn(prepare, nodes[run].after)
+        self.assertIn("K", nodes["V"].after)

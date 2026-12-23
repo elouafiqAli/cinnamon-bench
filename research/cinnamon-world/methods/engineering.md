@@ -25,10 +25,11 @@ The application is a one-branch checkout check. A rules engine can calculate the
  ├─ B  split manifest, probe inputs ───────┐
  ├─ C  native runtime and ledger → E  logp ┴→ F  16 plain → G  paired probe ┐
  └─ D  operator demand and data permission ──────────────────────────────────┴→ H  funding decision
- H ┬→ I  teacher step and restore ┐
-   └→ J  student step and restore ┴→ K  fit teachers → L  match demos → M  fit students
- M → N  fixed development comparison ┬→ P  product shadow ┐
-                                     └→ Q  sealed panel ──┴→ S  replication and trial decision
+ H → I + J  isolated updates, T  teacher inputs → K  fit teachers → V  fresh demo inputs → L  match → M  fit
+ H → W  development inputs → X  sealed inputs
+ M + W → N  fixed development comparison → P  product shadow
+ N + X → Q  sealed comparison
+ P + Q → S  replication and trial decision
 ```
 
 Treat each letter as a reviewable change with one owner. A passing check releases a dependency only. It does not grant compute, model, partner or customer permissions. Commit a receipt for **every scheduled slot** to the private ledger before promoting a checkpoint. Never put practice or customer records here.
@@ -47,6 +48,19 @@ Treat each letter as a reviewable change with one owner. A passing check release
 | H · engineering lead | Probe receipts, field-plus-rules and untuned-assistant controls, observed lengths and billed tokens | Demonstrate a residual failure that context helps, show the simplest control leaves recoverable errors, stress the match quotas, reconcile cost and secure separate fitting approval | If rules solve it, cancel RL. If coverage is implausible, redesign and preregister before sampling |
 
 Use the ordinary frames in F exactly once. G reuses the reconciled results, never a regenerated “clean” copy. At B preassign each of the two municipal and two neighborhood clarification families one known and one missing side per city. At F map their existing variant IDs to those roles inside the evaluator, reject duplicate IDs before indexing and retain original side IDs for G.
+
+### Release each population separately
+
+At B commit the split assignments, generator lineage, people and seed commitments before rendering. Release just the 24 probe families for F and G. For each subsequent batch, apply the same controls before the first model call on that batch.
+
+| Gate | Owner and prerequisite | Deliverable | Consumer |
+|---|---|---|---|
+| T | Private practice team after H | 48 independently authored teacher families, 192 episodes | K only after both optimizer checks |
+| V | Practice team after K has frozen both teachers | 96 fresh demonstration families, 384 episodes | L only. No teacher tuning on this set |
+| W | Independent evaluator after H, parallel to T | 48 development families, 192 episodes | N only after student checkpoints freeze |
+| X | Evaluator’s holdout custodian after W | 72 sealed families, 288 episodes in separate storage | Q only after N. Training receives no rows or labels |
+
+Each release needs two byte-identical builds, independent calculation and visible-only solution checks, all permission changes and disputes reviewed, a stratified second review, split collision audit, exclusion log and signed manifest. Check each arriving batch against earlier commitments and all available protected sets. Quarantine an entire affected family. A collision with previously consumed data freezes the affected result and invalidates dependent checkpoints pending independent review. Rebuild and re-sign before dispatch. A missing signature stops the dependent run.
 
 ### Prove each optimizer before assembly
 

@@ -33,12 +33,18 @@ PLAN = (
     Activity("H", "Compare simpler options and price the run", ("G", "D"), (1, 2, 5)),
     Activity("I", "Prove one teacher update and restore", ("H",), (1, 3, 6)),
     Activity("J", "Prove one student update and restore", ("H",), (1, 2, 6)),
-    Activity("K", "Fit matched C and D teachers", ("I", "J"), (2, 5, 12)),
-    Activity("L", "Verify and match fresh B–D demonstrations", ("K",), (3, 6, 14)),
+    Activity("T", "Build and audit 48 teacher families", ("H",), (12, 24, 48)),
+    Activity("W", "Build and audit 48 development families", ("H",), (12, 24, 48)),
+    Activity("X", "Seal and audit 72 holdout families", ("W",), (18, 36, 72)),
+    Activity("K", "Fit matched C and D teachers", ("I", "J", "T"), (2, 5, 12)),
+    Activity(
+        "V", "Build and audit 96 fresh demonstration families", ("K",), (24, 48, 96)
+    ),
+    Activity("L", "Verify and match fresh B–D demonstrations", ("V",), (3, 6, 14)),
     Activity("M", "Fit B–D students against one manifest", ("L",), (1, 3, 8)),
-    Activity("N", "Measure development and freeze methods", ("M",), (2, 4, 9)),
+    Activity("N", "Measure development and freeze methods", ("M", "W"), (2, 4, 9)),
     Activity("P", "Run a read-only shadow comparison", ("N",), (4, 10, 25)),
-    Activity("Q", "Evaluate sealed pairs once", ("N",), (2, 5, 10)),
+    Activity("Q", "Evaluate sealed pairs once", ("N", "X"), (2, 5, 10)),
     Activity("S", "Decide on replication and a customer trial", ("Q", "P"), (1, 2, 4)),
 )
 
@@ -199,6 +205,8 @@ def report():
                 "They are stress scenarios. The mean-duration path is neither a confidence interval nor a delivery commitment. "
                 "Update durations from observed throughput, rework and staffing before committing compute. Keep external holds explicit."
             ),
+            "",
+            "The largest uncertainty is authoring capacity. B, T, V, W and X assume four, two or one signed families per working day per team, including correction and review. One practice team handles B, T and V. A separate evaluator team handles W then X. Both need independent reviewers. These rates are assumptions. Re-estimate after the first four probe families and after every batch. If reviews or collision checks queue, include that delay before committing to a date.",
             "",
             "## Can the demonstration budget fill every cell?",
             "",
