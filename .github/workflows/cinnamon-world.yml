@@ -1,0 +1,37 @@
+name: Cinnamon World offline checks
+on:
+  pull_request:
+    paths:
+      - 'world/**'
+      - 'cinnamon_bench/**'
+      - 'scripts/**'
+      - 'tests/test_world_*.py'
+      - 'research/cinnamon-world/**'
+      - 'research/assistant-effort/**'
+      - 'docs/data/**'
+      - 'docs/assets/overview.json'
+      - 'SOURCES.md'
+      - 'CHICAGO.md'
+      - 'PHILADELPHIA.md'
+      - 'LICENSE.md'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/cinnamon-world.yml'
+  push:
+    branches: ['research/cinnamon-world-v2']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867 # v7.1.6
+        with:
+          version: '0.13.9'
+          enable-cache: false
+      - run: uv sync --locked --extra providers --python 3.12
+      - run: uv run --locked --offline --extra providers bash scripts/check_world.sh --full
