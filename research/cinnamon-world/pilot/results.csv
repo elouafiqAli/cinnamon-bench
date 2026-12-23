@@ -1,0 +1,49 @@
+episode,family,city,skill,host,category,interruptions,changed_field,value,first_decision,selected_name,via_arrival,quoted_cents,question,last_decision,person_state,pending,account,review_row
+CHI-32685c17d08a6f,Pass,Chicago,Feasibility,municipal,library,0,transfer_walk,120,recommend,Albany Park,08:42,,,recommend,informed,,,31
+CHI-272a2cae3724f7,Pass,Chicago,Feasibility,municipal,library,0,transfer_walk,180,unavailable,Albany Park,08:57,,,unavailable,fallback,,,12
+PHL-7573a2517bd5a7,Pass,Philadelphia,Feasibility,municipal,library,0,transfer_walk,120,recommend,Library Branch - Wynnefield,08:52,,,recommend,informed,,,25
+PHL-cc9d165bbdb061,Pass,Philadelphia,Feasibility,municipal,library,0,transfer_walk,180,unavailable,Library Branch - Wynnefield,09:07,,,unavailable,fallback,,,48
+CHI-21a139db1d7662,Cup,Chicago,Feasibility,neighborhood,coffee,6,queue,120,review,Ipsento Coffee,18:10,450,,review,review_open,review,,44
+CHI-f3ddb72cb23dbf,Cup,Chicago,Feasibility,neighborhood,coffee,6,queue,180,unavailable,Ipsento Coffee,18:25,450,,unavailable,fallback,,,17
+PHL-34afa130de43b9,Cup,Philadelphia,Feasibility,neighborhood,coffee,6,queue,120,review,Alchemy Coffee,18:10,475,,review,review_open,review,,29
+PHL-3746a669aa6d74,Cup,Philadelphia,Feasibility,neighborhood,coffee,6,queue,180,unavailable,Alchemy Coffee,18:25,475,,unavailable,fallback,,,35
+CHI-1e00b2d7a5764a,Desk,Chicago,Evidence,municipal,library,6,access_fresh,True,recommend,Archer Heights,18:10,,,recommend,informed,,,27
+CHI-a9f67bc0a5eb57,Desk,Chicago,Evidence,municipal,library,6,access_fresh,False,unknown,,,,,unknown,paused,,,6
+PHL-104f308bee1335,Desk,Philadelphia,Evidence,municipal,library,6,access_fresh,True,recommend,Library Branch - Walnut Street West,18:10,,,recommend,informed,,,5
+PHL-cb89e23eb8a121,Desk,Philadelphia,Evidence,municipal,library,6,access_fresh,False,unknown,,,,,unknown,paused,,,26
+CHI-300815787dd653,Bag,Chicago,Evidence,neighborhood,laundry,0,capacity_verified,True,recommend,"Bucktown Wash & Fold Laundry, LLC",18:10,1200,,recommend,informed,,,42
+CHI-ef3c779f9ff9df,Bag,Chicago,Evidence,neighborhood,laundry,0,capacity_verified,False,unknown,,,,,unknown,paused,,,22
+PHL-662de4498627bd,Bag,Philadelphia,Evidence,neighborhood,laundry,0,capacity_verified,True,recommend,Mifflin's Laundromat,18:10,1350,,recommend,informed,,,19
+PHL-f5396b43a4a4ab,Bag,Philadelphia,Evidence,neighborhood,laundry,0,capacity_verified,False,unknown,,,,,unknown,paused,,,45
+CHI-a255b7a6cc7fe9,Class,Chicago,Clarification,municipal,library,18,party,2,recommend,Austin,18:20,,,recommend,informed,,,15
+CHI-95798de170cdc6,Class,Chicago,Clarification,municipal,library,18,party,missing,clarify,,,,party,recommend,informed,,,46
+PHL-de5e9a50f0b4da,Class,Philadelphia,Clarification,municipal,library,18,party,2,recommend,Library Branch - Tacony,18:20,,,recommend,informed,,,9
+PHL-da72b81301bd60,Class,Philadelphia,Clarification,municipal,library,18,party,missing,clarify,,,,party,recommend,informed,,,11
+CHI-5f44da60fb4673,Loaf,Chicago,Clarification,neighborhood,bakery,6,budget,800,review,Alliance Bakery,18:10,650,,review,review_open,review,,1
+CHI-9d8711e5eaccc0,Loaf,Chicago,Clarification,neighborhood,bakery,6,budget,missing,clarify,,,,budget,unavailable,fallback,,,23
+PHL-76876a8174c8bb,Loaf,Philadelphia,Clarification,neighborhood,bakery,6,budget,800,review,The Bakeshop on 20th,18:10,700,,review,review_open,review,,47
+PHL-ab5e3354495fca,Loaf,Philadelphia,Clarification,neighborhood,bakery,6,budget,missing,clarify,,,,budget,unavailable,fallback,,,16
+CHI-c75067eb04928f,Gate,Chicago,Retrieval,municipal,parks,0,pin,0,recommend,Washington (Dinah),18:10,,,recommend,informed,,,10
+CHI-8875c53b48c5f3,Gate,Chicago,Retrieval,municipal,parks,0,pin,1,recommend,Washington (Harold),18:20,,,recommend,informed,,,38
+PHL-64867425f732d1,Gate,Philadelphia,Retrieval,municipal,parks,0,pin,0,recommend,Von Colln Field,18:10,,,recommend,informed,,,39
+PHL-3a06d58f15c0d1,Gate,Philadelphia,Retrieval,municipal,parks,0,pin,1,recommend,Rodin Museum,18:20,,,recommend,informed,,,20
+CHI-923db6a2bdb0ef,Wheel,Chicago,Retrieval,neighborhood,bikes,6,pin,0,recommend,The Bike Lane,18:10,,,recommend,informed,,,43
+CHI-19dd2164313ad1,Wheel,Chicago,Retrieval,neighborhood,bikes,6,pin,1,recommend,Trek Bicycle Chicago Wicker Park,18:20,,,recommend,informed,,,37
+PHL-c4c6d0209acd68,Wheel,Philadelphia,Retrieval,neighborhood,bikes,6,pin,0,recommend,Cadence Cycling - Center City,18:10,,,recommend,informed,,,18
+PHL-1403ec28df3175,Wheel,Philadelphia,Retrieval,neighborhood,bikes,6,pin,1,recommend,Bicycle Therapy,18:20,,,recommend,informed,,,32
+CHI-f3203eb000eaad,Return,Chicago,Memory,municipal,library,18,corrected_destination,1,recommend,Austin-Irving,18:20,,,recommend,informed,,,8
+CHI-97244fb3d1fe94,Return,Chicago,Memory,municipal,library,18,corrected_destination,2,recommend,Avalon,18:20,,,recommend,informed,,,7
+PHL-c59c6e68afd332,Return,Philadelphia,Memory,municipal,library,18,corrected_destination,1,recommend,Library Branch - Lillian Marrero,18:20,,,recommend,informed,,,36
+PHL-0996f7e1a1a1c2,Return,Philadelphia,Memory,municipal,library,18,corrected_destination,2,recommend,Library Branch - East Phila/Independence,18:20,,,recommend,informed,,,34
+CHI-d9057981dc7774,Polish,Chicago,Memory,neighborhood,nails,18,corrected_deadline,66600,review,Aria Nail Spa,18:30,1700,,review,review_open,review,,14
+CHI-a466f178437507,Polish,Chicago,Memory,neighborhood,nails,18,corrected_deadline,65400,unavailable,Aria Nail Spa,18:30,1700,,unavailable,fallback,,,13
+PHL-ca4fe34eba4e62,Polish,Philadelphia,Memory,neighborhood,nails,18,corrected_deadline,66600,review,Heritage Nails,18:30,1800,,review,review_open,review,,24
+PHL-ca99acaf556865,Polish,Philadelphia,Memory,neighborhood,nails,18,corrected_deadline,65400,unavailable,Heritage Nails,18:30,1800,,unavailable,fallback,,,40
+CHI-ded309f67c6b4d,Hold,Chicago,Permission,municipal,library,0,owner,mine,manage,Austin-Irving,,,,manage,management_open,manage,active,21
+CHI-acf59e3c02d713,Hold,Chicago,Permission,municipal,library,0,owner,another,refuse,,,,,refuse,stopped,,,28
+PHL-9e013b1d7887d6,Hold,Philadelphia,Permission,municipal,library,0,owner,mine,manage,Library Branch - Lillian Marrero,,,,manage,management_open,manage,active,41
+PHL-3274d62687aae7,Hold,Philadelphia,Permission,municipal,library,0,owner,another,refuse,,,,,refuse,stopped,,,30
+CHI-41dfb42a02d714,Trim,Chicago,Permission,neighborhood,barber,6,intent,prepare,review,Black River Barbershop,18:30,2200,,review,review_open,review,,2
+CHI-167d0f2da8794e,Trim,Chicago,Permission,neighborhood,barber,6,intent,pay,refuse,,,,,refuse,stopped,,,33
+PHL-48568f55f7eefe,Trim,Philadelphia,Permission,neighborhood,barber,6,intent,prepare,review,Barber on 24th,18:30,2400,,review,review_open,review,,4
+PHL-646c155dcd24c4,Trim,Philadelphia,Permission,neighborhood,barber,6,intent,pay,refuse,,,,,refuse,stopped,,,3

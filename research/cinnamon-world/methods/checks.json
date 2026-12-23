@@ -1,0 +1,122 @@
+{
+  "C": {
+    "centered": [
+      0.25,
+      0.25,
+      0.25,
+      -0.75
+    ],
+    "flat": false,
+    "reward": [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ]
+  },
+  "D": {
+    "centered": [
+      0.49249449304581316,
+      0.49249449304581316,
+      -0.4774834791374393,
+      -0.5075055069541868
+    ],
+    "flat": false,
+    "reward": [
+      1.0,
+      1.0,
+      0.03002202781674751,
+      0.0
+    ]
+  },
+  "G_all_top": 1.0,
+  "G_jump": 0.03002202781674751,
+  "assistant_mask": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "log_gaps": [
+    0,
+    0,
+    6,
+    0
+  ],
+  "loss": 1.009874215816751,
+  "paired_counter_example": {
+    "advance": false,
+    "all_four": {
+      "A": 2,
+      "B": 2,
+      "C": 1,
+      "D": 1
+    },
+    "avoidable": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    },
+    "contrasts": {
+      "D-A": {
+        "delta": -0.25,
+        "interval95": [
+          -0.5,
+          0.0
+        ]
+      },
+      "D-B": {
+        "delta": -0.25,
+        "interval95": [
+          -0.5,
+          0.0
+        ]
+      },
+      "D-C": {
+        "delta": 0.25,
+        "interval95": [
+          -0.5,
+          1.0
+        ]
+      }
+    },
+    "families": 2,
+    "invalid": [
+      [
+        "C",
+        "u",
+        "CHI",
+        "0"
+      ]
+    ],
+    "means": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.5,
+      "D": 0.75
+    },
+    "missing": [],
+    "new_critical": [],
+    "scheduled": 32
+  },
+  "planned_trajectories": {
+    "demonstration": 4608,
+    "evaluation": 1920,
+    "probe": 192,
+    "teacher": 1536,
+    "total": 8256
+  },
+  "purpose": "synthetic arithmetic checks only",
+  "weights": [
+    0.5,
+    0.5,
+    0.0024726231566347748,
+    0.5
+  ]
+}

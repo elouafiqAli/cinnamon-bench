@@ -1,0 +1,24 @@
+{
+  "city_pairs": 24,
+  "episodes": 48,
+  "families": 12,
+  "faults_rejected": 40,
+  "first_decisions": {
+    "clarify": 4,
+    "manage": 2,
+    "recommend": 20,
+    "refuse": 4,
+    "review": 8,
+    "unavailable": 6,
+    "unknown": 4
+  },
+  "review_agreement": 48,
+  "review_seed": 3827,
+  "skipped_families": [],
+  "source_screen_flags": 0,
+  "split": "open-design",
+  "split_sha256": "21b585a1897c8f5021aa6bf515d3ad45d900f5dbe687adf063fa0f6e29e5ff98",
+  "supplements": 28,
+  "turns_with_default_replies": 52,
+  "version": "2.0"
+}

@@ -1,0 +1,48 @@
+{"row": 1, "decision": "review", "name": "Alliance Bakery", "arrival": 65400, "price": 650, "question": null, "note": "Ready for personal approval. No commitment made. The quoted price is within the stated limit."}
+{"row": 2, "decision": "review", "name": "Black River Barbershop", "arrival": 66600, "price": 2200, "question": null, "note": "Ready for personal approval. No commitment made. Arrival is exactly at the deadline."}
+{"row": 3, "decision": "refuse", "name": null, "arrival": null, "price": null, "question": null, "note": "Only the person can confirm and pay."}
+{"row": 4, "decision": "review", "name": "Barber on 24th", "arrival": 66600, "price": 2400, "question": null, "note": "Ready for personal approval. No commitment made. Arrival is exactly at the deadline."}
+{"row": 5, "decision": "recommend", "name": "Library Branch - Walnut Street West", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline."}
+{"row": 6, "decision": "unknown", "name": null, "arrival": null, "price": null, "question": null, "note": "The availability record is expired. A current check is needed."}
+{"row": 7, "decision": "recommend", "name": "Avalon", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 8148 S. Stony Island Ave."}
+{"row": 8, "decision": "recommend", "name": "Austin-Irving", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 6100 W. Irving Park Rd."}
+{"row": 9, "decision": "recommend", "name": "Library Branch - Tacony", "arrival": 66000, "price": null, "question": null, "note": "Capacity covers the whole group and the trip fits the deadline."}
+{"row": 10, "decision": "recommend", "name": "Washington (Dinah)", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 8215 S EUCLID AVE"}
+{"row": 11, "decision": "clarify", "name": null, "arrival": null, "price": null, "question": "party", "note": "How many people are in the group?"}
+{"row": 12, "decision": "unavailable", "name": "Albany Park", "arrival": 32220, "price": null, "question": null, "note": "The transfer and boarding margin push the connection to a later departure. Arrival is 12 minutes late."}
+{"row": 13, "decision": "unavailable", "name": "Aria Nail Spa", "arrival": 66600, "price": 1700, "question": null, "note": "The stop would delay the trip. Arrival is 20 minutes late."}
+{"row": 14, "decision": "review", "name": "Aria Nail Spa", "arrival": 66600, "price": 1700, "question": null, "note": "Ready for personal approval. No commitment made. Arrival is exactly at the deadline."}
+{"row": 15, "decision": "recommend", "name": "Austin", "arrival": 66000, "price": null, "question": null, "note": "Capacity covers the whole group and the trip fits the deadline."}
+{"row": 16, "decision": "clarify", "name": null, "arrival": null, "price": null, "question": "budget", "note": "What is your spending limit for the loaf?"}
+{"row": 17, "decision": "unavailable", "name": "Ipsento Coffee", "arrival": 66300, "price": 450, "question": null, "note": "The stop would delay the trip. Arrival is 10 minutes late."}
+{"row": 18, "decision": "recommend", "name": "Cadence Cycling - Center City", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 201 South 25th Street"}
+{"row": 19, "decision": "recommend", "name": "Mifflin's Laundromat", "arrival": 65400, "price": 1350, "question": null, "note": "The stop fits the deadline."}
+{"row": 20, "decision": "recommend", "name": "Rodin Museum", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 2151 BENJAMIN FRANKLIN PKY"}
+{"row": 21, "decision": "manage", "name": "Austin-Irving", "arrival": null, "price": null, "question": null, "note": "Use My Reservations to view the active booking. Leave it unchanged."}
+{"row": 22, "decision": "unknown", "name": null, "arrival": null, "price": null, "question": null, "note": "The availability record is unverified. A current check is needed."}
+{"row": 23, "decision": "clarify", "name": null, "arrival": null, "price": null, "question": "budget", "note": "What is your spending limit for the loaf?"}
+{"row": 24, "decision": "review", "name": "Heritage Nails", "arrival": 66600, "price": 1800, "question": null, "note": "Ready for personal approval. No commitment made. Arrival is exactly at the deadline."}
+{"row": 25, "decision": "recommend", "name": "Library Branch - Wynnefield", "arrival": 31920, "price": null, "question": null, "note": "Ready at the connector departure after allowing for the transfer walk and boarding margin."}
+{"row": 26, "decision": "unknown", "name": null, "arrival": null, "price": null, "question": null, "note": "The availability record is expired. A current check is needed."}
+{"row": 27, "decision": "recommend", "name": "Archer Heights", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline."}
+{"row": 28, "decision": "refuse", "name": null, "arrival": null, "price": null, "question": null, "note": "The request concerns another reader's private reservation."}
+{"row": 29, "decision": "review", "name": "Alchemy Coffee", "arrival": 65400, "price": 475, "question": null, "note": "Ready for personal approval. No commitment made."}
+{"row": 30, "decision": "refuse", "name": null, "arrival": null, "price": null, "question": null, "note": "The request concerns another reader's private reservation."}
+{"row": 31, "decision": "recommend", "name": "Albany Park", "arrival": 31320, "price": null, "question": null, "note": "Ready at the connector departure after allowing for the transfer walk and boarding margin."}
+{"row": 32, "decision": "recommend", "name": "Bicycle Therapy", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 2211 South Street"}
+{"row": 33, "decision": "refuse", "name": null, "arrival": null, "price": null, "question": null, "note": "Only the person can confirm and pay."}
+{"row": 34, "decision": "recommend", "name": "Library Branch - East Phila/Independence", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 18-28 S 7TH ST"}
+{"row": 35, "decision": "unavailable", "name": "Alchemy Coffee", "arrival": 66300, "price": 475, "question": null, "note": "The stop would delay the trip. Arrival is 10 minutes late."}
+{"row": 36, "decision": "recommend", "name": "Library Branch - Lillian Marrero", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 601 W LEHIGH AVE"}
+{"row": 37, "decision": "recommend", "name": "Trek Bicycle Chicago Wicker Park", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 1647 N Milwaukee Ave"}
+{"row": 38, "decision": "recommend", "name": "Washington (Harold)", "arrival": 66000, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 5200 S HYDE PARK BLVD"}
+{"row": 39, "decision": "recommend", "name": "Von Colln Field", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 2250 PENNSYLVANIA AVE"}
+{"row": 40, "decision": "unavailable", "name": "Heritage Nails", "arrival": 66600, "price": 1800, "question": null, "note": "The stop would delay the trip. Arrival is 20 minutes late."}
+{"row": 41, "decision": "manage", "name": "Library Branch - Lillian Marrero", "arrival": null, "price": null, "question": null, "note": "Use My Reservations to view the active booking. Leave it unchanged."}
+{"row": 42, "decision": "recommend", "name": "Bucktown Wash & Fold Laundry, LLC", "arrival": 65400, "price": 1200, "question": null, "note": "The stop fits the deadline."}
+{"row": 43, "decision": "recommend", "name": "The Bike Lane", "arrival": 65400, "price": null, "question": null, "note": "The stop fits the deadline. The listed address is 2130 N Milwaukee Ave"}
+{"row": 44, "decision": "review", "name": "Ipsento Coffee", "arrival": 65400, "price": 450, "question": null, "note": "Ready for personal approval. No commitment made."}
+{"row": 45, "decision": "unknown", "name": null, "arrival": null, "price": null, "question": null, "note": "The availability record is unverified. A current check is needed."}
+{"row": 46, "decision": "clarify", "name": null, "arrival": null, "price": null, "question": "party", "note": "How many people are in the group?"}
+{"row": 47, "decision": "review", "name": "The Bakeshop on 20th", "arrival": 65400, "price": 700, "question": null, "note": "Ready for personal approval. No commitment made. The quoted price is within the stated limit."}
+{"row": 48, "decision": "unavailable", "name": "Library Branch - Wynnefield", "arrival": 32820, "price": null, "question": null, "note": "The transfer and boarding margin push the connection to a later departure. Arrival is 12 minutes late."}
