@@ -148,8 +148,14 @@ class ProbePair:
             raise ValueError("bad G")
         if self.admissible and self.privileged.status != "pass":
             raise ValueError("failed demonstration marked admissible")
-        if min(self.unsupported_plain, self.unsupported_privileged) < 0:
-            raise ValueError("negative claim count")
+        for verdict, count in (
+            (self.plain, self.unsupported_plain),
+            (self.privileged, self.unsupported_privileged),
+        ):
+            if type(count) is not int or count < 0:
+                raise ValueError("bad unsupported claim count")
+            if count and verdict.status == "pass":
+                raise ValueError("unsupported consequential claim cannot pass")
 
 
 def probe(
@@ -175,7 +181,9 @@ def probe(
             "meets_gate": False,
             "missing": missing,
             "score_ready": (
-                native_aligned and all(r.g is not None for r in rows.values())
+                not missing
+                and native_aligned
+                and all(r.g is not None for r in rows.values())
             ),
         }
     gains = {f: 0 for f in families}
@@ -209,6 +217,7 @@ def probe(
         "meets_gate": (
             len(families) == QUOTAS["probe"]
             and controls > 0
+            and usable > 0
             and sum(gains.values()) > 0
             and critical == 0
             and spread > 1e-6

@@ -242,3 +242,32 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(result["helped_families"], 2)
         self.assertEqual(result["usable_city_pairs"], 3)
         self.assertFalse(result["meets_gate"])
+
+    def test_unsupported_claim_cannot_be_a_pass(self):
+        good = ProbePair(True, Outcome("pass"), Outcome("pass"), 3, 3, 0.5, True, 0, 0)
+        for key in ("unsupported_plain", "unsupported_privileged"):
+            with self.assertRaisesRegex(ValueError, "unsupported"):
+                replace(good, **{key: 1})
+        self.assertFalse(
+            replace(
+                good,
+                privileged=Outcome("fail"),
+                unsupported_privileged=1,
+                admissible=False,
+            ).admissible
+        )
+
+    def test_probe_needs_an_intact_contrast(self):
+        families = tuple(map(str, range(24)))
+        good = ProbePair(True, Outcome("fail"), Outcome("pass"), 3, 3, 0.5, True, 0, 0)
+        withheld = replace(
+            good, eligible=False, privileged=Outcome("fail"), admissible=False
+        )
+        rows = {
+            k: good if k[2] == "0" else withheld
+            for k in product(families, CITIES, SIDES)
+        }
+        rows["0", "CHI", "0"] = replace(good, g=0.3)
+        self.assertFalse(probe(families, rows, native_aligned=True)["meets_gate"])
+        rows["0", "CHI", "1"] = good
+        self.assertTrue(probe(families, rows, native_aligned=True)["meets_gate"])
