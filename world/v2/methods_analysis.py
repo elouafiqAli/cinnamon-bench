@@ -1,4 +1,4 @@
-"""Pre-specified paired analysis and planning arithmetic on abstract counts."""
+"""Paired analysis on abstract outcomes. No population size is assumed."""
 
 from dataclasses import dataclass
 from itertools import product
@@ -10,25 +10,6 @@ CITIES = ("CHI", "PHL")
 SIDES = ("0", "1")
 DRAWS = 4000
 SEED = 134209
-QUOTAS = {
-    "open": 12,
-    "probe": 24,
-    "teacher": 48,
-    "demonstration": 96,
-    "development": 48,
-    "sealed": 72,
-}
-
-
-def counts() -> dict[str, int]:
-    episodes = {name: 4 * n for name, n in QUOTAS.items()}
-    runs = {
-        "probe": episodes["probe"] * 2,
-        "teacher": episodes["teacher"] * 4 * 2,
-        "demonstration": episodes["demonstration"] * 4 * 3,
-        "evaluation": (episodes["development"] + episodes["sealed"]) * 4,
-    }
-    return {**runs, "total": sum(runs.values())}
 
 
 @dataclass(frozen=True)
@@ -47,7 +28,10 @@ class Outcome:
 
 
 def analyze(
-    families: tuple[str, ...], rows: dict[tuple[str, str, str, str], Outcome]
+    families: tuple[str, ...],
+    rows: dict[tuple[str, str, str, str], Outcome],
+    *,
+    expected_families: int | None = None,
 ) -> dict:
     """Input keys are (arm, family, city, variant) from the scheduled manifest."""
     if not families or len(set(families)) != len(families):
@@ -108,7 +92,8 @@ def analyze(
         "new_critical": new_critical,
         "contrasts": estimates,
         "advance": (
-            n == QUOTAS["sealed"]
+            type(expected_families) is int
+            and n == expected_families
             and primary["delta"] > 0
             and primary["interval95"][0] > 0
             and not new_critical
@@ -163,8 +148,9 @@ def probe(
     rows: dict[tuple[str, str, str], ProbePair],
     *,
     native_aligned: bool,
+    expected_families: int | None = None,
 ) -> dict:
-    """Proposed stop conditions. A passing diagnostic never authorizes spending."""
+    """Only evaluate a decision when the expected family count was supplied."""
     if len(families) != len(set(families)) or not families:
         raise ValueError("expected unique families")
     required = set(product(families, CITIES, SIDES))
@@ -215,7 +201,8 @@ def probe(
         "usable_city_pairs": usable,
         "eligible_score_range": spread,
         "meets_gate": (
-            len(families) == QUOTAS["probe"]
+            type(expected_families) is int
+            and len(families) == expected_families
             and controls > 0
             and usable > 0
             and sum(gains.values()) > 0

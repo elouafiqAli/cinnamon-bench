@@ -222,7 +222,7 @@ def admit_pair(by_side: dict[str, tuple[Candidate, ...]]) -> tuple[int, ...]:
 
 def fixtures() -> dict:
     """Deterministic numerical controls, with anonymous token IDs only."""
-    from .methods_analysis import counts, example_analysis
+    from .methods_analysis import example_analysis
 
     events = (
         Frame("host", (12,)),
@@ -253,7 +253,6 @@ def fixtures() -> dict:
         "C": group(mixed, "C"),
         "D": group(mixed, "D"),
         "paired_counter_example": example_analysis(),
-        "planned_trajectories": counts(),
     }
 
 

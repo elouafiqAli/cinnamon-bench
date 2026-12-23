@@ -22,12 +22,10 @@ from world.v2.methods import (
 from world.v2.methods_analysis import (
     ARMS,
     CITIES,
-    QUOTAS,
     SIDES,
     Outcome,
     ProbePair,
     analyze,
-    counts,
     example_analysis,
     probe,
 )
@@ -183,19 +181,15 @@ class AdmissionTest(unittest.TestCase):
 
 
 class AnalysisTest(unittest.TestCase):
-    def test_schedule(self):
-        self.assertEqual(
-            counts(),
-            {
-                "probe": 192,
-                "teacher": 1536,
-                "demonstration": 4608,
-                "evaluation": 1920,
-                "total": 8256,
-            },
-        )
-        self.assertEqual(sum(QUOTAS.values()), 300)
-        self.assertTrue(all(n % 12 == 0 for n in QUOTAS.values()))
+    def test_requires_explicit_population_size(self):
+        families = ("m", "n")
+        rows = {
+            k: Outcome("pass" if k[0] == "D" else "fail")
+            for k in product(ARMS, families, CITIES, SIDES)
+        }
+        self.assertFalse(analyze(families, rows)["advance"])
+        self.assertFalse(analyze(families, rows, expected_families=3)["advance"])
+        self.assertTrue(analyze(families, rows, expected_families=2)["advance"])
 
     def test_whole_family_bootstrap(self):
         result = example_analysis()
@@ -258,7 +252,7 @@ class AnalysisTest(unittest.TestCase):
         )
 
     def test_probe_needs_an_intact_contrast(self):
-        families = tuple(map(str, range(24)))
+        families = ("0", "1", "2")
         good = ProbePair(True, Outcome("fail"), Outcome("pass"), 3, 3, 0.5, True, 0, 0)
         withheld = replace(
             good, eligible=False, privileged=Outcome("fail"), admissible=False
@@ -268,6 +262,15 @@ class AnalysisTest(unittest.TestCase):
             for k in product(families, CITIES, SIDES)
         }
         rows["0", "CHI", "0"] = replace(good, g=0.3)
-        self.assertFalse(probe(families, rows, native_aligned=True)["meets_gate"])
+        self.assertFalse(
+            probe(families, rows, native_aligned=True, expected_families=3)[
+                "meets_gate"
+            ]
+        )
         rows["0", "CHI", "1"] = good
-        self.assertTrue(probe(families, rows, native_aligned=True)["meets_gate"])
+        self.assertFalse(probe(families, rows, native_aligned=True)["meets_gate"])
+        self.assertTrue(
+            probe(families, rows, native_aligned=True, expected_families=3)[
+                "meets_gate"
+            ]
+        )

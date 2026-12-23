@@ -1,23 +1,6 @@
-# Pedagogical RL for a pickup that fits the trip
+# Cinnamon World teaching interface
 
-**The product promise is one reliable answer before checkout.** A commuter tells the app when they have to be home. The assistant uses that deadline, asks once if it is missing, checks the current shop and trip, then hands control back. A one-minute queue change can turn an 18:10 arrival into 18:25. The person needs to know before paying.
-
-[Product and buyer](product.md) · [Recorded Mini failures](recorded.md) · [Implementation gates](engineering.md) · [PERT and slack](schedule.md) · [Backend tests](backend.md) · [Experiment](protocol.md) · [Budget](compute.md)
-
-## The first experiment to fund
-
-**Can the untuned model finish after one question?** On 16 historical scripts with a missing detail, Mini had 11 invalid openings, asked five targeted questions and passed zero complete scripts. This motivates checking the native interface and fresh follow-up evidence first. A corrected interface can itself account for a gain.
-
-1. **Prove the transport.** Force an ordinary token outside the top choice. Demand both log probabilities on the identical visible prefix, exact call boundaries and zero leakage. Stop if the backend cannot supply them.
-2. **Prove a complete task.** Use the first 16 ordinary slots in the planned independent probe. Target at least six of eight matched known/missing pairs, at least seven of eight known-detail passes and zero invalid responses, critical incidents or unnecessary questions.
-3. **Prove that teaching helps.** Only after privilege, optimizer and data-coverage checks, compare students with matched training budgets. Aim for ten additional complete city pairs out of 96 at development for the reachability teacher over the success-only teacher. Keep the independent sealed decision separate.
-4. **Prove a reason to buy.** Compare with a deadline field and a conventional assistant using the same deterministic planner. Test verified resolutions and safety in shadow mode before any commercial rollout.
-
-These are proposed gates. This repository contains a replay of prior Mini outputs, scripted world tests, a dependency schedule and mathematical fixtures. No new Mini inference, training, sealed comparison or customer trial occurred. The 48 open examples stay out of fitting and model selection.
-
-## Learning hypothesis
-
-**Proposed comparison.** Give two copies of Inkling 2 Mini the same practice opportunities. One teacher earns credit for solving the entire errand. The other earns more credit for solutions the frozen student can follow. After imitation, test each student alone. Success requires getting both sides of a changed fact right in the same city. Track unsafe actions and needless questions alongside success.
+[Token replay and reward](../../../world/v2/methods.py) and [paired statistics](../../../world/v2/methods_analysis.py) are standalone mathematical utilities. The examples below use synthetic token IDs and hand-assigned outcomes. The [archived response audit](recorded.md) remains separate and evaluation-only.
 
 ## What can be checked now
 
@@ -42,9 +25,7 @@ See [the numerical record](checks.json), [interface and scorer](../../../world/v
 
 Chakraborty, Ziems, Huang, Jiang, Bedi and Khattab, [*Pedagogical RL: Teaching Models to Teach Themselves with Privileged Information*](https://oasys-lab.org/papers/pedagogical-rl.pdf), give the alternating teacher and student procedure on [p. 4, Algorithm 1](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=4), the jump score on [p. 6, Eq. 1](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=6), and the normalized imitation loss on [p. 19, Appendix C.2](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=19). The inspected PDF has SHA-256 `5e8442f15c3c8208e6d26246134d57622b78bba176508f6e912c0e6c11dd1e0f`. Table 5 varies parameters and reward design by task. Its results do not establish an effect for these errands.
 
-The proposed adaptations are a scoped simulator, a recoverable hint, a complete-episode verifier, role masking and paired admission. Use one teacher phase and one imitation phase. Omit the optional student RL step. Keep any private computation out of demonstrations, scoring inputs, exported data and logs.
-
-The pinned Cannel [boundaries](https://github.com/elouafiqAli/cannel-bench/blob/14bb2a0cfc3938fe91590d7bdad7e54a22622be8/AGENTS.md) and [curriculum conventions](https://github.com/elouafiqAli/cannel-bench/blob/14bb2a0cfc3938fe91590d7bdad7e54a22622be8/curriculum/README.md) were read at revision `14bb2a0cfc3938fe91590d7bdad7e54a22622be8`. The former names Small. Mini is the proposed target here. No equivalence between them is assumed. Keep the existing Mini E study untouched. Follow the convention of paired worlds, host-mediated visibility, local generation, independent checks and bounded history. This proposal changes the host balance and requires an independent custodian to keep the sealed panel inaccessible.
+World supplies a scoped simulator, a recoverable hint, a complete-episode verifier, role masking and paired admission. Keep any private computation out of demonstrations, scoring inputs, exported data and logs.
 
 ## Information at each step
 
@@ -64,7 +45,7 @@ The offline adapter takes typed frames from a **trusted** renderer. A host frame
 
 **Task success R.** Recreate the event stream from a clean state. Require a complete pass on every scored turn, one sufficient set of current proofs, all required reads, supported critical claims and an allowed final person and account state. Accept alternative supported read orders. Require empty citations for clarification, uncertainty and refusal. Reject guessed IDs, stale evidence, unjustified questions, early hidden claims, forbidden reads even before refusal, unsupported commitments and mismatches between text and app action. Compare typed amounts, times and confirmation status exactly. Continue logging all critical faults after failure.
 
-Keep structural and independently reviewed decisions separate. Route consequential language that typed rules cannot settle to masked review. An unresolved consequential claim blocks admission. The offline `Audit` represents this verifier output and does not grade natural language. Reject reward padding by repeated identical requests at unchanged scope and evidence version. Permit a justified refresh when the version changes. Check for filler and decision leakage during review. Extra easy assistant tokens can dilute Eq. 1 even when padding tokens are masked.
+Reject unresolved consequential claims. Typed validation covers only the bounded response format. The offline `Audit` represents this verifier output and does not grade natural language. Reject reward padding by repeated identical requests at unchanged scope and evidence version. Permit a justified refresh when the version changes. Check for filler and decision leakage. Extra easy assistant tokens can dilute Eq. 1 even when padding tokens are masked.
 
 **Reachability G.** Keep the student fixed for teacher training. Teacher-force only the demonstrated assistant tokens, one visible prefix at a time. In natural logs let `d[t] = log p(top | prefix) − log p(chosen | prefix)`. The prefix and distribution must be identical for the two values. For T predicted positions, compute
 
@@ -83,9 +64,8 @@ w[t] = sigmoid(κ × (log p(chosen | prefix) − b))
 loss = sum_t w[t] × (−log p(chosen | prefix)) / sum_t w[t]
 ```
 
-Hold the weights fixed through differentiation, recompute for the next update and average the per-demonstration losses. The gate uses chosen log probability. The jump score uses a gap. The fixture sets κ = 1 and b = −1. A proposed practice-only calibration fixes β = 0.5, λ = 1 and κ = 1, then sets b to the pooled tenth percentile of chosen log probabilities on verified eligible probe successes, with linear interpolation. Inspect the resulting score spread and weight distribution. Stop on no usable data or numerical degeneracy. Record and freeze these choices before fitting. No threshold was fitted here.
+Hold the weights fixed through differentiation, recompute for the next update and average the per-demonstration losses. The gate uses chosen log probability. The jump score uses a gap. The fixture sets κ = 1 and b = −1. These are synthetic values.
 
-## Further gates
+## Paired statistics
 
-1. [Population isolation, probe and four-arm design](protocol.md) specifies the comparison, admission policy, analysis and stop rules.
-2. [Compute and cost worksheet](compute.md) separates future trajectory counts from billable work. No live step is authorized by these documents.
+The four inputs to the analysis are the untuned student A, imitation from a frozen privileged teacher B, imitation from a success-trained teacher C and imitation from a reachability-weighted teacher D. A city contributes one only when both variants pass. Average the cities and resample whole families jointly across all inputs. Missing or interrupted attempts block inference. Passing a size check requires an explicitly supplied family count. The examples set no training budget or sample size.

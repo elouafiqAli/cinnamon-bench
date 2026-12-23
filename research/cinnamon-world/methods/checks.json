@@ -105,13 +105,6 @@
     "new_critical": [],
     "scheduled": 32
   },
-  "planned_trajectories": {
-    "demonstration": 4608,
-    "evaluation": 1920,
-    "probe": 192,
-    "teacher": 1536,
-    "total": 8256
-  },
   "purpose": "synthetic arithmetic checks only",
   "weights": [
     0.5,

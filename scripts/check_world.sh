@@ -13,7 +13,6 @@ python -m world.v2.recorded --check
 python -m unittest discover -s tests -p 'test_world_*.py'
 python -m world.v2.pilot --check
 python -m world.v2.methods | diff -u research/cinnamon-world/methods/checks.json -
-python -m world.v2.planning --check >/dev/null
 if [[ "${1:-}" == --fast ]]; then exit 0; fi
 
 python scripts/validate_world_records.py
