@@ -10,6 +10,8 @@ INPUTS = (
     "world/v2/*.json",
     "world/v2/*.sha256",
     "tests/test_world_*.py",
+    "tests/test_cannel_*.py",
+    "research/cannel-model/**/*",
     "research/cinnamon-world/**/*",
     "research/assistant-effort/cards.jsonl",
     "cinnamon_bench/*.py",

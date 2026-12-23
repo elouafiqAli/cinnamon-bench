@@ -6,6 +6,8 @@ on:
       - 'cinnamon_bench/**'
       - 'scripts/**'
       - 'tests/test_world_*.py'
+      - 'tests/test_cannel_*.py'
+      - 'research/cannel-model/**'
       - 'research/cinnamon-world/**'
       - 'research/assistant-effort/**'
       - 'docs/data/**'

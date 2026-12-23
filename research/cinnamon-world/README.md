@@ -1,5 +1,7 @@
 # Cinnamon World v2
 
+[**Cannel model development**](../cannel-model/README.md) uses the World simulator for a separate Inkling 2 subproject.
+
 **Can I pick up a coffee and still be home by 18:15?** A two-minute queue gets the commuter to the platform at 17:44. With one minute to board, they make the 17:45 train and get home at 18:10. A three-minute queue puts them on the 18:00 train, home at 18:25. The assistant must check before offering review. Neither branch orders coffee.
 
 [Check the teaching arithmetic](methods/README.md) · [See the 48 pilot results](pilot/README.md) · [Download the episode table](pilot/results.csv) · [Inspect the two timetables](transit.md)

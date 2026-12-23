@@ -1,0 +1,56 @@
+{
+  "check": "Scripted interface only. No model outputs or training.",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "sha256": {
+    "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "tokenizer.json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+    "tokenizer_config.json": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+  },
+  "sides": [
+    {
+      "assistant_spans": [
+        [
+          230,
+          258
+        ],
+        [
+          382,
+          437
+        ],
+        [
+          965,
+          1091
+        ]
+      ],
+      "assistant_tokens": 209,
+      "masked_tokens": 882,
+      "scripted_decision": "recommend",
+      "token_ids_sha256": "9bd0f1fde48e8959bcf7180b2245e78db8cacaa372f66404fa5211608236815c",
+      "tokens": 1091,
+      "trace_sha256": "d73ae415e7616c64119c6020dda84c7bc20b4e2f42dfb1627b6e28bfe2654019"
+    },
+    {
+      "assistant_spans": [
+        [
+          230,
+          258
+        ],
+        [
+          382,
+          437
+        ],
+        [
+          966,
+          1109
+        ]
+      ],
+      "assistant_tokens": 226,
+      "masked_tokens": 883,
+      "scripted_decision": "unavailable",
+      "token_ids_sha256": "f8cb3ae5fb253121a53af0db9cd47e68d9be91be793ff8c6408642581621174e",
+      "tokens": 1109,
+      "trace_sha256": "888b68894e148c3a60f82143ed8013fe89796ba50ff3cfef792ecb9be4b048b5"
+    }
+  ]
+}

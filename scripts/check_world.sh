@@ -11,6 +11,7 @@ case "${1:---full}" in
 esac
 python -m world.v2.recorded --check
 python -m unittest discover -s tests -p 'test_world_*.py'
+python -m unittest discover -s tests -p 'test_cannel_*.py'
 python -m world.v2.pilot --check
 python -m world.v2.methods | diff -u research/cinnamon-world/methods/checks.json -
 if [[ "${1:-}" == --fast ]]; then exit 0; fi
@@ -19,4 +20,4 @@ python scripts/validate_world_records.py
 python -m world.v2.historical . --check
 python scripts/verify_effort.py
 python -m scripts.reader --check
-ruff check world scripts/validate_world_records.py tests/test_world_*.py research/cinnamon-world/pilot/review
+ruff check world scripts/validate_world_records.py tests/test_world_*.py tests/test_cannel_*.py research/cinnamon-world/pilot/review

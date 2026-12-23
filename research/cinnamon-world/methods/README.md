@@ -1,5 +1,7 @@
 # Cinnamon World teaching interface
 
+See [Cannel model development](../../cannel-model/README.md) for the Inkling 2 subproject.
+
 [Token replay and reward](../../../world/v2/methods.py) and [paired statistics](../../../world/v2/methods_analysis.py) are standalone mathematical utilities. The examples below use synthetic token IDs and hand-assigned outcomes. The [archived response audit](recorded.md) remains separate and evaluation-only.
 
 ## What can be checked now

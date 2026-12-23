@@ -1,0 +1,35 @@
+# Cannel model development
+
+**Build an Inkling 2 model that Cannel can improve, operate and recover independently for `cannel-app`.** Cinnamon World supplies the tasks, tools and observable outcomes. The deliverable is a versioned model release with its training recipe, verified weights, inference runtime and recovery evidence.
+
+[Model roadmap](ROADMAP.md) · [First engineering result](results.md) · [Inkling 2 rights and portability](inkling.md) · [Cost per safe completion](cost.md)
+
+## What works today
+
+A simulated resident needs to collect a telescope kit and get home by 16:40. A single train cancellation changes the correct answer. The [World host](../../world/v2/host.py) withholds the difference until the trip lookup. Both scripted conversations passed the verifier and the published Inkling 2 Mini tokenizer reproduced the expected assistant boundaries.
+
+| Question | Current evidence |
+|---|---|
+| Can the pipeline separate model decisions from tool observations? | Yes on this pair. The tokenizer identified three assistant spans per conversation, including two parallel reads in one span. |
+| Does Mini finish the task? | Unmeasured. The actions came from a script. No model weights were loaded. |
+| Does Pedagogical RL improve the student? | Unmeasured. The first trained comparison isolates the effect of rewarding demonstrations the student can follow. |
+| Can Cannel afford to run the model? | The [comparison code](../../world/cannel/economics.py) is tested. It needs measured costs, traffic volumes, latency limits and competing model results. |
+| Can Cannel operate without the training provider? | Public Mini weights and a documented adapter export route exist. Rights for the chosen route, disconnected inference and independent training recovery still need proof. |
+
+## First model result to earn
+
+Run frozen Mini on a **fresh** pair. The same initial request should lead to the same appropriate lookup. A changed observation should lead to different, correctly supported decisions. Score both sides together. A guessed answer, stale evidence, unauthorized action or needless question fails the pair. Verify that the same serving stack can also score a forced, nonpreferred token before spending on a teacher update.
+
+The first trained result is a measurable gain on unfamiliar pairs at a fixed student training budget. The [roadmap](ROADMAP.md) separates that result from the comparison against the strongest model Cannel could otherwise run.
+
+## Reproduce the checks
+
+From the Cinnamon Bench checkout with Python 3.12, run the standalone checks without credentials or external data.
+
+```sh
+python -m unittest discover -s tests -p 'test_cannel_*.py'
+```
+
+[Reproduce the tokenizer measurement](results.md#reproduce-the-token-counts) to check the actual Mini files. The tests above check the local transcript digest and exercise failure handling. They do not load the tokenizer.
+
+This subproject starts with a new fictional World task. Its public example is for engineering only. No benchmark replies, private histories, evaluation keys or model weights are used by these checks.
