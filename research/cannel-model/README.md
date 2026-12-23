@@ -6,6 +6,8 @@
 
 ## Before training
 
+**The [S7 constraint matrix](constraint-matrix/execution.md) tested one-cent and one-minute changes on the same errands.** Frozen Mini chose every valid route correctly, but declined only 69 of 128 impossible requests. On 49 of 59 errors it chose a different route that had always been invalid. The host must still enforce both limits.
+
 **The [matched over-budget test](over-budget/execution.md) found fewer correct refusals when the expensive route arrived early.** Only three of seven lost refusals turned into that route. Four became affordable late choices. The effect varied across errands, and the host still needs to enforce both limits.
 
 **The [timing diagnostic](timing-diagnostic/execution.md) isolated a remaining failure on impossible requests.** Providing calculated arrivals improved both route selection and abstention against ordinary and length-matched neutral inputs. With arrivals visible, Mini selected every feasible route correctly, yet sometimes recommended an early route that exceeded the budget. The host must still check both limits.
