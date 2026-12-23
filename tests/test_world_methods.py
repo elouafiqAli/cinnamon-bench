@@ -235,6 +235,24 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(result["net_eligible_gain"], 6)
         self.assertEqual(result["helped_families"], 2)
         self.assertEqual(result["usable_city_pairs"], 3)
+        self.assertEqual(result["eligible_usable_city_pairs"], 2)
+        self.assertFalse(result["meets_gate"])
+
+    def test_controls_cannot_supply_the_only_usable_pair(self):
+        families = ("m", "n")
+        good = ProbePair(True, Outcome("fail"), Outcome("pass"), 3, 3, 0.5, True, 0, 0)
+        control = replace(good, eligible=False, plain=Outcome("pass"))
+        miss = replace(good, privileged=Outcome("fail"), admissible=False)
+        rows = {k: miss for k in product(families, CITIES, SIDES)}
+        for side in SIDES:
+            rows["m", "CHI", side] = control
+        rows["n", "CHI", "0"] = good
+        rows["n", "PHL", "0"] = replace(good, g=0.3)
+        result = probe(families, rows, native_aligned=True, expected_families=2)
+        self.assertEqual(result["net_eligible_gain"], 2)
+        self.assertAlmostEqual(result["eligible_score_range"], 0.2)
+        self.assertEqual(result["usable_city_pairs"], 1)
+        self.assertEqual(result["eligible_usable_city_pairs"], 0)
         self.assertFalse(result["meets_gate"])
 
     def test_unsupported_claim_cannot_be_a_pass(self):

@@ -12,6 +12,7 @@ esac
 python -m world.v2.recorded --check
 python -m unittest discover -s tests -p 'test_world_*.py'
 python -m unittest discover -s tests -p 'test_cannel_*.py'
+python -m world.cannel.qualification --check >/dev/null
 python -m world.v2.pilot --check
 python -m world.v2.methods | diff -u research/cinnamon-world/methods/checks.json -
 if [[ "${1:-}" == --fast ]]; then exit 0; fi

@@ -16,6 +16,7 @@ INPUTS = (
     "research/assistant-effort/cards.jsonl",
     "cinnamon_bench/*.py",
     "scripts/check_world.sh",
+    "scripts/check_cannel.sh",
     "scripts/build_local.py",
     "docs/data/effort/**/*",
     "docs/data/local/*.json",

@@ -150,7 +150,11 @@ def probe(
     native_aligned: bool,
     expected_families: int | None = None,
 ) -> dict:
-    """Only evaluate a decision when the expected family count was supplied."""
+    """Screen for a usable contrast at the declared family count.
+
+    This diagnostic cannot approve training. The G range compares different
+    states and cannot establish variation among samples from the same state.
+    """
     if len(families) != len(set(families)) or not families:
         raise ValueError("expected unique families")
     required = set(product(families, CITIES, SIDES))
@@ -173,7 +177,7 @@ def probe(
             ),
         }
     gains = {f: 0 for f in families}
-    usable = 0
+    usable = eligible_usable = 0
     scores = []
     for (f, _, _), r in rows.items():
         if r.eligible:
@@ -183,7 +187,10 @@ def probe(
             if r.admissible:
                 scores.append(r.g)
     for f, city in product(families, CITIES):
-        usable += all(rows[f, city, side].admissible for side in SIDES)
+        pair = [rows[f, city, side] for side in SIDES]
+        if all(r.admissible for r in pair):
+            usable += 1
+            eligible_usable += all(r.eligible for r in pair)
     critical = sum(
         bool(r.privileged.critical or r.plain.critical) for r in rows.values()
     )
@@ -199,12 +206,13 @@ def probe(
         "unsupported_plain": sum(r.unsupported_plain for r in rows.values()),
         "unsupported_privileged": sum(r.unsupported_privileged for r in rows.values()),
         "usable_city_pairs": usable,
+        "eligible_usable_city_pairs": eligible_usable,
         "eligible_score_range": spread,
         "meets_gate": (
             type(expected_families) is int
             and len(families) == expected_families
             and controls > 0
-            and usable > 0
+            and eligible_usable > 0
             and sum(gains.values()) > 0
             and critical == 0
             and spread > 1e-6

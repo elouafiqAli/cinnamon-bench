@@ -21,7 +21,7 @@ The full command assumes [locked dependencies](../../../CONTRIBUTING.md). The [o
 | Pilot | 48 scripted successes, 28 additional branch checks, 40 planted faults rejected. The 48 blinded first-turn solutions agreed on actions and applicable critical fields | A separate agent reviewed visible transcripts after reference calls. The check measures agreement between programs |
 | Invariance | All 48 alternate call orders and all 48 renamed or reordered records produced the same supported decisions | The test does not prove that an arbitrary model ignores surface cues |
 | Recorded Mini check | Reconstructed 48 published slots and all 16 failed missing-detail paths. Five runs produced identical aggregates | This locates failures. It cannot isolate the causal role of native serialization, the model or the guide |
-| Integrated full check | 60 World tests passed after the research files were separated. The schema accepted 918 records. The historical effort verifier confirmed 912 slots. The reader verified 19 configurations, 3,496 conversations and 9,595 turns | No live provider was tested |
+| Integrated full check | 61 World tests and 29 Cannel tests passed during [World qualification](../../cannel-model/world-gate/README.md). The schema accepted 918 records. The historical effort verifier confirmed 912 slots. The reader verified 19 configurations, 3,496 conversations and 9,595 turns | No live provider was tested |
 | Upstream release | Archive and comparison checks, city replay, guided and common-field local replay, lint and the original source hashes passed | No site or Pages deployment was requested |
 
 The measured pilot and historical JSONL files match the pre-integration exports byte for byte. The standalone study originally reproduced its measurements in two clean worktrees. In this repository the replay reads the original files in place. [The 18-file lock](../../../world/v2/historical.sha256) runs before the adapter imports upstream code. The [pilot manifest](../pilot/counts.json) fixes the split digest and shuffle seed. Review order is seeded at 3827, synthetic bootstrap checks at 134209.
@@ -35,6 +35,8 @@ The measured pilot and historical JSONL files match the pre-integration exports 
 No open family was excluded. The [text screen](../pilot/text-screen.jsonl) flags no eight-word or 0.80-similarity collisions with historical requests. Checking future practice, protected and sealed sets is the independent evaluator's responsibility. No claim of cross-population clearance is made.
 
 ## Recheck the integrated suite
+
+The World qualification run passed **2,009 tests and 180 subtests** with 29 Optuna experimental-feature warnings.
 
 The initial integration checkout at [76f851d](https://github.com/elouafiqAli/cinnamon-bench/commit/76f851d) passed **1,986 tests and 154 subtests** with no skipped tests. The only warnings were 29 Optuna experimental-feature notices. Test counts change with the checkout. Reproduce the full test run with the existing project's optional compiler dependencies.
 

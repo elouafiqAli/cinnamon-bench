@@ -2,7 +2,11 @@
 
 **Build an Inkling 2 model that Cannel can improve, operate and recover independently for `cannel-app`.** Cinnamon World supplies the tasks, tools and observable outcomes. The deliverable is a versioned model release with its training recipe, verified weights, inference runtime and recovery evidence.
 
-[Model roadmap](ROADMAP.md) · [First engineering result](results.md) · [Inkling 2 rights and portability](inkling.md) · [Cost per safe completion](cost.md)
+[World qualification](world-gate/README.md) · [Model roadmap](ROADMAP.md) · [First engineering result](results.md) · [Inkling 2 rights and portability](inkling.md) · [Cost per safe completion](cost.md)
+
+## Before training
+
+**World passed a bounded engineering test. Training remains on hold.** All nine expected outcomes matched and ten faulty attempts were rejected. A deadline-only rule could still guess five of six action labels correctly. The [qualification report](world-gate/README.md) explains why evidence, matched interventions and a useful choice among successful demonstrations matter.
 
 ## What works today
 
@@ -27,7 +31,7 @@ The first trained result is a measurable gain on unfamiliar pairs at a fixed stu
 From the Cinnamon Bench checkout with Python 3.12, run the standalone checks without credentials or external data.
 
 ```sh
-python -m unittest discover -s tests -p 'test_cannel_*.py'
+bash scripts/check_cannel.sh
 ```
 
 [Reproduce the tokenizer measurement](results.md#reproduce-the-token-counts) to check the actual Mini files. The tests above check the local transcript digest and exercise failure handling. They do not load the tokenizer.

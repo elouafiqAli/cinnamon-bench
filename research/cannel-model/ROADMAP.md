@@ -4,6 +4,12 @@
 
 Start with the instruction-tuned **Inkling 2 Mini**. Keep the base fixed while testing a separate low-rank adapter. This makes each change small enough to compare and roll back. A release includes the exact base, adapter, tokenizer, renderer, tool contract, runtime, training state and evidence linking them. No candidate has earned release.
 
+## 0. Qualify Cinnamon World before fitting
+
+Derive the [reward contract](world-gate/contract.md) from the information available to the student, what the teacher may know and what the verifier can establish. Fix independent outcomes before running the challenge. Require `bash scripts/check_cannel.sh` to pass before proceeding and rerun it when any of these boundaries changes.
+
+The [first challenge](world-gate/README.md) passes for one narrow family. It authorizes no training. The next evidence is a frozen-model diagnostic on fresh worlds. Stop if the teacher cannot improve on ordinary and neutral controls or if all valid paths are interchangeable apart from formatting. Varying scores across unrelated prompts cannot establish a useful within-task teaching signal.
+
 ## 1. Establish what the base can do
 
 **Working now** · The [telescope check](results.md) exercises one decision that changes only after a tool returns evidence. This establishes an interface for the model. It supplies no model score.
@@ -20,7 +26,7 @@ Create new fictional teaching worlds in the private training workspace using onl
 
 Use a minimal [Pedagogical RL](https://oasys-lab.org/papers/pedagogical-rl.pdf) loop.
 
-1. **Prove the hint helps.** Compare the same frozen model with and without one consequence recoverable through authorized reads in the current state. Withhold it when a fact is private, unavailable or expired. The teacher must still perform the reads. Stop if the hint produces no net gain in verified solutions or leaks a decision.
+1. **Prove the hint helps.** Run the [three-condition diagnostic](world-gate/README.md#before-the-first-update) on a frozen model with an ordinary prefix, a neutral control and a consequence recoverable through authorized reads in the current state. Withhold it when a fact is private, unavailable or expired. The teacher must still perform the reads. Stop if the hint produces no net gain in verified solutions or leaks a decision.
 2. **Train the teacher.** Score whole-task success as `R`. Replay each assistant token under the frozen student without the hint. Use [Equation 1](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=6) to turn large gaps between the best and chosen token into a lower reachability score `G`. Compare rewards `R` and `R × G` on matched groups of four. Center each group's rewards. Verify a single update, a zero-gradient control and recovery after interruption before continuing.
 3. **Train the student.** Generate new demonstrations from the frozen teachers. Admit a pair only when both sides pass replay. Match the accepted tasks, predicted-token budget and optimizer steps across students. Apply [the normalized imitation loss](https://oasys-lab.org/papers/pedagogical-rl.pdf#page=19) only to assistant spans. Exclude hints, host text, observations and private reasoning. Verify one update increases the probability of a supported target and leaves the frozen scorer unchanged.
 4. **Test the student alone.** After every checkpoint run disjoint engineering controls for lost evidence, memory correction, stale calls, permission denial and unnecessary questions. Check that reload reproduces the same result. Stop on drift or leakage. Retain failed attempts in the cost ledger.

@@ -93,6 +93,10 @@ def replay(
         if role in {"call", "answer"} and not requested:
             raise ValueError("missing request")
         if role == "call":
+            if pending and last == "result":
+                raise ValueError(
+                    "cannot start a new call inside a partial result batch"
+                )
             if frame.link in seen:
                 raise ValueError("duplicate call link")
             seen.add(frame.link)

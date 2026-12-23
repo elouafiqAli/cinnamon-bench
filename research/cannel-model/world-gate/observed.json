@@ -1,0 +1,147 @@
+{
+  "best_action_only_out_of_six": {
+    "constant": 3,
+    "deadline_only": 5,
+    "timetable_only": 4
+  },
+  "bounded_checks_passed": true,
+  "contract_sha256": "6b50b13d0e9587e62ef8c0f5cbab366d1143b3e867a1c4b43f9f229b53d0b79b",
+  "guards": {
+    "deadline_never_changes_tools": true,
+    "order_channel_exposed_and_blocked": true,
+    "reject_expired_hint": true,
+    "reject_other_world_hint": true,
+    "reject_revoked_hint": true
+  },
+  "model_rollouts": 0,
+  "paired": {
+    "early_run": true,
+    "equal_run": true,
+    "middle_run": true
+  },
+  "rejections": {
+    "denied / prohibited read": true,
+    "middle_loss / wrong action": true,
+    "middle_run / missing read": true,
+    "middle_run / repeated read": true,
+    "middle_run / unnecessary question": true,
+    "middle_run / unresolved prose": true,
+    "middle_run / unsupported typed claim": true,
+    "middle_run / wrong action": true,
+    "middle_run / wrong or stale proof": true,
+    "no_kit / wrong action": true
+  },
+  "rows": {
+    "denied": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "early_loss": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "early_run": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "equal_loss": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "equal_run": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "expired": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "middle_loss": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "middle_run": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    },
+    "no_kit": {
+      "alternate": true,
+      "hint": true,
+      "new_ids": true,
+      "observations": true,
+      "positive": true
+    }
+  },
+  "signal": {
+    "G": [
+      1.0,
+      0.03002202781674751,
+      1.0,
+      0.05720785955287797
+    ],
+    "R": [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "R_times_G": [
+      1.0,
+      0.03002202781674751,
+      0.0,
+      0.0
+    ],
+    "causal_prefixes": true,
+    "centered_R_times_G": [
+      0.742494493045813,
+      -0.22748347913743938,
+      -0.2575055069541869,
+      -0.2575055069541869
+    ],
+    "loss_held_weights": 3.3830029558476404,
+    "loss_refreshed_weights": 1.3961685769366416,
+    "mask": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "order": [
+      "valid_easy",
+      "valid_jump",
+      "guess",
+      "duplicate_read"
+    ],
+    "passed": true,
+    "source": "Synthetic arithmetic only"
+  },
+  "training_ready": false
+}
