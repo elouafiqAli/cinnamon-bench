@@ -11,7 +11,7 @@ The offline methods checks used local CPU and no paid model calls. The following
 | Sealed comparison | 288 episodes × 4 students | 1,152 |
 | **Total before retries or replication** | **192 + 1,536 + 4,608 + 1,920** | **8,256** |
 
-One trajectory can involve several calls. Student rescoring, optimizer steps, capability checks, failures, retries and replication require separate accounting. Counts can be reproduced with [the offline fixture](checks.json). No provider price or speed is assumed.
+The 16 early plain slots count once inside the 192 paired diagnostic trajectories. Two initial backend controls, disposable optimizer and recovery checks, extra diagnostic forwards, shadow work and independent human review fall outside the 8,256 and need their own reserves. One trajectory can involve several calls. Student rescoring, optimizer steps, capability checks, failures, retries and replication require separate accounting. Counts can be reproduced with [the offline fixture](checks.json). No provider price or speed is assumed.
 
 ## Measure separately before scale approval
 

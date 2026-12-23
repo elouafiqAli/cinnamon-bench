@@ -26,6 +26,8 @@ The independent evaluator checks normalized text, exact matches, eight-word sequ
 
 ## First authorized diagnostic
 
+The [engineering plan](engineering.md) splits the first authorized probe into F and G. Reserve the four clarification families in advance, two per host type. F runs their 16 plain-condition slots and checks the proposed minimums with [readiness](../../../world/v2/planning.py). A pass permits completion of the same grid without repeating F. Retain failures. A protocol change retires that probe for decision-making. The two [backend controls](backend.md) and disposable optimizer checks use separate, disjoint engineering inputs and separate metering.
+
 Verify native transcript replay, ordinary prefixes after history compression and revocation, tool-call boundaries, chosen-token IDs, tokenizer version and role masks. Compare prefix bytes and token IDs at every predicted position. Obtain both top and chosen log probabilities on the same frozen distribution, including chosen tokens outside a returned top-k list. Test tool arguments, evidence, answers and multi-token characters. Stop if exact replay or scoring is unavailable. A model-generated explanation cannot replace a missing score.
 
 Pair one ordinary and one privileged run on every probe episode, same seed and starting state. Tag hint eligibility before sampling. Keep ineligible no-hint controls separate. Count successful episodes gained minus lost among eligible slots. Classify a family as helped or harmed by the sign of its within-family net count. Report ties, unsupported claims by condition, critical failures, usable two-sided demonstrations and the range of G among eligible admitted privileged successes.
@@ -48,6 +50,10 @@ Initialize each teacher and each student independently from the same base revisi
 Offer all 384 fresh demonstration episodes to B, C and D. Sample four candidates per episode in precommitted seed order. Retain the first eligible seed on each side of a given city pair, or neither. No ranking by G or post hoc shortening. For each arm and family report offered, structurally valid, cleared, rejected by reason, lost to an incomplete pair and selected counts.
 
 A proposed student budget uses four city pairs per skill, host and city cell, giving 96 city pairs or 192 complete demonstrations per arm. Select a common set of pairs for B–D subject to identical totals of unmasked assistant tokens across arms. A binary selection variable for each common pair contributes its per-arm token counts to two equality constraints, B = C and C = D. Add the cell quotas above. Break feasible ties by preferring earlier pairs in the precommitted manifest order. Use 24 updates of four pairs, one pass, the same pair order and the same imitation rule. Count no padding or result tokens toward the match. If common coverage or exact token matching is infeasible, stop and report the shortfall and each arm's attainable totals. Do not loosen admission, duplicate demonstrations or borrow evaluation cases. These matching constraints are proposed for the later study and have no evidence of feasibility yet.
+
+## Proposed development decision
+
+Use [development](../../../world/v2/planning.py) on all 768 scheduled development slots before opening the sealed panel. D must complete ten more city pairs than C out of 96, or better, and strictly more than A and B. Compare critical incident classes by slot and total avoidable questions with C. Neither may regress. All qualifications, including the target size, must be agreed before collection. This is a practical hurdle for spending the holdout. The sealed primary rule below remains unchanged.
 
 ## Analysis locked before holdout access
 

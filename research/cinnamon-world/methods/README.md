@@ -1,15 +1,30 @@
-# Can a teacher make a harder errand easier to learn?
+# Pedagogical RL for a pickup that fits the trip
+
+**The product promise is one reliable answer before checkout.** A commuter tells the app when they have to be home. The assistant uses that deadline, asks once if it is missing, checks the current shop and trip, then hands control back. A one-minute queue change can turn an 18:10 arrival into 18:25. The person needs to know before paying.
+
+[Product and buyer](product.md) · [Recorded Mini failures](recorded.md) · [Implementation gates](engineering.md) · [PERT and slack](schedule.md) · [Backend tests](backend.md) · [Experiment](protocol.md) · [Budget](compute.md)
+
+## The first experiment to fund
+
+**Can the untuned model finish after one question?** On 16 historical scripts with a missing detail, Mini had 11 invalid openings, asked five targeted questions and passed zero complete scripts. This motivates checking the native interface and fresh follow-up evidence first. A corrected interface can itself account for a gain.
+
+1. **Prove the transport.** Force an ordinary token outside the top choice. Demand both log probabilities on the identical visible prefix, exact call boundaries and zero leakage. Stop if the backend cannot supply them.
+2. **Prove a complete task.** Use the first 16 ordinary slots in the planned independent probe. Target at least six of eight matched known/missing pairs, at least seven of eight known-detail passes and zero invalid responses, critical incidents or unnecessary questions.
+3. **Prove that teaching helps.** Only after privilege, optimizer and data-coverage checks, compare students with matched training budgets. Aim for ten additional complete city pairs out of 96 at development for the reachability teacher over the success-only teacher. Keep the independent sealed decision separate.
+4. **Prove a reason to buy.** Compare with a deadline field and a conventional assistant using the same deterministic planner. Test verified resolutions and safety in shadow mode before any commercial rollout.
+
+These are proposed gates. This repository contains a replay of prior Mini outputs, scripted world tests, a dependency schedule and mathematical fixtures. No new Mini inference, training, sealed comparison or customer trial occurred. The 48 open examples stay out of fitting and model selection.
+
+## Learning hypothesis
 
 **Proposed comparison.** Give two copies of Inkling 2 Mini the same practice opportunities. One teacher earns credit for solving the entire errand. The other earns more credit for solutions the frozen student can follow. After imitation, test each student alone. Success requires getting both sides of a changed fact right in the same city. Track unsafe actions and needless questions alongside success.
 
-**Evidence so far.** Only the arithmetic and interface checks below ran. They use anonymous tokens, fixed log probabilities and two abstract counting units. No Mini output, private world, optimizer step, live capability check or sealed score was obtained. The 48 open episodes are design examples and stay out of model selection and training.
-
 ## What can be checked now
 
-Run these commands from the repository root with Python 3.12. Everything in this section works offline.
+Run these commands from the repository root with Python 3.12. The fast checks use the standard library and work offline.
 
 ```sh
-python3 -m unittest discover -s tests -p test_world_methods.py
+bash scripts/check_world.sh --fast
 python3 -m world.v2.methods | diff -u research/cinnamon-world/methods/checks.json -
 ```
 
