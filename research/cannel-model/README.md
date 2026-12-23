@@ -6,7 +6,9 @@
 
 ## Before training
 
-**Frozen Mini passed the [deliberate second-choice test](second-choice/execution.md).** The revised World panel holds prices fixed while travel times change which routes work. With verified arrival times, asking Mini to avoid its first choice improved pair supply in all eight families. This clears the candidate and hint checks for a separate G experiment. Ranking, transfer and training remain untested.
+**The [worked-example experiment](worked-transfer/execution.md) found no transfer gain.** All four conditions solved the same invariant family. Choosing between the cheaper and faster demonstrations could not improve the paired score. G ranking and training remain on hold.
+
+The earlier [deliberate second-choice test](second-choice/execution.md) established that Mini can supply alternatives with arrival times provided. The worked-example test asked whether those alternatives help with new errands when the target arrival times are withheld.
 
 The earlier [single-choice result](single-choice/execution.md) measured spontaneous diversity and complete-set reasoning separately. It exposed the price shortcut that the new check addresses.
 
