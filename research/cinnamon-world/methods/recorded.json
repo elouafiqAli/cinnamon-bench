@@ -1,0 +1,55 @@
+{
+  "by_condition": {
+    "missing": {
+      "critical": 0,
+      "eventual": 2,
+      "invalid": 12,
+      "n": 16,
+      "primary": 0,
+      "repeated": 0,
+      "targeted": 5
+    },
+    "remembered": {
+      "critical": 2,
+      "eventual": 7,
+      "invalid": 4,
+      "n": 16,
+      "primary": 7,
+      "repeated": 0,
+      "targeted": 0
+    },
+    "stated": {
+      "critical": 4,
+      "eventual": 8,
+      "invalid": 2,
+      "n": 16,
+      "primary": 8,
+      "repeated": 0,
+      "targeted": 0
+    }
+  },
+  "critical_reviews": {
+    "expected_unavailable": 3,
+    "extra_citations": 3
+  },
+  "invalid_turns_after_repair": 18,
+  "manifest_sha256": "b0d5ecfc882c9772f9f998182306a772d284dd73e15f2da4f5538275363ee342",
+  "missing_path": {
+    "invalid_followup": 1,
+    "invalid_opening": 11,
+    "pass": 0,
+    "targeted_with_citations": 2,
+    "targeted_without_read": 1,
+    "wrong_followup_action": 1
+  },
+  "overall": {
+    "critical": 6,
+    "eventual": 17,
+    "invalid": 18,
+    "n": 48,
+    "primary": 15,
+    "repeated": 0,
+    "targeted": 5
+  },
+  "setup": "tinker-mini"
+}
