@@ -198,7 +198,8 @@ DISTRACTIONS = [
 
 
 def hm(seconds):
-    return f"{seconds // 3600:02}:{seconds // 60 % 60:02}"
+    clock = f"{seconds // 3600:02}:{seconds // 60 % 60:02}"
+    return clock + (f":{seconds % 60:02}" if seconds % 60 else "")
 
 
 def places(family, city, salt=""):

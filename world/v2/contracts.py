@@ -104,7 +104,7 @@ class Person:
         self.state = "asking"
         self.questions = set()
 
-    def respond(self, decision, field=None, scripted=None):
+    def respond(self, decision, field=None, scripted=None, *, direct_ok=True):
         if self.state != "asking":
             raise ValueError("closed turn")
         if decision == "clarify":
@@ -113,6 +113,9 @@ class Person:
                 return "I already gave you that information. I'll leave it."
             self.questions.add(field)
             return scripted
+        if decision == "unavailable" and not direct_ok:
+            self.state = "paused"
+            return "I'll skip the stop and look for another plan."
         self.state, reply = {
             "review": ("review_open", "I'll check it myself before confirming."),
             "manage": (

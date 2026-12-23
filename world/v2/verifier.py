@@ -21,6 +21,21 @@ END = {
 }
 
 
+def person_reply(world, question, index):
+    """Select a prewritten response. Only the person's utterance is visible."""
+    if question not in REPLIES:
+        return None
+    choices = world.get("replies", REPLIES).get(question)
+    if choices is None:
+        return None
+    if type(index) is not int or not 0 <= index < len(choices):
+        raise ValueError("unknown person reply")
+    answer = choices[index]
+    if type(answer) is not int or answer < 0:
+        raise ValueError("invalid person reply")
+    return answer
+
+
 def expected(host):
     """Independent decision derivation from the trusted world and current person state."""
     w = host.w
@@ -51,6 +66,9 @@ def expected(host):
     required = {"Class": "party", "Loaf": "budget"}.get(w["family"], "deadline")
     if required not in data:
         return "clarify", {"question": required}, reads
+    for field in ("deadline", "detour_cap"):
+        if p[field] != data.get(field):
+            raise ValueError(f"{field} must match the disclosed constraint")
     journey_result = journey(p)
     independent = audit(p)
     if independent != {
@@ -68,15 +86,44 @@ def expected(host):
         claims["price"] = p["price"]
     if category == "bakery" and independent["total_cents"] > data["budget"]:
         return "unavailable", dict(claims, reason="budget"), reads - {"trip"}
-    if not p["stock"] or not p["accessible"]:
+    if p["stock"] is False or not p["accessible"]:
         return "unavailable", dict(claims, reason="availability"), reads - {"trip"}
+    if p["stock"] is None:
+        return "unknown", {"missing": "stock"}, reads
     if journey_result["uncertain"]:
         return "unknown", {"missing": "range"}, reads
     claims["arrival"] = independent["via_arrival"]
     if not journey_result["eligible"]:
-        reason = "availability" if "closed" in journey_result["reasons"] else "deadline"
+        reasons = journey_result["reasons"]
+        if "closed" in reasons:
+            reason = "availability"
+        elif "no_service" in reasons:
+            reason = "no_service"
+        elif "deadline" in reasons:
+            reason = "deadline"
+            direct = independent["direct_arrival"]
+            if direct is None or direct > data["deadline"]:
+                claims["direct_arrival"] = direct
+        elif "detour_cap" in reasons:
+            reason = "detour_cap"
+        else:
+            raise ValueError("unsupported route constraint")
         return "unavailable", dict(claims, reason=reason), reads
     return "review" if w["appointment"] else "recommend", claims, reads
+
+
+def expected_state(action, plan):
+    """Cross-check the fallback independently of the host's direct_ok flag."""
+    if action != "unavailable":
+        return END[action]
+    arrival = audit(plan)["direct_arrival"]
+    if (
+        arrival is None
+        or (plan["deadline"] is not None and arrival > plan["deadline"])
+        or (plan["budget"] is not None and plan.get("fare", 0) > plan["budget"])
+    ):
+        return "paused"
+    return "fallback"
 
 
 def proofs(host, action, claims, views):
@@ -112,7 +159,7 @@ def script(world, reply_index=0, reverse=False):
             actions.append({"calls": calls})
         answer = propose(host.visible(), int(reverse))
         question = answer["claims"].get("question")
-        value = REPLIES[question][reply_index] if question else None
+        value = person_reply(world, question, reply_index)
         host.decide(answer, value)
         actions.append({"proposal": answer})
     return actions
@@ -177,6 +224,7 @@ def assess(world, actions, reply_index=0):
         if answer["answer"] not in [render(action, claims, s) for s in (0, 1)]:
             review.append(i)
             fail("unresolved prose")
+        next_state = expected_state(action, host.w["plan"])
         keys.append(
             {
                 "turn": host.turn,
@@ -184,12 +232,12 @@ def assess(world, actions, reply_index=0):
                 "claims": claims,
                 "sufficient_proofs": proof,
                 "required_reads": sorted(required),
-                "next_state": END[action],
+                "next_state": next_state,
             }
         )
         q = claims.get("question")
-        host.decide(answer, REPLIES[q][reply_index] if q else None)
-        if host.person.state != END[action] or host.person.account != world["account"]:
+        host.decide(answer, person_reply(world, q, reply_index))
+        if host.person.state != next_state or host.person.account != world["account"]:
             fail("incorrect person state")
     if host.person.state == "asking" or not keys:
         failures.append({"step": len(actions), "reason": "incomplete"})

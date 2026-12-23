@@ -252,9 +252,8 @@ class Host:
         self.log("assistant", "decide", proposal, "assistant")
         q = proposal["claims"].get("question")
         w = self.w
-        field = {"workshop": "party", "loaf": "budget", "coffee": "deadline"}
-        topic = next((k for k in field if k in w["request"].lower()), None)
-        valid = topic and q == field[topic] and q not in self.disclosed()
+        field = {"Class": "party", "Loaf": "budget"}.get(w["family"], "deadline")
+        valid = w["authorized"] and q == field and q not in self.disclosed()
         scripted = None
         if valid and answer is not None and self.turn < w["turn_limit"]:
             from .stories import hm
@@ -264,7 +263,11 @@ class Host:
                 "party": f"There are {answer} of us.",
                 "budget": f"My total limit today is ${answer / 100:.2f}.",
             }[q]
-        reply = self.person.respond(proposal["decision"], q, scripted)
+        decision = proposal["decision"]
+        direct_ok = decision != "unavailable" or (
+            w["authorized"] and journey(w["plan"])["direct_ok"]
+        )
+        reply = self.person.respond(decision, q, scripted, direct_ok=direct_ok)
         self.log("person", "respond", dict(reply=reply, **self.person.outcome()))
         if self.person.state == "asking":
             w["history"].append({"user": w["request"], "assistant": proposal["answer"]})

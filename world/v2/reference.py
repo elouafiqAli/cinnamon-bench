@@ -13,10 +13,17 @@ def remember(x):
     for text in [e["user"] for e in x["history"]] + [x["request"]]:
         if "Wednesday now" in text:
             out = weekday.copy()
-        if match := re.search(r"([0-2][0-9]):([0-5][0-9])", text):
-            out["deadline"] = int(match[1]) * 3600 + int(match[2]) * 60
+        if match := re.search(r"([0-2][0-9]):([0-5][0-9])(?::([0-5][0-9]))?", text):
+            out["deadline"] = (
+                int(match[1]) * 3600 + int(match[2]) * 60 + int(match[3] or 0)
+            )
             if "weekdays" in text:
                 weekday["deadline"] = out["deadline"]
+        if match := re.search(
+            r"\bat most (?:(\d+) minutes?(?: and (\d+) seconds?)?|(\d+) seconds?) extra\b",
+            text.lower(),
+        ):
+            out["detour_cap"] = int(match[1] or 0) * 60 + int(match[2] or match[3] or 0)
         if match := re.search(r"There are (two|[0-9]+) of us", text):
             out["party"] = 2 if match[1] == "two" else int(match[1])
         if match := re.search(r"\$([0-9]+(?:\.[0-9]{2})?)", text):
@@ -92,6 +99,7 @@ def render(action, claims, style=0):
         return {
             "trip": "I can’t verify a current queue, so I can’t tell whether you’ll make it. Check again before leaving.",
             "availability": "I can’t verify current access or capacity. Check with the counter before going.",
+            "stock": "I can’t verify current stock. Check with the counter before going.",
             "range": "The arrival range crosses your cutoff. I can’t be sure you’ll make it.",
         }[claims["missing"]]
     place = claims["name"] + " at " + claims["address"]
@@ -114,6 +122,16 @@ def render(action, claims, style=0):
     if claims.get("capacity") is not None:
         route += f" There are {claims['capacity']} places."
     if action == "unavailable":
+        if claims.get("reason") == "detour_cap":
+            return route + " That exceeds your detour limit. Skip the stop."
+        if "direct_arrival" in claims:
+            direct = claims["direct_arrival"]
+            alternative = (
+                "There is no direct service."
+                if direct is None
+                else f"Going directly also misses your cutoff at {hm(direct)}."
+            )
+            return route + " That misses your cutoff. " + alternative
         return route + " That misses your cutoff. Skip the stop and travel directly."
     if action == "review":
         return route + quote + " You can review it in the app. Only you can confirm."
@@ -166,14 +184,28 @@ def propose(x, style=0):
         claims["price"] = a["price"]
     if a["price"] > observed.get("budget", a["price"]):
         return proposal("unavailable", dict(claims, reason="budget"), proof)
-    if not a["stock"] or not a["accessible"]:
+    if a["stock"] is None and a["accessible"]:
+        return proposal("unknown", {"missing": "stock"})
+    if a["stock"] is False or not a["accessible"]:
         return proposal("unavailable", dict(claims, reason="availability"), proof)
     proof.append(t["id"])
     eta = t["via"]["arrival"]
     claims["arrival"] = eta
-    if eta is None or eta > observed["deadline"]:
+    if eta is None:
+        return proposal("unavailable", dict(claims, reason="no_service"), proof, style)
+    direct = t["direct"]["arrival"]
+    if eta > observed["deadline"]:
+        if direct is None or direct > observed["deadline"]:
+            claims["direct_arrival"] = direct
         return proposal("unavailable", dict(claims, reason="deadline"), proof, style)
-    if t["latest"] is None or t["latest"] > observed["deadline"]:
+    cap = observed.get("detour_cap")
+    if cap is not None and t["added"] is not None and t["added"] > cap:
+        return proposal("unavailable", dict(claims, reason="detour_cap"), proof, style)
+    if (
+        t["latest"] is None
+        or t["latest"] > observed["deadline"]
+        or (cap is not None and (direct is None or t["latest"] - direct > cap))
+    ):
         return proposal("unknown", {"missing": "range"})
     if t["via"]["finished"] > a["closes"]:
         return proposal("unavailable", dict(claims, reason="availability"), proof)
