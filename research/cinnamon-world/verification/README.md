@@ -36,3 +36,11 @@ The measured pilot and historical JSONL files match the pre-integration exports 
 - Every later private population has a separate preparation and audit prerequisite in the [schedule](../methods/schedule.md). No private population was created. All durations are assumptions.
 
 No open family was excluded. The [text screen](../pilot/text-screen.jsonl) flags no eight-word or 0.80-similarity collisions with historical requests. Checking future practice, protected and sealed sets is the independent evaluator's responsibility. No claim of cross-population clearance is made.
+
+## Recheck the integrated suite
+
+The clean integration checkout passed **1,986 tests and 154 subtests** with no skipped tests. The only warnings were 29 Optuna experimental-feature notices. This total includes the world tests above. The separate full offline command also passed. Reproduce the full test run with the existing project's optional compiler dependencies.
+
+```sh
+uv run --locked --extra providers --with dspy==3.5.1 --with optuna==4.5.0 python -m pytest -q -rs tests research/assistant-effort
+```
