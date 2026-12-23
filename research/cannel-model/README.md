@@ -6,7 +6,9 @@
 
 ## Before training
 
-**Frozen Mini found distinct valid paths too rarely with arrival times supplied.** The [one-token result](single-choice/execution.md) separates route selection from complete-set reasoning. Both advancement gates failed. G ranking and training remain on hold.
+**Frozen Mini passed the [deliberate second-choice test](second-choice/execution.md).** The revised World panel holds prices fixed while travel times change which routes work. With verified arrival times, asking Mini to avoid its first choice improved pair supply in all eight families. This clears the candidate and hint checks for a separate G experiment. Ranking, transfer and training remain untested.
+
+The earlier [single-choice result](single-choice/execution.md) measured spontaneous diversity and complete-set reasoning separately. It exposed the price shortcut that the new check addresses.
 
 **World passed a bounded engineering test. Training remains on hold.** All nine expected outcomes matched and ten faulty attempts were rejected. A deadline-only rule could still guess five of six action labels correctly. The [qualification report](world-gate/README.md) explains why evidence, matched interventions and a useful choice among successful demonstrations matter.
 
