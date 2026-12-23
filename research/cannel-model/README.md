@@ -6,6 +6,8 @@
 
 ## Before training
 
+**The [S7.5 outcome evaluator](outcome-evaluator/README.md) passed offline verification.** It preserves all 192 S7 decisions and separates practical usefulness from permission. Scripted World checks cover clarification, stale evidence, refusal and person-only handoffs. S8 can proceed with strict limits, with flexible scoring reserved for analysis.
+
 **The [S7 constraint matrix](constraint-matrix/execution.md) tested one-cent and one-minute changes on the same errands.** Frozen Mini chose every valid route correctly, but declined only 69 of 128 impossible requests. On 49 of 59 errors it chose a different route that had always been invalid. The host must still enforce both limits.
 
 **The [matched over-budget test](over-budget/execution.md) found fewer correct refusals when the expensive route arrived early.** Only three of seven lost refusals turned into that route. Four became affordable late choices. The effect varied across errands, and the host still needs to enforce both limits.

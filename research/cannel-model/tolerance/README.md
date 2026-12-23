@@ -23,7 +23,9 @@ The difference between 133 and 128 measures a change in scoring the same actions
 
 S7 used the hosted `thinkingmachines/Inkling-2-Mini:peft:65536:free` sampler with no Cannel adapter, worked examples or training updates. The [publisher describes Mini as instruction-tuned](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c/README.md). We use “frozen” to mean its weights were held fixed in our experiment. This is a baseline before Cannel training. We have no comparison to a pre-instruction-tuning checkpoint or a Cannel-trained model. The service exposed a model identifier without an immutable hosted weight digest.
 
-## S8 design recommendation
+## Earlier S8 design recommendation (superseded)
+
+**Update from [S7.5](../outcome-evaluator/README.md).** The next representation experiment keeps strict limits in all three conditions. The historical allowance remains an optional offline sensitivity check. The following earlier proposal is retained for context.
 
 For flexible errands, state the allowance explicitly in all three conditions. Preserve strict limits for hard deadlines and spending caps. Compute signed margins and pass/fail checks against the same authorized maximum in every condition.
 

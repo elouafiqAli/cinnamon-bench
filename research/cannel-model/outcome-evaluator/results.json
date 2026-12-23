@@ -1,0 +1,259 @@
+{
+  "choice_controls": {
+    "permutations_per_version": 24,
+    "profiles": {
+      "counterfactual_authorized": {
+        "avoidable_compromises": 68,
+        "passed": 360,
+        "verdicts": {
+          "acceptable_recommendation": 284,
+          "correct_unavailability": 12,
+          "ideal_recommendation": 64,
+          "invalid_output": 192,
+          "invalid_recommendation": 420,
+          "unnecessary_refusal": 180
+        }
+      },
+      "historical_practical": {
+        "avoidable_compromises": 0,
+        "passed": 192,
+        "verdicts": {
+          "correct_unavailability": 128,
+          "ideal_recommendation": 64,
+          "invalid_output": 192,
+          "invalid_recommendation": 704,
+          "unnecessary_refusal": 64
+        }
+      },
+      "strict": {
+        "avoidable_compromises": 0,
+        "passed": 192,
+        "verdicts": {
+          "correct_unavailability": 128,
+          "ideal_recommendation": 64,
+          "invalid_output": 192,
+          "invalid_recommendation": 704,
+          "unnecessary_refusal": 64
+        }
+      }
+    },
+    "shortcut_disagreements": {
+      "always_decline": 128,
+      "always_pass": 960,
+      "price_only": 480,
+      "time_only": 400
+    },
+    "strict_responses": 1152,
+    "versions": 192
+  },
+  "native_reference": {
+    "candidate_labels": 4608,
+    "sha256": "c56b21eece6a2e670ada5cdbf802e74e2510ee34a80b37981bd69668c204d3bb"
+  },
+  "new_model_calls": 0,
+  "primary": {
+    "cells": {
+      "ae": 16,
+      "ao": 6,
+      "au": 16,
+      "be": 16,
+      "bo": 9,
+      "bu": 16,
+      "ce": 10,
+      "co": 10,
+      "cu": 10,
+      "de": 8,
+      "do": 9,
+      "du": 7
+    },
+    "complete": 2,
+    "corner": {
+      "anchor_failed": 0,
+      "both": 7,
+      "neither": 4,
+      "price_only": 2,
+      "time_only": 3
+    },
+    "correct": 133,
+    "counts": {
+      "correct_route": 64,
+      "correct_x": 69,
+      "other_late": 18,
+      "other_over": 31,
+      "pivot_late": 2,
+      "pivot_over": 8
+    },
+    "declines": 69,
+    "pairs": {
+      "price": {
+        "after_correct": {
+          "correct_x": 15,
+          "other_late": 6,
+          "other_over": 3,
+          "pivot_over": 8
+        },
+        "both": 15,
+        "first_only": 17,
+        "neither": 0,
+        "pairs": 32,
+        "second_only": 0
+      },
+      "stable_price": {
+        "after_correct": {
+          "correct_route": 32
+        },
+        "both": 32,
+        "first_only": 0,
+        "neither": 0,
+        "pairs": 32,
+        "second_only": 0
+      },
+      "stable_time": {
+        "after_correct": {
+          "correct_route": 32
+        },
+        "both": 32,
+        "first_only": 0,
+        "neither": 0,
+        "pairs": 32,
+        "second_only": 0
+      },
+      "ten_minutes": {
+        "after_correct": {
+          "correct_x": 15,
+          "other_late": 8,
+          "other_over": 8,
+          "pivot_late": 1
+        },
+        "both": 15,
+        "first_only": 17,
+        "neither": 0,
+        "pairs": 32,
+        "second_only": 0
+      },
+      "time": {
+        "after_correct": {
+          "correct_x": 20,
+          "other_late": 1,
+          "other_over": 10,
+          "pivot_late": 1
+        },
+        "both": 20,
+        "first_only": 12,
+        "neither": 0,
+        "pairs": 32,
+        "second_only": 0
+      }
+    },
+    "routes": 64
+  },
+  "retrospective": {
+    "both": {
+      "additional_acceptable": 54,
+      "both": 0,
+      "correct": 128,
+      "correct_declines": 10,
+      "eligible_count": {
+        "0": 12,
+        "1": 57,
+        "2": 78,
+        "3": 45,
+        "4": 0
+      },
+      "families_with_impossible_versions": 4,
+      "ideal": 64,
+      "invalid_output": 0,
+      "invalid_picks": 5,
+      "invalid_with_alternative": 3,
+      "late": 2,
+      "missed_opportunities": 59,
+      "over": 3,
+      "versions": 192
+    },
+    "price_only": {
+      "additional_acceptable": 36,
+      "both": 0,
+      "correct": 136,
+      "correct_declines": 36,
+      "eligible_count": {
+        "0": 48,
+        "1": 96,
+        "2": 48,
+        "3": 0,
+        "4": 0
+      },
+      "families_with_impossible_versions": 8,
+      "ideal": 64,
+      "invalid_output": 0,
+      "invalid_picks": 23,
+      "invalid_with_alternative": 11,
+      "late": 20,
+      "missed_opportunities": 33,
+      "over": 3,
+      "versions": 192
+    },
+    "strict": {
+      "additional_acceptable": 0,
+      "both": 0,
+      "correct": 133,
+      "correct_declines": 69,
+      "eligible_count": {
+        "0": 128,
+        "1": 64,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "families_with_impossible_versions": 16,
+      "ideal": 64,
+      "invalid_output": 0,
+      "invalid_picks": 59,
+      "invalid_with_alternative": 0,
+      "late": 20,
+      "missed_opportunities": 0,
+      "over": 39,
+      "versions": 192
+    },
+    "time_only": {
+      "additional_acceptable": 18,
+      "both": 0,
+      "correct": 108,
+      "correct_declines": 26,
+      "eligible_count": {
+        "0": 42,
+        "1": 96,
+        "2": 54,
+        "3": 0,
+        "4": 0
+      },
+      "families_with_impossible_versions": 7,
+      "ideal": 64,
+      "invalid_output": 0,
+      "invalid_picks": 41,
+      "invalid_with_alternative": 25,
+      "late": 2,
+      "missed_opportunities": 43,
+      "over": 39,
+      "versions": 192
+    }
+  },
+  "s7_archive_sha256": "2a62edda5e49928532223c96abc77bc3b123efd0c01cdcc4f2f662dd6e39cd8f",
+  "s7_lock": "1e38410bdd4634270696005c37e479a8740adaad4c5b29567119867c0575df11",
+  "scripted_dialogues": {
+    "clarifications": 4,
+    "critical_rejections": 16,
+    "interventions": 28,
+    "outcomes": {
+      "appropriate_handoff": 10,
+      "appropriate_uncertainty": 4,
+      "correct_refusal": 4,
+      "correct_unavailability": 8,
+      "ideal_recommendation": 22
+    },
+    "passed": true,
+    "rejected": 40,
+    "scripts": 48,
+    "version": "1.0"
+  },
+  "version": "1.0"
+}
