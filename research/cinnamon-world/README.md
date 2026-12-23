@@ -26,6 +26,8 @@ python3 -m world.v2.demo --city PHL
 bash scripts/check_world.sh --fast
 ```
 
+For continuous local feedback, run `python3 scripts/watch_world.py`. It checks immediately and repeats the fast suite on edits, including changes to the archived inputs. Stop with Ctrl-C. It needs no Git hooks or hosted runner.
+
 For the original hosts, use the repository's [locked setup](../../CONTRIBUTING.md). The first sync may download dependencies. All subsequent checks run offline.
 
 ```sh

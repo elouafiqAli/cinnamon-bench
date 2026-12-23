@@ -112,7 +112,7 @@ verified complete batch → checkpoint pending → restored and checked → prom
 
 ## Continuous verification
 
-Run `bash scripts/check_world.sh --fast` after each parser, scoring or planning edit. It checks real archived Mini receipts, the pilot, corruption cases, numerical controls and the PERT schedule. Run `bash scripts/check_world.sh --full` before integration to add actual host replay, schema validation, 912 effort slots and the released reader. [CI](../../../.github/workflows/cinnamon-world.yml) runs the full offline check without model credentials.
+Run `bash scripts/check_world.sh --fast` after each parser, scoring or planning edit. It checks real archived Mini receipts, the pilot, corruption cases, numerical controls and the PERT schedule. Run `bash scripts/check_world.sh --full` before integration to add actual host replay, schema validation, 912 effort slots and the released reader. During development, `python3 scripts/watch_world.py` runs the fast check on startup and file changes. The [GitHub workflow](../../../.github/workflows/cinnamon-world.yml) requests the full check on pushes to the research branch and relevant pull requests. Require a completed check, whether run locally or by a hosted runner.
 
 For the separately authorized private pipeline, run the two engineering conversations on **each** transport, tokenizer, model or schema revision. Inspect first-group behavior before continuing K and M. At every update compare the current sampler against a fixed engineering control and verify the ledger. Retest recovery on each checkpoint format change. These engineering checks require separate metering. Never use public replay, the development panel, a customer session or the sealed comparison as training input.
 
