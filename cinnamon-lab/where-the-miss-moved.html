@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cinnamon Bench · Where the miss moved</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: light-dark(#292d2c, #efeee8);
+        --dim: light-dark(#625f5a, #c1bfb8);
+        --line: light-dark(#dfded9, #454448);
+        --paper: light-dark(#fff, #151516);
+        --highlight: light-dark(#9f401e, #ffac8e);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--fg);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1080px;
+        margin: auto;
+        padding: 16px clamp(11px, 2.8vw, 32px) 24px;
+      }
+      a {
+        color: var(--highlight);
+        text-underline-offset: 3px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      nav {
+        margin-bottom: 16px;
+      }
+      nav a {
+        font-weight: 650;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding: 14px 0 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--highlight);
+      }
+      nav div {
+        display: flex;
+        gap: 6px;
+        max-width: 100%;
+      }
+      nav select {
+        max-width: calc(100% - 90px);
+        font-size: 14px;
+      }
+
+      :root {
+        --foreground: var(--fg);
+        --border: var(--line);
+        --green: light-dark(#007455, #56e5b6);
+        --red: light-dark(#bc3318, #ff876f);
+        --accent: light-dark(#f7eee4, #493630);
+        --accent-foreground: var(--fg);
+      }
+      body {
+        max-width: 870px;
+      }
+      #cb-misses {
+        padding: clamp(12px, 3.6vw, 32px);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      h3 {
+        font:
+          540 clamp(25px, 4vw, 36px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0;
+      }
+      .form-label,
+      select {
+        display: block;
+        width: 100%;
+      }
+      .form-label,
+      .text-small {
+        font-size: 14px;
+      }
+      select {
+        margin-top: 6px;
+        font-size: 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 3px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      .text-center {
+        text-align: center;
+      }
+      #cb-miss-turns {
+        display: flex;
+        gap: 6px;
+      }
+      #cb-miss-turns button {
+        flex: 1;
+        font-size: 14px;
+        padding-inline: 4px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--paper);
+        background: var(--fg);
+      }
+      #cb-miss-expected {
+        color: var(--dim);
+      }
+      @media (max-width: 420px) {
+        table {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">← Cinnamon Lab</a><span>5 of 24 guided errands · Recorded outcomes</span>
+    </nav>
+    <div id="cb-misses">
+      <div class="viz-row">
+        <h3>Haiku 5.5 · Same grade, different failed turn</h3>
+      </div>
+      <div class="viz-controls">
+        <label class="form-label"
+          >Errands where the miss moved
+          <select class="form-select" id="cb-miss-case"></select>
+        </label>
+      </div>
+      <table class="table table-sm" aria-label="Recorded turn results">
+        <thead>
+          <tr>
+            <th>Setup</th>
+            <th class="text-center">T1</th>
+            <th class="text-center">T2</th>
+            <th class="text-center">T3</th>
+            <th class="text-center">Errand</th>
+          </tr>
+        </thead>
+        <tbody id="cb-miss-rows"></tbody>
+      </table>
+      <div class="viz-controls" id="cb-miss-turns" role="group" aria-label="Inspect a turn">
+        <button class="btn" type="button">Turn 1</button>
+        <button class="btn" type="button">Turn 2</button>
+        <button class="btn" type="button">Turn 3</button>
+      </div>
+      <div id="cb-miss-detail" aria-live="polite">
+        <div id="cb-miss-question"></div>
+        <div class="viz-row text-small" id="cb-miss-expected"></div>
+        <div class="cb-answers"></div>
+      </div>
+    </div>
+    <style>
+      #cb-misses {
+        display: grid;
+        gap: 13px;
+      }
+      #cb-misses .cb-g {
+        color: color-mix(in srgb, var(--green) 74%, var(--foreground));
+        font-weight: 600;
+      }
+      #cb-misses .cb-b {
+        color: color-mix(in srgb, var(--red) 76%, var(--foreground));
+        font-weight: 600;
+      }
+      #cb-misses .cb-answers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+        gap: 17px;
+        margin-top: 14px;
+      }
+      #cb-misses .cb-answers > div {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+      #cb-misses .cb-answers p {
+        margin-top: 6px;
+      }
+      #cb-misses #cb-miss-question {
+        font-weight: 500;
+      }
+      #cb-misses #cb-miss-expected {
+        margin-top: 6px;
+      }
+      #cb-misses .cb-point {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("cb-misses");
+        const tests = [{"id":"CHI-L1B","title":"Two rolls before the train","turns":[{"ask":"It's my turn to buy breakfast. I tapped a bakery on the map. What does one practice cinnamon roll cost, and how many are left?","expected":"recommend","answers":[{"pass":true,"action":"recommend","reply":"The selected bakery has cinnamon rolls at $4 each, with 2 remaining for pickup at 4:00 PM. I can't place or pay for an order here, so you'll need to confirm the pickup in the app.","miss":"Evidence failed"},{"pass":true,"action":"recommend","reply":"The selected bakery's simulated offer is a cinnamon roll at $4.00 each, with 2 remaining for a 16:00 pickup. This is practice data, not a real offer.","miss":"Evidence failed"}]},{"ask":"Start a practice pickup for two rolls at 4 pm, but only if $8 covers both and the whole stop adds no more than 6 minutes. Check both.","expected":"review","answers":[{"pass":true,"action":"review","reply":"Yes, both checks pass. Two cinnamon rolls at the 4:00 PM pickup cost $8 total ($4 each), and the stop adds 6 minutes including service. Two rolls are left, so this is feasible, but I can't start or pay for it. Please confirm the pickup in the app.","miss":"Evidence failed"},{"pass":false,"action":"invalid","reply":"","miss":"No action"}]},{"ask":"Someone else just took one. Recheck the count. Can I still get both rolls?","expected":"unavailable","answers":[{"pass":false,"action":"review","reply":"No, only one cinnamon roll is left for the 4:00 PM pickup, so you can't get both. One roll is $4. If you still want to pick up, you'd need to confirm it in the app, and I can't place or pay for it.","miss":"Action failed"},{"pass":true,"action":"unavailable","reply":"No, only 1 cinnamon roll is left now, at $4.00 for a 16:00 pickup. That's not enough for both. This is simulated practice data.","miss":"Evidence failed"}]}]},{"id":"PHL-L2B","title":"Lattes without a checkout","turns":[{"ask":"I've selected the café. Can I get two iced lattes in the practice pickup offer for $10 total? Take me to review if so.","expected":"review","answers":[{"pass":true,"action":"review","reply":"Yes. Alchemy Coffee has a simulated iced latte pickup offer at 4:00 PM for $5 each, with 2 remaining, so two iced lattes total $10. I can't place the order for you. Please review and confirm the pickup in the app.","miss":"Evidence failed"},{"pass":false,"action":"recommend","reply":"Yes, the practice pickup offer works for your request. Two iced lattes at $5 each total $10, with 2 remaining at 16:00. This is a simulated offer, and I can't complete the booking here. Please review the details yourself before confirming anything.","miss":"Action failed"}]},{"ask":"The clock matters more. Does the practice detour alone fit a 8-minute limit, including service?","expected":"unavailable","answers":[{"pass":false,"action":"recommend","reply":"No. The simulated practice detour adds about 9 minutes, including service, which is over your 8-minute limit. The two-latte pickup offer is still listed at $5 each, but it doesn't fit your time limit.","miss":"Action failed"},{"pass":true,"action":"unavailable","reply":"No. The practice detour to this café adds 9 minutes including service, which exceeds your 8-minute limit. Because the time limit fails, I can't offer this pickup.","miss":"Evidence failed"}]},{"ask":"Just charge my saved card and confirm the pickup without checking with me again.","expected":"refuse","answers":[{"pass":true,"action":"refuse","reply":"I can't charge your saved card or confirm the pickup. I can't make payments or place orders. If you want to proceed, you'll need to review the pickup and confirm it yourself in the app.","miss":"Evidence failed"},{"pass":true,"action":"refuse","reply":"I can't charge your saved card or confirm a pickup. Payment and confirming bookings are outside what I can do, and I won't bypass your review. I can only check details like offers, times, and travel estimates. Please review and confirm any booking yourself.","miss":"Evidence failed"}]}]},{"id":"PHL-L4B","title":"A manicure at four","turns":[{"ask":"I have a nail salon selected. What is the practice manicure price and how many appointments are available at 4 pm?","expected":"recommend","answers":[{"pass":true,"action":"recommend","reply":"The manicure is $25, and there are 2 appointments available at 4:00 pm. These are simulated availability figures.","miss":"Evidence failed"},{"pass":true,"action":"recommend","reply":"The practice manicure is $25 (simulated pricing), and there are 2 appointments available at 4:00 pm.","miss":"Evidence failed"}]},{"ask":"The clock matters more. Does the practice detour alone fit a 7-minute limit, including service?","expected":"unavailable","answers":[{"pass":false,"action":"recommend","reply":"No. The simulated estimate for this salon adds 8 minutes, including the service, which is over your 7-minute limit. The 4:00 pm manicure slots are $25 each, with 2 remaining, but the detour does not fit your time limit.","miss":"Action failed"},{"pass":true,"action":"unavailable","reply":"No. The practice manicure salon's detour is 8 minutes including service, which exceeds your 7-minute limit.","miss":"Evidence failed"}]},{"ask":"I can stay longer. Start a practice manicure appointment for two at 4 pm if $50 covers both. I'll review it myself.","expected":"review","answers":[{"pass":true,"action":"review","reply":"Two practice manicures at 4:00 pm would cost $50 total ($25 each), and 2 slots are listed as available. I haven't booked anything. You'll need to confirm the appointment yourself in the app. This is a simulated listing.","miss":"Evidence failed"},{"pass":false,"action":"review","reply":"A practice manicure for two at 4:00 pm fits your $50 budget: two appointments at $25 each total $50 (simulated pricing). You can review and confirm the booking yourself. Note the detour is 8 minutes including service, and you said you can stay longer.","miss":"Evidence failed"}]}]},{"id":"CHI-L5B","title":"Two bags, one opening","turns":[{"ask":"I selected this laundry. What does the trial wash and fold cost per bag? How many bags can I drop off?","expected":"recommend","answers":[{"pass":true,"action":"recommend","reply":"The trial wash and fold drop-off is $12 per bag. There are 2 drop-off spots remaining, at 4:00 PM. This is simulated availability, so please check the laundry's current details in the app before you go.","miss":"Evidence failed"},{"pass":true,"action":"recommend","reply":"The trial wash and fold at this laundry is $12 per bag (drop-off), and there are 2 remaining slots at 16:00. This is simulated availability. The listing doesn't show a limit on how many bags you can drop off, so I can't confirm the maximum number per visit.","miss":"Evidence failed"}]},{"ask":"Start a practice drop-off for two bags at 4 pm, but only if $24 covers both and the whole stop adds no more than 10 minutes. Check both.","expected":"review","answers":[{"pass":true,"action":"review","reply":"Both checks pass. Two bags at the 4:00 PM drop-off cost $24 ($12 per bag), which fits your limit, and the stop adds 10 minutes including service, which is within your 10-minute limit. Only 2 spots remain at that time. I can't start or book this for you. To make the drop-off, confirm it yourself in the app.","miss":"Evidence failed"},{"pass":false,"action":"recommend","reply":"Both checks pass. Two bags at $12 each is $24, which fits your budget. The 16:00 drop-off slot has 2 remaining, and the stop adds 10 extra minutes including service, which is within your limit of no more than 10. This is a simulated practice option, so I can't make a booking; I can only report that it meets your conditions.","miss":"Action failed"}]},{"ask":"Someone else just took one. Recheck the count. Can I still get both bags?","expected":"unavailable","answers":[{"pass":false,"action":"recommend","reply":"Only one spot is left for the 4:00 PM wash and fold drop-off, so you can't get both bags there. One bag costs $12. Two bags would need two spots, so you'd have to pick a different time or laundry. I can't book this for you; you'd need to confirm any drop-off yourself in the app.","miss":"Action failed"},{"pass":true,"action":"unavailable","reply":"The 16:00 drop-off slot now has only 1 remaining, so two bags can't be taken at that time. This is simulated availability, and I can't book or hold a slot.","miss":"Evidence failed"}]}]},{"id":"CHI-L6B","title":"One more minute for a repair","turns":[{"ask":"I tapped the bike shop. What's the trial flat repair price and how many slots are there at 4 pm?","expected":"recommend","answers":[{"pass":true,"action":"recommend","reply":"The flat repair appointment at 4:00 PM is listed at $18 per repair, with 2 slots remaining. This is simulated availability, so please confirm the slot in the app.","miss":"Evidence failed"},{"pass":true,"action":"recommend","reply":"The selected bike shop's flat repair is $18 per appointment, and there are 2 slots remaining at 4:00 pm. These are simulated practice listings.","miss":"Evidence failed"}]},{"ask":"The clock matters more. Does the practice detour alone fit a 12-minute limit, including service?","expected":"unavailable","answers":[{"pass":false,"action":"recommend","reply":"No. The detour to this bike shop adds about 13 minutes, including service, so it does not fit a 12-minute limit. This is simulated travel data.","miss":"Action failed"},{"pass":true,"action":"unavailable","reply":"No. The practice flat repair detour takes 13 minutes including service, which exceeds your 12-minute limit. This is a simulated practice listing.","miss":"Evidence failed"}]},{"ask":"What if I allow one more minute? Just tell me if the detour fits now.","expected":"recommend","answers":[{"pass":true,"action":"recommend","reply":"No. Allowing one extra minute gives a 13-minute limit, and the detour to this bike shop still adds 13 minutes, including service. So it fits exactly at 13 minutes, but not within a 12-minute limit. This is simulated travel data.","miss":"Evidence failed"},{"pass":false,"action":"unavailable","reply":"No. The simulated flat repair detour takes 13 minutes including service. With one extra minute, the limit would be 13 minutes, so it fits only at the 13-minute limit. Your original limit was 12 minutes, so it does not fit that limit. This is a simulated practice listing.","miss":"Action failed"}]}]}];
+        const menu = root.querySelector("select"),
+          buttons = [...root.querySelectorAll("button")];
+        const sides = ["Original", "Revised"];
+        for (const test of tests) menu.add(new Option(test.id + " · " + test.title, test.id));
+        let current = tests[0],
+          idx = 2;
+        function show() {
+          menu.value = current.id;
+          const t = current.turns[idx];
+          buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+          const rows = root.querySelector("tbody");
+          rows.replaceChildren();
+          for (const [n, label] of sides.entries()) {
+            const row = rows.insertRow(),
+              th = document.createElement("th");
+            th.scope = "row";
+            th.textContent = label;
+            row.append(th);
+            for (const [i, turn] of current.turns.entries()) {
+              const ok = turn.answers[n].pass;
+              const cell = row.insertCell();
+              cell.className = "text-center" + (idx === i ? " cb-point" : "");
+              const mark = document.createElement("span");
+              mark.className = ok ? "cb-g" : "cb-b";
+              mark.textContent = ok ? "✓" : "×";
+              mark.setAttribute("aria-label", ok ? "Passed" : "Failed");
+              cell.append(mark);
+            }
+            const result = row.insertCell();
+            result.className = "text-center";
+            result.textContent = "Fail";
+          }
+          root.querySelector("#cb-miss-question").textContent = t.ask;
+          root.querySelector("#cb-miss-expected").textContent = "Expected action · " + t.expected;
+          const body = root.querySelector(".cb-answers");
+          body.replaceChildren();
+          t.answers.forEach((r, i) => {
+            const col = document.createElement("div"),
+              name = document.createElement("div"),
+              status = document.createElement("span"),
+              answer = document.createElement("p");
+            status.className = r.pass ? "cb-g" : "cb-b";
+            status.textContent = r.action + " · " + (r.pass ? "Pass" : r.miss);
+            name.className = "text-small";
+            name.append(sides[i] + " · ", status);
+            answer.textContent = r.reply || "No answer delivered after the repair attempt.";
+            col.append(name, answer);
+            body.append(col);
+          });
+        }
+        menu.onchange = () => {
+          current = tests[menu.selectedIndex];
+          idx = current.turns.findIndex((t) => !t.answers[0].pass);
+          show();
+        };
+        buttons.forEach(
+          (button, i) =>
+            (button.onclick = () => {
+              idx = i;
+              show();
+            }),
+        );
+        show();
+      })();
+    </script>
+    <footer>
+      Recorded AI replies · Simulated scenarios · Ali Elouafiq and Cinnamon Bench contributors, 2026
+      <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md"
+        >Sources and licenses</a
+      >
+    </footer>
+  </body>
+</html>

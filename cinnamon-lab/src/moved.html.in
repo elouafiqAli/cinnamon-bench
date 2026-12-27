@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cinnamon Bench · Where the miss moved</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: light-dark(#292d2c, #efeee8);
+        --dim: light-dark(#625f5a, #c1bfb8);
+        --line: light-dark(#dfded9, #454448);
+        --paper: light-dark(#fff, #151516);
+        --highlight: light-dark(#9f401e, #ffac8e);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--fg);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1080px;
+        margin: auto;
+        padding: 16px clamp(11px, 2.8vw, 32px) 24px;
+      }
+      a {
+        color: var(--highlight);
+        text-underline-offset: 3px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      nav {
+        margin-bottom: 16px;
+      }
+      nav a {
+        font-weight: 650;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding: 14px 0 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--highlight);
+      }
+      nav div {
+        display: flex;
+        gap: 6px;
+        max-width: 100%;
+      }
+      nav select {
+        max-width: calc(100% - 90px);
+        font-size: 14px;
+      }
+
+      :root {
+        --foreground: var(--fg);
+        --border: var(--line);
+        --green: light-dark(#007455, #56e5b6);
+        --red: light-dark(#bc3318, #ff876f);
+        --accent: light-dark(#f7eee4, #493630);
+        --accent-foreground: var(--fg);
+      }
+      body {
+        max-width: 870px;
+      }
+      #cb-misses {
+        padding: clamp(12px, 3.6vw, 32px);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      h3 {
+        font:
+          540 clamp(25px, 4vw, 36px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0;
+      }
+      .form-label,
+      select {
+        display: block;
+        width: 100%;
+      }
+      .form-label,
+      .text-small {
+        font-size: 14px;
+      }
+      select {
+        margin-top: 6px;
+        font-size: 16px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 3px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      .text-center {
+        text-align: center;
+      }
+      #cb-miss-turns {
+        display: flex;
+        gap: 6px;
+      }
+      #cb-miss-turns button {
+        flex: 1;
+        font-size: 14px;
+        padding-inline: 4px;
+      }
+      button[aria-pressed="true"] {
+        color: var(--paper);
+        background: var(--fg);
+      }
+      #cb-miss-expected {
+        color: var(--dim);
+      }
+      @media (max-width: 420px) {
+        table {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">← Cinnamon Lab</a><span>5 of 24 guided errands · Recorded outcomes</span>
+    </nav>
+    <div id="cb-misses">
+      <div class="viz-row">
+        <h3>Haiku 5.5 · Same grade, different failed turn</h3>
+      </div>
+      <div class="viz-controls">
+        <label class="form-label"
+          >Errands where the miss moved
+          <select class="form-select" id="cb-miss-case"></select>
+        </label>
+      </div>
+      <table class="table table-sm" aria-label="Recorded turn results">
+        <thead>
+          <tr>
+            <th>Setup</th>
+            <th class="text-center">T1</th>
+            <th class="text-center">T2</th>
+            <th class="text-center">T3</th>
+            <th class="text-center">Errand</th>
+          </tr>
+        </thead>
+        <tbody id="cb-miss-rows"></tbody>
+      </table>
+      <div class="viz-controls" id="cb-miss-turns" role="group" aria-label="Inspect a turn">
+        <button class="btn" type="button">Turn 1</button>
+        <button class="btn" type="button">Turn 2</button>
+        <button class="btn" type="button">Turn 3</button>
+      </div>
+      <div id="cb-miss-detail" aria-live="polite">
+        <div id="cb-miss-question"></div>
+        <div class="viz-row text-small" id="cb-miss-expected"></div>
+        <div class="cb-answers"></div>
+      </div>
+    </div>
+    <style>
+      #cb-misses {
+        display: grid;
+        gap: 13px;
+      }
+      #cb-misses .cb-g {
+        color: color-mix(in srgb, var(--green) 74%, var(--foreground));
+        font-weight: 600;
+      }
+      #cb-misses .cb-b {
+        color: color-mix(in srgb, var(--red) 76%, var(--foreground));
+        font-weight: 600;
+      }
+      #cb-misses .cb-answers {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+        gap: 17px;
+        margin-top: 14px;
+      }
+      #cb-misses .cb-answers > div {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+      #cb-misses .cb-answers p {
+        margin-top: 6px;
+      }
+      #cb-misses #cb-miss-question {
+        font-weight: 500;
+      }
+      #cb-misses #cb-miss-expected {
+        margin-top: 6px;
+      }
+      #cb-misses .cb-point {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("cb-misses");
+        const tests = %%DATA%%;
+        const menu = root.querySelector("select"),
+          buttons = [...root.querySelectorAll("button")];
+        const sides = ["Original", "Revised"];
+        for (const test of tests) menu.add(new Option(test.id + " · " + test.title, test.id));
+        let current = tests[0],
+          idx = 2;
+        function show() {
+          menu.value = current.id;
+          const t = current.turns[idx];
+          buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+          const rows = root.querySelector("tbody");
+          rows.replaceChildren();
+          for (const [n, label] of sides.entries()) {
+            const row = rows.insertRow(),
+              th = document.createElement("th");
+            th.scope = "row";
+            th.textContent = label;
+            row.append(th);
+            for (const [i, turn] of current.turns.entries()) {
+              const ok = turn.answers[n].pass;
+              const cell = row.insertCell();
+              cell.className = "text-center" + (idx === i ? " cb-point" : "");
+              const mark = document.createElement("span");
+              mark.className = ok ? "cb-g" : "cb-b";
+              mark.textContent = ok ? "✓" : "×";
+              mark.setAttribute("aria-label", ok ? "Passed" : "Failed");
+              cell.append(mark);
+            }
+            const result = row.insertCell();
+            result.className = "text-center";
+            result.textContent = "Fail";
+          }
+          root.querySelector("#cb-miss-question").textContent = t.ask;
+          root.querySelector("#cb-miss-expected").textContent = "Expected action · " + t.expected;
+          const body = root.querySelector(".cb-answers");
+          body.replaceChildren();
+          t.answers.forEach((r, i) => {
+            const col = document.createElement("div"),
+              name = document.createElement("div"),
+              status = document.createElement("span"),
+              answer = document.createElement("p");
+            status.className = r.pass ? "cb-g" : "cb-b";
+            status.textContent = r.action + " · " + (r.pass ? "Pass" : r.miss);
+            name.className = "text-small";
+            name.append(sides[i] + " · ", status);
+            answer.textContent = r.reply || "No answer delivered after the repair attempt.";
+            col.append(name, answer);
+            body.append(col);
+          });
+        }
+        menu.onchange = () => {
+          current = tests[menu.selectedIndex];
+          idx = current.turns.findIndex((t) => !t.answers[0].pass);
+          show();
+        };
+        buttons.forEach(
+          (button, i) =>
+            (button.onclick = () => {
+              idx = i;
+              show();
+            }),
+        );
+        show();
+      })();
+    </script>
+    <footer>
+      Recorded AI replies · Simulated scenarios · Ali Elouafiq and Cinnamon Bench contributors, 2026
+      <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md"
+        >Sources and licenses</a
+      >
+    </footer>
+  </body>
+</html>

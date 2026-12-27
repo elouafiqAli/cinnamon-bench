@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinnamon Bench · Design lab</title>
+<link rel="icon" href="%%MARK%%">
+<style>%%STYLE%%</style>
+</head><body>
+<header id="mast"></header>
+<main id="main"></main>
+<dialog id="credits"><form method="dialog"><button class="btn">Close</button></form>
+<h2>About this design study</h2>
+<p>An offline reader adapted from <a href="https://github.com/elouafiqAli/cinnamon-bench" target="_blank" rel="noopener">Cinnamon Bench</a> by Ali Elouafiq and contributors, © 2026. New layouts, interactive comparisons and indexes. Original writing and art under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The prototype covers the 24 guided neighborhood errands. Each has three turns and 19 released setups. The 160 city tasks, 48 follow-up scripts and proposed agents are outside this sample.</p>
+<p>Recorded AI-generated replies may be wrong. A green turn means the recorded grader accepted the required reads, decision and evidence. The grader does not check every sentence. An errand passes only if all three turns pass. The prompt reader uses the public system text and schemas, before provider formatting. Recorded rounds omit private model reasoning. Times and model fees come from the records. Prices in cents use the listed rate.</p>
+<h3>Source files</h3>
+<p><code>docs/data/local/</code> supplies cases, pins, listings, simulated records and original runs. <code>docs/data/experiment/</code> and <code>docs/data/luna/</code> supply setup metadata and follow-up runs. <code>cinnamon-lab/assets/guided-prompts.json</code> supplies the instructions. Street geometry is from <code>docs/assets/maps/</code>. The full data and notices are embedded in this document for offline reading.</p>
+<p>Practice offers, inventory and travel times are simulated. No transaction is made. Chicago listings from the <a href="https://data.cityofchicago.org/d/r5kz-chrr" target="_blank" rel="noopener">City of Chicago, Department of Business Affairs and Consumer Protection</a>. Selected trade names, street addresses and approximate coordinates from issued licenses. Categories are editorial. <a href="https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html" target="_blank" rel="noopener">City terms apply</a>. No additional license, endorsement, current opening or service availability is implied.</p>
+<p>Street maps (12 Dec 2026) and Philadelphia storefront data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Listings collected 17 Dec 2026. The selected databases are embedded without modification.</p>
+<details><summary>Original notices, licenses and font credits</summary><pre>%%LICENSE%%</pre></details></dialog>
+<template id="art"><img src="%%ART%%" alt="An elevated train passes over a neighborhood bakery, cafe and barber shop."></template>
+<noscript>Open this file in a browser with JavaScript enabled to inspect the recordings.</noscript>
+<script type="application/json" id="db">%%DATA%%</script>
+<script>%%CODE%%</script>
+</body></html>

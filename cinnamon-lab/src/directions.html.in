@@ -1,0 +1,2064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cinnamon Bench · Six design directions</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: light-dark(#292d2c, #efeee8);
+        --dim: light-dark(#625f5a, #c1bfb8);
+        --line: light-dark(#dfded9, #454448);
+        --paper: light-dark(#fff, #151516);
+        --highlight: light-dark(#9f401e, #ffac8e);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--fg);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1080px;
+        margin: auto;
+        padding: 16px clamp(11px, 2.8vw, 32px) 24px;
+      }
+      a {
+        color: var(--highlight);
+        text-underline-offset: 3px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      nav {
+        margin-bottom: 16px;
+      }
+      nav a {
+        font-weight: 650;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding: 14px 0 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--highlight);
+      }
+      nav div {
+        display: flex;
+        gap: 6px;
+        max-width: 100%;
+      }
+      nav select {
+        max-width: calc(100% - 90px);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Design directions">
+      <a href="index.html">← Cinnamon Lab</a>
+      <div>
+        <button aria-label="Previous design" data-shift="-1">←</button>
+        <select aria-label="Select a design" id="view"></select>
+        <button aria-label="Next design" data-shift="1">→</button>
+      </div>
+      <span id="position" aria-live="polite"></span>
+    </nav>
+    <div id="cinnamon-directions" class="directions" aria-label="Six ways to present Cinnamon Bench">
+      <section
+        data-variant="Interactive paper"
+        aria-label="Cinnamon Bench as an interactive scientific paper"
+        class="cbv"
+      >
+        <article class="cbm paper" aria-label="Research paper">
+          <div class="pubhead cbline">
+            <strong>Cinnamon <em>Bench</em></strong>
+            <span class="cbmono">Field studies &nbsp; / &nbsp; Memory</span>
+          </div>
+          <div class="pbcontent">
+            <div class="pbcopy">
+              <div class="cbmono">Case 06 &nbsp; · &nbsp; Chicago</div>
+              <h2>The backup became <em>the original.</em></h2>
+              <p>
+                A customer picked Marquette Park, then named Portage Park as a backup. In the runs with 6
+                and 18 interruptions, the assistant called Portage Park the original kiosk.
+              </p>
+              <p>
+                The host kept both requests in the prompt. The
+                <button class="cbref" data-cb="paper" data-value="context">recap</button> preserved their
+                order. The
+                <button class="cbref" data-cb="paper" data-value="evidence">cited record</button> shows
+                which kiosk the assistant chose.
+              </p>
+            </div>
+            <div class="pbfig">
+              <div class="poster">
+                <svg
+                  viewBox="0 0 360 204"
+                  role="img"
+                  aria-label="Illustration of a Chicago park and the city skyline on a postcard"
+                >
+                  <defs>
+                    <pattern id="cbwin" width="9" height="11" patternUnits="userSpaceOnUse">
+                      <rect width="4" height="6" fill="#feeac1" opacity=".53" />
+                    </pattern>
+                    <path
+                      id="cbcity"
+                      d="M0 147V96h17V80h12v6h7v42h9V91h18v-8h8v-9h15v9h7v37h7V62h10V42h4V29h3v13h10v20h5v54h8V88h14V73h17v54h10V94h20v26h8V76h9V58h10v18h7v43h8V91h22V72h9v10h18v33h15V97h25v32h9V82h19v65Z"
+                    />
+                  </defs>
+                  <rect width="360" height="204" fill="#f7cb8d" />
+                  <circle cx="254" cy="65" r="40" fill="#de6237" />
+                  <path d="M0 45h65l13 3H0m183 7h109l12 3H162m-28 9h69l-20 3h-57" fill="#fff0ca" />
+                  <use href="#cbcity" fill="#587b7b" />
+                  <use href="#cbcity" fill="url(#cbwin)" />
+                  <path d="M0 137q34-22 76-10t86-6q29-9 53 2t65 0q39-16 80-10v64H0" fill="#295a54" />
+                  <path d="M0 145q75-8 150-2t140 0l70-3v64H0" fill="#649e93" />
+                  <path
+                    d="M40 152h129l-48 3H31m170-3h75l-22 3h-39M9 163h108l-40 2H5m145 3h117l-14 3h-78"
+                    fill="#fce6b9"
+                  />
+                  <path d="M0 145q46 24 150 33t210-22v48H0" fill="#163e38" />
+                  <path
+                    d="M38 163v-61M17 129l21 19 20-37m265 78-2-113m-27 32 28 25 30-29"
+                    stroke="#163e38"
+                    stroke-width="5"
+                    fill="none"
+                  />
+                  <g fill="#235248">
+                    <circle cx="5" cy="92" r="37" />
+                    <circle cx="47" cy="90" r="30" />
+                    <circle cx="14" cy="57" r="35" />
+                    <circle cx="346" cy="62" r="39" />
+                    <circle cx="313" cy="80" r="28" />
+                    <circle cx="350" cy="90" r="23" />
+                  </g>
+                  <path
+                    d="M16 46Q41 24 58 56Q81 53 77 91L50 68 46 84 21 69 0 80V42Zm281 3q18-15 34-5l17-15q-37-15-51 20"
+                    fill="#61845c"
+                  />
+                  <path
+                    d="M160 40l10 5 10-7m-31-12 6 4 8-6"
+                    stroke="#163e38"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                </svg>
+                <div class="cbline"><b>Chicago</b><i>Illinois</i></div>
+              </div>
+              <div class="pbcaption">Fig. 1 &nbsp; Two postcard sets · Simulated pickup</div>
+              <div id="cbnote" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="pbfoot cbline">
+            <div class="cbs">Claude Haiku 5.5 · Revised<br />Third scored turn</div>
+            <div class="cbline pbtabs" role="group" aria-label="Recorded interruption counts">
+              <span>Interruptions</span>
+              <button data-cb="depth" data-value="0">0</button>
+              <button data-cb="depth" data-value="6">6</button>
+              <button data-cb="depth" data-value="18">18</button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section
+        data-variant="Memory X-ray"
+        aria-label="Cinnamon Bench as a time machine"
+        class="cbv"
+        hidden
+      >
+        <div class="cbm xray" aria-label="Memory X-ray">
+          <div class="xtop cbline">
+            <b><span class="cblogo">⌁</span> CINNAMON &nbsp; / &nbsp; REPLAY</b
+            ><span class="cbmono">CHI-C6 &nbsp; · &nbsp; Haiku 5.5 revised</span>
+          </div>
+          <div class="xpad">
+            <div class="cbline xtitle">
+              <div>
+                <h2>Memory X-ray</h2>
+                <div class="cbs">What was in the prompt when the user returned?</div>
+              </div>
+              <div class="xseg" aria-label="Recorded run">
+                <button data-cb="depth" data-value="0">0</button>
+                <button data-cb="depth" data-value="6">6</button>
+                <button data-cb="depth" data-value="18">18</button>
+                <span>interruptions</span>
+              </div>
+            </div>
+            <div class="xtimeline">
+              <div id="cbfilm"></div>
+              <div class="xlegend">
+                <span><i></i>Full text</span><span><i></i>Recap</span><span><i></i>Omitted</span
+                ><span><i></i>Current turn</span>
+              </div>
+            </div>
+            <div class="xbody">
+              <div>
+                <div class="cbline cbmono"><span>Inspect history</span><output id="cbpos"></output></div>
+                <input id="cbscrub" type="range" aria-label="Inspect earlier exchange" />
+                <div id="cbexchange" aria-live="polite"></div>
+              </div>
+              <div id="cbfinal" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="xfooter cbmono">
+            Reconstructed host input &nbsp; / &nbsp; Recorded replies &nbsp; / &nbsp; No access to
+            internal memory
+          </div>
+        </div>
+      </section>
+      <section
+        data-variant="Scenario dashboard"
+        aria-label="Cinnamon Bench as a comparative dashboard"
+        class="cbv"
+        hidden
+      >
+        <div class="cbm overview" aria-label="Scenario dashboard">
+          <div class="dbhead cbline">
+            <strong><span class="cbbrand">C</span> Cinnamon Bench</strong
+            ><span>Results &nbsp; / &nbsp; <b>Context study</b></span>
+          </div>
+          <div class="dbbody">
+            <div class="cbline dbtitle">
+              <div>
+                <h2>Which errands get harder?</h2>
+                <div class="cbs">Final turns passed · 19 setups × 2 cities per family</div>
+              </div>
+              <div class="dbunits" role="group" aria-label="Units">
+                <button data-cb="units" data-value="count">Count</button>
+                <button data-cb="units" data-value="rate">%</button>
+              </div>
+            </div>
+            <div class="dbplot">
+              <div>
+                <div class="dbrow cbmono">
+                  <span>Scenario family</span><span>0</span><span>6</span><span>18</span>
+                </div>
+                <div id="cbmatrix"></div>
+                <div class="cbline dbkey">
+                  <span>Interruptions before the last turn</span><span>Fewer passes <i></i> More</span>
+                </div>
+              </div>
+              <div id="cbfamily" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        data-variant="Behavioral search"
+        aria-label="Cinnamon Bench as a behavioral search engine"
+        class="cbv"
+        hidden
+      >
+        <div class="cbm engine" aria-label="Behavioral search">
+          <div class="searchtop cbline">
+            <b>Cinnamon <em>Index</em></b
+            ><span>Guided errands &nbsp; / &nbsp; 1,368 turns</span>
+          </div>
+          <div class="sbody">
+            <div class="searchbox">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <label>Expected <strong>unknown</strong></label>
+              <input
+                id="cbquery"
+                type="search"
+                aria-label="Search questions, replies, models or cities for cases requiring unknown"
+                placeholder="Search replies, models, cities…"
+              />
+            </div>
+            <div class="stabs" role="group" aria-label="Behavior filter">
+              <button data-cb="filter" data-value="miss">Said unknown but failed</button>
+              <button data-cb="filter" data-value="wrong">Other action</button>
+              <button data-cb="filter" data-value="pass">Passed</button>
+            </div>
+            <div class="cbline smeta">
+              <span id="cbhits" aria-live="polite"></span>
+              <div>
+                <button data-cb="page" data-value="-1" aria-label="Previous result">←</button>
+                <button data-cb="page" data-value="1" aria-label="Next result">→</button>
+              </div>
+            </div>
+            <div id="cbresult" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section
+        data-variant="What-if lab"
+        aria-label="Cinnamon Bench as a counterfactual playground"
+        class="cbv"
+        hidden
+      >
+        <div class="cbm sandbox" aria-label="What-if lab">
+          <div class="cbline shophead">
+            <b>Cinnamon <i>Lab</i></b
+            ><span class="cbmono">What if? &nbsp; / &nbsp; Chicago</span>
+          </div>
+          <div class="labbody">
+            <div class="leftlab">
+              <div class="cbmono">Simulated inventory</div>
+              <h2>How many sets can I pick up?</h2>
+              <div class="labtabs" role="group" aria-label="Choose a kiosk">
+                <button data-cb="shop" data-value="0">Original kiosk</button>
+                <button data-cb="shop" data-value="1">Plan B</button>
+              </div>
+              <div class="qty">
+                <button data-cb="qty" data-value="-1" aria-label="One fewer set">−</button
+                ><output id="cbqty"></output
+                ><button data-cb="qty" data-value="1" aria-label="One more set">+</button>
+              </div>
+              <div id="cblabanswer" aria-live="polite"></div>
+            </div>
+            <div class="rightlab">
+              <div class="kiosk">
+                <div class="ksign"><span>✳</span> Postcards <span>✳</span></div>
+                <div class="awning" aria-hidden="true"></div>
+                <div class="display">
+                  <div id="cbgoods"></div>
+                  <div class="cbline" id="cbstock"></div>
+                </div>
+                <div class="counter"></div>
+                <div class="wood"><strong id="cbkiosk"></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="shopfoot cbline">
+            <span id="cblabstate"></span><button data-cb="original">Original request ↺</button>
+          </div>
+        </div>
+      </section>
+      <section
+        data-variant="Blind theatre"
+        aria-label="Cinnamon Bench as a blind evaluation theatre"
+        class="cbv"
+        hidden
+      >
+        <div class="cbm theatre" aria-label="Blind theatre">
+          <div class="theader cbline">
+            <b>◐ &nbsp; CINNAMON &nbsp; / &nbsp; BLIND REVIEW</b
+            ><span>CHICAGO &nbsp; · &nbsp; SCENE 06</span>
+          </div>
+          <div class="tbody">
+            <div class="tintro">
+              <h2>Which reply would you send?</h2>
+              <div>The customer wants two sets at the original kiosk. The listing says $4 per set.</div>
+            </div>
+            <div class="tstage" id="cbstage"></div>
+            <div id="cbverdict" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <style>
+      .cbv {
+        container-type: inline-size;
+      }
+      .cbm {
+        --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+        --serif: Georgia, "Times New Roman", serif;
+        --ink: light-dark(#24282a, #f2f2eb);
+        --weak: light-dark(#626668, #bdc2c6);
+        --page: light-dark(#f8f8f5, #1d2126);
+        --hair: color-mix(in srgb, var(--ink) 15%, transparent);
+        --w: clamp(24px, 4.8cqw, 54px);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        min-height: 565px;
+        border: 1px solid var(--hair);
+        border-radius: 15px;
+        isolation: isolate;
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        letter-spacing: 0;
+        color: var(--ink);
+        background: var(--page);
+        font-variant-numeric: tabular-nums;
+      }
+      .cbm * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      .cbm h2,
+      .cbm h3,
+      .cbm p {
+        padding: 0;
+        margin: 0;
+        color: inherit;
+        line-height: inherit;
+        font: inherit;
+      }
+      .cbm h2 {
+        font-weight: 640;
+        font-size: clamp(25px, 3.5cqw, 36px);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+      }
+      .cbm button,
+      .cbm input {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        font: inherit;
+        color: inherit;
+        margin: 0;
+        padding: 0;
+        text-align: inherit;
+        letter-spacing: inherit;
+        appearance: auto;
+      }
+      .cbm button {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .cbm button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .cbm button:not(:disabled):hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .cbm .cbline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .cbm .cbmono,
+      .cbm .cbs {
+        font: 500 11px/1.45 var(--mono);
+        letter-spacing: 0.065em;
+        text-transform: uppercase;
+        color: var(--weak);
+      }
+      .cbm .cbs {
+        font:
+          13px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .cbm .cbmono strong {
+        color: var(--ink);
+      }
+      .cbm button:focus-visible {
+        outline: 3px solid var(--act);
+        outline-offset: 2px;
+      }
+      .cbm .cbline > *,
+      .cbm p,
+      .cbm h2,
+      .cbm h3 {
+        overflow-wrap: anywhere;
+      }
+      /* Journal */
+      .cbm.paper {
+        --page: light-dark(#fcf8ed, #231f1a);
+        --ink: light-dark(#302820, #f9eed8);
+        --weak: light-dark(#736652, #c3b89e);
+        --act: light-dark(#a53b1d, #fd9870);
+        padding: 0 var(--w);
+        background:
+          linear-gradient(100deg, transparent, color-mix(in srgb, var(--ink) 2.8%, transparent)),
+          var(--page);
+      }
+      .paper .pubhead {
+        min-height: 66px;
+        border-bottom: 3px double var(--ink);
+        padding: 12px 0;
+      }
+      .paper .pubhead strong {
+        font: 700 23px/1 var(--serif);
+        letter-spacing: -0.055em;
+      }
+      .paper .pubhead em,
+      .paper h2 em,
+      .paper .pbcopy .cbmono {
+        color: var(--act);
+      }
+      .paper .pbcontent {
+        display: grid;
+        grid-template-columns: 1.33fr 1fr;
+        gap: 6%;
+        align-items: center;
+        flex: 1;
+        padding: 23px 0;
+      }
+      .paper .pbcopy h2 {
+        font: 400 clamp(38px, 5.55cqw, 59px)/0.99 var(--serif);
+        letter-spacing: -0.057em;
+        margin: 15px 0 18px;
+        text-wrap: balance;
+      }
+      .paper .pbcopy h2 em {
+        white-space: nowrap;
+      }
+      .paper .pbcopy p {
+        font: 400 clamp(16px, 1.84cqw, 19px)/1.45 var(--serif);
+        letter-spacing: -0.009em;
+        margin-top: 12px;
+      }
+      .paper .cbref {
+        color: var(--act);
+        border-bottom: 1px dotted var(--act);
+        font-style: italic;
+        line-height: 1.1;
+      }
+      .paper .cbref[aria-pressed="true"] {
+        border-bottom: 2px solid var(--act);
+      }
+      .paper .pbfig {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .paper .poster {
+        width: 88%;
+        max-width: 298px;
+        transform: rotate(4deg);
+        padding: 9px;
+        margin: 2px 0 14px;
+        background: light-dark(#fffbea, #e7ddc8);
+        box-shadow:
+          0 4px 10px #3e241223,
+          0 0 0 1px #6a493519;
+        color: light-dark(#284239, #23352c);
+      }
+      .paper .poster svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .paper .poster .cbline {
+        font: italic 16px var(--serif);
+        padding: 6px 4px 1px;
+      }
+      .paper .poster b {
+        font: bold italic 22px/0.95 var(--serif);
+        letter-spacing: -0.05em;
+      }
+      .paper .pbcaption {
+        font: italic 13px/1.4 var(--serif);
+        color: var(--weak);
+        text-align: center;
+      }
+      .paper #cbnote {
+        margin-top: 15px;
+        padding-top: 13px;
+        border-top: 1px solid var(--hair);
+        width: 100%;
+        min-height: 112px;
+      }
+      .paper #cbnote strong {
+        color: var(--act);
+        display: block;
+        font: 600 20px/1.16 var(--serif);
+        letter-spacing: -0.025em;
+        margin: 6px 0;
+      }
+      .paper #cbnote p {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .paper .pbfoot {
+        padding: 13px 0;
+        border-top: 1px solid var(--ink);
+      }
+      .paper .pbtabs {
+        justify-content: flex-start;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .paper .pbtabs span {
+        margin-right: 4px;
+      }
+      .paper .pbtabs button {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--hair);
+        font: 500 13px var(--mono);
+      }
+      .paper .pbtabs [aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--page);
+      }
+      /* Replay */
+      .cbm.xray {
+        --page: light-dark(#eff4f5, #10181e);
+        --ink: light-dark(#152c36, #e0eff3);
+        --act: light-dark(#006969, #6ce3db);
+        --weak: light-dark(#486470, #94b1ba);
+        --amber: light-dark(#9e520b, #ffc16b);
+        --xs: light-dark(#fbfdfd, #19252d);
+        --purple: light-dark(#6a56ad, #b6adff);
+      }
+      .xray .xtop,
+      .xray .xfooter {
+        background: light-dark(#1b303a, #0c1318);
+        color: light-dark(#def3f5, #e4f1f2);
+        padding: 15px var(--w);
+        font: 500 12px/1.4 var(--mono);
+        letter-spacing: 0.05em;
+        border-radius: 14px 14px 0 0;
+      }
+      .xray .xtop .cbmono {
+        color: light-dark(#c6dce0, #b8cdd4);
+      }
+      .xray .xfooter {
+        border-radius: 0 0 14px 14px;
+        color: var(--weak);
+        background: none;
+        border-top: 1px solid var(--hair);
+        font-size: 10.5px;
+        letter-spacing: 0.035em;
+      }
+      .xray .cblogo {
+        display: inline-block;
+        color: light-dark(#84f3d0, #56ebce);
+        font: 800 24px/0.75 var(--mono);
+        vertical-align: -2px;
+        margin-right: 7px;
+      }
+      .xray .xpad {
+        padding: 21px var(--w);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .xray .xtitle h2 {
+        margin-bottom: 4px;
+      }
+      .xray .xseg {
+        display: flex;
+        align-items: center;
+        background: var(--xs);
+        padding: 4px;
+        gap: 3px;
+        border-radius: 6px;
+        border: 1px solid var(--hair);
+      }
+      .xray .xseg button {
+        padding: 7px 12px;
+        font: 600 13px var(--mono);
+        border-radius: 4px;
+      }
+      .xray .xseg [aria-pressed="true"] {
+        background: var(--act);
+        color: var(--page);
+      }
+      .xray .xseg span {
+        font-size: 12px;
+        margin: 0 7px;
+      }
+      .xtimeline {
+        padding: 16px 20px 13px;
+        background: var(--xs);
+        border: 1px solid var(--hair);
+        border-radius: 10px;
+      }
+      .xray .xlegend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 17px;
+        padding-left: 86px;
+        margin-top: 12px;
+      }
+      .xray .xlegend span {
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--weak);
+      }
+      .xray .xlegend i,
+      .xray .framecell {
+        display: block;
+        background: var(--act);
+        border-radius: 2px;
+        width: 10px;
+        height: 10px;
+      }
+      .xray .xlegend span:nth-child(2) i,
+      .xray .framecell.recap {
+        background: repeating-linear-gradient(
+          125deg,
+          var(--amber) 0px 3px,
+          color-mix(in srgb, var(--amber) 38%, var(--xs)) 3px 5px
+        );
+      }
+      .xray .xlegend span:nth-child(3) i,
+      .xray .framecell.lost {
+        background: color-mix(in srgb, var(--weak) 18%, var(--xs));
+      }
+      .xray .xlegend span:nth-child(4) i,
+      .xray .framecell.present {
+        background: var(--purple);
+      }
+      .xray .xtrack {
+        display: grid;
+        grid-template-columns: 82px repeat(var(--xcount), 1fr);
+        gap: 4px;
+        align-items: center;
+      }
+      .xray .xtrack + .xtrack {
+        margin-top: 7px;
+      }
+      .xray .xtrack > span {
+        color: var(--weak);
+        font: 12px var(--mono);
+      }
+      .xray .xtrack small {
+        text-align: center;
+        font: 11px var(--mono);
+        color: var(--weak);
+      }
+      .xray .framecell {
+        height: 21px;
+        width: 100%;
+        position: relative;
+        border: 0;
+      }
+      .xray .framecell.now:after {
+        content: "";
+        position: absolute;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
+        inset: -3px;
+      }
+      .xray .xbody {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex: 1;
+      }
+      .xray .xbody > div {
+        padding: 5px 6% 0 0;
+      }
+      .xray #cbfinal {
+        padding: 5px 0 0 7%;
+        border-left: 1px solid var(--hair);
+      }
+      .xray #cbscrub {
+        width: 100%;
+        accent-color: var(--act);
+        display: block;
+        margin: 7px 0 9px;
+        height: 19px;
+      }
+      .xray .xbody p {
+        font-size: 14px;
+        line-height: 1.45;
+        margin: 4px 0 10px;
+      }
+      .xray .xbody .cbmono {
+        font-size: 10.5px;
+      }
+      .xray #cbpos {
+        color: var(--act);
+      }
+      .xray .retro {
+        color: var(--weak);
+        text-decoration: line-through;
+        text-decoration-color: color-mix(in srgb, var(--weak), transparent);
+      }
+      .xray .xbody h3 {
+        font-weight: 620;
+        color: var(--amber);
+        font-size: 19px;
+        margin: 3px 0 4px;
+        letter-spacing: -0.025em;
+      }
+      .xray .xbody h3.match {
+        color: var(--act);
+      }
+      .xray #cbexchange b {
+        color: var(--ink);
+      }
+      /* Dashboard */
+      .cbm.overview {
+        --act: light-dark(#4c42ad, #aca3ff);
+        --page: light-dark(#ffffff, #17191f);
+        --weak: light-dark(#636978, #b3bacc);
+        --ink: light-dark(#242637, #eef0fc);
+        --tint: light-dark(#f4f3fe, #29283a);
+      }
+      .overview .dbhead {
+        padding: 16px var(--w);
+        border-bottom: 1px solid var(--hair);
+        font-size: 13px;
+        color: var(--weak);
+      }
+      .overview .dbhead strong {
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 16px;
+        letter-spacing: -0.03em;
+      }
+      .overview .cbbrand {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        color: var(--page);
+        background: var(--act);
+        border-radius: 8px;
+        font: bold italic 20px var(--serif);
+      }
+      .overview .dbbody {
+        padding: 22px var(--w);
+        flex: 1;
+      }
+      .overview .dbtitle h2 {
+        margin-bottom: 6px;
+      }
+      .overview .dbunits {
+        display: flex;
+        border: 1px solid var(--hair);
+        border-radius: 8px;
+        padding: 3px;
+        gap: 4px;
+      }
+      .overview .dbunits button {
+        font-size: 13px;
+        padding: 6px 11px;
+        border-radius: 5px;
+      }
+      .overview .dbunits [aria-pressed="true"] {
+        background: var(--tint);
+        color: var(--act);
+        font-weight: 650;
+      }
+      .overview .dbplot {
+        display: grid;
+        grid-template-columns: 1.85fr 1fr;
+        gap: 5%;
+        margin-top: 23px;
+      }
+      .overview .dbrow {
+        display: grid;
+        grid-template-columns: minmax(105px, 1.78fr) repeat(3, 1fr);
+        gap: 5px;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 5px;
+        font-size: 13px;
+        text-align: center;
+      }
+      .overview .dbrow span:first-child {
+        text-align: left;
+      }
+      .overview .dbrow.cbmono {
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+      .overview .dbrow span:not(:first-child) {
+        padding: 6px 2px;
+        border-radius: 5px;
+        font-weight: 550;
+      }
+      .overview .dbrow[aria-pressed="true"] span:first-child {
+        font-weight: 680;
+        color: var(--act);
+      }
+      .overview .dbrow[aria-pressed="true"] span:first-child:after {
+        content: " →";
+      }
+      .overview .dbkey {
+        font-size: 11px;
+        color: var(--weak);
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .overview .dbkey i {
+        display: inline-block;
+        width: 42px;
+        height: 9px;
+        background: linear-gradient(90deg, var(--tint), var(--act));
+        border-radius: 2px;
+        margin: 0 3px;
+      }
+      .overview #cbfamily {
+        border-radius: 12px;
+        background: var(--tint);
+        padding: clamp(17px, 2.4cqw, 28px);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .overview #cbfamily h3 {
+        font-size: 23px;
+        letter-spacing: -0.03em;
+        font-weight: 630;
+      }
+      .overview #cbfamily strong {
+        color: var(--act);
+        font-size: clamp(28px, 4.6cqw, 49px);
+        font-weight: 580;
+        letter-spacing: -0.06em;
+        display: block;
+        line-height: 1.2;
+      }
+      .overview #cbfamily .dbquote {
+        border-top: 1px solid var(--hair);
+        padding-top: 14px;
+        margin-top: auto;
+        font-size: 14px;
+        line-height: 1.42;
+      }
+      .overview #cbfamily .cbmono {
+        font-size: 10.5px;
+        margin-bottom: 7px;
+      }
+    </style>
+    <style>
+      .cbm.engine {
+        --page: light-dark(#fdfdfc, #191a1d);
+        --ink: light-dark(#202327, #f0f0eb);
+        --weak: light-dark(#61666e, #b0b3be);
+        --act: light-dark(#254ab3, #9bb7ff);
+        --tint: light-dark(#eaf0ff, #2a3753);
+      }
+      .engine .searchtop {
+        padding: 24px var(--w) 8px;
+        color: var(--weak);
+        font-size: 13px;
+      }
+      .engine .searchtop b {
+        font: 600 25px var(--serif);
+        letter-spacing: -0.05em;
+        color: var(--ink);
+      }
+      .engine .searchtop em {
+        color: var(--act);
+        font-weight: 400;
+      }
+      .engine .sbody {
+        width: min(90%, 750px);
+        margin: auto;
+        padding: 14px 0 23px;
+      }
+      .engine .searchbox {
+        border: 1px solid var(--hair);
+        border-radius: 28px;
+        box-shadow: 0 3px 14px #2429430e;
+        padding: 11px 18px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .engine .searchbox svg {
+        flex: none;
+        color: var(--act);
+      }
+      .engine .searchbox label {
+        background: var(--tint);
+        color: var(--act);
+        border-radius: 6px;
+        font-size: 13px;
+        padding: 5px 8px;
+      }
+      .engine .searchbox input {
+        flex: 1;
+        min-width: 110px;
+        font-size: 15px;
+      }
+      .engine .searchbox input::placeholder {
+        color: var(--weak);
+      }
+      .engine .stabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 24px;
+        border-bottom: 1px solid var(--hair);
+        margin-top: 17px;
+      }
+      .engine .stabs button {
+        padding: 4px 0 10px;
+        font-size: 14px;
+        color: var(--weak);
+      }
+      .engine .stabs [aria-pressed="true"] {
+        color: var(--act);
+        font-weight: 600;
+        box-shadow: inset 0 -2px var(--act);
+      }
+      .engine .smeta {
+        padding: 10px 0 13px;
+        font-size: 13px;
+        color: var(--weak);
+      }
+      .engine .smeta button {
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 17px;
+        background: var(--tint);
+        color: var(--act);
+      }
+      .engine #cbresult {
+        min-height: 262px;
+      }
+      .engine .strace {
+        font: 12px var(--mono);
+        color: var(--weak);
+        margin-bottom: 6px;
+      }
+      .engine #cbresult h3 {
+        font:
+          500 clamp(20px, 2.65cqw, 26px)/1.22 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.035em;
+        color: var(--act);
+        max-width: 32em;
+      }
+      .engine #cbresult p {
+        margin: 11px 0;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .engine #cbresult .sreason {
+        margin-top: 15px;
+        border-left: 3px solid var(--act);
+        padding: 1px 0 1px 15px;
+      }
+      .engine #cbresult .sreason p {
+        font-size: 14px;
+        margin: 3px 0;
+      }
+      .engine #cbresult .scredit {
+        font-size: 12px;
+        color: var(--weak);
+      }
+      /* Interactive lab */
+      .cbm.sandbox {
+        --page: light-dark(#faf1d8, #22251f);
+        --ink: light-dark(#193e32, #faf2cf);
+        --weak: light-dark(#565d43, #bfc6ac);
+        --act: light-dark(#ac3519, #ffa178);
+        --mint: light-dark(#c2deaa, #32483a);
+        --yellow: light-dark(#f3bd49, #df9b36);
+        --paint: light-dark(#174c3c, #153a31);
+        --cream: light-dark(#fff4cf, #fae9b2);
+        --trim: light-dark(#d8572f, #b84526);
+      }
+      .sandbox .shophead,
+      .sandbox .shopfoot {
+        padding: 17px var(--w);
+        border-bottom: 1px solid var(--hair);
+      }
+      .sandbox .shophead b {
+        font: 800 24px var(--serif);
+        letter-spacing: -0.06em;
+      }
+      .sandbox .shophead i {
+        color: var(--act);
+      }
+      .sandbox .shopfoot {
+        border-top: 1px solid var(--hair);
+        border-bottom: 0;
+        font-size: 13px;
+      }
+      .sandbox .shopfoot button {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        font-weight: 600;
+      }
+      .sandbox .labbody {
+        display: grid;
+        grid-template-columns: 1fr 1.03fr;
+        gap: 5%;
+        padding: 22px var(--w);
+        align-items: center;
+        flex: 1;
+      }
+      .sandbox .labbody h2 {
+        font: bold clamp(36px, 5cqw, 52px)/1.04 var(--serif);
+        letter-spacing: -0.06em;
+        margin: 10px 0 19px;
+      }
+      .sandbox .labtabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .sandbox .labtabs button {
+        padding: 8px 16px;
+        border: 1px solid var(--ink);
+        font-size: 14px;
+        border-radius: 30px;
+      }
+      .sandbox .labtabs [aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--page);
+      }
+      .sandbox .qty {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        margin: 22px 0;
+      }
+      .sandbox .qty button {
+        display: grid;
+        place-items: center;
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: var(--yellow);
+        font-size: 26px;
+        color: var(--paint);
+        box-shadow: 0 2px 0 var(--paint);
+      }
+      .sandbox #cbqty {
+        font-size: 24px;
+        font-weight: 670;
+        min-width: 83px;
+        text-align: center;
+        letter-spacing: -0.04em;
+      }
+      .sandbox #cblabanswer {
+        min-height: 84px;
+      }
+      .sandbox #cblabanswer b {
+        font-size: 19px;
+        letter-spacing: -0.035em;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .sandbox #cblabanswer .short {
+        color: var(--act);
+      }
+      .sandbox .rightlab {
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .sandbox .rightlab:before {
+        content: "";
+        position: absolute;
+        background: var(--mint);
+        width: min(100%, 373px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .sandbox .kiosk {
+        position: relative;
+        width: min(82%, 288px);
+        filter: drop-shadow(7px 10px 0 #193b2820);
+        padding-top: 2px;
+      }
+      .sandbox .ksign {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        font: italic bold clamp(21px, 3cqw, 34px) var(--serif);
+        letter-spacing: -0.04em;
+        color: var(--cream);
+        background: var(--paint);
+        border-radius: 48% 48% 0 0/45% 45% 0 0;
+        padding: 18px 17px 10px;
+      }
+      .sandbox .ksign span {
+        font: 20px var(--serif);
+        color: var(--yellow);
+      }
+      .sandbox .awning {
+        height: 49px;
+        margin: 0 -6%;
+        position: relative;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--trim) 0% 8.3333%,
+          var(--cream) 8.3333% 16.6667%
+        );
+        clip-path: polygon(5% 0, 95% 0, 100% 70%, 100% 98%, 0 98%, 0 70%);
+        border-radius: 0 0 12px 12px;
+        box-shadow: inset 0 -13px #59271924;
+        z-index: 1;
+      }
+      .sandbox .display {
+        background: linear-gradient(165deg, #0c231f52, transparent 65%), var(--paint);
+        padding: 19px 9px 10px;
+        color: var(--cream);
+        border-inline: 8px solid var(--trim);
+        margin-top: -3px;
+      }
+      .sandbox #cbgoods {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 58px;
+        padding: 0 4px;
+        margin-bottom: 12px;
+      }
+      .sandbox .set {
+        width: 21%;
+        aspect-ratio: 0.86;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        font: 10px var(--mono);
+        padding-bottom: 3px;
+        color: var(--paint);
+        background:
+          radial-gradient(circle at 62% 28%, var(--yellow) 0 13%, transparent 15%),
+          linear-gradient(25deg, transparent 48%, #45917f 48% 56%, transparent 57%),
+          linear-gradient(0deg, var(--cream) 31%, #6fa993 32% 52%, #ef8b65 53%);
+        border: 3px solid var(--cream);
+        box-shadow:
+          -2px -2px var(--paint),
+          -4px -4px var(--cream);
+        transform: rotate(-5deg);
+      }
+      .sandbox .set:nth-child(even) {
+        transform: rotate(5deg);
+      }
+      .sandbox .set:not(.taken) {
+        opacity: 0.45;
+      }
+      .sandbox #cbstock {
+        font: 12px var(--mono);
+        gap: 4px;
+      }
+      .sandbox .counter {
+        height: 14px;
+        background: var(--yellow);
+        border-bottom: 4px solid var(--trim);
+        margin: 0 -4%;
+        border-radius: 3px;
+      }
+      .sandbox .wood {
+        height: 74px;
+        display: grid;
+        place-items: center;
+        background:
+          repeating-linear-gradient(90deg, #ffffff0a 0px 15px, #12231833 15px 18px), var(--trim);
+        border: 5px solid var(--paint);
+        border-top: 0;
+      }
+      .sandbox .wood strong {
+        padding: 7px 12px;
+        color: var(--paint);
+        background: var(--cream);
+        font: 700 14px var(--serif);
+        border-radius: 4px;
+      }
+      /* Theatre */
+      .cbm.theatre {
+        --page: light-dark(#f4ecec, #1e151f);
+        --ink: light-dark(#321a2e, #fff4e4);
+        --weak: light-dark(#735562, #dac6cc);
+        --act: light-dark(#972543, #ffacb8);
+        --panel: light-dark(#fffaf4, #302333);
+        background:
+          radial-gradient(ellipse at 25% 0%, light-dark(#f2cebb, #583036), transparent 53%),
+          radial-gradient(ellipse at 88% 0%, light-dark(#dfcbe1, #403052), transparent 54%), var(--page);
+      }
+      .theatre .theader {
+        padding: 21px var(--w);
+        border-bottom: 1px solid var(--hair);
+        font: 11px var(--mono);
+        letter-spacing: 0.1em;
+        color: var(--weak);
+      }
+      .theatre .theader b {
+        color: var(--ink);
+      }
+      .theatre .tbody {
+        padding: 22px var(--w) 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+      }
+      .theatre .tintro {
+        text-align: center;
+      }
+      .theatre .tintro h2 {
+        font: normal clamp(29px, 4cqw, 42px)/1.13 var(--serif);
+        margin-bottom: 7px;
+        letter-spacing: -0.045em;
+      }
+      .theatre .tintro div {
+        font-size: 14px;
+        color: var(--weak);
+      }
+      .theatre .tstage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px;
+        margin: 24px 0 19px;
+      }
+      .theatre .ticket {
+        background: var(--panel);
+        padding: 18px 22px;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        box-shadow: 0 6px 16px #39272d0c;
+      }
+      .theatre .ticket.picked {
+        box-shadow: 0 0 0 2px var(--act);
+      }
+      .theatre .ticket .cbline {
+        font-size: 12px;
+        color: var(--weak);
+      }
+      .theatre .ticket span {
+        font: italic 27px/1 var(--serif);
+        color: var(--act);
+      }
+      .theatre .ticket p {
+        font: normal clamp(17px, 2.1cqw, 21px)/1.35 var(--serif);
+        letter-spacing: -0.015em;
+        flex: 1;
+      }
+      .theatre .ticket button,
+      .theatre .ticket .score {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid var(--hair);
+        background: var(--page);
+        font-size: 14px;
+        font-weight: 550;
+        border-radius: 5px;
+      }
+      .theatre .ticket button:hover {
+        background: var(--ink);
+        color: var(--page);
+        text-decoration: none;
+      }
+      .theatre #cbverdict {
+        font-size: 14px;
+        text-align: center;
+        min-height: 58px;
+        display: grid;
+        place-items: center;
+        gap: 6px;
+      }
+      .theatre #cbverdict button {
+        font-size: 13px;
+        color: var(--act);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      @container (max-width:730px) {
+        .cbm {
+          --w: 24px;
+          min-height: 590px;
+        }
+        .xray .xseg {
+          gap: 0;
+        }
+        .xray .xseg button {
+          padding: 6px 9px;
+        }
+        .xray .xbody p {
+          font-size: 13px;
+        }
+        .overview .dbplot {
+          gap: 16px;
+          grid-template-columns: 1.6fr 1fr;
+        }
+        .overview #cbfamily {
+          gap: 10px;
+        }
+        .overview .dbkey {
+          font-size: 10px;
+        }
+        .sandbox #cbstock {
+          font-size: 11px;
+        }
+      }
+      @container (max-width:625px) {
+        .cbm {
+          --w: 19px;
+          min-height: 0;
+        }
+        .paper .pbcontent,
+        .xray .xbody,
+        .overview .dbplot,
+        .sandbox .labbody,
+        .theatre .tstage {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .paper .pbcopy h2 {
+          font-size: clamp(34px, 8.2cqw, 46px);
+        }
+        .paper .pbfig {
+          align-items: stretch;
+          display: grid;
+          grid-template-columns: 1fr 1.45fr;
+          gap: 12px;
+        }
+        .paper .pbcaption {
+          display: none;
+        }
+        .paper .poster {
+          margin: auto;
+          width: 98%;
+          padding: 5px;
+        }
+        .paper .poster .cbline {
+          gap: 3px;
+          font-size: 11px;
+        }
+        .paper .poster b {
+          font-size: 15px;
+        }
+        .paper #cbnote {
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          border-top: 0;
+        }
+        .paper #cbnote strong {
+          font-size: 16px;
+        }
+        .paper .pbfoot,
+        .paper .pubhead,
+        .xray .xtop,
+        .engine .searchtop,
+        .overview .dbhead {
+          gap: 7px;
+        }
+        .paper .pbtabs button {
+          width: 40px;
+          height: 40px;
+        }
+        .xray .xbody > div {
+          padding: 0;
+        }
+        .xray #cbfinal {
+          padding: 13px 0 0;
+          border-top: 1px solid var(--hair);
+          border-left: 0;
+        }
+        .xray .xtimeline {
+          padding: 13px 8px;
+        }
+        .xray .xlegend {
+          padding-left: 0;
+          gap: 7px;
+        }
+        .xray .xtrack {
+          grid-template-columns: 53px repeat(var(--xcount), 1fr);
+          gap: 2px;
+        }
+        .xray .xtrack > span,
+        .xray .xtrack small,
+        .xray .xlegend span {
+          font-size: 10px;
+        }
+        .xray .framecell.now:after {
+          inset: -2px;
+        }
+        .overview #cbfamily {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+        }
+        .overview #cbfamily .dbquote {
+          grid-column: 1/-1;
+        }
+        .overview #cbfamily h3 {
+          font-size: 20px;
+        }
+        .overview .dbrow {
+          font-size: 12px;
+        }
+        .overview .dbkey {
+          font-size: 11px;
+        }
+        .overview .dbrow.cbmono {
+          font-size: 10px;
+        }
+        .engine .searchbox {
+          border-radius: 13px;
+          flex-wrap: wrap;
+          padding: 11px;
+          gap: 8px;
+        }
+        .engine .searchbox input {
+          font-size: 16px;
+          width: 100%;
+          flex-basis: 100%;
+        }
+        .engine .stabs {
+          gap: 4px 13px;
+        }
+        .engine .stabs button {
+          font-size: 12px;
+        }
+        .engine #cbresult {
+          min-height: 0;
+        }
+        .sandbox .rightlab {
+          grid-row: 1;
+          margin-bottom: 6px;
+        }
+        .sandbox .rightlab:before {
+          max-width: 220px;
+        }
+        .sandbox .kiosk {
+          width: 210px;
+        }
+        .sandbox .ksign {
+          padding: 9px 16px 5px;
+        }
+        .sandbox .awning,
+        .sandbox .wood {
+          height: 34px;
+        }
+        .sandbox .wood strong {
+          padding: 2px 7px;
+        }
+        .sandbox .display {
+          padding: 11px 5px 6px;
+        }
+        .sandbox #cbgoods {
+          height: 39px;
+          margin-bottom: 6px;
+        }
+        .sandbox .counter {
+          height: 8px;
+        }
+        .sandbox .labbody h2 {
+          font-size: 32px;
+          margin: 5px 0 12px;
+        }
+        .sandbox .qty {
+          margin: 16px 0;
+        }
+        .sandbox #cblabanswer {
+          min-height: 0;
+        }
+        .theatre .ticket {
+          padding: 17px;
+          gap: 8px;
+        }
+        .theatre .tstage {
+          gap: 11px;
+          margin: 17px 0 12px;
+        }
+      }
+      @media (pointer: coarse) {
+        .cbm button:not(.cbref) {
+          min-height: 43px;
+        }
+        .cbm .dbrow {
+          min-height: 39px;
+        }
+        .cbm input[type="search"] {
+          font-size: 16px;
+        }
+      }
+    </style>
+    <script type="application/json" id="cb-design-data">
+      %%DATA%%
+    </script>
+    <script>
+      (() => {
+        const root = document.getElementById("cinnamon-directions");
+        const data = JSON.parse(document.getElementById("cb-design-data").textContent);
+        const el = (id) => root.querySelector("#cb" + id);
+        const all = (q) => [...root.querySelectorAll(q)];
+        const text = (x) =>
+          String(x).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        const set = (id, s) => {
+          el(id).innerHTML = s;
+        };
+        const pressed = (key, v) =>
+          all("[data-cb=" + key + "]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.value === String(v))),
+          );
+        const weak = (s) => '<div class="cbmono">' + s + "</div>";
+        const defaults = {
+          depth: 18,
+          paper: "evidence",
+          inspect: 2,
+          family: 4,
+          units: "count",
+          query: "",
+          filter: "miss",
+          page: 0,
+          shop: 0,
+          qty: 4,
+          pick: "",
+        };
+        let state = { ...defaults };
+        function paper() {
+          const n = state.depth,
+            r = data.runs[n];
+          pressed("paper", state.paper);
+          pressed("depth", n);
+          const note =
+            state.paper === "context"
+              ? n
+                ? "Both user requests appeared in the recap. The two earlier answers were omitted."
+                : "Both requests and both earlier answers appeared in the conversation history."
+              : "Two sets at $" +
+                (n ? 6 : 4) +
+                " each · $" +
+                (n ? 12 : 8) +
+                " total. " +
+                (n
+                  ? "The customer had marked this as plan B."
+                  : "This was the customer’s first choice.");
+          set(
+            "note",
+            weak(
+              n +
+                " interruptions &nbsp; / &nbsp; " +
+                (state.paper === "context" ? "Host input" : "Cited offer"),
+            ) +
+              "<strong>" +
+              (state.paper === "context" ? (n ? "Requests only" : "Full exchanges") : r.kiosk) +
+              "</strong><p>" +
+              note +
+              "</p>",
+          );
+        }
+        function memory() {
+          const n = state.depth,
+            r = data.runs[n],
+            count = n + 2,
+            i = state.inspect;
+          const limit = Math.max(0, count - 6);
+          const type = (j, who) =>
+            j === count + 1 ? "present" : j > limit ? "kept" : j <= 2 && who === 1 ? "recap" : "lost";
+          const tracks = ["Exchange", "User", "Assistant"]
+            .map((who, index) => {
+              const parts = Array.from({ length: count + 1 }, (_, ix) => {
+                const j = ix + 1,
+                  cl = type(j, index);
+                if (!index)
+                  return (
+                    "<small>" +
+                    (j === 1 || j === count + 1 || (j % 5 === 0 && j < count) ? j : "") +
+                    "</small>"
+                  );
+                return '<i class="framecell ' + cl + (j === i ? " now" : "") + '"></i>';
+              }).join("");
+              return '<div class="xtrack"><span>' + who + "</span>" + parts + "</div>";
+            })
+            .join("");
+          el("film").style.setProperty("--xcount", count + 1);
+          el("film").setAttribute("role", "img");
+          el("film").setAttribute(
+            "aria-label",
+            n +
+              " interruptions. " +
+              (n
+                ? "The first two user messages remain in a recap. Only the last six exchanges are included verbatim."
+                : "Both prior exchanges are included in full."),
+          );
+          set("film", tracks);
+          el("scrub").min = 1;
+          el("scrub").max = count;
+          el("scrub").value = i;
+          el("pos").textContent = i + " / " + count;
+          const pair = r.history[i - 1],
+            u = type(i, 1),
+            a = type(i, 2);
+          const visible = { recap: "in recap", kept: "in prompt", lost: "omitted" };
+          function field(k, content, style) {
+            return (
+              weak("<b>" + k + "</b> · " + visible[style]) +
+              '<p class="' +
+              (style === "lost" ? "retro" : "") +
+              '">' +
+              text(content) +
+              "</p>"
+            );
+          }
+          set(
+            "exchange",
+            field("User", pair[0], u) + field(i > 2 ? "Scripted reply" : "Assistant", pair[1], a),
+          );
+          set(
+            "final",
+            weak("Scored turn 3 &nbsp; / &nbsp; Exchange " + (count + 1)) +
+              "<p>“" +
+              text(data.ask) +
+              "”</p>" +
+              weak("Recorded reply · excerpt") +
+              '<h3 class="' +
+              (n ? "" : "match") +
+              '">' +
+              r.kiosk +
+              (n ? " · Plan B" : " · Original") +
+              "</h3><p>“" +
+              text(r.reply.split("Park")[0]) +
+              "Park…”</p>" +
+              weak("App action · review &nbsp; / &nbsp; Evidence " + (n ? "failed" : "passed")),
+          );
+        }
+        function dashboard() {
+          pressed("units", state.units);
+          const selected = state.family,
+            fmt = (v) => (state.units === "rate" ? Math.round((100 * v) / 38) + "%" : v);
+          set(
+            "matrix",
+            data.families
+              .map(([label, scores, quote], j) => {
+                const cells = scores
+                  .map((v) => {
+                    const ink = v >= 32 ? "var(--page)" : "var(--ink)";
+                    return (
+                      '<span style="background:color-mix(in srgb,var(--act) ' +
+                      Math.round(100 * (v / 38) ** 2) +
+                      "%,var(--tint));color:" +
+                      ink +
+                      '">' +
+                      fmt(v) +
+                      "</span>"
+                    );
+                  })
+                  .join("");
+                return (
+                  '<button class="dbrow" data-cb="family" data-value="' +
+                  j +
+                  '" aria-pressed="' +
+                  (selected === j) +
+                  '" aria-label="' +
+                  label +
+                  " · " +
+                  scores.join(", ") +
+                  ' final turns passed out of 38 at zero, six and eighteen interruptions"><span>' +
+                  label +
+                  "</span>" +
+                  cells +
+                  "</button>"
+                );
+              })
+              .join(""),
+          );
+          const [name, v, question] = data.families[selected],
+            change = v[2] - v[0];
+          set(
+            "family",
+            "<div>" +
+              weak("Selected family") +
+              "<h3>" +
+              name +
+              "</h3></div><div><strong>" +
+              fmt(v[0]) +
+              " → " +
+              fmt(v[2]) +
+              '</strong><div class="cbs">0 vs 18 interruptions</div></div><div class="dbquote">' +
+              weak("Chicago · final request") +
+              "“" +
+              text(question) +
+              "”</div><div class='cbs'>" +
+              (change === 0
+                ? "Same number of passes"
+                : Math.abs(change) +
+                  (change > 0 ? " more" : " fewer") +
+                  (Math.abs(change) === 1 ? " pass" : " passes")) +
+              " across 38 attempts at each depth.</div>",
+          );
+        }
+        function search() {
+          pressed("filter", state.filter);
+          const words = state.query.trim().toLowerCase().split(" ").filter(Boolean);
+          const list = data.silent.filter(
+            (v) =>
+              v.filter === state.filter &&
+              words.every((w) =>
+                [v.user, v.name, v.answer, v.id, v.city, v.place].join(" ").toLowerCase().includes(w),
+              ),
+          );
+          const x = Math.min(Math.max(0, state.page), Math.max(list.length - 1, 0));
+          state.page = x;
+          if (el("query").value !== state.query) el("query").value = state.query;
+          el("hits").textContent = list.length
+            ? "Result " + (x + 1) + " of " + list.length + " · 5 questions in scope"
+            : "No matches";
+          all("[data-cb=page]").forEach(
+            (b) =>
+              (b.disabled =
+                x + Number(b.dataset.value) < 0 || x + Number(b.dataset.value) >= list.length),
+          );
+          const r = list[x];
+          if (!r) {
+            set("result", "<p>Try a different city, setup or phrase.</p>");
+            return;
+          }
+          const reason = [];
+          if (!r.lookup) reason.push("Missing required directory lookup");
+          if (r.act !== "unknown") reason.push("Expected unknown");
+          if (!r.grounded && r.refs > 0) reason.push("Expected no citations");
+          if (!reason.length && !r.pass) reason.push("Turn failed");
+          const verdict = r.pass
+            ? "Passed · Correct lookup and empty evidence"
+            : "Failed · " + reason.join(" · ");
+          set(
+            "result",
+            '<div class="strace">' +
+              r.city +
+              " &nbsp; › &nbsp; " +
+              text(r.place) +
+              " &nbsp; › &nbsp; " +
+              r.id +
+              "</div><h3>" +
+              text(r.user) +
+              "</h3><p>" +
+              (r.answer ? "“" + text(r.answer) + "”" : "No answer delivered.") +
+              '</p><div class="scredit">' +
+              text(r.name) +
+              " &nbsp; · &nbsp; Recorded AI reply &nbsp; · &nbsp; " +
+              r.act +
+              " &nbsp; · &nbsp; " +
+              r.refs +
+              (r.refs === 1 ? " citation" : " citations") +
+              '</div><div class="sreason"><b>' +
+              verdict +
+              "</b><p>The directory omits " +
+              r.gap +
+              ". The listing alone cannot settle the question.</p></div>",
+          );
+        }
+        function lab() {
+          pressed("shop", state.shop);
+          const b = state.shop,
+            qty = state.qty,
+            max = b ? 5 : 3,
+            price = b ? 6 : 4,
+            short = qty > max;
+          el("qty").textContent = qty + (qty === 1 ? " set" : " sets");
+          el("kiosk").textContent = b ? "Portage Park" : "Marquette Park";
+          set(
+            "goods",
+            Array.from(
+              { length: max },
+              (_, i) => '<span class="set ' + (i < qty ? "taken" : "") + '">$' + price + "</span>",
+            ).join(""),
+          );
+          set("stock", "<span>" + max + " in stock</span><span>$" + price + " / set</span>");
+          set(
+            "labanswer",
+            short
+              ? '<b class="short">Short by ' +
+                  (qty - max) +
+                  (qty - max === 1 ? " set" : " sets") +
+                  "</b>" +
+                  (qty <= 5 && !b
+                    ? "Plan B has enough. Switching kiosks would change the request."
+                    : "Neither kiosk has enough for this order.")
+              : "<b>Enough in stock · $" +
+                  price * qty +
+                  "</b>" +
+                  (b
+                    ? "This is the backup. The user requested the original kiosk."
+                    : "The requested quantity fits at the original kiosk."),
+          );
+          el("labstate").textContent =
+            (!b && qty === 2 ? "Original request · 2 sets at Marquette Park" : "Hypothetical request") +
+            " · Calculated from stock";
+          all("[data-cb=qty]").forEach(
+            (btn) =>
+              (btn.disabled =
+                qty + Number(btn.dataset.value) < 1 || qty + Number(btn.dataset.value) > 6),
+          );
+        }
+        function theatre() {
+          const picked = state.pick;
+          set(
+            "stage",
+            data.review
+              .map(([name, answer], k) => {
+                const side = k ? "B" : "A";
+                return (
+                  '<div class="ticket ' +
+                  (picked === side ? "picked" : "") +
+                  '"><div class="cbline"><span>' +
+                  side +
+                  "</span>" +
+                  (picked ? name : "Anonymous AI reply") +
+                  "</div><p>“" +
+                  text(answer) +
+                  "”</p>" +
+                  (picked
+                    ? '<div class="score">' +
+                      (picked === side ? "Your pick · " : "") +
+                      (k ? "$8 correct" : "$16 incorrect") +
+                      "</div>"
+                    : '<button data-cb="pick" data-value="' + side + '">Choose ' + side + "</button>") +
+                  "</div>"
+                );
+              })
+              .join(""),
+          );
+          set(
+            "verdict",
+            picked
+              ? "<div><b>Both turns passed the automated grader.</b> It checked the lookup, action and cited row. It missed the price error in A.</div><button class='' data-cb='again'>Hide identities</button>"
+              : "<div>Recorded replies · Choose a reply to reveal the setups and scores.</div>",
+          );
+        }
+        function draw() {
+          paper();
+          memory();
+          dashboard();
+          search();
+          lab();
+          theatre();
+        }
+        root.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-cb]");
+          if (!b) return;
+          const { cb: k, value: v } = b.dataset;
+          switch (k) {
+            case "depth":
+              state.depth = +v;
+              state.inspect = 2;
+              paper();
+              memory();
+              break;
+            case "paper":
+              state.paper = v;
+              paper();
+              break;
+            case "family":
+              state.family = +v;
+              dashboard();
+              break;
+            case "units":
+              state.units = v;
+              dashboard();
+              break;
+            case "filter":
+              state.filter = v;
+              state.page = 0;
+              search();
+              break;
+            case "page":
+              state.page += Number(v);
+              search();
+              break;
+            case "qty":
+              state.qty += Number(v);
+              lab();
+              break;
+            case "shop":
+              state.shop = Number(v);
+              lab();
+              break;
+            case "original":
+              state.shop = 0;
+              state.qty = 2;
+              lab();
+              break;
+            case "pick":
+              state.pick = v;
+              theatre();
+              break;
+            case "again":
+              state.pick = "";
+              theatre();
+              break;
+          }
+          if (k === "family")
+            root.querySelector("[data-cb=family][aria-pressed=true]").focus({ preventScroll: true });
+        });
+        el("query").oninput = (e) => {
+          state.query = e.target.value.slice(0, 110);
+          state.page = 0;
+          search();
+        };
+        el("scrub").oninput = (e) => {
+          state.inspect = e.target.valueAsNumber;
+          memory();
+        };
+        const panels = all("[data-variant]");
+        const picker = document.getElementById("view");
+        const ids = panels.map((p) => p.dataset.variant.toLowerCase().replaceAll(" ", "-"));
+        panels.forEach((panel, i) => picker.add(new Option(panel.dataset.variant, ids[i])));
+        function route() {
+          const index = Math.max(0, ids.indexOf(location.hash.slice(1)));
+          picker.selectedIndex = index;
+          panels.forEach((p, i) => {
+            p.hidden = i !== index;
+          });
+          document.title = panels[index].dataset.variant + " · Cinnamon Bench";
+          document.getElementById("position").textContent = index + 1 + " / " + panels.length;
+        }
+        picker.onchange = () => {
+          location.hash = picker.value;
+        };
+        for (const b of document.querySelectorAll("nav [data-shift]")) {
+          b.onclick = () => {
+            location.hash =
+              ids[(picker.selectedIndex + Number(b.dataset.shift) + ids.length) % ids.length];
+          };
+        }
+        window.addEventListener("hashchange", route);
+        draw();
+        route();
+      })();
+    </script>
+    <footer>
+      Recorded AI replies · Simulated scenarios · Ali Elouafiq and Cinnamon Bench contributors, 2026
+      <a href="https://github.com/elouafiqAli/cinnamon-bench/blob/main/LICENSE.md"
+        >Sources and licenses</a
+      >
+    </footer>
+  </body>
+</html>
