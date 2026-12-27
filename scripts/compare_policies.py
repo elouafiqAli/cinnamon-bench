@@ -80,6 +80,13 @@ def compare(root, model, stage):
     target = runner.stages(pilot_ids=PILOT_IDS)[STAGES.index(stage)]
     routes = provider().ROUTES
     keys = (model, model + "+dspy")
+    return compare_pair(root, stage, target, routes, keys, "compiled")
+
+
+def compare_pair(
+    root, stage, target, routes, keys, candidate_label, *, diagnostics=None
+):
+    """Reconcile matched arms against their own route fingerprints and panel."""
     report = {"stage": stage}
     tables = runner.frozen("records.json")
     ids = {
@@ -112,13 +119,16 @@ def compare(root, model, stage):
             for phase in ("city", "guided"):
                 cases = [case for suite, case in target if suite == phase]
                 left, old, baseline = arm(db, directory, ids, keys[0], phase, cases)
-                right, new, compiled = arm(db, directory, ids, keys[1], phase, cases)
+                right, new, candidate = arm(db, directory, ids, keys[1], phase, cases)
                 changes = paired(left, right)
+                if diagnostics:
+                    baseline.update(diagnostics(cases, left))
+                    candidate.update(diagnostics(cases, right))
                 report[phase] = {
                     "tasks": len(cases),
                     "turns": sum(len(c["turns"]) for c in cases),
                     "baseline": baseline,
-                    "compiled": compiled,
+                    candidate_label: candidate,
                     "gained": len(changes["gained"]),
                     "lost": len(changes["lost"]),
                     "net": changes["net"],

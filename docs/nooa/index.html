@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOOA agent atlas · Cinnamon Bench</title>
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="data.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="prompts.js"></script>
+<script defer src="instructions.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img width="31" height="31" src="../assets/mark.svg" alt=""> Cinnamon Bench</div>
+  <div class="mast">
+    <strong>NOOA <i>Agent atlas</i></strong>
+    <div class="actions" id="start"><span>19 released setups <b>·</b> 1 proposal</span>
+      <button id="compare" class="solid" aria-haspopup="dialog">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14"/></svg>
+        Compare
+      </button>
+    </div>
+    <div class="actions" id="controls" hidden>
+      <label title="Match architecture nodes, prompt sections, domains and traffic turns"><input type="checkbox" id="linked" checked> Link selections</label>
+      <label><input type="checkbox" id="highlight" checked> Highlight differences</label>
+      <button id="close" class="jump" aria-label="Close comparison" title="Close comparison">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="workspace">
+  <div id="primary" class="shell">
+    <aside aria-label="Choose an agent"><div id="library"></div></aside>
+    <main>
+      <div class="panePicker"></div>
+      <nav id="tabs" aria-label="Views"></nav>
+      <section id="headline"></section>
+      <section id="figure" aria-label="Interactive view"></section>
+      <footer><span>NOOA 0.0.13 &nbsp; / &nbsp; Cinnamon Bench</span><span id="source"></span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="chooser" aria-labelledby="dialog-title">
+  <form>
+    <div class="dialogTitle"><h2 id="dialog-title">Compare with</h2><button type="button" class="jump" id="cancel" aria-label="Cancel comparison">×</button></div>
+    <p class="note" id="comparing"></p>
+    <label>Configuration<select id="candidate"></select></label>
+    <label>Open in<select id="candidateView"></select></label>
+    <button type="submit" class="solid">Compare side by side</button>
+  </form>
+</dialog>
+<noscript>JavaScript is required to explore the diagrams.</noscript>
+</body>
+</html>

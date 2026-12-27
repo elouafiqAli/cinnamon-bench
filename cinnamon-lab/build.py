@@ -1,9 +1,10 @@
-"""Generate three portable pages from Cinnamon Bench's released records."""
+"""Generate the portable Cinnamon Lab studies from the repository."""
 
 import argparse
 import base64
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -256,6 +257,50 @@ def workspace(db):
     )
 
 
+def atlas():
+    """Package the working atlas as a single offline file for the lab gallery."""
+    folder = DOCS / "nooa"
+    document = (folder / "index.html").read_text(encoding="utf-8")
+    css = (folder / "atlas.css").read_text(encoding="utf-8")
+    css = re.sub(
+        r"\.\./assets/(fonts/[\w-]+\.woff2)",
+        lambda match: data_uri(match[1], "font/woff2"),
+        css,
+    )
+    assert "../assets/" not in css
+    document = document.replace("../assets/mark.svg", data_uri("mark.svg"))
+    document = document.replace(
+        '<link rel="stylesheet" href="atlas.css">', f"<style>\n{css}</style>"
+    )
+    marks = {
+        path.name: data_uri(
+            "marks/" + path.name,
+            "image/png" if path.suffix == ".png" else "image/svg+xml",
+        )
+        for path in sorted((DOCS / "assets/marks").iterdir())
+        if path.suffix in (".png", ".svg")
+    }
+    # Inline scripts run immediately, so preserve their order after the DOM.
+    pattern = r'<script defer src="([\w-]+\.js)"></script>'
+    files = re.findall(pattern, document)
+    assert files and files[-1] == "compare.js"
+    document = re.sub(pattern, "", document)
+    scripts = [f"window.NOOA_MARKS={inline(marks)};"]
+    scripts.extend((folder / name).read_text(encoding="utf-8") for name in files)
+    assert all("</script" not in s.lower() for s in scripts)
+    bundle = "".join(f"<script>\n{s}\n</script>\n" for s in scripts)
+    notices = [
+        HERE.parent / "LICENSE.md",
+        HERE.parent / "MARKS.md",
+        DOCS / "assets/fonts/dm-sans-LICENSE.txt",
+        DOCS / "assets/fonts/fraunces-LICENSE.txt",
+    ]
+    credits = html.escape("\n\n".join(p.read_text(encoding="utf-8") for p in notices))
+    return document.replace(
+        "</body>", f'<template id="credits">{credits}</template>\n{bundle}</body>'
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -269,6 +314,7 @@ def main():
         "cinnamon-lab": workspace(db),
         "cinnamon-directions": page("directions.html.in", directions(db)),
         "where-the-miss-moved": page("moved.html.in", moved(db)),
+        "nooa-atlas": atlas(),
     }
     for name, output in pages.items():
         path = HERE / f"{name}.html"

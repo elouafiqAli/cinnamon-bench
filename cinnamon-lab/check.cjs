@@ -166,8 +166,25 @@ async function run() {
     }
     await page.setViewportSize({ width: 320, height: 780 });
     await fits(page, "misses");
+    await page.setViewportSize({ width: 1390, height: 947 });
+    await page.goto(url("index"));
+    await page.getByText("Compare Mini variants").click();
+    assert.equal(await page.locator(".shell").count(), 2);
+    await fits(page, "agent atlas");
+    await shot(page, "nooa-atlas");
+    await page.locator("#primary [data-node=model]").click();
+    assert.equal(await page.locator("#secondary [data-node=model]").getAttribute("aria-pressed"), "true");
+    assert.ok(await page.locator(".promptText mark").count() > 0);
+    await page.locator("#close").click();
+    await page.locator("#compare").click();
+    await page.locator("#candidateView").selectOption("Prompts");
+    await page.locator("#chooser [type=submit]").click();
+    assert.equal(await page.locator("#secondary .reader").getAttribute("data-section"), "system");
+    await page.locator("#primary [data-topic=repair]").click();
+    assert.match(await page.locator("#primary .promptText").textContent(), /decide alone/);
+    assert.doesNotMatch(await page.locator("#secondary .promptText").textContent(), /decide alone/);
     assert.deepEqual(errors, []);
-    console.log("Checked seven workspace views, six directions and all five paired examples offline.");
+    console.log("Checked the workspace, six directions, five paired examples and the NOOA atlas offline.");
   } finally {
     await browser.close();
   }

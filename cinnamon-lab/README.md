@@ -1,8 +1,8 @@
 # Cinnamon Lab
 
-How should a reader explore Cinnamon Bench? This folder preserves three interactive studies and the [design decisions](DECISIONS.md) behind them. The [benchmark site](../docs/index.html) and scoring code stay separate.
+How should a reader explore Cinnamon Bench? This folder preserves four interactive studies and the [design decisions](DECISIONS.md) behind them. The [benchmark site](../docs/index.html) and scoring code stay separate.
 
-**Open [index.html](index.html) in a browser from a local checkout.** GitHub displays the HTML source. To browse on GitHub, use the screenshots below. The gallery and all three studies work offline without a server, API key or build step.
+**Open [index.html](index.html) in a browser from a local checkout.** GitHub displays the HTML source. To browse on GitHub, use the screenshots below. The gallery and all four studies work offline without a server, API key or build step.
 
 ![Cinnamon Lab gallery with the six design directions](assets/previews/gallery.png)
 
@@ -39,10 +39,16 @@ The workspace covers 24 guided errands × 19 setups × 3 scored turns, or **1,36
 
 [Where the miss moved](where-the-miss-moved.html) isolates five errands where both Haiku setups passed two of three turns and missed different turns. Select a task and inspect each request, expected action, reply and outcome. [See the comparison](assets/previews/moved.png).
 
+## 4. Compare NOOA agents
+
+Open [the standalone atlas](nooa-atlas.html) or save just that file to use it offline. Select **Compare** to put two configurations side by side. Choose **Prompts** to highlight instruction changes or **Traffic** to replay a recorded turn. The [agent catalog](../NOOA.md) documents how the atlas distinguishes released results, research examples and the unscored Inkling 2 Mini v2 proposal.
+
+![Original Inkling 2 Mini compared with the proposed seven-function version](assets/previews/nooa-atlas.png)
+
 ## Maintain the archive
 
 - Edit the gallery in [index.html](index.html). Its images live in [assets/previews](assets/previews/).
-- Edit the three studies in [src](src/). [build.py](build.py) embeds scripts, styles and data into each standalone HTML file. The workspace also embeds the maps, fonts, artwork and notices.
+- Edit the first three studies in [src](src/) and the agent atlas in [docs/nooa](../docs/nooa/). [build.py](build.py) embeds scripts, styles and data into each standalone HTML file. To update the atlas data and prompts, follow [the export instructions](../NOOA.md#interactive-agent-atlas) before rebuilding the lab. See [model image credits](../MARKS.md) for the atlas artwork.
 - Inputs come from the released [guided cases and records](../docs/data/local/), [experiment](../docs/data/experiment/), [Luna results](../docs/data/luna/), [cases](../docs/data/cases.jsonl) and [turns](../docs/data/turns.jsonl). [guided-prompts.json](assets/guided-prompts.json) preserves the public prompt and tool definitions used by the workspace. The lab can rebuild without a separate Agent Atlas checkout.
 - The builder checks the study populations and selected examples. If a release changes them, review the examples and their captions together.
 

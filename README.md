@@ -88,6 +88,8 @@ The team iteratively designed the prompts and rules for baseline B with Astra Ul
 |---|---|
 | [Examples](examples/) | [Two editable trips](examples/cases.json) and [sample replies](examples/responses.json) |
 | [Agent](cinnamon_bench/) | [City tools](cinnamon_bench/agent.py), [errand tools](cinnamon_bench/local_agent.py) and [scoring](cinnamon_bench/cases.py) |
+| [NOOA agent catalog](NOOA.md) | [19 released setups](NOOA.md#released-setups), [Inkling Mini](NOOA.md#inkling-2-mini), [Haiku variants](NOOA.md#claude-haiku-55) and [tool-calling gaps](NOOA.md#where-the-contract-breaks) |
+| [Interactive agent atlas](docs/nooa/index.html) | [Standalone Cinnamon Lab edition](cinnamon-lab/nooa-atlas.html) · Compare prompts, request traffic, evaluations and the [Inkling 2 Mini v2 proposal](NOOA.md#inkling-2-mini-v2-proposal) |
 | [DSPy and NOOA](research/dspy-nooa/) | [Compile examples offline](scripts/compile_policy.py) and [compare Luna with reasoning off](research/dspy-nooa/pilot.md) |
 | [GEPA and Luna](research/gepa-luna/) | [Four native policies](scripts/gepa_luna.py) on 36 fresh test scenarios |
 | [Beyond GEPA](research/beyond-gepa/) | [SIMBA and MIPROv2](scripts/beyond_search.py) plus a [factual verifier](scripts/beyond_verify_arm.py) |
