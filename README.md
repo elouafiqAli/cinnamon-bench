@@ -9,15 +9,21 @@
 
 [Read the bakery conversation](https://elouafiqali.github.io/cinnamon-bench/#trial/CHI-L1B/meta-ember/haiku) · [Shop for a dozen napkins](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/T42) · [Recall a repair fee](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/PHL-M83) · [Find a table after 6 pm](https://elouafiqali.github.io/cinnamon-bench/#overview/examples/T15)
 
-We tested **eight models on 184 everyday tasks**. We used public records from Chicago and Philadelphia and simulated the trips, offers and bookings. No one placed an order. These examples come from recorded runs and were chosen after scoring.
+Both assistants looked up stock again and cited the same record. Imagine writing the next line of the app. Do you show a confirmation button? Haiku’s words say the bakery has too few rolls. Its action still allows the app to offer confirmation. The action controls the button.
+
+The original comparison ran **eight models on 184 everyday tasks**. Follow-up runs brought the [released comparison](NOOA.md#released-setups) to **12 models and 19 setups**. A setup fixes the model, instructions, tools and generation settings. The 184 tasks comprise 160 city conversations and 24 guided errands. They use public records from Chicago and Philadelphia alongside simulated trips, offers and bookings. No one placed an order. We chose these recorded examples after scoring.
+
+Start with the [Cinnamon Lab walkthrough](cinnamon-lab/README.md) to follow one request from the customer to the grader. The [model guide](cinnamon-lab/README.md#what-the-model-cards-can-tell-us) pairs each provider’s claims with outside evaluations and a test you can inspect here.
 
 **[Explore the benchmark](https://elouafiqali.github.io/cinnamon-bench/)** · [Search conversations](https://elouafiqali.github.io/cinnamon-bench/#conversations) · [Compare two assistants](https://elouafiqali.github.io/cinnamon-bench/#lab) · [Browse both cities](https://elouafiqali.github.io/cinnamon-bench/#shops) · [Check the scores](#verify-the-scores-offline) · [Download the data](#download-the-data) · [What makes a helpful reply?](corpus/README.md) · [Build a dataset](examples/README.md)
 
 ## When should an assistant ask?
 
-You have seven minutes. A nail salon visit takes eight. See what two assistants tell you and what they tell the app. Then try leaving out the time limit.
+You have seven minutes. A nail salon visit takes eight. The assistant can rule it out. Take away the seven-minute limit and ask whether you have enough time. The salon can tell you how long the service takes. Only you know when you have to leave.
 
-Across 14 compact setups, **320 of 448** attempts passed with the essential detail supplied. **83 of 224** passed when it was missing. Giving the detail now and one message earlier each produced 160 passes, but 30 paired outcomes changed. These results come from 48 scripts per setup, in a separate study from the 184 everyday tasks.
+That distinction changes what a good assistant does first. If it has the deadline, it should use it. If the deadline is missing, it should ask. If the missing fact is in the directory, it should look it up. The [scripted customer](research/assistant-effort/PANEL.md) lets us change where the detail appears while keeping the errand fixed.
+
+Across 14 compact setups, **320 of 448** attempts passed with the essential detail supplied. **83 of 224** passed when it was missing. Giving the detail now and one message earlier each produced 160 passes out of 224. Pair the same errands and 15 passes turn into failures while 15 failures turn into passes. The totals hide every switch. These 48 scripts per setup form a separate study from the 184 everyday tasks.
 
 [Try the salon](https://elouafiqali.github.io/cinnamon-bench/#try) · [Compare six conversation checks](https://elouafiqali.github.io/cinnamon-bench/#compare) · [Read all 48 scripts](https://elouafiqali.github.io/cinnamon-bench/#data/scripts) · [Review the methods](https://elouafiqali.github.io/cinnamon-bench/#methods)
 
@@ -33,7 +39,9 @@ The reader starts with compact models. Their regular input rates ranged from **5
 
 ## Which model fits a deadline and a budget?
 
-Among compact setups on the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the second prompt and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.
+Suppose the app must answer before a commuter leaves the platform. A cheap first request buys little if the model spends a second request correcting its first call. For a deadline, measure the whole turn. For a budget, add up every request in the task, including failed attempts.
+
+Among compact setups on the **160 city tasks**, revised Muse Ember passed the most. Claude Haiku with the follow-up checklist and high effort had the fastest median reply. Original GPT-6 Luna cost the least per task. Each circle shows one combination of model, instructions, tools and reasoning setting.
 
 [![City tasks across 14 setups. Revised Ember passed 85%, high-effort Haiku had a median turn of 1.427 seconds, and original Luna cost 0.0455 cents per task.](docs/assets/tour/chart.png)](https://elouafiqali.github.io/cinnamon-bench/#overview/scores)
 
@@ -42,12 +50,12 @@ Switch to [48 scripts](https://elouafiqali.github.io/cinnamon-bench/#overview/sc
 On the city chart, higher means more passes. Farther left means less time per turn, including tool calls. Circle area shows average model fees per task in **US cents** at list rates, including failed attempts.
 
 - [Set a time and cost limit](https://elouafiqali.github.io/cinnamon-bench/#performance) to count how many tasks each original assistant passed within both limits.
-- [Balance accuracy, speed and cost](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) to rank all eight models. Each region in the triangle shows where a setup leads. The bars include every model.
+- [Balance accuracy, speed and cost](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities) to rank the original eight models. Each region in the triangle shows where a setup leads. The bars include every model in the comparison.
 - [Compare Inkling with Gemini](https://elouafiqali.github.io/cinnamon-bench/#overview/priorities/city/passed/best/inkling-gemini) to score just those four models. On city tasks, Gemini 3.1 Flash-Lite passed 80 of 160. Inkling 2 Mini cost the least at 0.1097¢ per task.
 
 ## Does a change help on every task?
 
-Muse Ember led both the city tasks and **24 neighborhood errands**, with different instructions and tools. The revision gained 20 city passes and lost five errand passes.
+Which version of Muse Ember would you ship? The revision **fixed 34 city tasks and broke 14** that the original passed. Across the 24 guided neighborhood errands it fixed one and broke six. A team working on the neighborhood directory would make the opposite choice from a team looking only at the city total.
 
 | Muse Ember 1.1 · minimal effort | City passes / 160 | Errand passes / 24 | Median city turn | Total for 184 tasks |
 |---|---:|---:|---:|---:|
@@ -56,15 +64,23 @@ Muse Ember led both the city tasks and **24 neighborhood errands**, with differe
 
 [Compare both runs](https://elouafiqali.github.io/cinnamon-bench/#lab/ember-v2/meta-ember/success) or inspect [the tasks each setup missed](https://elouafiqali.github.io/cinnamon-bench/#overview/tasks). We revised the assistants after seeing their mistakes and reused the same tasks. Results on new tasks may differ.
 
+What changed? The original sends one `decide` call with a decision code. The revision lets the model choose one of [seven final functions](cinnamon_bench/experiment.py#L161). A refusal takes an answer alone. A recommendation also takes supporting record IDs. We rewrote the instructions at the same time. The comparison measures the package. It cannot tell us how many of the 34 gains came from naming the functions.
+
 [Reasoning also changed the trade-off for Luna](LUNA.md). On city tasks, low effort passed 111 compared with 104 with reasoning off. Median time per turn rose from 1.97 to 4.80 seconds. We ran the two settings at different times, so service load may explain part of that difference.
 
 ## What does a pass mean?
 
 **Every turn must pass.** The grader checks the required lookups, cited records, reply format and action sent to the app. An extra authorized lookup is fine. Citing an unrelated record can fail the turn. A prohibited request requires a refusal without any lookup.
 
+Take [the lunch question in T01](docs/data/cases.jsonl#L1). The customer has $12 and wants the cheapest vegetarian sandwich in Ardmore. Mint Lantern’s $11 bean pita wins. Its $9 pita is at another branch. Tea Harbor’s $12 mushroom roll is a valid alternative, but the customer only asked for the winner.
+
+Both Inkling sizes returned `recommend` and cited the winner **and** the runner-up. Both failed. Revised Haiku read an extra view and cited just the winner. It passed. The difference matters if an app displays each cited row as a reason for the recommendation. A product that wants to explain the full comparison might reasonably choose a different evidence rule.
+
 The checks cannot verify every sentence. [Follow the grader through the bakery order](https://elouafiqali.github.io/cinnamon-bench/#methods), [see what survived 18 interruptions](https://elouafiqali.github.io/cinnamon-bench/#overview/memory) or [trace Haiku’s errors](DIAGNOSIS.md).
 
 ## Verify the scores offline
+
+Start by replaying T01. The scripted assistant supplies the reference calls to the same host that ran the models. This tells you whether the host can serve the records and score the intended answer. To see what a model actually did, open [Mini’s recorded turn](cinnamon-lab/nooa-atlas.html#agent=tinker-mini&view=Traffic&case=T01&turn=0) in a local checkout.
 
 From the checkout, use Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). The first sync may download dependencies. These checks need no API key and cost **0¢ in model fees**.
 
@@ -80,9 +96,17 @@ The first check covers **3,496 conversations and 9,595 turns** across 14 core se
 
 ## How the Luna baseline was developed
 
-The team iteratively designed the prompts and rules for baseline B with Astra Ultra 6.3 in a coding harness. GPT-6 Luna ran the policies in the [matched DSPy comparison](research/luna-low/).
+The team used Astra Ultra 6.3 as a coding assistant to refine the instructions and rules for baseline B. GPT-6 Luna ran the policies. By the time we tried automatic prompt optimization, the baseline had already been through several rounds of engineering.
+
+A parent asks which district day pass covers their child. Should the assistant ask how old the child is? The fare table says age **on the travel date** determines the tier. In [scenario X14](research/gepa-luna/test.jsonl#L14), the baseline skipped that lookup. A useful error report says which source the agent skipped and what it did instead. A zero alone tells the next attempt very little.
+
+[DSPy’s GEPA optimizer](https://dspy.ai/current/api/optimizers/GEPA/overview/) can use feedback like that to propose new instructions. X14 stayed in the test set. After training on other scenarios, the replacement passed X14 twice. It also offered confirmation on a different task where the customer had only asked for a price and time window.
+
+The [held-out comparison](research/gepa-luna/) produced 46 clean passes in 72 runs for the replacement and 42 for B. Runs with critical flags rose from six to nine. **We kept B as the control.** The [Lab walkthrough of GEPA and MIPROv2](cinnamon-lab/README.md#how-do-you-improve-a-prompt-without-teaching-the-test) follows the feedback, cost and decision to keep testing. The [matched Luna Low study](research/luna-low/) repeats the question at a different reasoning effort.
 
 ## Where to find things
+
+For a surprising answer, start with the case, then inspect the request and grader. For a proposed change, find the study that kept the other settings fixed. The [agent atlas](cinnamon-lab/nooa-atlas.html) puts both paths side by side and works offline as a single file.
 
 | Folder | Start here |
 |---|---|
@@ -107,6 +131,8 @@ The team iteratively designed the prompts and rules for baseline B with Astra Ul
 
 ### Download the data
 
+Choose the archive by the question you want to reproduce. Cases say what the customer asked and what evidence counts. Replies show the delivered decision. Receipts record individual requests, so one turn can occupy several rows. Use the setup and case ID together when joining them. Keep the clarification scripts separate because the next customer message depends on the preceding reply.
+
 The [archived study notes](archive/README.md) and the first three downloads retain the original name, Commuter Bench, so their checksums stay valid.
 
 | Study | Files | Archive |
@@ -118,6 +144,8 @@ The [archived study notes](archive/README.md) and the first three downloads reta
 | [When to ask](research/assistant-effort/PANEL.md) | [Replies](docs/data/effort/conversations.jsonl) · [Scores](docs/data/effort/summary.json) · [Costs](docs/data/effort/usage.jsonl) | [Checksums](docs/data/effort/manifest.json) · [Judge audit](docs/data/effort/audit.json) |
 
 ## Credit and reuse
+
+The bakery location and the number of rolls on its shelf have different origins. The directory uses public listings. We invented the stock, pickup time and price for the exercise. Preserve that distinction when publishing an example so a reader can tell which details describe a place and which belong to the test.
 
 Cite [Cinnamon Bench by Ali Elouafiq and contributors](CITATION.cff). Software uses MIT. Original writing, illustrations and dataset arrangement use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [licenses](LICENSE.md), [source credits](SOURCES.md) and [brand marks](MARKS.md) for terms covering records, AI replies, fonts and logos.
 
